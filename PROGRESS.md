@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 2 of 10.** Next is Step 3, facade depth and architectural materials.
+**Checkpoint 3 of 10.** Next is Step 4, landmark silhouettes and details.
 
 ## Reproduce the comparisons
 
@@ -43,3 +43,11 @@ USGS 3DEP, Mapzen Terrarium and Skadi requests returned HTTP 403. Heights are ap
 Road ribbons, landscape meshes, terraces, Waller's channel, rock banks, trees, doors, plinths, furniture and hoof support now sample this surface. Camera clearance follows the sightline. Treads overlay a smooth incline for travel. Banks and paths use finite tessellation, so thin intersections and short runs on steep grades can still show seams. The detailed relief increased triangle counts. Address that at Step 9.
 
 Build passed. All seven `after-step2/` views passed the Chromium check with no console, script or request errors. Next is Step 3, facade depth and architectural materials.
+
+## Step 3 · Facade depth and materials
+
+The close-up now distinguishes individual limestone blocks, pores, recessed entrance glazing and weathering below the eaves. Near the player, instanced stone and metal surrounds stand proud of the window plane with dark returns and projecting sills. Historic arches follow the opening. Mullions and blinds use the texture array, with a material response lookup for sky tint, rougher brick and concrete and more reflective panels. Reflections estimate sky and vegetation from view direction. Room light levels vary at night. Courtyard tint, mortar, floor lines and recess shadows supply local occlusion.
+
+Seeded bay spacing breaks up adjacent streets. Barrel rolls use filtered directional shading, with raised caps on regular hips and rafter ends. Flat roofs now carry coping, plant boxes and vent details at close range. Irregular pitched roofs still simplify the ridge line.
+
+Build passed. All seven `after-step3/` views passed the Chromium check with no console, script or request errors. Next is Step 4, landmark silhouettes and details.

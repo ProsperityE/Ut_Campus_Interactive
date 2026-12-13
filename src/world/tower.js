@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { dressMain } from './limestone.js'
 import { heightAt } from './elevation.js'
 import { batch, canvasTexture, plaque } from './towerKit.js'
 import { landmarks } from '../data/buildings.js'
@@ -256,10 +257,11 @@ export function createTower(scene, data) {
     }
   }
 
-  stonework.mesh(root)
+  const wings = stonework.mesh(root)
   const tower = shaft.mesh(root)
   const lit = windows.mesh(root)
   const fine = detail.mesh(root)
+  const darkness=dressMain([wings,tower,fine],lit)
   const flood = new THREE.Color('#BF5700')
   let minute = -1
   return (camera, night, hour) => {
@@ -268,7 +270,7 @@ export function createTower(scene, data) {
     if (!root.visible) return
     fine.visible = range < 170
     tower.material.emissive.copy(flood).multiplyScalar(night * 1.2)
-    lit.material.emissive.setRGB(0.36*night,0.185*night,0.059*night)
+    darkness.value=night
     for (const clock of clocks) {
       clock.material.emissiveMap = dial
       clock.material.emissive.setScalar(night)

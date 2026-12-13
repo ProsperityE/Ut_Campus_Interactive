@@ -134,8 +134,7 @@ function glazedWindow(ctx, spec, x, y, width, height, arch, ground) {
   }
 }
 
-function bay(ctx, spec, ground, random) {
-  wallCourses(ctx, spec, random)
+export function windowLayout(spec, ground) {
   const stone = spec.cornice === 'carved'
   const arch = spec.arches === 'all' || spec.arches === (ground ? 'ground' : 'upper')
   const lobby = ground && ['glass', 'awning', 'canopy'].includes(spec.entrance)
@@ -146,6 +145,12 @@ function bay(ctx, spec, ground, random) {
   const y = lobby ? 34 : library ? 60 : broad ? 19 : 43
   const gap = stone ? 15 : broad || lobby ? 2 : 6
   const width = (size * openingRatio - gap * (spec.columns - 1)) / spec.columns
+  return {stone,arch,openingRatio,height,y,gap,width}
+}
+
+function bay(ctx, spec, ground, random) {
+  wallCourses(ctx, spec, random)
+  const {stone,arch,openingRatio,height,y,gap,width} = windowLayout(spec,ground)
   if (spec.material === 'parking') {
     rectangle(ctx, '#23252a', 13, 16, 230, 153)
     rectangle(ctx, '#4d4f50', 13, 102, 230, 67)
@@ -223,15 +228,26 @@ export function createFacades(styles) {
   tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping
   tiles.magFilter = THREE.LinearFilter
   tiles.minFilter = THREE.LinearMipmapLinearFilter
+  tiles.anisotropy = 4
   tiles.generateMipmaps = true
   tiles.colorSpace = THREE.SRGBColorSpace
   tiles.needsUpdate = true
 
+  // Per-layer material response. Repeated indices keep ground and upper
+  // storeys on the same finish while sharing one draw call.
+  const finishes = new Uint8Array(layers*4)
+  styles.forEach((style,i)=>{
+    const polish=({metal:180,glass:234,panel:110,concrete:16,brick:8})[style.material] ?? 28
+    for(const j of [2,3]) finishes.set([polish,style.material==='glass'?220:135,0,255],(i*2+j)*4)
+  })
+  const response = new THREE.DataTexture(finishes,layers,1)
+  response.needsUpdate=true
   const night = { value: 0 }
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })
   material.onBeforeCompile = shader => {
     shader.uniforms.facades = { value: tiles }
     shader.uniforms.night = night
+    shader.uniforms.response = {value:response}
     shader.vertexShader = `
       attribute vec2 tile;
       varying vec4 vBay;
@@ -239,17 +255,40 @@ export function createFacades(styles) {
     shader.fragmentShader = `
       uniform highp sampler2DArray facades;
       uniform float night;
+      uniform sampler2D response;
       varying vec4 vBay;
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       vec4 paint = texture(facades, vBay.xyz);
       diffuseColor.rgb *= paint.rgb;
+      if (vBay.z == 1.) {
+        // Cylindrical rolls with soft self-shading, filtered at distance.
+        float u=vBay.x*16.;
+        float roll=cos(6.283185*u);
+        float level=1.-smoothstep(.12,.6,fwidth(u));
+        diffuseColor.rgb*=1.+level*(.26*roll-.13*sin(6.283185*u));
+      }
       if (vBay.z > 1.5) {
         vec3 seed = fract(vec3(floor(vBay.xy), vBay.w) * vec3(0.1031, 0.1030, 0.0973));
         seed += dot(seed, seed.yzx + 33.33);
         float lamp = fract((seed.x + seed.y) * seed.z);
-        float light = night * paint.a * smoothstep(0.45, 0.60, lamp);
-        totalEmissiveRadiance += vec3(1., .57, .21) * light * (.42 + lamp * .48);
-        diffuseColor.rgb *= 1. - .38 * lamp * paint.a;
+        vec2 finish=texelFetch(response,ivec2(int(vBay.z),0),0).rg;
+        vec3 eye=normalize(vViewPosition);
+        vec3 norm=normalize(vNormal);
+        vec3 reflected=inverseTransformDirection(reflect(-eye,norm),viewMatrix);
+        float sky=smoothstep(-.09,.36,reflected.y+.04*sin(13.*reflected.x));
+        float fresnel=pow(1.-abs(dot(eye,norm)),3.);
+        float coating=finish.x*(1.-paint.a);
+        vec3 tint=mix(vec3(.055,.084,.057),vec3(.25,.47,.68),sky);
+        float shade=fract(47.*lamp);
+        float blinds=step(.62,shade)*step(1.-.5*lamp,fract(vBay.y))*paint.a;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.32,.24),blinds*.67);
+        diffuseColor.rgb*=1.-.53*lamp*paint.a;
+        float edge=min(fract(vBay.y),1.-fract(vBay.y));
+        diffuseColor.rgb*=.8+.2*smoothstep(.0,.09,edge);
+        totalEmissiveRadiance+=tint*(1.-night)*(
+          paint.a*(.15+finish.y*.27+fresnel*.58)*(1.-blinds*.6)+coating*(.06+.28*fresnel));
+        float light=night*paint.a*smoothstep(.61,.74,lamp);
+        totalEmissiveRadiance+=mix(vec3(1.,.51,.17),vec3(1.,.84,.57),shade)*light*(.2+.47*lamp);
       }
     `)
   }

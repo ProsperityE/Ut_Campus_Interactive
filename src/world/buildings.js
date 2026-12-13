@@ -1,5 +1,6 @@
 import { archetypes, buildingStyle } from '../data/buildings.js'
 import { buildingName, entrances, lettering } from './entrances.js'
+import { createReveals } from './reveals.js'
 import { createFacades } from './facades.js'
 import { block, frame, Masonry, panel, floorLevel } from './masonry.js'
 import { campus, roof } from './roofs.js'
@@ -40,7 +41,7 @@ function openings(at, length, doors) {
   return cuts.sort((a,b) => a.u - b.u)
 }
 
-function wall(batch, at, length, height, spec, rows, tile, tint, cuts) {
+function wall(batch, at, length, height, spec, rows, tile, tint, cuts, trim) {
   const bays = Math.round(length / spec.bay)
   if (!bays || height < 2) {
     panel(batch, at, 0, height/2, 0, length, height, spec.wall)
@@ -53,7 +54,10 @@ function wall(batch, at, length, height, spec, rows, tile, tint, cuts) {
     if (width <= 0) return
     const count = Math.round(width/spec.bay)
     if (solid || !count) panel(batch,at,(start+end)/2,ground/2,0,width,ground,spec.wall)
-    else panel(batch,at,(start+end)/2,ground/2,0,width,ground,tint,tile,count)
+    else {
+      panel(batch,at,(start+end)/2,ground/2,0,width,ground,tint,tile,count)
+      trim.row(at,batch.level,start,width,count,0,ground,spec,true)
+    }
     start = end
   }
   for (const {u,margin} of cuts) {
@@ -62,6 +66,8 @@ function wall(batch, at, length, height, spec, rows, tile, tint, cuts) {
   }
   fill(length/2, false)
   if (rows > 1 && height > ground) {
+    const storey=(height-ground)/(rows-1)
+    for(let j=0;j<rows-1;j++)trim.row(at,batch.level,-length/2,length,bays,ground+storey*j,storey,spec,false)
     panel(batch, at, 0, (height+ground)/2, 0, length, height-ground, tint, tile+1, bays, rows-1)
   }
   return bays
@@ -79,6 +85,10 @@ function historicDetail(batch, at, length, h, spec, bays, rows, cuts) {
     const right = u-margin
     if (right>left) block(batch,at,(left+right)/2,0.26,0.06,right-left,0.52,0.16,'#bf9366',true)
     left = u+margin
+  }
+  for(let x=-length/2+.4; x<length/2; x+=.9) {
+    panel(batch,at,x,h-.36,.81,.13,.2,'#74412b')
+    batch.face([at(x-.07,h-.46,.8),at(x+.07,h-.46,.8),at(x+.07,h-.6),at(x-.07,h-.6)],'#764331')
   }
   const floorHeight = h / rows
   for (let j = 0; j <= bays; j++) {
@@ -224,11 +234,16 @@ function foundation(body, detail, at, length, spec) {
   panel(body,at,0,-drop/2,0,length,drop,color)
 }
 
-function shell(body, detail, building, spec, lookup) {
+function shell(body, detail, building, spec, lookup, reveals) {
   const { rings, height: h, tags } = building
   const rows = spec.rows || Number(tags['building:levels']) || Math.max(1,Math.round(h/3.8))
   const tint = spec.feature ? '#ffffff' : ['#f4eee7','#fafafa','#fff3ef','#eee3d4'][Math.abs(Math.round(building.x))%4]
-  roof(body,building,spec)
+  roof(body,building,spec,detail)
+  const tile=lookup.get(spec)
+  if (!spec.feature) {
+    const seed=Math.abs(Math.sin(building.x*31+building.z*137))
+    spec={...spec,bay:spec.bay*(.89+.24*seed)}
+  }
   const open = spec === archetypes.canopy
   const carved = spec.cornice === 'carved'
   rings.forEach((ring,index) => {
@@ -243,7 +258,7 @@ function shell(body, detail, building, spec, lookup) {
       }
       foundation(body,detail,at,length,spec)
       const cuts = openings(at,length,building.doors)
-      const bays = wall(body,at,length,h,spec,rows,lookup.get(spec),tint,cuts)
+      const bays = wall(body,at,length,h,spec,rows,tile,index ? "#ccbbaa" : tint,cuts,reveals)
       if (!bays) continue
       // Continuous skyline trim remains visible even after doors, piers and
       // balcony ironwork have dropped out of the near-detail batches.
@@ -260,6 +275,7 @@ function shell(body, detail, building, spec, lookup) {
 }
 
 export function createBuildings(scene,data) {
+  const reveals=createReveals(scene)
   const groups = new Map()
   const styles = new Set([archetypes.curtain])
   const names = []
@@ -289,7 +305,7 @@ export function createBuildings(scene,data) {
     const body = new Masonry(), detail = new Masonry(), letters = new Masonry()
     for (const {building,spec} of group) {
       body.level = detail.level = letters.level = floorLevel(building,data)
-      if (!bespoke.has(building.landmark)) shell(body,detail,building,spec,facade.lookup)
+      if (!bespoke.has(building.landmark)) shell(body,detail,building,spec,facade.lookup,reveals)
       else building.rings.forEach((ring,index) => {
         for (const {at,length} of edges(ring,index > 0)) {
           if (length > .03) foundation(body,detail,at,length,spec)
@@ -302,6 +318,7 @@ export function createBuildings(scene,data) {
     add(letters,signs.material,90,false)
   }
   return (camera,night) => {
+    reveals.update(camera)
     facade.night.value = night
     for (const {mesh,center,limit} of displayed) {
       mesh.visible = center.distanceToSquared(camera.position) < limit
