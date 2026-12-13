@@ -1,4 +1,30 @@
 import * as THREE from 'three'
+import { heightAt } from './elevation.js'
+
+// Each house has one horizontal structural datum, even when the street falls
+// several metres along its frontage. Stadium annexes share the field level.
+export function floorLevel(building, data) {
+  const {landmark, x, z} = building
+  if (landmark === 'mai') return heightAt(0,0)
+  if (landmark === 'stadiumWing') {
+    const stadium = data.buildings.find(b => b.landmark === 'std')
+    if (stadium) return heightAt(stadium.x,stadium.z)
+  }
+  if (['std','mca','lbj'].includes(landmark)) return heightAt(x,z)
+  let level = -Infinity
+  for (const ring of building.rings) {
+    let [a,b] = ring.at(-1)
+    for (const [u,v] of ring) {
+      const count = Math.max(1, Math.ceil(Math.hypot(u-a,v-b) / 8))
+      for (let i=0; i<count; i++) {
+        level = Math.max(level, heightAt(a+(u-a)*i/count, b+(v-b)*i/count))
+      }
+      a = u
+      b = v
+    }
+  }
+  return level
+}
 
 const palette = new Map()
 function rgb(color) {
@@ -11,6 +37,7 @@ const plainUV = [0,0, 1,0, 1,1, 0,1]
 // Write already-transformed faces directly into a spatial batch. The same
 // representation works for a full wall, a tile sill and lettering.
 export class Masonry {
+  level = 0
   positions = []
   colors = []
   tiles = []
@@ -21,7 +48,8 @@ export class Masonry {
     const start = this.positions.length / 3
     const { r, g, b } = rgb(color)
     for (let i = 0; i < points.length; i++) {
-      this.positions.push(...points[i])
+      const [x,y,z] = points[i]
+      this.positions.push(x,y + this.level,z)
       this.uvs.push(uv[2*i], uv[2*i+1])
       this.tiles.push(tile, seed)
       this.colors.push(r, g, b)

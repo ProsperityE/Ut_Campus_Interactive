@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { heightAt } from '../world/elevation.js'
 import { createInput } from '../core/input.js'
 import { makeBevo } from './bevo.js'
 import { createChaseCamera } from './camera.js'
@@ -7,11 +8,12 @@ const RADIUS = 1.15
 
 // Follow the shallow rise of Main Building’s portico in the local street grid.
 function groundAt(x, z) {
+  const y = heightAt(x, z) + 0.08
   const across = x * 0.996195 + z * 0.087156 - 1.75
   const south = z * 0.996195 - x * 0.087156
-  if (south < 37 || south > 44.2 || Math.abs(across) > 15.5) return 0.08
+  if (south < 37 || south > 44.2 || Math.abs(across) > 15.5) return y
   const up = THREE.MathUtils.clamp((44.2 - south) / 3.1, 0, 1)
-  return 0.08 + 0.75 * up * THREE.MathUtils.smoothstep(15.5 - Math.abs(across), 0, 1.4)
+  return y + 0.75 * up * THREE.MathUtils.smoothstep(15.5 - Math.abs(across), 0, 1.4)
 }
 
 function contactShadow() {
@@ -29,9 +31,7 @@ function contactShadow() {
     transparent: true,
     depthWrite: false,
   })
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 4.3), material)
-  shadow.rotation.x = -Math.PI / 2
-  shadow.position.y = 0.095
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 4.3).rotateX(-Math.PI / 2), material)
   return shadow
 }
 
@@ -67,7 +67,16 @@ export function createPlayer(scene, camera, canvas, spawn, collision, buildings 
       position.x = x
       position.z = z
     }
-    const ground = groundAt(position.x,position.z)
+    // Fit the support plane to the four hoof positions. Averaging over
+    // the stance keeps the body steady as it crosses a change of grade.
+    const sx = Math.sin(yaw), cz = Math.cos(yaw)
+    const hoof = (side, front) => groundAt(
+      position.x + side * .33 * cz + front * .73 * sx,
+      position.z + side * .33 * sx - front * .73 * cz)
+    const fl = hoof(-1,1), fr = hoof(1,1), bl = hoof(-1,-1), br = hoof(1,-1)
+    const ground = (fl + fr + bl + br) / 4
+    const pitch = Math.atan2(fl + fr - bl - br, 2.92)
+    const bank = Math.atan2(fr + br - fl - bl, 1.32)
     if (controls.jump && lift === 0) verticalSpeed = 5.3
     verticalSpeed -= dt * 12
     lift = Math.max(0,lift + verticalSpeed * dt)
@@ -78,12 +87,13 @@ export function createPlayer(scene, camera, canvas, spawn, collision, buildings 
     const traveled = Math.hypot(position.x - startX, position.z - startZ)
     const actualSpeed = dt ? Math.sign(speed) * traveled / dt : 0
     const airborne = THREE.MathUtils.smoothstep(lift, 0, 0.65)
-    bevo.root.rotation.y = -yaw
+    const stance = 1 - airborne
+    bevo.root.rotation.set(pitch * stance, -yaw, bank * stance, 'YXZ')
     bevo.animate(elapsed, actualSpeed, dt, airborne)
     bevo.light.value = night
     shadow.position.x = position.x
     shadow.position.z = position.z
-    shadow.rotation.z = -yaw
+    shadow.rotation.set(pitch, -yaw, bank, 'YXZ')
     shadow.material.opacity = 0.46 - airborne * 0.32
     chase.update(position, yaw, actualSpeed, controls.look, dt)
   }

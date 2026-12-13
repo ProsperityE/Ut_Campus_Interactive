@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { heightAt } from './elevation.js'
 import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
 
 const tau = Math.PI * 2
@@ -255,7 +256,7 @@ function plantings(data) {
     const width = size * (.88 + random() * .22)
     const tint = new THREE.Color(.76 + random() * .7, .84 + random() * .32, .74 + random() * .46)
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
-    matrix.scale(new THREE.Vector3(width, size, width)).setPosition(x, 0, z)
+    matrix.scale(new THREE.Vector3(width, size, width)).setPosition(x, heightAt(x, z), z)
     records.push({x, z, kind, matrix, tint})
     const spacing = 8 * (kind === 'myrtle' ? .68 : 1) * size
     reserve({left: x, top: z, right: x, bottom: z}, spacing,
@@ -280,7 +281,7 @@ function plantings(data) {
         if (!pointInPolygon(x, z, rings)) continue
         if (bed) {
           const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
-          matrix.scale(new THREE.Vector3(.27, .16 + random() * .06, .27)).setPosition(x, -.4, z)
+          matrix.scale(new THREE.Vector3(.27, .16 + random() * .06, .27)).setPosition(x, heightAt(x, z) - .4, z)
           const tint = new THREE.Color(tags.landuse === 'flowerbed' ? '#fff0fb' : '#86b75a')
           records.push({x, z, kind: 'shrub', matrix, tint})
         } else fill(x, z)
@@ -336,7 +337,7 @@ export function createVegetation(scene, data, playerPosition) {
       vec2 arm = steer.xz - cameraPosition.xz;
       vec2 trunk = instanceMatrix[3].xz - cameraPosition.xz;
       float t = clamp(dot(trunk, arm) / max(.01, dot(arm, arm)), 0., 1.);
-      float altitude = mix(cameraPosition.y, steer.y + 1., t);
+      float altitude = mix(cameraPosition.y, steer.y + 1., t) - instanceMatrix[3].y;
       float clearance = 1.2 + 4.7 * smoothstep(3.5, 6.0, altitude);
       coverage = smoothstep(clearance, clearance + .78, length(trunk - arm * t));
       float phase = dot(instanceMatrix[3].xz, vec2(.21, .29)) + position.x * .32;
@@ -402,7 +403,13 @@ export function createVegetation(scene, data, playerPosition) {
       mesh.setMatrixAt(mesh.count++, matrix)
       if (!shrub && distance < 150) {
         shadowMatrix.copy(matrix).scale(new THREE.Vector3(species[kind].width, 1, species[kind].width))
-        shadowMatrix.setPosition(x, .09, z)
+        // Align the decal to a tangent across the crown and leave the trunk upright.
+        const gx = (heightAt(x + 2, z) - heightAt(x - 2, z)) / 4
+        const gz = (heightAt(x, z + 2) - heightAt(x, z - 2)) / 4
+        const e = shadowMatrix.elements
+        e[1] = gx * e[0] + gz * e[2]
+        e[9] = gx * e[8] + gz * e[10]
+        e[13] += .09
         shadow.setMatrixAt(shadow.count++, shadowMatrix)
       }
     }

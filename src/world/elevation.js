@@ -1,0 +1,103 @@
+import grid from '../../data/relief.json' with {type:'json'}
+import {bounds,roadWidth} from '../core/geo.js'
+
+const {origin,step,size,cm} = grid
+const clamp = (t,a,b) => Math.max(a,Math.min(b,t))
+function ease(t) {
+  t=clamp(t,0,1)
+  return t*t*(3-2*t)
+}
+const mix = (a,b,t) => a+t*(b-a)
+
+function sample(x,z) {
+  const u=clamp((x-origin)/step,0,size-1.001), v=clamp((z-origin)/step,0,size-1.001)
+  const i=Math.floor(u), j=Math.floor(v), k=i+j*size
+  return .01*mix(mix(cm[k],cm[k+1],u-i),mix(cm[k+size],cm[k+size+1],u-i),v-j)
+}
+
+// Level playing surfaces, basins and building pads. Blend back over a margin
+// so footways that cross the edge keep a continuous grade.
+const pads = [
+  [0,3,66,46,52],[-20,-88,23,18,19],[-21,245,24,23,38],
+  [653,251,121,154,50],[842,568,92,93,52],[973,27,56,53,43],
+  [946,128,18,18,18],[191,564,73,64,48],[-91,1265,107,62,71],
+].map(([x,z,w,d,m])=>({x,z,w,d,m,y:sample(x,z)}))
+
+function grade(x,z) {
+  let y=sample(x,z)
+  for (const p of pads) {
+    const gap=Math.max(Math.abs(x-p.x)-p.w, Math.abs(z-p.z)-p.d)
+    if (gap<p.m) y=mix(p.y,y,ease(gap/p.m))
+  }
+  const across=Math.abs(x+.09*z)
+  if (z>44 && z<272 && across<85) {
+    const steps=clamp((z-55.48)/7.19,0,1)*2.3 + clamp((z-112.54)/4.41,0,1)*1.45
+    const lawn=clamp((z-64)/48,0,1)*.28 + clamp((z-143)/79,0,1)*1.5
+    const weight=ease((85-across)/59)*ease((z-44)/9)*ease((272-z)/46)
+    y=mix(y,-steps-lawn,weight)
+  }
+  return y
+}
+
+// Rasterise short-range bank and bridge masks once. This keeps the height
+// function constant time even while subdividing the street geometry.
+const left=-150, top=-1050, width=710, depth=1160, pitch=2
+const cut=new Uint8Array(width*depth), deck=new Uint8Array(width*depth)
+export const isChannel = a => ['river','stream'].includes(a.tags.water)
+function stroke(points, radius, target) {
+  for(let k=1;k<points.length;k++){
+    const [x,z]=points[k-1], [u,v]=points[k]
+    const dx=u-x,dz=v-z,len2=dx*dx+dz*dz||1
+    const margin=radius+5
+    const x1=Math.max(0,Math.floor((Math.min(x,u)-left-margin)/pitch))
+    const z1=Math.max(0,Math.floor((Math.min(z,v)-top-margin)/pitch))
+    const x2=Math.min(width-1,Math.ceil((Math.max(x,u)-left+margin)/pitch))
+    const z2=Math.min(depth-1,Math.ceil((Math.max(z,v)-top+margin)/pitch))
+    for(let j=z1;j<=z2;j++) for(let i=x1;i<=x2;i++) {
+      const a=i*pitch+left-x,b=j*pitch+top-z
+      const t=clamp((a*dx+b*dz)/len2,0,1)
+      const r=Math.hypot(a-t*dx,b-t*dz)
+      const idx=i+j*width
+      target[idx]=Math.max(target[idx],Math.round(255*ease((margin-r)/5)))
+    }
+  }
+}
+
+export function prepareElevation(data) {
+  cut.fill(0)
+  deck.fill(0)
+  for (const channel of data.areas.filter(isChannel)) {
+    const ring=channel.rings[0]
+    stroke([...ring,ring[0]],1.4,cut)
+    const box=bounds(ring)
+    // Fill wider pools using even-odd scanlines.
+    for(let j=0;j<depth;j++){
+      const z=j*pitch+top
+      if(z<box.top||z>box.bottom)continue
+      const crossings=[]
+      let [ax,az]=ring.at(-1)
+      for (const [bx,bz] of ring) {
+        if ((az>z)!==(bz>z)) crossings.push(ax+(bx-ax)*(z-az)/(bz-az))
+        ax=bx;az=bz
+      }
+      crossings.sort((a,b)=>a-b)
+      for(let k=1;k<crossings.length;k+=2){
+        const start=Math.max(0,Math.ceil((crossings[k-1]-left)/pitch))
+        const end=Math.min(width,Math.ceil((crossings[k]-left)/pitch))
+        cut.fill(255,j*width+start,j*width+end)
+      }
+    }
+  }
+  for(const line of data.lines) if(line.tags.bridge==='yes')stroke(line.points,roadWidth(line.tags)/2+1,deck)
+}
+function channelDepth(x,z,bridge) {
+  const u=(x-left)/pitch,v=(z-top)/pitch
+  if(u<0||v<0||u>=width-1||v>=depth-1)return 0
+  const i=Math.floor(u),j=Math.floor(v),k=i+j*width
+  if(!(cut[k]|cut[k+1]|cut[k+width]|cut[k+width+1]))return 0
+  const mask=m=>mix(mix(m[k],m[k+1],u-i),mix(m[k+width],m[k+width+1],u-i),v-j)/255
+  return 2.3*mask(cut)*(bridge?1-mask(deck):1)
+}
+export const heightAt=(x,z)=>grade(x,z)-channelDepth(x,z,true)
+export const bedAt=(x,z)=>grade(x,z)-channelDepth(x,z,false)
+export const waterAt=(x,z)=>grade(x,z)-1.32

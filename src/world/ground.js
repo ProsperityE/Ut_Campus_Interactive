@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { bounds, pointInPolygon } from '../core/geo.js'
+import { heightAt } from './elevation.js'
 import { Terrain } from './terrain.js'
 import { createRoads, paving } from './roads.js'
 
@@ -100,6 +101,7 @@ function area(terrain, { tags, rings }) {
     terrain.polygon(rings, 0.43, 'water')
     terrain.curb(close(ring), 0.56, 0, 0.59, 0xe5c49d)
   } else if (natural === 'water' || leisure === 'swimming_pool') {
+    if (!name && natural === 'water' && ring.length >= 100) return
     const pool = leisure === 'swimming_pool'
     terrain.polygon(rings, 0.007, 'water', pool ? 0xcaffff : 0xb7dbbf)
     if (pool || name === 'Turtle Pond') {
@@ -172,7 +174,7 @@ function mallGrass(scene, lawn) {
     const x = box.left + random() * (box.right - box.left)
     const z = box.top + random() * (box.bottom - box.top)
     if (!pointInPolygon(x, z, lawn)) continue
-    matrix.makeRotationY(random() * Math.PI * 2).setPosition(x, 0, z)
+    matrix.makeRotationY(random() * Math.PI * 2).setPosition(x, heightAt(x,z), z)
     grass.setMatrixAt(count, matrix)
     grass.setColorAt(count++, color.set(random() > 0.4 ? 0x849f3f : 0xb3c959))
   }
@@ -207,7 +209,7 @@ function sculpture(scene, x, z, build) {
   build({ add, box, oval, shaft })
   const mesh = new THREE.Mesh(mergeGeometries(pieces), new THREE.MeshLambertMaterial({ vertexColors: true }))
   mesh.castShadow = mesh.receiveShadow = true
-  mesh.position.set(x, 0, z)
+  mesh.position.set(x, heightAt(x,z), z)
   mesh.rotation.y = -0.094
   scene.add(mesh)
 }
@@ -275,7 +277,7 @@ function plaque(scene) {
   map.colorSpace = THREE.SRGBColorSpace
   const face = new THREE.Mesh(new THREE.PlaneGeometry(1.59, 1.16), new THREE.MeshLambertMaterial({ map }))
   face.rotation.y = -0.094
-  face.position.set(-11.5, 1.52, 137)
+  face.position.set(-11.5, heightAt(-11.5,137)+1.52, 137)
   face.translateZ(1.49)
   scene.add(face)
 }
@@ -341,7 +343,7 @@ function littlefield({ add, box, oval, shaft }) {
 
 export function createGround(scene, data) {
   const terrain = new Terrain()
-  terrain.polygon([[[-3400, -3400], [3400, -3400], [3400, 3400], [-3400, 3400]]], -0.02, 'grass', 0xeef4cd)
+  terrain.land()
   for (const feature of data.areas) area(terrain, feature)
   for (const { tags, points } of data.lines) {
     if (tags.leisure === 'track') terrain.strip(points, 1.28, 0.006, 'plain', 0xa54b38)

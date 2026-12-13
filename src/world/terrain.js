@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { bedAt, heightAt } from './elevation.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // A texture array lets walks, planting beds, streets and their markings share
@@ -147,6 +148,31 @@ function edges(points, left, right) {
   })
 }
 
+// More samples along the terraces and the creek than on ordinary streets.
+// All edges use the same spacing rule, so shared polygon edges stay welded.
+function span(x, z) {
+  if (Math.abs(x + 0.094*z) < 54 && z > 25 && z < 260) return 1.5
+  if (x > 325 && x < 585) return 3
+  return 9
+}
+
+function drapePairs(points, left, right) {
+  const pairs = edges(points, left, right)
+  const result = [pairs[0]]
+  for (let i = 1; i < pairs.length; i++) {
+    const [a,b] = pairs[i-1], [c,d] = pairs[i]
+    const step = Math.min(span(...a), span(...c), span((a[0]+c[0])/2,(a[1]+c[1])/2))
+    const n = Math.ceil(Math.hypot(c[0]-a[0], c[1]-a[1]) / step)
+    for (let k = 1; k < n; k++) {
+      const t = k/n
+      result.push([[a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t],
+        [b[0]+(d[0]-b[0])*t,b[1]+(d[1]-b[1])*t]])
+    }
+    result.push(pairs[i])
+  }
+  return result
+}
+
 export class Terrain {
   constructor() {
     this.batches = new Map()
@@ -170,25 +196,79 @@ export class Terrain {
     const { r, g, b } = this.color.set(tint)
     const start = batch.positions.length / 3
     for (const [x, z] of points) {
-      batch.positions.push(x, batch.y, z)
+      const h = batch.bed ? bedAt(x,z) : heightAt(x,z)
+      batch.positions.push(x, h + batch.y, z)
       batch.colors.push(r, g, b)
       batch.uvs.push((x * cos + z * sin) / repeat, (z * cos - x * sin) / repeat, layer)
     }
     return start
   }
 
+  // The foundation of the map writes depth. It follows the creek bed under
+  // bridges. Adjacent chunks agree on every edge via separable grid spacing.
+  land() {
+    const axis = (origin, spacing) => {
+      const n = 240 / spacing
+      return Array.from({length:n+1}, (_,i) => origin + spacing*i)
+    }
+    for (let x = -1200; x < 1920; x += 240) {
+      const xs = axis(x, x >= 240 && x < 720 ? 3 : 8)
+      for (let z = -1200; z < 1920; z += 240) {
+        const zs = axis(z, z === 0 ? 2 : 8)
+        const batch = {bed:true, y:-0.08, positions:[], colors:[], uvs:[], indices:[]}
+        this.batches.set('land'+x+','+z, batch)
+        for (const v of zs) this.vertices(batch, xs.map(u => [u,v]), 'grass', 0xeef4cd)
+        for (let j = 1; j < zs.length; j++) {
+          for (let i = 1; i < xs.length; i++) {
+            const d = i + j*xs.length, b = d - xs.length
+            batch.indices.push(b-1,d-1,b,b,d-1,d)
+          }
+        }
+      }
+    }
+  }
+
   polygon(rings, y, texture, tint = 0xffffff) {
     const contours = rings.map(ring => ring.map(([x, z]) => new THREE.Vector2(x, z)))
     const faces = THREE.ShapeUtils.triangulateShape(contours[0], contours.slice(1))
     const batch = this.batch(rings[0][0], y)
-    const start = this.vertices(batch, rings.flat(), texture, tint)
-    for (const [a, b, c] of faces) batch.indices.push(start + c, start + b, start + a)
+    const points = rings.flat()
+    const start = this.vertices(batch, points, texture, tint)
+    const splits = new Map()
+    function length2(a,b) {
+      return (points[a][0]-points[b][0])**2 + (points[a][1]-points[b][1])**2
+    }
+    const triangle = (a,b,c) => {
+      const ab = length2(a,b), bc = length2(b,c), ca = length2(c,a)
+      if (bc > ab && bc >= ca) [a,b,c] = [b,c,a]
+      else if (ca > ab) [a,b,c] = [c,a,b]
+      const x = (points[a][0]+points[b][0])/2
+      const z = (points[a][1]+points[b][1])/2
+      const edge = Math.max(ab,bc,ca)
+      // Avoid excessive tessellation of long, narrow grass strips.
+      const limit = span(x,z) * (texture === 'grass' && edge > 16 ? 1.6 : 1)
+      if (edge <= limit*limit) {
+        batch.indices.push(start+a,start+b,start+c)
+        return
+      }
+      const key = Math.min(a,b)*1e7 + Math.max(a,b)
+      let mid = splits.get(key)
+      if (mid === undefined) {
+        mid = points.length
+        points.push([x,z])
+        this.vertices(batch, [[x,z]], texture, tint)
+        splits.set(key,mid)
+      }
+      triangle(a,mid,c)
+      triangle(mid,b,c)
+    }
+    for (const [a, b, c] of faces) triangle(c,b,a)
   }
 
   strip(points, width, y, texture, tint = 0xffffff, offset = 0) {
     if (points.length < 2) return
     const batch = this.batch(points[0], y)
-    const pairs = edges(points, offset - width / 2, offset + width / 2)
+    const pairs = drapePairs(points, offset - width / 2, offset + width / 2)
     const start = this.vertices(batch, pairs.flat(), texture, tint)
     for (let i = 0; i < pairs.length - 1; i++) {
       const a = start + i * 2
@@ -199,13 +279,13 @@ export class Terrain {
   curb(points, width, offset, height = 0.15, color = 0xd6cbb7) {
     this.strip(points, width, height, 'plain', color, offset)
     const batch = this.batch(points[0], height)
-    const pairs = edges(points, offset - width / 2, offset + width / 2)
+    const pairs = drapePairs(points, offset - width / 2, offset + width / 2)
     for (const side of [0, 1]) {
       const start = batch.positions.length / 3
       for (const pair of pairs) {
         const position = batch.positions.length
         this.vertices(batch, [pair[side], pair[side]], 'plain', color)
-        batch.positions[position + 1] = 0
+        batch.positions[position + 1] -= height + 0.08
       }
       for (let i = 0; i < pairs.length - 1; i++) {
         const a = start + i * 2
@@ -218,12 +298,15 @@ export class Terrain {
   build(scene) {
     const time = { value: 0 }
     const material = terrainMaterial(time)
+    const bedMaterial = material.clone()
+    bedMaterial.onBeforeCompile = material.onBeforeCompile
+    bedMaterial.depthWrite = true
     const cells = new Map()
     for (const batch of [...this.batches.values()].sort((a, b) => a.y - b.y)) {
       // Keep paint and curbs separate so they can be dropped at distance.
       const detail = batch.y >= 0.04 || batch.y === 0.026
-      const key = batch.cell + (detail ? ':detail' : ':base')
-      if (!cells.has(key)) cells.set(key, { parts: [], base: batch.cell === 'base', detail })
+      const key = batch.bed ? batch : batch.cell + (detail ? ':detail' : ':base')
+      if (!cells.has(key)) cells.set(key, { parts: [], base: batch.cell === 'base', detail, bed: batch.bed })
       const geometry = new THREE.BufferGeometry()
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(batch.positions, 3))
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(batch.colors, 3))
@@ -233,16 +316,16 @@ export class Terrain {
     }
     this.batches.clear()
     const chunks = []
-    for (const { parts, base, detail } of cells.values()) {
+    for (const { parts, base, detail, bed } of cells.values()) {
       const geometry = parts.length === 1 ? parts[0] : mergeGeometries(parts)
       geometry.computeVertexNormals()
       geometry.computeBoundingBox()
       geometry.computeBoundingSphere()
-      const mesh = new THREE.Mesh(geometry, material)
-      mesh.renderOrder = base ? 10 : detail ? 12 : 11
+      const mesh = new THREE.Mesh(geometry, bed ? bedMaterial : material)
+      mesh.renderOrder = bed ? 9 : base ? 10 : detail ? 12 : 11
       mesh.receiveShadow = true
       scene.add(mesh)
-      if (!base) chunks.push({ mesh, range: detail ? 210 : 525 })
+      if (!base && !bed) chunks.push({ mesh, range: detail ? 210 : 525 })
     }
     return (elapsed, night, position) => {
       time.value = elapsed

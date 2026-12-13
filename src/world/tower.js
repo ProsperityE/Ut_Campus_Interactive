@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { heightAt } from './elevation.js'
 import { batch, canvasTexture, plaque } from './towerKit.js'
 import { landmarks } from '../data/buildings.js'
 
@@ -40,7 +41,7 @@ function readingRooms(building, root, masonry, windows, detail) {
     const yaw = Math.atan2(b.y - a.y, b.x - a.x)
     const width = a.distanceTo(b), x = (a.x + b.x)/2, z = -(a.y + b.y)/2
     for (const part of [masonry, windows, detail]) part.orient(yaw, x, z)
-    box(shade, 0, 0.67, 0, width, 1.34, 0.26)
+    box(shade, 0, 0.17, 0, width, 2.34, 0.26)
     box(trim, 0, 1.4, 0, width, 0.26, 0.5)
     box(trim, 0, 5.1, 0, width, 0.29, 0.5)
     box(shade, 0, 12.62, 0, width, 0.62, 0.26)
@@ -178,6 +179,7 @@ function drawClock(ctx, hour) {
 export function createTower(scene, data) {
   const root = new THREE.Group()
   root.rotation.y = gridAngle
+  root.position.y = heightAt(0,0)
   scene.add(root)
   const stonework = batch(), shaft = batch(), windows = batch(), detail = batch()
   const building = data.buildings.find(b => b.landmark === 'mai')

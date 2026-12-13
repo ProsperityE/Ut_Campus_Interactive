@@ -2,6 +2,8 @@ import { DoubleSide, MeshLambertMaterial } from 'three'
 import { createVenueAtlas } from './venueAtlas.js'
 import { circle, edges, offset, outward, VenueMesh } from './venueMesh.js'
 import { stadium } from './stadium.js'
+import { floorLevel } from './masonry.js'
+import { heightAt } from './elevation.js'
 
 const { PI, cos, sin } = Math
 const white = 0xffffff
@@ -162,11 +164,11 @@ function concertHall(uv, building) {
   return mesh
 }
 
-function shade(mesh, building) {
+function shade(mesh, building, base) {
   const [x, z] = [building.x - mesh.x, building.z - mesh.z]
   const height = building.height + 1.8
   const stem = circle(.19, 9, x, z)
-  mesh.slab(stem, 0, height - 3, cream)
+  mesh.slab(stem, heightAt(building.x,building.z)-base-.18, height - 3, cream)
   const outline = mesh.ring(building)
   const arc = (t) => outline.map(([px, pz]) => [x + (px - x) * t, z + (pz - z) * t])
   // The Blanton's petal shades flare like trumpets around an oculus.
@@ -237,8 +239,9 @@ function blanton(uv, building, data) {
     }
   })
   mesh.closeUp(() => {
+    const base = floorLevel(building,data)
     for (const petal of data.buildings) {
-      if (petal.landmark === 'petal') shade(mesh, petal)
+      if (petal.landmark === 'petal') shade(mesh, petal, base)
     }
   })
   return mesh
@@ -330,6 +333,7 @@ export function createVenues(scene, data) {
     const model = build(atlas.uv, building, data)
     const isDome = build === capitol
     const mesh = model.place(scene, building.name, isDome ? backdrop : material)
+    mesh.position.y = floorLevel(building,data)
     meshes.push(mesh)
   }
   return (camera, night) => {

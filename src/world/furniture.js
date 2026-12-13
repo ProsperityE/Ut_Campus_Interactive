@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { heightAt } from './elevation.js'
 import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
 import { Masonry, block, frame } from './masonry.js'
 import { canvasTexture } from './towerKit.js'
@@ -42,8 +43,17 @@ function placements(data) {
         if (close(sign(1.4), sign(4.5), radius + 0.2)) return
       }
     }
-    const matrix = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z)
-    records.push({ kind, x, z, matrix })
+    const y = heightAt(x, z)
+    const matrix = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z)
+    // Posts stay vertical. The light footprint and bench feet follow the slope.
+    const contact = bench ? matrix : matrix.clone()
+    const d = bench ? .84 : 2
+    const dx = (heightAt(x + d, z) - heightAt(x - d, z)) / (2*d)
+    const dz = (heightAt(x, z + d) - heightAt(x, z - d)) / (2*d)
+    const e = contact.elements
+    e[1] = dx * e[0] + dz * e[2]
+    e[9] = dx * e[8] + dz * e[10]
+    records.push({ kind, x, y, z, matrix, contact })
   }
 
   // Sample the two 5.4 m wide walks and the long edges of Main Mall at
@@ -235,7 +245,7 @@ export function createFurniture(scene, data) {
     const eye = camera.position
     for (const mesh of batches) mesh.count = 0
     billboard.makeRotationFromQuaternion(camera.quaternion)
-    for (const {kind, x, z, matrix} of records) {
+    for (const {kind, x, y, z, matrix, contact} of records) {
       const range = (x - eye.x) ** 2 + (z - eye.z) ** 2
       if (range > 175 ** 2 || range < .9) continue
       if (kind === 'bench') {
@@ -246,8 +256,8 @@ export function createFurniture(scene, data) {
       flags.setMatrixAt(flags.count++, matrix)
       globes.setMatrixAt(globes.count++, matrix)
       if (night < .01) continue
-      if (range < 90 ** 2) pools.setMatrixAt(pools.count++, matrix)
-      billboard.setPosition(x, globeHeight, z)
+      if (range < 90 ** 2) pools.setMatrixAt(pools.count++, contact)
+      billboard.setPosition(x, y + globeHeight, z)
       halos.setMatrixAt(halos.count++, billboard)
     }
     for (const mesh of batches) {

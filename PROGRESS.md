@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 1 of 10.** Next is terrain. Keep gameplay unchanged except for ground following, camera and graphics settings. Work in order and commit each checkpoint after a successful build and all seven captures. Source brief summarized in the checklist below.
+**Checkpoint 1 of 10.** Terrain in progress. Slope support, terrain sampling, foundations and ground draping saved. Next connect the creek, bridges and terrace geometry to the scene and check the complete step. Keep gameplay unchanged except for ground following, camera and graphics settings. Work in order and commit each checkpoint after a successful build and all seven captures. Source brief summarized in the checklist below.
 
 ## Reproduce the comparisons
 
@@ -13,12 +13,12 @@ Re-read the [Georgia Tech Simulator README](https://github.com/saahilshah178/geo
 | Rank | What the UT views reveal | Documented benchmark technique and response |
 | --- | --- | --- |
 | 1 | Flat South Mall, no valley behind DKR | USGS elevation via Mapzen with street grading. Build a local heightfield and grade at pedestrian scale. |
-| 2 | The Main entrance has uninterrupted slabs of cream | A material texture array stores joints and brightness independently of wall tint. Add stone scale, age and contact shading. |
+| 2 | Main Building loses surface detail up close, especially on the entrance limestone | A material texture array stores joints and brightness independently of wall tint. Add stone scale, age and contact shading. |
 | 3 | Identical glass on consecutive Union floors | A per-facade lookup table controls opening proportions, blinds, reflectance and lit fraction. Add physical reveals and view-dependent glass. |
-| 4 | DKR west face reads as offices | Roughly 450 authored looks with per-wall overrides and extra volumes. Prioritize massing and exposed structural bays visible from the street. |
+| 4 | DKR looks like an office block from San Jacinto. Show its bowl and tiered seating | Roughly 450 authored looks with per-wall overrides and extra volumes. Prioritize massing and exposed structural bays visible from the street. |
 | 5 | Repeated blocks around the core | About twenty archetypes plus seeded variation in unspecified buildings. Vary bay rhythm, tones and details. |
 | 6 | Smooth blanket of red roofs from above | Hip valleys, parapets, pitched roof options, plant and screens plus aerial colour sampling. Detail the clay courses and flat roofs. |
-| 7 | Speedway resembles an access drive | Separately baked surface data and district-specific paving. Reinstate pedestrian paving, kerbs and edge wear. |
+| 7 | Speedway reads as a narrow asphalt strip. Restore the width and character of the pedestrian mall | Separately baked surface data and district-specific paving. Reinstate pedestrian paving, kerbs and edge wear. |
 | 8 | Empty sidewalk edges at the Union | Path-end inference, stoops and furnishing at entrances. Add furniture clusters, transport and signs. |
 | 9 | Trees have repeated fork shapes, heavy opaque crowns | Distinct species and mulch beds across districts. Vary oaks, layer planting and keep view corridors. |
 | 10 | Bright isolated windows surrounded by dark blank walls | Per-room lights and entrance pools in a time cycle. Balance lighting, improve depth haze and ground contacts. |

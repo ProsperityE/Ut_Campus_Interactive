@@ -1,4 +1,5 @@
 import { MathUtils } from 'three'
+import { heightAt } from '../world/elevation.js'
 
 const { clamp, damp, degToRad, lerp, smoothstep } = MathUtils
 const { atan2, sin, cos, hypot, tan } = Math
@@ -7,13 +8,14 @@ const { atan2, sin, cos, hypot, tan } = Math
 // Bevo approaches. Feather the correction near a wall or when looking away.
 function landmarkPitch(position, heading, landmarks) {
   let angle = -0.106
+  const base = heightAt(position.x, position.z)
   for (const { x, z, height } of landmarks) {
     const dx = x - position.x, dz = z - position.z
     const range = hypot(dx, dz)
     if (range < 12 || range > 340) continue
     const alignment = (dx * sin(heading) - dz * cos(heading)) / range
     const front = smoothstep(alignment, 0.8, 0.98)
-    const rise = atan2(height - 3, range + 10)
+    const rise = atan2(height + heightAt(x, z) - base - 3, range + 10)
     const pitch = clamp(rise - 0.405, -0.106, 0.15)
     angle = Math.max(angle, lerp(-0.106, pitch, front * smoothstep(range, 12, 55)))
   }
@@ -27,7 +29,7 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
   let chaseYaw = spawn.yaw
   let pitch = landmarkPitch(spawn, heading, landmarks)
   let zoom = 1
-  let arm = 10
+  let arm = 10, hillLift = 0
   let anchorX = spawn.x, anchorZ = spawn.z
 
   function update(position, yaw, speed, look, dt) {
@@ -62,7 +64,18 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     // clipping into the animal, then ease back out once the view clears.
     const scale = arm / (distance || 1)
     const close = 1 - smoothstep(arm, 1, Math.min(6, reach))
-    const rise = lerp(length * sin(elevation), Math.max(5.6, length * sin(elevation)), close)
+    const desired = lerp(length * sin(elevation), Math.max(5.6, length * sin(elevation)), close)
+    // Raise the whole sightline over intervening crests. Immediately clear
+    // uphill terrain, then ease back to the preferred height on the descent.
+    const samples = Math.max(1, Math.ceil(arm / .75))
+    let needed = 0
+    for (let i = 1; i <= samples; i++) {
+      const t = i / samples
+      const ground = heightAt(position.x + dx * scale * t, position.z + dz * scale * t)
+      needed = Math.max(needed, (ground + .56 - position.y - 1.12) / t - desired)
+    }
+    hillLift = Math.max(needed, damp(hillLift, needed, 8, dt))
+    const rise = desired + hillLift
     camera.position.set(position.x + dx * scale, position.y + 1.12 + rise, position.z + dz * scale)
     const back = reach * scale
     camera.rotation.set(framing * (1 - close) - atan2(rise, back), -heading, 0, 'YXZ')

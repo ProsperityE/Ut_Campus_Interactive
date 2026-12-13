@@ -1,8 +1,9 @@
 import { archetypes, buildingStyle } from '../data/buildings.js'
 import { buildingName, entrances, lettering } from './entrances.js'
 import { createFacades } from './facades.js'
-import { block, frame, Masonry, panel } from './masonry.js'
+import { block, frame, Masonry, panel, floorLevel } from './masonry.js'
 import { campus, roof } from './roofs.js'
+import { heightAt } from './elevation.js'
 
 const bespoke = new Set(['std','mca','lbj','bma','pac','capitol','stadiumWing'])
 
@@ -72,7 +73,13 @@ function historicDetail(batch, at, length, h, spec, bays, rows, cuts) {
   const step = length/bays
   block(batch, at, 0,h-0.36,0.12, length+0.28,0.21,0.48,trim,true)
   block(batch, at, 0,h-0.58,0.08, length+0.16,0.14,0.28,'#af7b50',true)
-  block(batch, at, 0,0.26,0.06, length+0.24,0.52,0.16,'#bf9366',true)
+  // Stop the projecting watertable at door openings.
+  let left = -length/2
+  for (const {u,margin} of [...cuts, {u:length/2, margin:0}]) {
+    const right = u-margin
+    if (right>left) block(batch,at,(left+right)/2,0.26,0.06,right-left,0.52,0.16,'#bf9366',true)
+    left = u+margin
+  }
   const floorHeight = h / rows
   for (let j = 0; j <= bays; j++) {
     const u = (j-bays/2)*step
@@ -190,6 +197,33 @@ function signature(batch, b, spec, glass) {
   }
 }
 
+// Anchor each horizontal wall with a continuous buried skirt. The more
+// exposed downhill sections get a stepped course and a coping in the near LOD.
+function foundation(body, detail, at, length, spec) {
+  const grade = u => {
+    const [x,,z] = at(u,0)
+    return heightAt(x,z) - body.level
+  }
+  const count = Math.ceil(length / 5)
+  const span = length / count
+  const color = spec.material === 'limestone' ? '#b79874' : '#a79b89'
+  let a = grade(-length/2), low = a
+  for (let i=0; i<count; i++) {
+    const edge = (i+1)*span-length/2
+    const b = grade(edge)
+    low = Math.min(low,b)
+    const exposure = Math.floor(-Math.max(a,b) / .32) * .32
+    if (exposure >= .64) {
+      const u = edge-span/2
+      panel(detail,at,u,-exposure-.14,.018,span,.42,'#8a7b69')
+      panel(detail,at,u,-exposure+.1,.024,span,.09,spec.trim)
+    }
+    a = b
+  }
+  const drop = Math.max(.3,.55-low)
+  panel(body,at,0,-drop/2,0,length,drop,color)
+}
+
 function shell(body, detail, building, spec, lookup) {
   const { rings, height: h, tags } = building
   const rows = spec.rows || Number(tags['building:levels']) || Math.max(1,Math.round(h/3.8))
@@ -201,10 +235,13 @@ function shell(body, detail, building, spec, lookup) {
     for (const {at,length} of edges(ring,index > 0)) {
       if (length < 0.03) continue
       if (open) {
-        block(body,at,-length/2,h/2,0,0.22,h,0.22,'#918875')
+        const [x,,z] = at(-length/2,0)
+        const foot = heightAt(x,z)-body.level-.2
+        block(body,at,-length/2,(h+foot)/2,0,0.22,h-foot,0.22,'#918875')
         panel(body,at,0,h-0.23,0,length,0.46,spec.wall)
         continue
       }
+      foundation(body,detail,at,length,spec)
       const cuts = openings(at,length,building.doors)
       const bays = wall(body,at,length,h,spec,rows,lookup.get(spec),tint,cuts)
       if (!bays) continue
@@ -251,7 +288,13 @@ export function createBuildings(scene,data) {
   for (const group of groups.values()) {
     const body = new Masonry(), detail = new Masonry(), letters = new Masonry()
     for (const {building,spec} of group) {
+      body.level = detail.level = letters.level = floorLevel(building,data)
       if (!bespoke.has(building.landmark)) shell(body,detail,building,spec,facade.lookup)
+      else building.rings.forEach((ring,index) => {
+        for (const {at,length} of edges(ring,index > 0)) {
+          if (length > .03) foundation(body,detail,at,length,spec)
+        }
+      })
       entrances(detail,letters,signs.write,building,spec)
     }
     add(body,facade.material,820,true)
