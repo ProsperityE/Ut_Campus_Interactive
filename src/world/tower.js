@@ -1,3 +1,4 @@
+import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import { dressMain } from './limestone.js'
 import { heightAt } from './elevation.js'
@@ -308,7 +309,8 @@ export function createTower(scene, data) {
     const range = camera.position.length()
     root.visible = range < 850
     if (!root.visible) return
-    fine.visible = range < 170
+    fine.visible = range < 150*quality.detail
+    for(const mesh of [tower,wings,fine,lit])mesh.castShadow=range<168
     tower.material.emissive.copy(flood).multiplyScalar(night * 1.2)
     darkness.value=night
     for (const clock of clocks) {

@@ -1,3 +1,4 @@
+import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import { windowLayout } from './facades.js'
 import { Masonry, frame, block } from './masonry.js'
@@ -56,15 +57,17 @@ export function createReveals(scene) {
   }
   const matrix=new THREE.Matrix4(), size=new THREE.Vector3(), tint=new THREE.Color()
   const last=new THREE.Vector3(Infinity,0,0)
+  let revision
   function update(camera){
     const pos=camera.position
-    if(last.distanceToSquared(pos)<4) return
+    if(last.distanceToSquared(pos)<4 && revision===quality.revision) return
+    revision=quality.revision
     last.copy(pos)
     for(const g of groups) g.count=0
     const column=Math.floor(pos.x/64), line=Math.floor(pos.z/64)
     for(let i=column-1;i<=column+1;i++) for(let j=line-1;j<=line+1;j++){
       for(const r of buckets.get(i+j*1000)??[]){
-        if((r.x-pos.x)**2+(r.z-pos.z)**2+(r.y-pos.y)**2>49**2) continue
+        if((r.x-pos.x)**2+(r.z-pos.z)**2+(r.y-pos.y)**2>(49*quality.detail)**2) continue
         const mesh=groups[r.arch]
         if(mesh.count===mesh.instanceMatrix.count) continue
         matrix.makeRotationY(r.angle).scale(size.set(r.width,r.h,r.depth)).setPosition(r.x,r.y,r.z)

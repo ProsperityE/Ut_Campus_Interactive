@@ -1,29 +1,68 @@
-// Never allocate more than 3 MP for the main view, even on high-DPI screens.
-// Sustained slow frames step down faster than the recovery back up.
-export function createQuality(renderer, camera) {
-  let maximum, ratio, seconds = 0, frames = 0
+const tiers = {
+  low:    {dpr:.85, pixels:950000,  shadow:1024, interval:.11,  range:370, detail:.6,  trees:280},
+  medium: {dpr:1.1, pixels:1650000, shadow:1536, interval:.055, range:570, detail:.82, trees:390},
+  high:   {dpr:1.5, pixels:3000000, shadow:2048, interval:0,    range:790, detail:1,   trees:530},
+}
+
+// Keep the same object when switching so the world can apply changes
+// without regenerating its static batches or losing the player's position.
+export const quality={...tiers.medium, name:'medium', revision:0}
+const storageKey='bevo.graphics.v1'
+
+export function createQuality(renderer,camera) {
+  const controls=document.querySelector('#quality')
+  const message=document.querySelector('#quality-state')
+  let selected
+  try { selected=localStorage.getItem(storageKey) } catch { /* Private browsing */ }
+  let automatic=!Object.hasOwn(tiers,selected)
+  let ratio, maximum, seconds=0, frames=0, warmup=3
+
   function resize() {
-    const width = innerWidth, height = innerHeight
-    maximum = Math.min(1.5, devicePixelRatio, Math.sqrt(3000000 / (width * height)))
-    ratio = maximum
-    seconds = frames = 0
-    camera.aspect = width / height
+    maximum=Math.min(quality.dpr,devicePixelRatio,Math.sqrt(quality.pixels/(innerWidth*innerHeight)))
+    ratio=maximum
+    seconds=frames=0
+    camera.aspect=innerWidth/innerHeight
     camera.updateProjectionMatrix()
-    renderer.setDrawingBufferSize(width, height, ratio)
+    renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
   }
-  resize()
-  window.addEventListener('resize', resize)
-  return function sample(delta) {
-    seconds += delta
+
+  function apply(name, label) {
+    Object.assign(quality,tiers[name],{name,revision:quality.revision+1})
+    controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===name)))
+    message.textContent=label
+    resize()
+    if(!automatic){
+      try { localStorage.setItem(storageKey,name) } catch { /* Session only */ }
+    }
+  }
+  controls.addEventListener('click',event=>{
+    const level=event.target.value
+    if(!Object.hasOwn(tiers,level))return
+    automatic=false
+    apply(level,'Selected')
+  })
+  apply(automatic?'medium':selected,automatic?'Measuring…':'Selected')
+  window.addEventListener('resize',resize)
+
+  return function sample(delta){
+    if(delta<=0)return
+    if(warmup>0){ warmup--; return }
     frames++
-    // Ignore isolated stalls (first shader compilation, tab resume).
-    if (seconds < 1.8 || frames < 12) return
-    const fps = frames / seconds
-    seconds = frames = 0
-    const next = Math.min(maximum, Math.max(0.64, ratio + (fps < 35 ? -0.15 : fps > 56 ? 0.06 : 0)))
-    if (next !== ratio) {
-      ratio = next
-      renderer.setDrawingBufferSize(innerWidth, innerHeight, ratio)
+    seconds+=delta
+    // Avoid frame-time estimates from just one slow shader compilation.
+    if(seconds<1.8 || frames<4)return
+    const fps=frames/seconds
+    seconds=frames=0
+    if(automatic){
+      automatic=false
+      apply(fps<35?'low':fps>=58?'high':'medium','Auto-selected')
+      return
+    }
+    const step=fps<46?-.12:fps>57?.045:0
+    const next=Math.min(maximum,Math.max(.6,ratio+step))
+    if(next!==ratio){
+      ratio=next
+      renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
     }
   }
 }

@@ -1,3 +1,4 @@
+import {quality} from '../core/quality.js'
 import { DoubleSide, MeshLambertMaterial } from 'three'
 import { createVenueAtlas } from './venueAtlas.js'
 import { circle, edges, offset, outward, VenueMesh } from './venueMesh.js'
@@ -355,9 +356,9 @@ export function createVenues(scene, data) {
       const distance = camera.position.distanceTo(mesh.position)
       const geometry = mesh.geometry
       const edge = distance - geometry.boundingSphere.radius
-      mesh.visible = mesh.material === backdrop || edge < 800
+      mesh.visible = mesh.material === backdrop || edge < quality.range
       mesh.castShadow = edge < 130
-      geometry.setDrawRange(0, edge < 350 ? geometry.index.count : geometry.userData.shellCount)
+      geometry.setDrawRange(0, edge < 315*quality.detail ? geometry.index.count : geometry.userData.shellCount)
     }
   }
 }

@@ -1,3 +1,4 @@
+import { quality } from '../core/quality.js'
 import * as THREE from 'three'
 const {smoothstep, lerp} = THREE.MathUtils
 const tau = Math.PI * 2
@@ -108,7 +109,9 @@ export function createSky(scene, hour = 10) {
   sun.castShadow = true
   Object.assign(sun.shadow.camera,{left:-84,right:84,top:84,bottom:-84,near:1,far:370})
   sun.shadow.camera.updateProjectionMatrix()
-  sun.shadow.mapSize.set(2048,2048)
+  sun.shadow.autoUpdate=false
+  let lastShadow=-Infinity
+  const oldTarget=new THREE.Vector3()
   sun.shadow.bias = -0.00025
   sun.shadow.normalBias = 0.065
   const dayHaze = new THREE.Color(0xd0e4f6), duskHaze = new THREE.Color(0xff9a62)
@@ -148,6 +151,18 @@ export function createSky(scene, hour = 10) {
     hemi.groundColor.setRGB(0.8,0.62,0.47).lerp(nightHaze,1-day)
     hemi.intensity = lerp(1.25,1.56,day)
     sun.target.position.set(Math.round(player.x),Math.floor(player.y),Math.round(player.z))
+    if (sun.shadow.mapSize.x!==quality.shadow) {
+      sun.shadow.map?.dispose()
+      sun.shadow.map=null
+      sun.shadow.mapSize.setScalar(quality.shadow)
+      lastShadow=-Infinity
+    }
+    sun.shadow.needsUpdate=dt===0 || !!jump || time-lastShadow>=quality.interval ||
+      oldTarget.distanceToSquared(sun.target.position)>2
+    if(sun.shadow.needsUpdate){
+      oldTarget.copy(sun.target.position)
+      lastShadow=time
+    }
     sun.position.copy(sun.target.position).addScaledVector(direction,201)
     clock.night = 1-day
     clock.hour = (hour%24 + 24)%24

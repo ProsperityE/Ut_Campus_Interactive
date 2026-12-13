@@ -1,3 +1,4 @@
+import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import { bedAt, heightAt, waterAt } from './elevation.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -259,9 +260,9 @@ export class Terrain {
       return Array.from({length:n+1}, (_,i) => origin + spacing*i)
     }
     for (let x = -1200; x < 1920; x += 240) {
-      const xs = axis(x, x >= 240 && x < 720 ? 3 : 8)
+      const xs = axis(x, x >= 240 && x < 720 ? 4 : 10)
       for (let z = -1200; z < 1920; z += 240) {
-        const zs = axis(z, z === 0 ? 2 : z>=-720 && z<960 ? 5 : 10)
+        const zs = axis(z, z === 0 ? 2 : z>=-720 && z<960 ? 6 : 12)
         const batch = {bed:true, y:-0.08, positions:[], colors:[], uvs:[], indices:[]}
         this.batches.set('land'+x+','+z, batch)
         for (const v of zs) this.vertices(batch, xs.map(u => [u,v]), 'grass', 0xeef4cd)
@@ -295,7 +296,12 @@ export class Terrain {
       const edge = Math.max(ab,bc,ca)
       // Avoid excessive tessellation of long, narrow grass strips.
       const limit = channel ? 10 : span(x,z) * (texture === 'grass' && edge > 16 ? 1.6 : 1)
-      if (edge <= limit*limit) {
+      // The mapped lawns include many long thin triangles. Only split
+      // short edges when their chords depart from the actual surface.
+      const offset=start*3+1
+      const chord=(batch.positions[offset+a*3]+batch.positions[offset+b*3])*.5
+      const flat=edge<32*32 && Math.abs((channel?waterAt(x,z):heightAt(x,z))+y-chord)<.035
+      if (edge <= limit*limit || flat) {
         batch.indices.push(start+a,start+b,start+c)
         return
       }
@@ -373,13 +379,14 @@ export class Terrain {
       mesh.renderOrder = bed ? 9 : base ? 10 : detail ? 12 : 11
       mesh.receiveShadow = true
       scene.add(mesh)
-      chunks.push({mesh, range: bed || base ? 850 : detail ? 210 : 525})
+      chunks.push({mesh, bed, range:base?390:detail?130:355})
     }
     return (elapsed, night, position) => {
       time.value = elapsed
       if (!position) return
-      for (const { mesh, range } of chunks) {
-        mesh.visible = mesh.geometry.boundingBox.distanceToPoint(position) < range
+      for (const { mesh, range, bed } of chunks) {
+        const limit = bed ? quality.range+180 : range*quality.detail
+        mesh.visible = mesh.geometry.boundingBox.distanceToPoint(position) < limit
       }
     }
   }

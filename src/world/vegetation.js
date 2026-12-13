@@ -1,3 +1,4 @@
+import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import {flowerBeds,hedgeRows} from './beds.js'
 import { heightAt } from './elevation.js'
@@ -404,14 +405,15 @@ export function createVegetation(scene, data, playerPosition, collision) {
   const heading = new THREE.Vector3()
   const previousHeading = new THREE.Vector3()
   const previous = new THREE.Vector3(Infinity, 0, Infinity)
-  let previousAspect
+  let previousAspect, revision
 
   return (camera, night, elapsed) => {
     wind.value = elapsed * 1.7
     steer.value = playerPosition ?? camera.position
     camera.getWorldDirection(heading)
     if (camera.position.distanceToSquared(previous) < 9 && heading.dot(previousHeading) > .994 &&
-      camera.aspect === previousAspect) return
+      camera.aspect === previousAspect && revision===quality.revision) return
+    revision=quality.revision
     blooms(camera.position)
     previous.copy(camera.position)
     previousHeading.copy(heading)
@@ -426,11 +428,11 @@ export function createVegetation(scene, data, playerPosition, collision) {
       const {x, z, matrix, tint, kind} = record
       const dx = x - previous.x, dz = z - previous.z
       const distance = Math.sqrt(dx * dx + dz * dz)
-      if (distance > 520) continue
+      if (distance > quality.trees) continue
       if (distance > 65 && dx * heading.x + dz * heading.z < distance * limit - 15) continue
       const shrub = kind === 'shrub'
-      if (shrub && distance > 85) continue
-      const detail = distance < 60 ? 2 : distance < 166 ? 1 : 0
+      if (shrub && distance > 68*quality.detail) continue
+      const detail = distance < 53*quality.detail ? 2 : distance < 132*quality.detail ? 1 : 0
       const mesh = shrub ? shrubs : levels[kind][detail][detail?record.variant:0]
       mesh.setColorAt(mesh.count, tint)
       mesh.setMatrixAt(mesh.count++, matrix)
@@ -449,8 +451,14 @@ export function createVegetation(scene, data, playerPosition, collision) {
     for (const mesh of batches) {
       mesh.visible=mesh.count>0
       if(!mesh.visible)continue
+      mesh.instanceMatrix.clearUpdateRanges()
+      mesh.instanceMatrix.addUpdateRange(0,mesh.count*16)
       mesh.instanceMatrix.needsUpdate = true
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+      if (mesh.instanceColor) {
+        mesh.instanceColor.clearUpdateRanges()
+        mesh.instanceColor.addUpdateRange(0,mesh.count*3)
+        mesh.instanceColor.needsUpdate=true
+      }
     }
   }
 }

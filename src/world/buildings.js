@@ -1,3 +1,4 @@
+import { quality } from '../core/quality.js'
 import { archetypes, buildingStyle } from '../data/buildings.js'
 import { buildingName, entrances, lettering } from './entrances.js'
 import { createReveals } from './reveals.js'
@@ -347,7 +348,8 @@ export function createBuildings(scene,data) {
     mesh.castShadow = shadow
     mesh.name = 'Campus buildings'
     const {center,radius} = mesh.geometry.boundingSphere
-    displayed.push({mesh,center,limit:(range+radius)**2})
+    mesh.userData.shell=shadow
+    displayed.push({mesh,center,radius,range,shadow})
     scene.add(mesh)
   }
   for (const group of groups.values()) {
@@ -369,8 +371,10 @@ export function createBuildings(scene,data) {
   return (camera,night) => {
     reveals.update(camera)
     facade.night.value = night
-    for (const {mesh,center,limit} of displayed) {
-      mesh.visible = center.distanceToSquared(camera.position) < limit
+    for (const {mesh,center,radius,range,shadow} of displayed) {
+      const edge=center.distanceTo(camera.position)-radius
+      mesh.visible=edge<(shadow?quality.range:range*quality.detail)
+      mesh.castShadow=shadow && edge<120
     }
   }
 }

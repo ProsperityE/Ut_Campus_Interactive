@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 8 of 10.** Next is Step 9, quality choices, level of detail and a measured report.
+**Checkpoint 9 of 10.** Next is Step 10, final visual review, documentation and the two final screenshot sets.
 
 ## Reproduce the comparisons
 
@@ -96,3 +96,27 @@ The camera now lags steering slightly, pulls back at rest, rises during a gallop
 In the South Mall view the renderer submitted 761,298 triangles. The four terrain layers accounted for 425,836, including 262,638 in the landscape overlay. This is the priority for optimization.
 
 Build passed. All seven `after-step8/` views passed the Chromium check with no console, script or request errors. Next is Step 9, quality choices, level of detail and a measured report.
+
+## Step 9 · Performance and graphics settings
+
+Press Esc to choose Low, Medium or High. The first launch measures frame rate after warmup. Below 35 fps it selects Low, at 58 fps and above it selects High, otherwise Medium. Local storage remembers the setting. Each tier varies resolution, geometry range, tree detail, shadow map size and update rate. Additional scaling responds to frame time within the preset.
+
+Adaptive terrain subdivision, distance limits on shadows and detail, and smaller instance uploads cut the South Mall render from 152 calls and 761,298 triangles to 107 calls and 375,210 triangles. Checked all three menu choices and stored values in Chromium, including a short movement sample that activated the dust particles. Synthetic intervals of 23, 52 and 60 fps exercised the three automatic choices.
+
+### Medium performance sample
+
+| View | Draw calls | Triangles | Mean frame time (ms) |
+| --- | ---: | ---: | ---: |
+| South Mall | 107 | 375,210 | 1196.8 |
+| Main entrance | 97 | 352,446 | 2179.8 |
+| Speedway | 100 | 348,946 | 1820.4 |
+| Texas Union | 99 | 344,593 | 1183.6 |
+| DKR from San Jacinto | 85 | 286,838 | 2022.3 |
+| Campus overview | 427 | 838,005 | 1978.6 |
+| Tower at night | 109 | 375,270 | 1195.8 |
+
+These are 1080 × 675 **SwiftShader software rendering** measurements in headless Chromium using WebGL 2 on the cloud CPU. Each time is the mean of two additional frames per stationary view after capture, including a synchronous one-pixel readback to wait for rendering. The samples exclude loading, initial shader compilation and player movement. They far exceed the 16.7 ms budget here. The 60 fps goal requires testing on integrated graphics with hardware acceleration. Chrome and Edge were unavailable for separate tests.
+
+See [raw measurements](screenshots/after-step9/frames.json). Use `python3 tools/views.py bench 2` for a new sample in a separate folder.
+
+Build passed. All seven `after-step9/` views passed the Chromium check with no console, script or request errors. Next is Step 10, final visual review, documentation and the two final screenshot sets.
