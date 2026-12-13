@@ -2,46 +2,36 @@ import * as THREE from 'three'
 const {smoothstep, lerp} = THREE.MathUtils
 const tau = Math.PI * 2
 
-// Bake a tileable bank of fair-weather clouds. Each puff has a sunlit edge,
-// a cool shaded underside and a translucent fringe.
+// Bake cloud density once from six octaves of periodic value noise.
+// The shader looks up a second sample toward the sun for self-shadow.
 function clouds() {
-  const canvas = document.createElement('canvas')
-  canvas.width = 4096
-  canvas.height = 768
-  const ctx = canvas.getContext('2d')
-  let seed = 1883
-  const random = () => (seed = Math.imul(1664525,seed) + 1013904223 >>> 0) / 4294967296
-  for (let i=0; i<42; i++) {
-    const width = 68 + random()*265, x = random()*canvas.width, y = 315 + random()*390
-    if (Math.abs(x-2048) < 215 && y < 585) continue
-    const h = width*(0.14 + 0.18*random())
-    const puffs = []
-    for (let j=0; j<42; j++) {
-      const t = random()*2-1
-      const scale = 1-Math.abs(t)**1.2
-      const size = (0.16 + random()*0.48) * (scale + 0.22)
-      puffs.push([x+t*width*0.57, y-h*scale*random()*0.8, h*size])
-    }
-    for (const [px,py,r] of puffs) {
-      for (const offset of [-canvas.width,0,canvas.width]) {
-        const u = px+offset
-        if (u+r*2 < 0 || u-r*2 > canvas.width) continue
-        const grad = ctx.createLinearGradient(0,py-r,0,y+r*0.4)
-        grad.addColorStop(0,'#fffcf4e0')
-        grad.addColorStop(0.32,'#fffdf7b8')
-        grad.addColorStop(0.83,'#e4e9f094')
-        grad.addColorStop(1,'#c2dcee39')
-        ctx.fillStyle = grad
-        ctx.beginPath()
-        ctx.ellipse(u,py,1.7*r,r,0,0,tau)
-        ctx.fill()
+  const width=2048, height=384
+  const field=new Float32Array(width*height)
+  let seed=1883, weight=.58
+  const rand=()=> (seed=seed*48271%2147483647)/2147483647
+  for(let octave=0;octave<6;octave++){
+    const nx=26<<octave, ny=10<<octave
+    const noise=Float32Array.from({length:nx*(ny+1)},rand)
+    for(let y=0;y<height;y++){
+      const v=y*ny/height, row=Math.floor(v)*nx
+      const ty=smoothstep(v%1,0,1)
+      for(let x=0;x<width;x++){
+        const u=x*nx/width,tx=smoothstep(u%1,0,1)
+        const a=row+Math.floor(u), b=row+(Math.floor(u)+1)%nx
+        field[y*width+x]+=weight*lerp(lerp(noise[a],noise[b],tx),
+          lerp(noise[a+nx],noise[b+nx],tx),ty)
       }
     }
+    weight*=.52
   }
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.wrapS = THREE.RepeatWrapping
-  texture.colorSpace = THREE.SRGBColorSpace
-  return texture
+  const values=Uint8Array.from(field,v=>Math.round(Math.min(1,v)*255))
+  const map=new THREE.DataTexture(values,width,height,THREE.RedFormat)
+  map.wrapS=THREE.RepeatWrapping
+  map.minFilter=THREE.LinearMipmapLinearFilter
+  map.magFilter=THREE.LinearFilter
+  map.generateMipmaps=true
+  map.needsUpdate=true
+  return map
 }
 
 function skyDome() {
@@ -73,12 +63,12 @@ function skyDome() {
         float height = max(v.y, 0.);
         float elevation = asin(height);
         float azimuth = atan(v.x,-v.z);
-        vec3 zenith = mix(vec3(.004,.009,.045),vec3(.028,.297,.774),day);
+        vec3 zenith = mix(vec3(.006,.012,.044),vec3(.036,.226,.56),day);
         zenith = mix(zenith,vec3(.178,.155,.37),.64*sunset);
-        vec3 sky = mix(haze,zenith,1. - exp(-height*4.3));
+        vec3 sky = mix(haze,zenith,1. - exp(-height*5.8));
         float glow = max(dot(v,sun),0.);
         sky += pow(glow, 10.) * vec3(.18,.13,.08) * day;
-        sky += smoothstep(.9996,.9998,glow) * vec3(1.,.93,.68) * day;
+        sky += smoothstep(.99985,.99996,glow) * vec3(6.,4.,2.) * day;
         if (day < 1.) {
           vec2 star = vec2(azimuth, elevation)*184.;
           float size = hash(floor(star));
@@ -87,11 +77,18 @@ function skyDome() {
           float moon = max(dot(v,normalize(vec3(-.36,.41,-1.))),0.);
           sky += (smoothstep(.9995,.99965,moon) + .11*pow(moon,66.)) * (1.-day);
         }
-        vec4 clouds = texture2D(cloud,vec2(.5+azimuth/6.2831853 + drift, elevation/.93));
-        vec3 tint = mix(vec3(.037,.056,.126),vec3(1.),day);
-        tint = mix(tint,vec3(1.,.46,.24),sunset);
-        sky = mix(sky,clouds.rgb*tint,clouds.a*.87*smoothstep(.03,.17,height));
-        gl_FragColor = vec4(sky,1.);
+        vec2 uv=vec2(.5+azimuth/6.2831853+drift,elevation/1.1);
+        float density=texture2D(cloud,uv).r;
+        float next=texture2D(cloud,uv+vec2(.004*sun.x,.024)).r;
+        float cover=smoothstep(.653,.805,density)
+            *smoothstep(.046,.18,height)*(1.-smoothstep(.55,.84,height));
+        float rim=clamp((density-next)*5.+.46,0.,1.);
+        vec3 tint=mix(vec3(.46,.61,.81),vec3(1.43,1.38,1.27),rim);
+        tint=mix(vec3(.042,.058,.122),tint,day);
+        tint=mix(tint,mix(vec3(.35,.18,.24),vec3(1.52,.66,.27),rim),sunset*.86);
+        sky=mix(sky,tint,.91*cover);
+        gl_FragColor=vec4(sky,1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   })
@@ -107,15 +104,15 @@ export function createSky(scene, hour = 10) {
   const sun = new THREE.DirectionalLight()
   const hemi = new THREE.HemisphereLight()
   scene.add(dome, sun, sun.target, hemi)
-  scene.fog = new THREE.Fog(0xd2eafb,120,800)
+  scene.fog = new THREE.Fog(0xd2eafb,54,780)
   sun.castShadow = true
-  Object.assign(sun.shadow.camera,{left:-72,right:72,top:72,bottom:-72,near:1,far:370})
+  Object.assign(sun.shadow.camera,{left:-84,right:84,top:84,bottom:-84,near:1,far:370})
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.mapSize.set(2048,2048)
   sun.shadow.bias = -0.00025
   sun.shadow.normalBias = 0.065
-  const dayHaze = new THREE.Color(0xe2f3ff), duskHaze = new THREE.Color(0xff9a62)
-  const nightHaze = new THREE.Color(0x344779)
+  const dayHaze = new THREE.Color(0xd0e4f6), duskHaze = new THREE.Color(0xff9a62)
+  const nightHaze = new THREE.Color(0x425386)
   let jump, time = 0
   const clock = {hour, night: 0}
 
@@ -138,7 +135,7 @@ export function createSky(scene, hour = 10) {
     const height = Math.sin(a)
     const day = smoothstep(height,-0.18,0.33)
     const sunset = 1-smoothstep(Math.abs(height-0.075),0,0.33)
-    const direction = u.sun.value.set(Math.cos(a),Math.abs(height)+0.11,0.76).normalize()
+    const direction = u.sun.value.set(Math.cos(a),Math.abs(height)+0.09,0.62).normalize()
     dome.position.copy(camera.position)
     u.drift.value = time * 0.00036
     u.day.value = day
@@ -146,11 +143,11 @@ export function createSky(scene, hour = 10) {
     u.haze.value.copy(nightHaze).lerp(dayHaze,day).lerp(duskHaze,0.83*sunset)
     scene.fog.color.copy(u.haze.value)
     sun.color.setRGB(1,0.89-0.44*sunset,0.73-0.48*sunset).lerp(nightHaze,1-day)
-    sun.intensity = lerp(0.65,2.05,day)
+    sun.intensity = lerp(.79,2.65,day)
     hemi.color.setRGB(0.78,0.9,1).lerp(nightHaze,0.76*(1-day))
     hemi.groundColor.setRGB(0.8,0.62,0.47).lerp(nightHaze,1-day)
-    hemi.intensity = lerp(1.0,1.94,day)
-    sun.target.position.set(Math.round(player.x),0,Math.round(player.z))
+    hemi.intensity = lerp(1.25,1.56,day)
+    sun.target.position.set(Math.round(player.x),Math.floor(player.y),Math.round(player.z))
     sun.position.copy(sun.target.position).addScaledVector(direction,201)
     clock.night = 1-day
     clock.hour = (hour%24 + 24)%24

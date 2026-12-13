@@ -27,6 +27,9 @@ async function start() {
   if (!response.ok) throw new Error('Campus data unavailable')
   const data = await response.json()
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'})
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = .94
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const scene = new THREE.Scene()

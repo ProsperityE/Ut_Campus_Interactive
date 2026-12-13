@@ -271,7 +271,7 @@ export function createFurniture(scene, data) {
     })
     return instances(new THREE.Mesh(geometry, mat), false)
   }
-  const pools = glow(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI/2).translate(0, .087, 0))
+  const pools = glow(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI/2).translate(0, .087, 0))
   const halos = glow(new THREE.PlaneGeometry(2.8, 2.8))
   const billboard = new THREE.Matrix4()
   const batches = [posts, benches, flags, globes, pools, halos]
@@ -279,8 +279,8 @@ export function createFurniture(scene, data) {
   return (camera, night) => {
     flags.material.emissiveIntensity = .09 + night * .2
     globes.material.emissiveIntensity = .1 + 1.7 * night
-    pools.material.opacity = .33 * night
-    halos.material.opacity = .82 * night
+    pools.material.opacity = .61 * night
+    halos.material.opacity = .76 * night
     const eye = camera.position
     for (const mesh of batches) mesh.count = 0
     billboard.makeRotationFromQuaternion(camera.quaternion)

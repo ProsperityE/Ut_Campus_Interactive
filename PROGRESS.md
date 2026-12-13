@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 6 of 10.** Next is Step 7, sky, light and atmospheric depth.
+**Checkpoint 7 of 10.** Next is Step 8, chase camera and ground effects.
 
 ## Reproduce the comparisons
 
@@ -82,3 +82,9 @@ Build passed. All seven `after-step5/` views passed the Chromium check with no c
 Five seeded near and medium oak forms vary the fork, trunk lean, spread and sweep of low branches. They share a lighter distant form. Layered crowns use bent normals, leaf clusters, tint and wind. Mapped trees stay at their coordinates. Supplemental planting leaves openings to Bellmont, the Union and South Mall. Elms and flowering myrtles remain intermixed. Added hedge runs outside academic walls, breaking for doors and paths, and instanced grasses and blossoms in the planters. All seven views show the intended subject, though some mapped trees still screen individual bays.
 
 Build passed. All seven `after-step6/` views passed the Chromium check with no console, script or request errors. Next is Step 7, sky, light and atmospheric depth.
+
+## Step 7 · Sun, sky and night lighting
+
+Enabled ACES filmic mapping at 0.94 exposure with sRGB output and native multisample antialiasing. Replaced the stacked cloud ellipses with a tileable six-octave density field shaded toward the sun. Dusk warms the haze and casts long shadows. The soft shadow camera follows the player's elevation and covers a 168 m square around Bevo. Distant canopies keep contact shadows. At night the clock, irregular room lights and lamp pools contrast with the orange shaft. Kept the effect local to emissive materials and light sprites to avoid full-screen post-processing costs.
+
+Build passed. All seven `after-step7/` views passed the Chromium check with no console, script or request errors. Next is Step 8, chase camera and ground effects.
