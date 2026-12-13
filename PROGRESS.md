@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 3 of 10.** Next is Step 4, landmark silhouettes and details.
+**Checkpoint 4 of 10.** Next is Step 5, correct Speedway and furnish streets and parking.
 
 ## Reproduce the comparisons
 
@@ -51,3 +51,20 @@ The close-up now distinguishes individual limestone blocks, pores, recessed entr
 Seeded bay spacing breaks up adjacent streets. Barrel rolls use filtered directional shading, with raised caps on regular hips and rafter ends. Flat roofs now carry coping, plant boxes and vent details at close range. Irregular pitched roofs still simplify the ridge line.
 
 Build passed. All seven `after-step3/` views passed the Chromium check with no console, script or request errors. Next is Step 4, landmark silhouettes and details.
+
+## Step 4 · Landmarks and reference evidence
+
+The [Austin 3D Photogrammetry survey](https://github.com/seanhlewis/utimagery) uses UT drone photographs. Inspected three views of each reconstruction. On the Tower I matched the three narrow window strips, broad stone shoulders, gold clock beneath the shallow pediment, narrower belfry, stepped crown and low red wings. The roof reaches roughly 94 m. The four clock dials, colonnade, south inscription, column detailing, stair edges and orange uplight are modeled separately. The stadium survey shows silver terraces, a raked upper deck, TEXAS at the north and LONGHORNS at the south. The updated bowl includes physical risers, aisles, the west press structure and a gated Bellmont frontage. Seat counts and the current video board dimensions are estimates. The street view shows the outside of the bowl.
+
+Direct photo searches for the remaining landmarks were restricted. Used the user's description, existing art and mapped outlines where verification failed. The Union has a projecting arched gallery, Battle projecting timber brackets, Gregory a raised clerestory and low hip (the roof section is conjectural), and PCL deep horizontal shading and an east apron. Littlefield uses a tapering prow, tiered pools, bronze figures, horses and moving spray. The unverified small details are stylized. Turtle Pond has pads and rocks with the existing turtles. LBJ gained a graded platform, projecting top and fountain. GDC, EER, Blanton and Moody gained glazing frames, a glass spine, arcade springing and timber soffit details respectively.
+
+#### Stadium and east campus references
+
+The supplied OpenStreetMap export provides the following dimensions and locations. Links point to the corresponding map features. The workspace refused connections to search engines, Wikimedia and university, athletics and museum websites, including on retry. I used available photos for visual reference only.
+
+- [DKR](https://www.openstreetmap.org/relation/1639372) has a mapped 63 m height and an inner field ring. [Red McCombs Red Zone](https://www.openstreetmap.org/way/126030913) closes the north, [Bellmont](https://www.openstreetmap.org/way/126030906) is ten levels on the west, and [SEZ](https://www.openstreetmap.org/way/1419045023) closes the south. I inspected the partial [drone survey](https://github.com/seanhlewis/utimagery#3d-models). It shows a pronounced overhanging upper deck, silver-grey empty bleachers interrupted by tunnel openings, broad white sidelines, a midfield Longhorn and opposing orange TEXAS and LONGHORNS end zones. Its Big XII marks date the scan. The south board facing north is inherited from Phase 1. Current board size and end-zone graphics remain unverified.
+- [LBJ](https://www.openstreetmap.org/way/172662523) is a ten-storey rectangle about 59 × 36 m. Match the requested pale travertine slab and recessed top strip. The [water basin](https://www.openstreetmap.org/way/1134338535) is across the pedestrian plaza to the south-southwest. [Turtle Pond](https://www.openstreetmap.org/way/130309565) has an irregular 39 × 30 m envelope. Use its actual shoreline for rocks and pads. Jet arrangement and plant placements are illustrative.
+- [Gates Dell](https://www.openstreetmap.org/way/126569521) is six storeys, 26 m tall. A [GDC atrium photo](https://github.com/copperstick6/Cache-me-in-GDC/blob/HEAD/frontend/src/cs.jpg) shows white vertical framing, large glazed panels and warm horizontal slats. Use these through the center glazing. [EER](https://www.openstreetmap.org/way/516282867) has eight storeys with staggered wings and narrow recesses. The precise glazing layout is unverified.
+- [Moody](https://www.openstreetmap.org/way/953200132) has a faceted, approximately 154 m wide outline marked approximate by the mapper. [Blanton](https://www.openstreetmap.org/relation/20972967) has a five-level museum footprint and mapped [sun shelters](https://www.openstreetmap.org/way/1528925710) clustered west of the building. Retain the arena's projecting canopy and the museum plaza's flared petal forms. Finishes are estimates.
+
+Build passed. All seven `after-step4/` views passed the Chromium check with no console, script or request errors. Next is Step 5, correct Speedway and furnish streets and parking.

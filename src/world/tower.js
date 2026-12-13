@@ -58,6 +58,10 @@ function readingRooms(building, root, masonry, windows, detail) {
       for (let k = 0; k < 5; k++) detail.box(bronze, u, 6.72+k, 0, 1.74, 0.08, 0.28)
       windows.box(0x36424a, u, 3.1, 0, 1.42, 2.44, 0.16)
       box(trim, u, 11.95, 0, 2.38, 0.26, 0.44)
+      for (const s of [-1,1]) detail.box(inset,u+s*.745,3.1,.125,.082,2.59,.23)
+      detail.box(trim,u,1.82,.14,1.85,.19,.52)
+      detail.box(bronze,u,3.1,.105,.064,2.46,.13)
+      detail.box(bronze,u,3.38,.105,1.51,.074,.13)
       box(trim, u, 5.72, 0, 2.15, 0.22, 0.5)
       for (const sign of [-1, 1]) {
         box(trim, u + sign * 1.06, 8.76, 0, 0.2, 6, 0.37)
@@ -118,6 +122,14 @@ function readingRooms(building, root, masonry, windows, detail) {
   }
   for (let i = -4; i < 4; i++) {
     const x = cx+(i+0.5)*3.78
+    for (let k=0;k<9;k++) {
+      const y=2.03+k*1.24
+      detail.pillar(0xc4a881,x,y,40.16,.786-k*.013,.027,1,20)
+    }
+    for(const side of [-1,1]) {
+      detail.box(shade,x+side*.83,12.72,40.16,.25,.37,1.58)
+      for(let j=0;j<6;j++)detail.box(trim,x+side*.83,12.72,39.48+j*.27,.32,.21,.14)
+    }
     pillar(trim, x, 7.1, 40.16, 0.78, 11.95, 0.85, 16)
     box(stone, x, 1.24, 40.16, 1.85, 0.88, 1.85)
     for (const [y,r,h] of [[1.64,0.92,0.32],[1.9,0.83,0.18],[12.37,0.78,0.2],[12.72,0.86,0.46],[13,1,0.26]]) {
@@ -128,12 +140,18 @@ function readingRooms(building, root, masonry, windows, detail) {
       detail.pillar(stone, x+Math.cos(a)*0.77, 7.1, 40.16+Math.sin(a)*0.77, 0.047, 10.16, 0.86, 5)
     }
   }
+  for (const side of [-1,1]) {
+    const x=cx+side*15.8
+    box(stone,x,.52,42.04,1.16,1.24,4.5)
+    box(trim,x,1.2,42.04,1.32,.16,4.66)
+    for(let j=0;j<4;j++) detail.box(shade,x,1.4+j*.16,42.12-j*.39,1.02,.16,3.82-j*.75)
+  }
   box(trim, cx, 13.27, 39.68, 29.4, 0.52, 3.48)
   box(stone, cx, 14.48, 39.68, 29.12, 1.9, 3.3)
   box(shade, cx, 15.55, 39.68, 29.5, 0.26, 3.54)
   box(trim, cx, 16.03, 39.68, 30, 0.68, 3.95)
   for (let i=-29; i<=29; i++) detail.box(stone, cx+i*0.49, 15.57, 41.55, 0.23, 0.19, 0.36)
-  plaque(root, inscription('THE UNIVERSITY OF TEXAS AT AUSTIN', '#855a32'), cx, 14.48, 41.36, 25.8, 1.48)
+  plaque(root, inscription('YE SHALL KNOW THE TRUTH AND THE TRUTH SHALL MAKE YOU FREE', '#76512e', 68), cx, 14.48, 41.36, 25.8, 1.48)
   plaque(root, inscription('MAIN  BUILDING', '#6c482b', 108), cx, 5.34, 38.95, 9.8, 0.9)
   for (const door of building.doors.slice(1)) {
     const p = new THREE.Vector3(door.x,0,door.z).applyAxisAngle(new THREE.Vector3(0,1,0), -gridAngle)
@@ -215,22 +233,32 @@ export function createTower(scene, data) {
   for (let i=0; i<4; i++) {
     const angle = i*quarter
     for (const part of [shaft, windows, stonework, detail]) part.orient(angle, cx, 0)
-    for (let j=-3; j<=3; j++) {
-      const x = j*2.08
-      stonework.box(shade, x, 41.3, 9.29, 1.48, 40.8, 0.16)
-      stonework.box(0x866545, x, 41.4, 9.39, 1.18, 40.52, 0.1)
+    // Three central window strips leave wide stone shoulders on the shaft.
+    for (let j=-1; j<=1; j++) {
+      const x = j*2.72
+      stonework.box(shade, x, 41.3, 9.29, 1.88, 40.8, 0.16)
+      stonework.box(0x866545, x, 41.4, 9.39, 1.53, 40.52, 0.1)
       for (let k=0; k<15; k++) {
         const y = 22.46 + k*2.66
-        windows.box((j+k)%3 ? glass : 0x50606b, x, y, 9.48, 1.04, 1.96, 0.13)
-        box(trim, x, y-1.1, 9.5, 1.29, 0.16, 0.26)
-        detail.box(bronze, x, y+0.16, 9.57, 1.1, 0.09, 0.08)
+        windows.box((j+k)%3 ? glass : 0x50606b, x, y, 9.48, 1.37, 1.96, 0.13)
+        box(trim, x, y-1.1, 9.5, 1.65, 0.16, 0.26)
+        detail.box(bronze, x, y+0.16, 9.57, 1.45, 0.09, 0.08)
         detail.box(bronze, x, y, 9.57, 0.06, 2, 0.08)
       }
     }
-    for (let j=-4; j<4; j++) {
-      box(trim, (j+0.5)*2.08, 41.15, 9.46, 0.54, 42, 0.55)
+    for (let j=-2; j<2; j++) {
+      box(trim, (j+0.5)*2.72, 41.15, 9.46, 0.54, 42, 0.55)
     }
     for (const side of [-1,1]) {
+      for(const u of [4.9,6.8]) {
+        box(stone,side*u,41.2,9.28,1.52,42,.16)
+        box(trim,side*(u+.8),41.15,9.39,.15,42.1,.35)
+      }
+      // Clock pediment and stepped shoulders below the belfry.
+      box(trim,side*1.95,75.9,9.1,4.15,.41,.95,0,-side*.36)
+      box(stone,side*6.45,78.92,6.46,2.1,2.65,2.1)
+      box(0x706052,side*6.45,80.36,6.46,2.33,.31,2.33)
+      pillar(bronze,side*6.45,81.26,6.46,.46,1.56,.18,8)
       box(trim, side*8.56, 41.27, 9.4, 1.25, 42.56, 0.56)
       box(trim, side*7.74, 72.2, 9, 1.65, 10.2, 0.78)
       box(stone, side*6.56, 72.2, 8.97, 0.84, 10.2, 0.49)
@@ -244,9 +272,9 @@ export function createTower(scene, data) {
     // Limestone clock surrounds, flagged hour markers and an open bell arcade.
     for (let k = 0; k < 40; k++) {
       const a = k*Math.PI/20
-      box(k%5 ? trim : gold, Math.sin(a)*3.58, 72.19+Math.cos(a)*3.58, 9.06, 0.56, 0.42, 0.38, 0, -a)
+      box(k%5 ? trim : gold, Math.sin(a)*2.38, 72.19+Math.cos(a)*2.38, 9.06, 0.37, 0.42, 0.38, 0, -a)
     }
-    const face = plaque(root, dial, cx+Math.sin(angle)*9.25, 72.19, Math.cos(angle)*9.25, 6.87, 6.87, angle)
+    const face = plaque(root, dial, cx+Math.sin(angle)*9.25, 72.19, Math.cos(angle)*9.25, 4.48, 4.48, angle)
     clocks.push(face)
     for (let j=-2; j<=2; j++) {
       const x = j*2.28
@@ -262,6 +290,18 @@ export function createTower(scene, data) {
   const lit = windows.mesh(root)
   const fine = detail.mesh(root)
   const darkness=dressMain([wings,tower,fine],lit)
+  // Four-face wash fades from the foot of each tier toward its coping.
+  const compile = tower.material.onBeforeCompile
+  tower.material.customProgramCacheKey=()=> 'floodlit-stone'
+  tower.material.onBeforeCompile=shader=>{
+    compile(shader)
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      float t=vLocal.y<64.? (vLocal.y-18.)/46. : (vLocal.y-64.)/31.;
+      float u=min(abs(vLocal.x-1.75),abs(vLocal.z));
+      totalEmissiveRadiance*=.60+.56*(1.-t)+.35*exp(-abs(u-5.)*.51);
+    `)
+  }
   const flood = new THREE.Color('#BF5700')
   let minute = -1
   return (camera, night, hour) => {

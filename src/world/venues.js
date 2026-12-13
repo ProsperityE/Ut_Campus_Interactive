@@ -60,6 +60,8 @@ function arena(uv, building) {
     mesh.box(x, 0, top - 6.6, 1, 5.8, 41, 0x292c2e)
     mesh.panel(x + side * .6, 0, top - 6.3, 40, 5.2, -side * PI / 2, white, 'arena')
   }
+  // Deep entrance soffit with timber ribs at the public terrace.
+  for(let z=-22;z<15;z+=1.65) mesh.box(-68.8,z,6.06,7.34,.28,.14,0x815437)
   mesh.box(-68.8, -4, 6.3, 7.2, .52, 39, 0xb67a50)
   mesh.box(-72.45, -4, 6.3, .15, .53, 39, 0x383432)
   mesh.box(0, 0, top, 83, .75, 54, 0x9d9688)
@@ -95,7 +97,8 @@ function library(uv, building) {
       const [wx, wz] = offset(x, z, angle, (i + .5) * length / panes, .18)
       mesh.panel(wx, wz, top - 7.32, length / panes - .29, 3.95, angle, 0xb9a68f, 'slits')
     }
-    mesh.box(cx, cz, top - 3.15, length, .22, .73, cream, angle)
+    mesh.box(cx, cz, top - 3.15, length+1.6, 3.18, 1.65, cream, angle)
+    mesh.box(cx, cz, top - 3.32, length+1.62, .19, 1.68, 0x928574, angle)
     mesh.box(cx, cz, top - 7.75, length, .28, .48, 0xbbaa95, angle)
     mesh.box(cx, cz, .8, span, 5.76, .18, 0x4d4139, angle)
     for (let i = -1; i <= 1; i++) {
@@ -212,6 +215,15 @@ function blanton(uv, building, data) {
     for (let i = 0; i < count; i++) {
       const [px, pz] = offset(x, z, angle, (i + .5) * width, .14)
       if (arcade) {
+        const arc=(t,r,d)=>{
+          const [u,v]=offset(px,pz,angle,Math.cos(t)*r,d)
+          return [u,9.6+Math.sin(t)*r,v]
+        }
+        for(let j=0;j<12;j++){
+          const a=j*PI/12,b=(j+1)*PI/12,r=(width-.82)/2
+          mesh.quad(arc(a,r,2),arc(a,r+.4,2),arc(b,r+.4,2),arc(b,r,2),cream)
+          mesh.quad(arc(a,r,2),arc(a,r,.2),arc(b,r,.2),arc(b,r,2),stone)
+        }
         mesh.panel(px, pz, .2, width, 12.7, angle, 0xb29c81)
         const [wx, wz] = offset(px, pz, angle, 0, .09)
         mesh.panel(wx, wz, .26, width - .82, 9.29, angle, white, 'slits')

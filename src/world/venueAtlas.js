@@ -34,7 +34,7 @@ function football(ctx, width, height) {
     if (side < 0) ctx.rotate(Math.PI)
     ctx.fillStyle = orange
     ctx.fillRect(-27, -60, 54, 10)
-    text(ctx, 'T E X A S', 0, -54.6, '900 8px serif', paper, 41)
+    text(ctx, side < 0 ? 'LONGHORNS' : 'TEXAS', 0, -54.6, '900 8px serif', paper, 44)
     ctx.rotate(Math.PI / 2)
     for (let n = -4; n <= 4; n++) {
       text(ctx, (5 - Math.abs(n)) * 10, n * 10, 17.5, 'bold 2.6px sans-serif', paper, 3.3)
@@ -149,16 +149,15 @@ export function createVenueAtlas() {
     for (const y of [18, h - 30]) ctx.fillRect(0, y, w, 12)
   })
   patch('seats', 1452, 1704, 412, 328, (ctx, w, h) => {
-    ctx.scale(w / 18, h / 12)
-    ctx.fillStyle = '#8d6e5a'
-    ctx.fillRect(0, 0, 18, 12)
-    for (let y = 0; y < 12; y++) {
-      for (let x = 0; x < 18; x++) {
-        ctx.fillStyle = ['#c46432', '#bb5325', '#ce6a35', '#d47d45'][(x + y * 3 + x * y) % 4]
-        ctx.fillRect(x, y, .94, .76)
-        ctx.fillStyle = '#e79964'
-        ctx.fillRect(x, y, .94, .13)
-      }
+    // One row of metallic bleachers. The taper comes from the stepped mesh.
+    ctx.scale(w / 20, h)
+    ctx.fillStyle = '#777772'
+    ctx.fillRect(0, 0, 20, 1)
+    for (let x = 0; x < 20; x++) {
+      ctx.fillStyle = ['#c5cac7', '#a6acaf', '#afb3b3', '#b8bebf'][x % 4]
+      ctx.fillRect(x, .1, .96, .76)
+      ctx.fillStyle = '#eaedec'
+      ctx.fillRect(x, .1, .96, .09)
     }
   })
   patch('light', 1880, 1704, 152, 92, (ctx, w, h) => {

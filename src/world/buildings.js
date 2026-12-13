@@ -90,6 +90,36 @@ function historicDetail(batch, at, length, h, spec, bays, rows, cuts) {
     panel(batch,at,x,h-.36,.81,.13,.2,'#74412b')
     batch.face([at(x-.07,h-.46,.8),at(x+.07,h-.46,.8),at(x+.07,h-.6),at(x-.07,h-.6)],'#764331')
   }
+  if (spec.feature==='decorated-loggia') {
+    // Painted wood outriggers and a two-colour soffit under the deep eave.
+    for(let u=-length/2+.46;u<length/2;u+=.88){
+      block(batch,at,u,h-.38,.69,.17,.26,1.48,'#63361e',true)
+      block(batch,at,u,h-.53,.47,.18,.16,.96,'#9e512c',true)
+      panel(batch,at,u,h-.38,1.44,.1,.14,'#dca44f')
+    }
+    block(batch,at,0,h-.14,.68,length+.4,.19,1.6,'#713421',true)
+  }
+  if (feature==='union-balconies' && length>8) {
+    // Project the upper gallery away from the wall. The glass remains
+    // visible behind each arch from oblique views on Guadalupe.
+    const y=h-h/rows*.83
+    block(batch,at,0,y-.08,.78,length,.23,1.75,trim,true)
+    for(let i=0;i<bays;i++){
+      const u=(i+.5)*step-length*.5
+      for(const s of [-1,1]) {
+        block(batch,at,u+s*(step-.34)*.5,y+1.07,1.31,.36,2.15,.51,trim)
+        block(batch,at,u+s*(step-.34)*.5,y+2.08,1.31,.53,.16,.72,'#bda078')
+      }
+      for(let j=0;j<12;j++){
+        const edge=(v,r,d)=>at(u+Math.cos(v*Math.PI/12)*(step*.5-.33+r),
+          y+2.1+Math.sin(v*Math.PI/12)*(h-y-2.72+r),d)
+        batch.face([edge(j,0,1.55),edge(j,.26,1.55),edge(j+1,.26,1.55),edge(j+1,0,1.55)],trim)
+        batch.face([edge(j,0,1.55),edge(j,0,1.02),edge(j+1,0,1.02),edge(j+1,0,1.55)],'#a77954')
+      }
+      block(batch,at,u,y+.78,1.24,step-.26,.075,.08,'#554134')
+      for(let j=-5;j<=5;j++)panel(batch,at,u+j*step*.078,y+.38,1.25,.05,.79,'#362c22')
+    }
+  }
   const floorHeight = h / rows
   for (let j = 0; j <= bays; j++) {
     const u = (j-bays/2)*step
@@ -168,7 +198,19 @@ function signature(batch, b, spec, glass) {
       break
     case 'field-house':
       block(batch,campus,299,h+2.75,235,59,5.6,34,'#d89d6a')
-      block(batch,campus,299,h+5.62,235,61,0.6,36,'#ae482b')
+      // Raised athletic hall with a clerestory and low pitched clay roof.
+      for(const s of [-1,1]){
+        for(let j=-5;j<=5;j++){
+          const x=299+5.25*j, z=235+s*17.06
+          block(batch,campus,x,h+3.78,z,4.11,2.78,.18,'#41616d')
+          for(let k=-2;k<=2;k++) block(batch,campus,x+k,h+3.78,z,.086,2.76,.38,'#e5c697')
+          block(batch,campus,x,h+3.79,z,4.16,.1,.36,'#fff0ce')
+        }
+        const a=235+18*s
+        batch.face([campus(268,h+5.58,a),campus(330,h+5.58,a),campus(313,h+8,235),campus(285,h+8,235)],'#bd552e')
+        const edge=299+31*s
+        batch.face([campus(edge,h+5.58,217),campus(edge,h+5.58,253),campus(299+14*s,h+8,235)],'#a23c26')
+      }
       break
     case 'lab-lanterns':
       for (const x of [124,145,166]) {
@@ -187,14 +229,21 @@ function signature(batch, b, spec, glass) {
         const at = frame(cx,cz,-Math.cos(Math.PI/36),-Math.sin(Math.PI/36))
         block(batch,at,0,14,0,14,12,6,'#456975')
         panel(batch,at,0,14,3.03,14,12,'#ffffff',glass,4,3)
+        for(let i=-3;i<=3;i++)block(batch,at,i*2.24,14,3.14,.14,12,.32,'#f2efe4')
+        for(const y of [8.3,12.2,16.2,19.6])block(batch,at,0,y,3.2,14,.34,.48,'#ac683a')
         block(batch,at,0,20.2,0,15,0.46,7,'#e6dbc6')
         block(batch,at,0,7.8,0,15,0.46,7,'#d9c6a5')
       }
       break
-    case 'glass-spine':
+    case 'glass-spine': {
+      const at=frame(413.81,-203.49,-.08662,.99624)
+      panel(batch,at,-6,15.7,.35,21,22,'#edfaff',glass,4,6)
+      for(let i=0;i<=9;i++)block(batch,at,-16.5+i*2.33,15.7,.5,.16,22.4,.47,'#cddce0')
+      block(batch,at,-6,4.8,2.1,24,.48,5.2,'#c4bcb2')
       block(batch,campus,368,h+0.65,-273,55,1.3,14,'#708d92')
       for (let i = 0; i < 10; i++) block(batch,campus,344+i*5.3,h+1.44,-273,0.34,0.33,15,'#f5ebd6')
       break
+    }
     case 'orange-fins':
       block(batch,campus,265,h+0.12,113,61,0.4,26,'#b64f22')
       break

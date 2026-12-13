@@ -213,6 +213,19 @@ function sculpture(scene, x, z, build) {
   build({ add, box, oval, shaft })
   const mesh = new THREE.Mesh(mergeGeometries(pieces), new THREE.MeshLambertMaterial({ vertexColors: true }))
   mesh.castShadow = mesh.receiveShadow = true
+  if(build===littlefield) {
+    mesh.material.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', `
+        #include <color_fragment>
+        if(diffuseColor.g>diffuseColor.r*1.25 && diffuseColor.r<.17) {
+          float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));
+          float verdigris=.5+.5*sin(17.*vViewPosition.y+7.*sin(vViewPosition.x*4.));
+          diffuseColor.rgb*=.8+.35*verdigris;
+          totalEmissiveRadiance+=vec3(.07,.127,.101)*rim*rim;
+        }
+      `)
+    }
+  }
   mesh.position.set(x, heightAt(x,z), z)
   mesh.rotation.y = -0.094
   scene.add(mesh)
@@ -305,6 +318,25 @@ function pond({ oval, shaft }) {
 }
 
 function littlefield({ add, box, oval, shaft }) {
+  // Two stepped shelves around the sculptural plinth and a tapering prow.
+  for (let i=0; i<2; i++) {
+    const basin=new THREE.CylinderGeometry(1,1,.29,40)
+    add(basin.scale(8.7-1.7*i,1,3.5-i*.54).translate(0,.48+i*.28,-4.62),cap)
+    add(new THREE.CylinderGeometry(1,1,.036,40).scale(8.5-i*1.7,1,3.26-i*.54)
+      .translate(0,.64+i*.28,-4.62),0x579f9e)
+  }
+  for (let i=0;i<8;i++){
+    const hull=new THREE.CylinderGeometry(1,1,.27,10)
+    add(hull.scale(.9+i*.12,1,1.75+i*.145).translate(0,1.07+i*.25,-4.8+i*.09),i===7?patina:bronze)
+  }
+  for(const s of [-1,1]){
+    const x=s*1.94
+    oval(patina,x,2.94,-4.35,.41,.74,.39,.19)
+    oval(bronze,x,3.84,-4.23,.26,.33,.29)
+    shaft(bronze,point(x,3.25,-4.33),point(s*2.9,2.81,-3.83),.2,.13)
+    shaft(patina,point(x,3.27,-4.31),point(s*1.32,4.08,-4.91),.18,.1)
+    shaft(bronze,point(x,2.56,-4.36),point(x+s*.31,1.11,-4),.38,.29)
+  }
   // Coppini's winged figure and three bronze sea horses face 21st Street.
   box(stone, 0, 1.29, -7, 18, 2.6, 1.5)
   box(cap, 0, 2.73, -7, 18.6, 0.28, 1.74)
@@ -387,6 +419,68 @@ function terraces(scene) {
   scene.add(steps)
 }
 
+// Ballistic droplets run along the same arcs as the sculpted water jets.
+function waterFeatures(scene,data,terrain){
+  const pads=[]
+  let seed=84
+  const random=()=> (seed=seed*16807%2147483647)/2147483647
+  const pond=data.areas.find(a=>a.tags.name==='Turtle Pond')
+  if(pond) for(let i=0;i<22;i++){
+    const cx=-40+random()*39, cz=-103+random()*30
+    for(let j=0;j<16;j++){
+      const x=cx+random()*4,z=cz+random()*4
+      if(pointInPolygon(x,z,pond.rings))pads.push([x,z])
+    }
+  }
+  const leaves=new THREE.InstancedMesh(new THREE.CircleGeometry(1,10,.14,5.98).rotateX(-Math.PI/2),
+    new THREE.MeshLambertMaterial(),pads.length)
+  pads.forEach(([x,z],i)=>{
+    const r=.11+random()*.23
+    leaves.setMatrixAt(i,new THREE.Matrix4().makeRotationY(i).scale(new THREE.Vector3(r,1,r))
+      .setPosition(x,heightAt(x,z)+.018+random()*.009,z))
+    leaves.setColorAt(i,new THREE.Color(i%2?0x557d3a:0x839644))
+  })
+  scene.add(leaves)
+  const points=new THREE.BufferGeometry()
+  const pos=new THREE.BufferAttribute(new Float32Array(21*23*3),3)
+  points.setAttribute('position',pos)
+  const spray=new THREE.Points(points,new THREE.PointsMaterial({size:.093,color:0xe8fbff,
+    transparent:true,opacity:.78,depthWrite:false}))
+  spray.position.set(-21.2,heightAt(-21.2,247),247)
+  spray.rotation.y=-.094
+  scene.add(spray)
+  const pool=data.areas.find(a=>a.tags['@id']==='way/1134338535')
+  if(pool)terrain.curb(close(pool.rings[0]),.65,0,.32,0xb6a586)
+  const nozzles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.032,.16,1,6),
+    new THREE.MeshLambertMaterial({color:0xa1dadf}),15)
+  scene.add(nozzles)
+  const matrix=new THREE.Matrix4()
+  return (elapsed,position)=>{
+    spray.visible=Math.hypot(position.x+21,position.z-247)<135
+    if(spray.visible){
+      for(let i=0;i<pos.count;i++){
+        const a=(Math.floor(i/23)-10)*Math.PI/16
+        const t=(elapsed*.77+((i*37)%101)/101)%1
+        const scatter=.013+.225*t*t
+        pos.setXYZ(i,Math.sin(a)*(12-6*t+.5*t*t)+scatter*Math.cos(i),
+          .435+8.74*t*(1-t)+scatter*Math.sin(i*3),
+          Math.cos(a)*(7.7-4.4*t+.6*t*t)+scatter*Math.sin(i))
+      }
+      pos.needsUpdate=true
+      if(!points.boundingSphere)points.computeBoundingSphere()
+    }
+    nozzles.visible=pool&&Math.hypot(position.x-946,position.z-128)<250
+    if(nozzles.visible){
+      for(let i=0;i<15;i++){
+        const x=946+((i%5)-2)*3,z=128+(Math.floor(i/5)-1)*4
+        const h=1.36+.28*Math.cos(i+elapsed*3)
+        nozzles.setMatrixAt(i,matrix.makeScale(1,h,1).setPosition(x,heightAt(x,z)+h/2,z))
+      }
+      nozzles.instanceMatrix.needsUpdate=true
+    }
+  }
+}
+
 export function createGround(scene, data) {
   terraces(scene)
   riverside(scene,data)
@@ -404,5 +498,13 @@ export function createGround(scene, data) {
   plaque(scene)
   sculpture(scene, -21.2, 247, littlefield)
   sculpture(scene, -5.5, -76.8, pond)
-  return terrain.build(scene)
+  const water=waterFeatures(scene,data,terrain)
+  // The library forecourt and the broad travertine podium are distinct from asphalt walks.
+  terrain.polygon([[[161,362],[180,364],[177,400],[158,399]]],.019,'granite',0xefe2d0)
+  terrain.polygon([[[951,-18],[1009,-4],[990,71],[932,56]]],.019,'granite',0xf8f3eb)
+  const draw=terrain.build(scene)
+  return (elapsed,night,pos)=>{
+    draw(elapsed,night,pos)
+    water(elapsed,pos)
+  }
 }

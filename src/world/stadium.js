@@ -59,16 +59,16 @@ function seats(mesh, front, back, base, rise, sections) {
     const high = loop((j + 1) / sections)
     const y = base + j * rise / sections
     const top = y + rise / sections
-    mesh.band(low, y, low, y + .31, 0xd9b89b)
-    mesh.band(low, y + .31, high, top, white, 'seats')
+    mesh.band(low, y, low, top, 0x646462)
+    mesh.band(low, top, high, top, white, 'seats')
   }
   front.forEach(([x, z], i) => {
     const j = (i + 1) % front.length
     const inside = along(front[i], front[j], .075)
     const outside = along(back[i], back[j], .075)
-    const top = base + rise + .39
-    mesh.quad([x, base + .39, z], [inside[0], base + .39, inside[1]],
-      [outside[0], top, outside[1]], [back[i][0], top, back[i][1]], bone)
+    const top = base + rise + .52
+    mesh.quad([x, base + .52, z], [inside[0], base + .52, inside[1]],
+      [outside[0], top, outside[1]], [back[i][0], top, back[i][1]], 0xba7246)
     if (i % 2) return
     const [endX, endZ] = front[j]
     const [tx, tz] = along(front[i], back[i], .7)
@@ -77,25 +77,25 @@ function seats(mesh, front, back, base, rise, sections) {
 }
 
 function westPressBox(mesh) {
-  mesh.box(-111, 0, 46, 11.5, 15.9, 105, bone)
+  mesh.box(-115, 0, 49.9, 12.5, 11.9, 105, bone)
   for (const direction of [-1, 1]) {
     for (let z = -45; z <= 45; z += 15) {
-      mesh.panel(-111 + direction * 5.79, z, 48, 14.4, 11.9, -direction * PI / 2, white, 'slits')
+      mesh.panel(-115 + direction * 6.29, z, 50.2, 14.4, 11, -direction * PI / 2, white, 'slits')
     }
-    mesh.box(-111 + direction * 5.8, 0, 52.7, .75, .95, 105, cream)
+    mesh.box(-115 + direction * 6.3, 0, 52.7, .75, .95, 105, cream)
   }
-  mesh.box(-111, 0, 61.8, 14, 1.2, 108, cream)
-  mesh.panel(-118, 0, 55, 71, 4.5, PI / 2, white, 'texas')
+  mesh.box(-115, 0, 61.8, 14, 1.2, 108, cream)
+  mesh.panel(-121.4, 0, 55, 71, 4.5, PI / 2, white, 'texas')
   for (const z of [-45, -22.5, 0, 22.5, 45]) {
-    mesh.box(-111, z, 63, .17, 6, .17, cream)
-    mesh.box(-109.4, z, 67, 3.2, 1.85, .07, orange)
+    mesh.box(-115, z, 63, .17, 6, .17, cream)
+    mesh.box(-113.4, z, 67, 3.2, 1.85, .07, orange)
   }
 }
 
 function stadiumLights(mesh) {
   for (const side of [-1, 1]) {
-    const angle = side * -PI / 2
-    const x = side * 98
+    const angle = side * PI / 2
+    const x = side < 0 ? -106 : 101
     for (const z of [-54, -27, 0, 27, 54]) {
       mesh.box(x, z, 48, .5, 12, .5, 0x777771)
       mesh.box(x, z, 58, .64, 2.5, 16, bronze)
@@ -133,12 +133,88 @@ function concourse(mesh, top) {
       mesh.panel(bx, bz, 41.2, 3.5, 7, a, white, 'banner')
     }
   }))
-  mesh.box(0, 108.85, 43.2, 79, 6.25, 1.2, bronze)
-  mesh.panel(0, 109.5, 43.48, 78, 5.68, 0, white, 'stadium')
+  mesh.box(0, 98.15, 43.2, 79, 6.25, 1.2, bronze)
+  mesh.panel(0, 98.8, 43.48, 78, 5.68, 0, white, 'stadium')
+}
+
+// Bellmont Hall follows the surveyed west arc. Set the enclosed service
+// core behind the open concourse so the stand is carried by visible rakers.
+function bellmont(mesh, ring) {
+  const west = westArc(ring)
+  mesh.slab(ring, 0, 8.4, bone, 0x948774)
+  mesh.box(-88, 0, 8.4, 17, 18, 127, 0x846f59)
+  for (let i=1; i<west.length; i++) {
+    const [x,z] = west[i-1], [u,v] = west[i]
+    const angle = Math.atan2(v-z,u-x)
+    const length = hypot(v-z,u-x)
+    const bays = Math.ceil(length/8)
+    const span = length/bays
+    const box = (t,depth,y,w,h,d,color) => {
+      const [px,pz] = offset(x,z,angle,t,depth)
+      mesh.box(px,pz,y,w,h,d,color,angle)
+    }
+    const front = (t,depth,y,w,h,tile,tint=white) => {
+      const [px,pz] = offset(x,z,angle,t,depth)
+      mesh.panel(px,pz,y,w,h,angle,tint,tile)
+    }
+    for(const y of [8.4,16.4,24.4,32.4]){
+      box(length/2,-7,y,length+.12,1,15,0xb59d82)
+      box(length/2,.5,y+.06,length+.12,1.07,.38,cream)
+      box(length/2,.4,y+2.13,length+.12,.11,.15,bronze)
+      if (y<32) front(length/2,-13,y+1,length,7,'blank',0x393435)
+    }
+    for(let bay=0; bay<bays; bay++){
+      const t = bay * span
+      const mid = t+span/2
+      front(mid,.03,.3,span-.5,6.6,'blank',0x2c2b2b)
+      box(t,.17,0,1.3,34.8,1.65,bone)
+      box(t,.5,0,1.75,1.6,2.2,cream)
+      mesh.closeUp(() => {
+        for (let k=1;k<10;k++) box(t+span*k/10,.12,.3,.09,6.6,.12,0x85827d)
+        for (const y of [8.4,16.4,24.4,32.4]) {
+          for (let k=1;k<=4;k++) box(t+span*k/5,.4,y+1,.07,1.18,.07,bronze)
+        }
+      })
+      // Cast-in-place cantilevers run from the inner core up to the west lip.
+      for(const side of [-.61,.61]){
+        const pt = (d,y) => {
+          const [px,pz]=offset(x,z,angle,t+side,d)
+          return [px,y,pz]
+        }
+        mesh.quad(pt(-25,20),pt(2,42),pt(2,46),pt(-25,24),0xd5c5ab)
+      }
+      box(t,1.65,42,1.24,4,.81,cream)
+      const zMid = z+sin(angle)*mid
+      if(Math.abs(zMid)>26 && bay%2===0){
+        front(mid,1.26,10.5,Math.min(4.8,span-.28),11.1,'banner')
+      }
+    }
+    box(length/2,.85,7.4,length+.14,.95,2.5,orange)
+    box(length/2,1.65,45.6,length+.2,1.7,2.85,cream)
+    box(length/2,1.65,47.3,length+.2,.48,2.86,orange)
+  }
+  // Paired stair towers and a deep entrance canopy frame a pedestrian gate.
+  for (const z of [-24,24]) {
+    mesh.box(-122.9,z,0,5.4,36,6.4,bone)
+    mesh.box(-122.9,z,35.7,6.5,1.12,7.4,cream)
+    mesh.box(-122.9,z,36.82,5.55,.51,6.45,orange)
+    mesh.panel(-125.67,z,23,5.1,10,PI/2,white,'banner')
+    for (let j=0;j<4;j++) mesh.panel(-125.67,z,3+j*4.9,3.8,2.6,PI/2,white,'slits')
+  }
+  mesh.box(-125,0,12.3,4.6,.96,43,cream)
+  mesh.box(-125.7,0,13.25,1.3,5.05,43,bronze)
+  mesh.panel(-126.39,0,13.28,42.9,4.96,PI/2,white,'stadium')
+  mesh.box(-125.7,0,18.3,1.65,.37,43.5,orange)
+  mesh.panel(-124.25,0,27,37,3.95,PI/2,white,'texas')
+}
+
+function westArc(ring) {
+  return ring.filter(([x,z]) => x < -109 && Math.abs(z) < 90).sort((a,b)=>a[1]-b[1])
 }
 
 function wings(mesh, building) {
   const ring = mesh.ring(building)
+  if (building.ref === 'BEL') return bellmont(mesh, ring)
   const height = building.height
   mesh.slab(ring, 0, height, bone, 0xbeb8ab)
   mesh.closeUp(() => edges(ring, (x, z, angle, length) => {
@@ -183,13 +259,22 @@ export function stadium(uv, building, data) {
   const inner = bowl(34.5, 60, 64, 10)
   const middle = bowl(68, 93, 82, 42)
   const club = bowl(61, 90, 80, 40)
-  const top = bowl(99, 126, 108, 56)
+  // Constrain upper seating to the OSM west arc and north/south limits.
+  const west = westArc(outside)
+  const top = bowl(103, 127, 97, 45).map(([u,v])=>{
+    if (u > -60) return [u,v]
+    const j=west.findIndex(p=>p[1]>=v)
+    if(j<=0) return [u,v]
+    const [ax,az]=west[j-1], [bx,bz]=west[j]
+    const edge=ax+(bx-ax)*(v-az)/(bz-az)
+    return [u+(edge-u)*Math.min(1,(-u-60)/43),v]
+  })
   mesh.band(inner, .05, inner, 2.5, orange, 'texas')
-  seats(mesh, inner, middle, 2.5, 18.6, 5)
+  seats(mesh, inner, middle, 2.5, 18.6, 46)
   mesh.band(middle, 21, club, 22, cream)
   mesh.band(club, 22, club, 30, white, 'slits')
   mesh.band(club, 30, club, 32.5, white, 'texas')
-  seats(mesh, club, top, 32.5, 17.9, 5)
+  seats(mesh, club, top, 32.5, 17.9, 43)
   mesh.band(top, 50.4, top, 51.5, cream)
   mesh.band(top, 51.5, top, 38.5, 0xbaa387)
   mesh.band(top, 38.5, club, 25, 0x8e7866)
@@ -200,7 +285,7 @@ export function stadium(uv, building, data) {
   }
 
   mesh.closeUp(() => edges(outside, (px, pz, a, length) => {
-    if (length < 4) return
+    if (length < 4 || px < -107 && Math.abs(pz)<90) return
     const count = Math.ceil(length / 9)
     const [wx, wz] = offset(px, pz, a, length / 2, -.5)
     const levels = wz > 61 && Math.abs(wx) < 75 ? 2 : 5

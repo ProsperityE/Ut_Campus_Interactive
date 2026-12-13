@@ -29,6 +29,10 @@ function grade(x,z) {
     const gap=Math.max(Math.abs(x-p.x)-p.w, Math.abs(z-p.z)-p.d)
     if (gap<p.m) y=mix(p.y,y,ease(gap/p.m))
   }
+  // LBJ's raised platform includes the approach and sloped accessible edges.
+  const dx=x-973,dz=z-23
+  const edge=Math.max(Math.abs(dx*.968+dz*.251)-29,Math.abs(dz*.968-dx*.251)-39)
+  if(edge<7)y+=.95*ease((7-edge)/7)
   const across=Math.abs(x+.09*z)
   if (z>44 && z<272 && across<85) {
     const steps=clamp((z-55.48)/7.19,0,1)*2.3 + clamp((z-112.54)/4.41,0,1)*1.45
