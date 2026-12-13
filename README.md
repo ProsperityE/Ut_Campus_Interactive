@@ -17,16 +17,22 @@ Open the address Vite prints. For a static site run `npm run build` and serve `d
 | Drag, scroll | Orbit, zoom |
 | M or minimap | Open the campus map. Click a place or map point to navigate. Drag to pan and scroll to zoom. |
 | N or clock | Switch between day and night during the four-minute cycle |
-| Esc | Pause, resume or close the map |
+| Esc or pause button | Pause, resume or close the map. Choose Low, Medium or High under Graphics quality. |
 
 On touchscreens, steer with the joystick, push forward to gallop and drag the scene to look around.
 
+## Graphics and comparisons
+
+Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
+
+Open [screenshots/index.html](screenshots/index.html) directly from the extracted project folder to compare the original and final views. Choose a location, pick a step and drag the divider. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
+
 ## Map and models
 
-Both dev and build run `npm run convert`. It projects the supplied `data/ut_campus.geojson` into `public/campus.json` using a WGS84 local grid at the Tower (30.2861, −97.7394). One unit is one meter. X points east and Z points south. Heights use the OSM height, then levels × 3.8 m, then a type estimate. The terrain is level. Rooflines, landmark details, plantings and missing door locations are procedural interpretations of the survey.
+Both dev and build run `npm run convert`. It projects the supplied `data/ut_campus.geojson` into `public/campus.json` using a WGS84 local grid at the Tower (30.2861, −97.7394). One unit is one meter. X points east and Z points south. Heights use the OSM height, then levels × 3.8 m, then a type estimate. The game bundles a 20 m grid in `data/relief.json`. It approximates the Forty Acres ridge, Waller Creek valley and slope to MLK. No elevation requests are made during play. Run `node tools/relief.js` to regenerate the grid. `src/world/elevation.js` shapes the creek, bridges, terraces and level building sites. Rooflines, landmark details, plantings and missing door locations are procedural interpretations of the survey.
 
 Edit looks in `src/data/buildings.js` and custom geometry in `src/world/`. The original `HISTORY` records are preserved in `src/data/history.js` for later phases.
 
 For later work, `src/main.js` creates the scene from a single campus dataset. Apply era filters before creating collision, map and world objects so they stay in sync. The frame loop passes elapsed time, player position and lighting to each animated system. `collision.nearest(x, z, range)` returns the nearby named building, including its map ID and campus code when available, for future history panels.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The converted map database is available under the same license. [Georgia Tech Simulator](https://github.com/saahilshah178/georgiatech_simulator) informed the preprocessing, facade and level-of-detail techniques.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The converted map database is available under the same license. [Georgia Tech Simulator](https://github.com/saahilshah178/georgiatech_simulator) informed the preprocessing, facade and level-of-detail techniques. The [Austin 3D photogrammetry survey](https://github.com/seanhlewis/utimagery) provided visual references for the Tower and stadium.

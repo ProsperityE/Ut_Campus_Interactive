@@ -15,7 +15,7 @@ export function createQuality(renderer,camera) {
   let selected
   try { selected=localStorage.getItem(storageKey) } catch { /* Private browsing */ }
   let automatic=!Object.hasOwn(tiers,selected)
-  let ratio, maximum, seconds=0, frames=0, warmup=3
+  let pendingResize=false, ratio, maximum, seconds=0, frames=0, warmup=3
 
   function resize() {
     maximum=Math.min(quality.dpr,devicePixelRatio,Math.sqrt(quality.pixels/(innerWidth*innerHeight)))
@@ -26,11 +26,13 @@ export function createQuality(renderer,camera) {
     renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
   }
 
-  function apply(name, label) {
+  function apply(name, label, defer=false) {
     Object.assign(quality,tiers[name],{name,revision:quality.revision+1})
     controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===name)))
     message.textContent=label
-    resize()
+    // Resizing clears the back buffer. Keep the last frame behind the menu.
+    pendingResize=defer
+    if(!defer)resize()
     if(!automatic){
       try { localStorage.setItem(storageKey,name) } catch { /* Session only */ }
     }
@@ -39,12 +41,13 @@ export function createQuality(renderer,camera) {
     const level=event.target.value
     if(!Object.hasOwn(tiers,level))return
     automatic=false
-    apply(level,'Selected')
+    apply(level,'Selected',true)
   })
   apply(automatic?'medium':selected,automatic?'Measuring…':'Selected')
   window.addEventListener('resize',resize)
 
   return function sample(delta){
+    if(pendingResize){ resize(); pendingResize=false }
     if(delta<=0)return
     if(warmup>0){ warmup--; return }
     frames++

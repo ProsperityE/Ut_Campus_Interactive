@@ -11,6 +11,13 @@ views = [
     ('06-campus',[341,1260,325],[341,0,105]),
     ('07-night',[-14,3.3,173],[2,31,0]),
 ]
+if sys.argv[1]=='details':
+    views = [
+        ('08-bowl',[732,174,85],[653,17,262]),
+        ('09-fountain',[-21.8,3.6,264],[-21,3.3,242]),
+        ('10-waller',[455,4.5,263],[471,1.8,295]),
+        ('11-turtle',[-5,1.6,-68],[-9,1,-80]),
+    ]
 out=Path('screenshots')/sys.argv[1]
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -40,6 +47,7 @@ with sync_playwright() as p:
         const eye=pos[1]+h
         camera.position.set(pos[0],bird?0:eye,pos[2])
         camera.lookAt(focus[0],focus[1]+(g.heightAt?.(focus[0],focus[2])||0),focus[2])
+        camera.userData.overview=bird
         camera.near=bird?10:.22
         camera.far=bird?3300:2100
         camera.updateProjectionMatrix()
@@ -47,7 +55,7 @@ with sync_playwright() as p:
         renderer.render=(s,c)=>{
           if(bird){
             c.position.y=eye;c.lookAt(...focus);scene.fog.near=1150;scene.fog.far=2450
-            scene.traverse(o=>{if((o.name==='Campus buildings' && o.userData.shell) || (o.renderOrder>=9 && o.renderOrder<=11))o.visible=true})
+            scene.traverse(o=>{if(o.userData.shell || o.geometry?.userData.shellCount || (o.renderOrder>=9 && o.renderOrder<=11))o.visible=true})
             scene.children.find(o=>o.renderOrder===-1000)?.position.copy(c.position)
           } else {fog.near=near;fog.far=far}
           render(s,c)

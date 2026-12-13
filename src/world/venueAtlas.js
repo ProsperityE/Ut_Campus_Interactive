@@ -48,8 +48,16 @@ function football(ctx, width, height) {
     if (y % 5 === 0) ctx.fillRect(-27, y - .085, 54, .17)
     else for (const x of [-24.9, -6.67, 6.67, 24.9]) ctx.fillRect(x - .34, y - .055, .68, .11)
   }
-  text(ctx, 'T', 0, .8, 'bold 16px serif', paper, 15)
-  text(ctx, 'T', 0, .8, 'bold 15px serif', orange, 14)
+  // The game's Bevo emblem, outlined in white at midfield.
+  const head = new Path2D('M5 31c10 10 21 8 32 11 4-1 8-4 13-4s9 3 13 4c11-3 22-1 32-11-4 10-14 15-30 17 2 2 8 1 12 1-5 5-11 6-15 5l-2 11-4 7-1 5H45l-1-5-4-7-2-11c-4 1-10 0-15-5 4 0 10 1 12-1C19 46 9 41 5 31Z')
+  ctx.scale(.255, .255)
+  ctx.translate(-50, -54)
+  ctx.lineWidth = 2.4
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = paper
+  ctx.stroke(head)
+  ctx.fillStyle = orange
+  ctx.fill(head)
 }
 
 function video(ctx, w, h) {

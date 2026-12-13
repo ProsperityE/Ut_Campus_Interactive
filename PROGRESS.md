@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 9 of 10.** Next is Step 10, final visual review, documentation and the two final screenshot sets.
+**Checkpoint 10 of 10.** Visual pass complete. The first follow-up is a hardware-accelerated laptop benchmark.
 
 ## Reproduce the comparisons
 
@@ -120,3 +120,49 @@ These are 1080 × 675 **SwiftShader software rendering** measurements in headles
 See [raw measurements](screenshots/after-step9/frames.json). Use `python3 tools/views.py bench 2` for a new sample in a separate folder.
 
 Build passed. All seven `after-step9/` views passed the Chromium check with no console, script or request errors. Next is Step 10, final visual review, documentation and the two final screenshot sets.
+
+## Step 10 · Final review
+
+[Compare all stages](screenshots/index.html) in a browser after extracting the project. The slider uses the [original baseline](screenshots/before/) and one of the ten checkpoints or [final views](screenshots/final/). The final views were captured in a second, separate run. Four [additional views](screenshots/details/) show the bowl, fountain, creek and pond. Reproduce them with `python3 tools/views.py details`. The baseline was left intact.
+
+### What holds up
+
+- [Speedway](screenshots/final/03-speedway.jpg) has the strongest change. The paving, stone bands, planting and furniture establish a wide pedestrian street. The 11.3 m estimate is based on the map evidence in Step 5.
+- At the [Main Building](screenshots/final/02-main.jpg), the coursing continues across the inscription band. The column fluting, recessed transoms and darker lower stone survive the close-up. The entrance plaque now fits between the central columns. The [night view](screenshots/final/07-night.jpg) keeps the orange Tower dominant over the pools of light below.
+- From [San Jacinto](screenshots/final/05-stadium.jpg), open concourses, gates and the curved upper structure distinguish the stadium from the original office frontage. The [extra aerial view](screenshots/details/08-bowl.jpg) shows the two raked decks, stepped rows, aisles, press box, field and south video board. The field uses the game's own steer emblem.
+- The South Mall terraces, broad oaks, shaded creek and fountain give the ground a sense of scale. Restricted projecting galleries to the Union, narrowed crowns at the west stadium gates without moving mapped trees and added slab edges and rails at creek crossings. Changing graphics quality keeps the paused image visible until play resumes.
+
+### Where the illusion breaks
+
+Bellmont's pale structural surfaces are too clean. Mapped trees still obscure part of the gate from the street. The bowl has regular tunnel spacing and a simplified southern section. The Union repeats window groups, glass reflects an approximation of the sky, and the simplified wings and roofs are easy to spot from above. The bronze figures and horses read better at a distance than at the water's edge. The branches show straight segments against the sky. Water has moving texture and spray but little convincing depth. Slopes and some facades remain inferred from limited reference material. The fixed views cannot establish clearance everywhere on campus.
+
+### Final performance and validation
+
+The final pass groups creek geometry into short sections for distance and frustum culling. In the seven-view harness the overview now includes distant venue shells and tree crowns outside the normal chase camera's view. This raises its triangle count. The other six views all submit fewer triangles than in Step 9. The same CPU rendering limits and timing method apply. [Raw final readings](screenshots/after-step10/frames.json) were taken during the Step 10 run.
+
+| View | Draw calls | Triangles | Mean frame time (ms) |
+| --- | ---: | ---: | ---: |
+| South Mall | 106 | 321,494 | 1076.1 |
+| Main entrance | 96 | 303,070 | 1301.7 |
+| Speedway | 99 | 304,030 | 1534.8 |
+| Texas Union | 98 | 299,677 | 1011.9 |
+| DKR from San Jacinto | 86 | 254,162 | 1832.8 |
+| Campus overview | 419 | 1,152,273 | 1991.1 |
+| Tower at night | 108 | 321,554 | 1045.0 |
+
+The separate seven final views and four supplemental views passed the same browser checks. A production run served from `dist/` selected Low on SwiftShader and resumed at High after a menu change without browser errors. The comparison viewer passed at 1,200 and 400 CSS pixels over local HTTP. The managed browser blocks local file URLs.
+
+### Next ten improvements, in priority order
+
+1. Profile a continuous South Mall to Speedway run in hardware-accelerated Chrome and Edge on integrated graphics. Record median and 95th percentile frame times against 16.7 ms, then adjust the costliest passes.
+2. Replace the approximate grid with a bare-earth lidar survey. Regrade the stadium site, Waller crossings, plaza transitions and slopes at door thresholds.
+3. Obtain current south and west stadium photos. Match the gate bays, shade, underside of the upper stand, scoreboards and south seating breaks individually.
+4. Match the Union, Battle, Gregory, PCL, LBJ and modern wings to current street elevations. Correct the repeated bays and uncertain roof sections first.
+5. Build a connected roof model with hips, valleys, ridges and shadows that follow each irregular wing. Match rooftop plant to aerial evidence.
+6. Improve the oak silhouettes with tapered branch junctions, smaller twig groups, translucent leaves and smoother changes between detail levels.
+7. Capture local reflection probes for glazed facades and vary room depth, blinds and lighting according to use. The Main Building and Gates Dell would benefit most.
+8. Replace the simplified Littlefield horses, prow and bronze figures with a sculpted mesh. Add water reflections, shallow edges and ripples at the spray impacts.
+9. Refine the creek banks, bridge supports, worn lawn edges and path junctions. Check the remaining seams on steep slopes from walking height.
+10. Tune contact shadows at brackets and porticos and fade distant cast shadows more gradually, with a higher-quality setting for hardware that has the frame budget.
+
+Build passed. All seven `after-step10/` views passed the Chromium check with no console, script or request errors. Visual pass complete. The first follow-up is a hardware-accelerated laptop benchmark.

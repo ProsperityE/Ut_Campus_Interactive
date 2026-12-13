@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../public/bevo.svg">
+  <title>Campus comparisons · Bevo’s Campus Time Machine</title>
+  <style>
+    * { box-sizing:border-box }
+    :root { color-scheme:light; --ink:#1c2b33; --brand:#ab450d; --sand:#f6f1e8 }
+    body { margin:0 auto; max-width:1130px; color:var(--ink); background:var(--sand); padding:20px 3vw 32px; font:16px/1.4 system-ui,sans-serif }
+    header { display:flex; align-items:center; gap:12px; border-bottom:1px solid #d9cfbc; padding:0 0 14px }
+    header img { width:42px }
+    header strong { font:700 clamp(18px,3vw,24px)/1 Georgia,serif }
+    header span { margin-left:auto; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#785643 }
+    h1,h2 { font:bold clamp(24px,4vw,36px)/1.14 Georgia,serif; margin:0; letter-spacing:-.03em }
+    section { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin:21px 0 16px }
+    select { font:inherit; color:var(--ink); padding:8px 14px; border:1px solid #bca78d; border-radius:8px; background:#fffcf6 }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:3px }
+    figure { --split:42%; margin:0; background:#d9d3ca; position:relative; border-radius:12px; aspect-ratio:8/5; overflow:hidden }
+    figure img { width:100%; height:100%; position:absolute; top:0; left:0; pointer-events:none }
+    #before { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+    #divider { pointer-events:none; position:absolute; width:3px; height:100%; left:var(--split); background:white; transform:translateX(-50%); box-shadow:0 0 6px #18273166 }
+    #divider:after { content:'◀︎  ▶︎'; display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; width:41px; height:41px; border-radius:50%; font-size:11px; box-shadow:0 1px 9px #0005 }
+    figure b { position:absolute; top:12px; padding:6px 13px; background:#182731ee; border-radius:6px; color:white; font-size:13px }
+    #left { left:12px }
+    #right { right:12px; background:#9c3d0df0 }
+    #split { appearance:none; position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:ew-resize; touch-action:pan-y }
+    #split::-webkit-slider-thumb { appearance:none; width:2px; height:100% }
+    figure:focus-within { outline:3px solid var(--brand); outline-offset:3px }
+    p { font-size:14px; color:#5c605e; margin:12px 0 15px }
+    nav { display:grid; grid-template-columns:repeat(7,1fr); gap:10px }
+    button { font:inherit; font-size:13px; font-weight:600; padding:3px 3px 7px; border-radius:9px; border:2px solid transparent; color:inherit; background:transparent; cursor:pointer }
+    button img { width:100%; display:block; border-radius:5px; margin-bottom:5px }
+    button:hover { background:#e7dac6 }
+    button[aria-pressed="true"] { background:white; border-color:var(--brand); color:var(--brand) }
+    h2 { font-size:24px; border-top:1px solid #d9cfbc; padding-top:22px; margin:28px 0 16px }
+    aside { display:grid; grid-template-columns:repeat(2,1fr); gap:16px }
+    aside a { color:var(--ink); font-weight:600; text-decoration-color:#bb997c; text-underline-offset:3px; font-size:14px }
+    aside img { display:block; width:100%; border-radius:8px; margin-bottom:6px }
+    footer { font-size:13px; margin-top:24px; color:#5c605e }
+    footer a { color:inherit }
+    @media(max-width:750px) { nav { grid-template-columns:repeat(4,1fr); gap:4px } header span { display:none } button { font-size:12px } }
+    @media(max-width:470px) { aside { grid-template-columns:1fr } select { width:100% } }
+  </style>
+</head>
+<body>
+  <header><img src="../public/bevo.svg" alt=""><strong>Bevo’s Campus Time Machine</strong><span>Visual review</span></header>
+  <main>
+    <section>
+      <h1 id="title" aria-live="polite">South Mall</h1>
+      <select id="stage" aria-label="Compare the baseline with">
+        <option value="final">Final</option>
+        <option value="after-step1">1 · Gap analysis</option>
+        <option value="after-step2">2 · Terrain</option>
+        <option value="after-step3">3 · Materials</option>
+        <option value="after-step4">4 · Landmarks</option>
+        <option value="after-step5">5 · Streets and malls</option>
+        <option value="after-step6">6 · Vegetation</option>
+        <option value="after-step7">7 · Lighting</option>
+        <option value="after-step8">8 · Camera</option>
+        <option value="after-step9">9 · Performance</option>
+        <option value="after-step10">10 · Review</option>
+      </select>
+    </section>
+    <figure id="compare">
+      <img id="after" alt=""><img id="before" alt="">
+      <b id="left">Before</b><b id="right">Final</b>
+      <div id="divider"></div>
+      <input id="split" type="range" min="0" max="100" value="42" aria-label="Percentage of baseline visible">
+    </figure>
+    <p>Drag the divider or use the arrow keys. Choose a location below to keep comparing the same two stages.</p>
+    <nav aria-label="Fixed camera locations"></nav>
+    <h2>More landmark views</h2>
+    <aside></aside>
+  </main>
+  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The terrain is an approximation. The overhead view uses a longer draw distance.</footer>
+  <script>
+    const photos = {}
+    const path = file => photos[file] || file
+    const views = [['01-south-mall','South Mall'],['02-main','Main entrance'],['03-speedway','Speedway'],['04-union','Texas Union'],['05-stadium','San Jacinto'],['06-campus','Campus'],['07-night','Tower at night']]
+    const details = [['08-bowl','DKR Stadium'],['09-fountain','Littlefield Fountain'],['10-waller','Waller Creek'],['11-turtle','Turtle Pond']]
+    const byId = id => document.getElementById(id)
+    const stage = byId('stage')
+    const divider = byId('split')
+    const nav = document.querySelector('nav')
+    let index = 0
+    function show(i) {
+      index = i
+      const [file, title] = views[i]
+      byId('title').textContent = title
+      byId('before').src = path('before/'+file+'.jpg')
+      byId('before').alt = title+' before the visual pass'
+      byId('after').src = path(stage.value+'/'+file+'.jpg')
+      byId('after').alt = title+' · '+stage.selectedOptions[0].label
+      byId('right').textContent = stage.selectedIndex ? 'Step '+stage.selectedIndex : 'Final'
+      Array.from(nav.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+    }
+    views.forEach(([file,title],i)=>{
+      const button=document.createElement('button')
+      const img = new Image()
+      img.src = path('final/'+file+'.jpg')
+      img.alt = ''
+      button.append(img,title)
+      button.onclick=()=>show(i)
+      nav.append(button)
+    })
+    for(const [file,title] of details){
+      const link=document.createElement('a')
+      const img=new Image()
+      link.href=img.src=path('details/'+file+'.jpg')
+      img.alt=''
+      link.append(img,title)
+      link.download=file+'.jpg'
+      document.querySelector('aside').append(link)
+    }
+    stage.onchange=()=>show(index)
+    divider.oninput=()=>byId('compare').style.setProperty('--split',divider.value+'%')
+    show(index)
+  </script>
+</body>
+</html>

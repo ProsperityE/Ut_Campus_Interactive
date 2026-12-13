@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { bounds, pointInPolygon } from '../core/geo.js'
-import { heightAt, isChannel, waterAt } from './elevation.js'
+import { bounds, pointInPolygon, roadWidth } from '../core/geo.js'
+import { bedAt, heightAt, isChannel, waterAt } from './elevation.js'
 import { Terrain } from './terrain.js'
 import { createRoads, paving } from './roads.js'
 
@@ -377,30 +377,95 @@ function littlefield({ add, box, oval, shaft }) {
   }
 }
 
+// Group long, narrow features along the creek. An all-campus bounding
+// sphere would keep every stone and railing in almost every camera view.
+function creekBatches(scene, geometry, instances, groups) {
+  const material = new THREE.MeshLambertMaterial({flatShading:true})
+  const cells = new Map()
+  for(const item of instances){
+    const p=item[0].elements
+    const key=Math.floor(p[12]/135)+64*Math.floor(p[14]/135)
+    if(!cells.has(key))cells.set(key,[])
+    cells.get(key).push(item)
+  }
+  for(const cell of cells.values()){
+    const mesh = new THREE.InstancedMesh(geometry,material,cell.length)
+    cell.forEach(([matrix,tint],i)=>{
+      mesh.setMatrixAt(i,matrix)
+      mesh.setColorAt(i,new THREE.Color(tint))
+    })
+    mesh.computeBoundingBox()
+    mesh.receiveShadow=true
+    scene.add(mesh)
+    groups.push(mesh)
+  }
+}
+
+// The graded walking surface crosses the cut. Give it a slab edge and
+// a pair of metal handrails wherever a mapped footbridge spans the water.
+function bridgeDecks(scene, data, groups) {
+  const pieces=[]
+  for(const {points,tags} of data.lines) {
+    if(tags.bridge!=='yes' || !tags.highway)continue
+    const walk=['footway','path','pedestrian','cycleway'].includes(tags.highway)
+    const width=roadWidth(tags)
+    for(let i=1;i<points.length;i++){
+      const [x,z]=points[i-1], [u,v]=points[i]
+      const dx=u-x, dz=v-z, length=Math.hypot(dx,dz)
+      if(!length)continue
+      const count=Math.ceil(length/2.4)
+      const span=length/count
+      const at=(t,s=0)=>[x+(dx*t-dz*s)/length, z+(dz*t+dx*s)/length]
+      for(let j=0;j<count;j++){
+        const mid=span*(j+.5)
+        const [a,b]=at(mid)
+        if(heightAt(a,b)-bedAt(a,b)<.15)continue
+        function member(offset,y,h,w,d,color) {
+          const [px,pz]=at(mid,offset)
+          const slope=(heightAt(...at(mid+w/2,offset))-heightAt(...at(mid-w/2,offset)))/w
+          const m=new THREE.Matrix4().makeRotationY(-Math.atan2(dz,dx))
+          m.elements[1]=slope
+          m.scale(new THREE.Vector3(w,h,d)).setPosition(px,heightAt(px,pz)+y,pz)
+          pieces.push([m,color])
+        }
+        member(0,-.25,.47,span+.04,walk?width+.24:width+4.1,0xa39684)
+        if(!walk)continue
+        for(const side of [-width/2,width/2]){
+          member(side,.113,.17,span+.02,.21,0xcdbc9f)
+          member(side,.62,1.04,.084,.084,0x37413e)
+          for(const y of [.49,.79,1.12])member(side,y,.067,span+.02,.078,0x43504d)
+        }
+      }
+    }
+  }
+  creekBatches(scene, new THREE.BoxGeometry(), pieces, groups)
+}
+
 function riverside(scene, data) {
+  const groups=[]
+  bridgeDecks(scene,data,groups)
   const rocks = []
   for (const channel of data.areas.filter(isChannel)) {
     const ring=channel.rings[0]
     for (let i=0; i<ring.length; i++) {
-      const [x,z]=ring[i]
-      if (z < -775 || z > 1050 || heightAt(x,z)>waterAt(x,z)) continue
-      for (let j=0; j<3; j++) {
+      const [px,pz]=ring[i], [u,v]=ring[(i+1)%ring.length]
+      const count=Math.ceil(Math.hypot(px-u,pz-v)/2)
+      for (let j=0; j<count; j++) {
+        const x=px+(u-px)*j/count, z=pz+(v-pz)*j/count
+        if (z < -775 || z > 1050 || heightAt(x,z)>waterAt(x,z)) continue
         const a=17*i+3*j
         const r=.38+.22*Math.cos(137*a)
         const matrix=new THREE.Matrix4().makeRotationY(a)
         matrix.scale(new THREE.Vector3(r*1.6,r*.86,r))
-        rocks.push(matrix.setPosition(x+Math.sin(a),waterAt(x,z)-r*.21,z+Math.cos(a)))
+        matrix.setPosition(x+Math.sin(a),waterAt(x,z)-r*.21,z+Math.cos(a))
+        rocks.push([matrix,[0x918678,0xb8a685,0x827c65][rocks.length%3]])
       }
     }
   }
-  const stones=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1),
-    new THREE.MeshLambertMaterial({flatShading:true}),rocks.length)
-  rocks.forEach((m,i)=>{
-    stones.setMatrixAt(i,m)
-    stones.setColorAt(i,new THREE.Color([0x918678,0xb8a685,0x827c65][i%3]))
-  })
-  stones.receiveShadow=true
-  scene.add(stones)
+  creekBatches(scene, new THREE.DodecahedronGeometry(1), rocks, groups)
+  return pos=>{
+    for(const mesh of groups)mesh.visible=mesh.boundingBox.distanceToPoint(pos)<145
+  }
 }
 
 // Treads lie just above the continuous support plane used by the hooves.
@@ -483,7 +548,7 @@ function waterFeatures(scene,data,terrain){
 
 export function createGround(scene, data) {
   terraces(scene)
-  riverside(scene,data)
+  const banks=riverside(scene,data)
   const terrain = new Terrain()
   terrain.land()
   for (const feature of data.areas) area(terrain, feature)
@@ -511,6 +576,7 @@ export function createGround(scene, data) {
   const draw=terrain.build(scene)
   return (elapsed,night,pos)=>{
     draw(elapsed,night,pos)
+    banks(pos)
     water(elapsed,pos)
   }
 }

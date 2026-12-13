@@ -194,7 +194,7 @@ dialog {
 #quality div { display:flex; justify-content:space-between; align-items:center; }
 #quality div + div { margin-top:9px; padding:4px; background:#ede4d6; border-radius:14px; }
 #quality-state { color:#6e5847; font-size:12px; }
-#quality button { padding:9px 0; flex:1; border-radius:11px; }
+#quality button { padding:9px 0; flex:1; border-radius:11px; transition:transform .2s; }
 #quality button:hover { background:#ffffff92; }
 #quality button[aria-pressed=true] { background:var(--ink);color:var(--cream); }
 #quality button:focus-visible { outline-color:var(--orange); }

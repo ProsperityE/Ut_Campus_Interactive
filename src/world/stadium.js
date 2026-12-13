@@ -72,7 +72,14 @@ function seats(mesh, front, back, base, rise, sections) {
     if (i % 2) return
     const [endX, endZ] = front[j]
     const [tx, tz] = along(front[i], back[i], .7)
-    mesh.box(tx, tz, base + rise * .7, 2.5, 1.8, 2.6, 0x343537, Math.atan2(endZ - z, endX - x))
+    const angle = Math.atan2(endZ - z, endX - x)
+    const lintel = base + rise * .7
+    mesh.box(tx, tz, lintel, 2.5, 1.8, 2.6, 0x343537, angle)
+    mesh.box(tx, tz, lintel + 1.8, 3.1, .19, 2.87, bone, angle)
+    for(const sign of [-1,1]){
+      const [px,pz] = offset(tx,tz,angle,1.31*sign,0)
+      mesh.box(px,pz,lintel-.5,.19,2.32,2.75,bone,angle)
+    }
   })
 }
 
@@ -205,7 +212,9 @@ function bellmont(mesh, ring) {
   mesh.box(-125.7,0,13.25,1.3,5.05,43,bronze)
   mesh.panel(-126.39,0,13.28,42.9,4.96,PI/2,white,'stadium')
   mesh.box(-125.7,0,18.3,1.65,.37,43.5,orange)
-  mesh.panel(-124.25,0,27,37,3.95,PI/2,white,'texas')
+  // Carry the ribbon clear of the west arcade so the piers don't cut its lettering.
+  mesh.box(-126.09,0,26.85,.84,4.25,43,cream)
+  mesh.panel(-126.53,0,27,42.7,3.95,PI/2,white,'texas')
 }
 
 function westArc(ring) {

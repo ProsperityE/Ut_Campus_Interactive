@@ -153,7 +153,9 @@ function readingRooms(building, root, masonry, windows, detail) {
   box(trim, cx, 16.03, 39.68, 30, 0.68, 3.95)
   for (let i=-29; i<=29; i++) detail.box(stone, cx+i*0.49, 15.57, 41.55, 0.23, 0.19, 0.36)
   plaque(root, inscription('YE SHALL KNOW THE TRUTH AND THE TRUTH SHALL MAKE YOU FREE', '#76512e', 68), cx, 14.48, 41.36, 25.8, 1.48)
-  plaque(root, inscription('MAIN  BUILDING', '#6c482b', 108), cx, 5.34, 38.95, 9.8, 0.9)
+  // Keep the name within the transom between the two central columns.
+  box(dark, cx, 5.26, 38.78, 2.56, .59, .19)
+  plaque(root, inscription('MAIN  BUILDING', '#f7d898', 108), cx, 5.26, 38.9, 3.75, .41)
   for (const door of building.doors.slice(1)) {
     const p = new THREE.Vector3(door.x,0,door.z).applyAxisAngle(new THREE.Vector3(0,1,0), -gridAngle)
     masonry.orient(Math.sign(door.nx)*quarter, p.x, p.z)

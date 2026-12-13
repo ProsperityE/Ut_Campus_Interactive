@@ -44,7 +44,7 @@ export const landmarks = {
   mai: { ...historic, name: 'Main Building', rows: 2, columns: 2, feature: 'clock tower, lantern colonnade and observation deck' },
   unb: {
     ...historic, name: 'Texas Union', wall: '#eaca94', trim: '#f6e1be', columns: 2,
-    bay: 5, rows: 3, arches: 'all', feature: 'union-balconies',
+    bay: 5, rows: 3, arches: 'all', feature: 'union-balconies', gallery: true,
     hips: [[-189,-87,-155,22],[-183,-118,-166,-71],[-203,-59,-171,-35],[-182,6,-135,24]]
   },
   gre: {

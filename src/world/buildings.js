@@ -100,7 +100,7 @@ function historicDetail(batch, at, length, h, spec, bays, rows, cuts) {
     }
     block(batch,at,0,h-.14,.68,length+.4,.19,1.6,'#713421',true)
   }
-  if (feature==='union-balconies' && length>8) {
+  if (spec.gallery && length>8) {
     // Project the upper gallery away from the wall. The glass remains
     // visible behind each arch from oblique views on Guadalupe.
     const y=h-h/rows*.83

@@ -267,7 +267,8 @@ function plantings(data) {
     if (mall) size = .97 + random() * .24
     // Keep mapped trees, trimming the clearance next to the formal walks.
     const axis=Math.abs(x+.096*z)
-    const clearance=mall?Math.max(.6,Math.min(1,axis/19)):1
+    const bellmont = x>522 && x<537 && z>202 && z<317
+    const clearance=mall?Math.max(.6,Math.min(1,axis/19)):bellmont?.76:1
     const width = size * (.9 + random() * .28)*clearance
     const tint = new THREE.Color(.76 + random() * .7, .84 + random() * .32, .74 + random() * .46)
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
@@ -421,6 +422,7 @@ export function createVegetation(scene, data, playerPosition, collision) {
 
     // Keep the shadow-casting ring around the player. Beyond it reject trees
     // behind the camera before submitting the progressively lighter crowns.
+    const overview = camera.userData.overview
     const halfAngle = Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect)
     const limit = Math.cos(halfAngle + .3)
     for (const mesh of batches) mesh.count = 0
@@ -428,15 +430,15 @@ export function createVegetation(scene, data, playerPosition, collision) {
       const {x, z, matrix, tint, kind} = record
       const dx = x - previous.x, dz = z - previous.z
       const distance = Math.sqrt(dx * dx + dz * dz)
-      if (distance > quality.trees) continue
-      if (distance > 65 && dx * heading.x + dz * heading.z < distance * limit - 15) continue
+      if (!overview && distance > quality.trees) continue
+      if (!overview && distance > 65 && dx * heading.x + dz * heading.z < distance * limit - 15) continue
       const shrub = kind === 'shrub'
-      if (shrub && distance > 68*quality.detail) continue
-      const detail = distance < 53*quality.detail ? 2 : distance < 132*quality.detail ? 1 : 0
+      if (shrub && (overview || distance > 68*quality.detail)) continue
+      const detail = overview ? 0 : distance < 53*quality.detail ? 2 : distance < 132*quality.detail ? 1 : 0
       const mesh = shrub ? shrubs : levels[kind][detail][detail?record.variant:0]
       mesh.setColorAt(mesh.count, tint)
       mesh.setMatrixAt(mesh.count++, matrix)
-      if (!shrub && distance < 150) {
+      if (!shrub && !overview && distance < 150) {
         shadowMatrix.copy(matrix).scale(new THREE.Vector3(species[kind].width, 1, species[kind].width))
         // Align the decal to a tangent across the crown and leave the trunk upright.
         const gx = (heightAt(x + 2, z) - heightAt(x - 2, z)) / 4
