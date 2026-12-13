@@ -6,6 +6,8 @@ const widths = {
 }
 
 export function roadWidth(tags) {
+  // Clear width between the mapped landscape and seating edges.
+  if (tags.highway === 'pedestrian' && tags.name === 'Speedway') return 11.3
   if (tags.name === 'South Mall') return 5.4
   const width = parseFloat(tags.width)
   if (width > 0) return width * (/ft|feet|'/.test(tags.width) ? 0.3048 : 1)

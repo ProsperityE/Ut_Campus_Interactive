@@ -13,6 +13,8 @@ const textures = {
   granite: { repeat: 5.6, base: '#ddc6ae', grain: 21 },
   pavers: { repeat: 2.8, base: '#bb7a5c', grain: 18 },
   gravel: { repeat: 3, base: '#c4ae8b', grain: 48 },
+  mall: { repeat: 4, base: '#c28264', grain: 26 },
+  tactile: { repeat: 1, base: '#b96d37', grain: 9 },
   water: { repeat: 7, base: '#419fa4', grain: 5 },
 }
 const textureIndex = Object.keys(textures)
@@ -69,6 +71,47 @@ function textureArray() {
       ctx.fillStyle = shading
       ctx.fillRect(0, 0, SIZE, SIZE)
     }
+    if (name === 'asphalt' || name === 'grass') {
+      // Layering low-frequency staining over the fine aggregate keeps both
+      // close and grazing views legible. Wrap marks at the texture edges.
+      for(let i=0;i<210;i++){
+        const px=random()*SIZE,py=random()*SIZE,r=6+random()*74
+        for(const a of [-SIZE,0,SIZE]) for(const b of [-SIZE,0,SIZE]){
+          const x=px+a,y=py+b
+          if(x+r<0||x-r>SIZE||y+r<0||y-r>SIZE)continue
+          const g=ctx.createRadialGradient(x,y,0,x,y,r)
+          g.addColorStop(0,i%2?'#24180f13':'#fff7c512')
+          g.addColorStop(1,'#52472d00')
+          ctx.fillStyle=g
+          ctx.fillRect(x-r,y-r,2*r,2*r)
+        }
+      }
+    }
+    if(name==='asphalt'){
+      for(let j=0;j<5;j++){
+        let x=random()*SIZE,y=random()*SIZE
+        ctx.beginPath()
+        ctx.moveTo(x,y)
+        for(let k=0;k<12;k++)ctx.lineTo(x+=random()*9-4,y+=random()*11)
+        ctx.strokeStyle='#24222655'
+        ctx.lineWidth=1
+        ctx.stroke()
+      }
+    }
+    if(name==='tactile'){
+      for(let i=0;i<16;i++)for(let j=0;j<16;j++){
+        ctx.fillStyle='#7c452a';ctx.fillRect(i*32,j*32,17,17)
+        ctx.fillStyle='#efb476';ctx.fillRect(i*32,j*32,14,12)
+      }
+    }
+    if(name==='mall'){
+      paving(ctx,random,16,32,true)
+      for(let i=0;i<32;i++) for(let j=-1;j<16;j++){
+        const x=32*j+(i%2)*16
+        ctx.fillStyle=['#67301f32','#f4bc8340','#e9b48d5c','#58332833'][Math.floor(random()*4)]
+        ctx.fillRect(x+1,i*16+1,30,14)
+      }
+    }
     if (name === 'granite') paving(ctx, random, 4, 5, false)
     if (name === 'concrete') paving(ctx, random, 3, 3, false)
     if (name === 'pavers') paving(ctx, random, 8, 16, true)
@@ -124,6 +167,10 @@ function terrainMaterial(time) {
         coord.x += sin(coord.y * 30.0 + seconds) * 0.012;
       }
       diffuseColor *= texture(surfaces, coord);
+      if(coord.z>.5 && coord.z<1.5){
+        float wash=sin(coord.x*1.27+sin(coord.y*1.9))*cos(coord.y*1.32);
+        diffuseColor.rgb*=1.+.145*wash;
+      }
     `)
   }
   return material

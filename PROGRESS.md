@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 4 of 10.** Next is Step 5, correct Speedway and furnish streets and parking.
+**Checkpoint 5 of 10.** Next is Step 6, tree diversity, planting and sightlines.
 
 ## Reproduce the comparisons
 
@@ -68,3 +68,11 @@ The supplied OpenStreetMap export provides the following dimensions and location
 - [Moody](https://www.openstreetmap.org/way/953200132) has a faceted, approximately 154 m wide outline marked approximate by the mapper. [Blanton](https://www.openstreetmap.org/relation/20972967) has a five-level museum footprint and mapped [sun shelters](https://www.openstreetmap.org/way/1528925710) clustered west of the building. Retain the arena's projecting canopy and the museum plaza's flared petal forms. Finishes are estimates.
 
 Build passed. All seven `after-step4/` views passed the Chromium check with no console, script or request errors. Next is Step 5, correct Speedway and furnish streets and parking.
+
+## Step 5 · Streets and Speedway
+
+Replaced the narrow asphalt strip with an 11.3 m pedestrian mall. This is an estimate from opposing lawn edges (OSM ways 1562430820–22 give 11.3–11.5 m), seating (1556511216–17 give 10.7–11.1 m) and the plaza near view 03. Ways 126307538 and 127009032 specify paving stones. Used warm running-bond pavers with transverse granite bands, overriding legacy asphalt on three pedestrian links. Speedway's service and vehicle links keep their own widths. The HUD map and planting clearances use the same dimension.
+
+Added worn asphalt, grates and covers, curb gaps with tactile crossing approaches, variation and shortcuts on the grass, planter walls, lamps, bins, racks with bicycles, scooters, intersection signs and parked cars aligned with marked bays. Fixtures are representative, not a surveyed inventory. Ramp positions use mapped crossings and intersection gaps.
+
+Build passed. All seven `after-step5/` views passed the Chromium check with no console, script or request errors. Next is Step 6, tree diversity, planting and sightlines.

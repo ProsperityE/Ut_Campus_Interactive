@@ -79,6 +79,20 @@ function placements(data) {
       along(points, [135, 155, 179, 205], 3.22)
     }
   }
+  // Speedway pairs repeat across OSM segment boundaries at the same station.
+  for(const {tags,points} of data.lines) {
+    if(tags.name!=='Speedway'||tags.highway!=='pedestrian')continue
+    for(let i=1;i<points.length;i++){
+      const [ax,az]=points[i-1],[bx,bz]=points[i]
+      for(let z=32*Math.ceil((Math.min(az,bz)-6)/32)+6;z<Math.max(az,bz);z+=32){
+        const x=ax+(z-az)*(bx-ax)/(bz-az)
+        for(const s of [-1,1]){
+          place('lamp',x+s*6.52,z,s>0?Math.PI+.09:.09)
+          place('bench',x+s*7.43-.43,z+4.8,-s*Math.PI/2-.09)
+        }
+      }
+    }
+  }
   const mall = data.areas.find(area => area.tags.name === 'Main Mall')
   if (mall) {
     const ring = mall.rings[0]
@@ -196,9 +210,35 @@ function banner() {
   return batch.mesh(new THREE.MeshLambertMaterial({map, emissiveMap: map, emissive: '#ffffff'}))
 }
 
+// Low limestone retaining walls with a cap course and inset soil beds.
+function planters(scene,data) {
+  const batch=new Masonry()
+  for(const [x,z,width,yaw] of [
+    [-26,65,8,-.09],[18,69,8,-.09],[-29,108,8,-.09],[11,111,8,-.09],
+    [-17,139,4,-.09],[-6,140,4,-.09],[169,373,11,1.49],[168,395,10,1.49],
+    [188,218,5,1.48],[204,217,5,1.48],[190,183,7,1.48],[208,179,7,1.48],
+  ]){
+    const at=frame(x,z,Math.sin(yaw),Math.cos(yaw))
+    batch.level=heightAt(x,z)
+    block(batch,at,0,.12,0,width,.69,1.18,'#af936e')
+    block(batch,at,0,.49,0,width+.12,.13,1.32,'#f2deba')
+    block(batch,at,0,.57,0,width-.4,.07,.91,'#63402d')
+    for(let u=-width/2+.39;u<width/2-.28;u+=.38){
+      const [px,,pz]=at(u,0)
+      data.furniture.push({x:px,z:pz})
+      const h=.34+.07*Math.cos(39*u)
+      block(batch,at,u,.61+h*.5,0,.39,h,.72,'#5a712d')
+      block(batch,at,u,.62+h,.15,.2,.13,.23,u%1>.2?'#f1b13d':'#d86531')
+    }
+  }
+  const model=batch.mesh(new THREE.MeshLambertMaterial({vertexColors:true}))
+  scene.add(model)
+}
+
 export function createFurniture(scene, data) {
   const records = placements(data)
   data.furniture = records.map(({x, z}) => ({x, z}))
+  planters(scene,data)
   function instances(template, casts = true) {
     const mesh = new THREE.InstancedMesh(template.geometry, template.material, records.length)
     mesh.frustumCulled = false

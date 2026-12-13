@@ -9,6 +9,7 @@ import { createBuildings } from './world/buildings.js'
 import { createTower } from './world/tower.js'
 import { createVenues } from './world/venues.js'
 import { createFurniture } from './world/furniture.js'
+import { createStreetLife } from './world/streetLife.js'
 import { createVegetation } from './world/vegetation.js'
 import { createPlayer } from './player/player.js'
 import { createHUD } from './ui/hud.js'
@@ -45,6 +46,7 @@ async function start() {
   const venues = createVenues(scene, data)
   await progress('Planting the live oaks…', 74)
   const furniture = createFurniture(scene, data)
+  const streetLife = createStreetLife(scene,data)
   const trees = createVegetation(scene, data, player.position)
   await progress('Lighting the Tower…', 92)
   const hud = createHUD(data, player, collision, sky)
@@ -59,6 +61,7 @@ async function start() {
     tower(camera, night, hour)
     venues(camera, night)
     furniture(camera, night)
+    streetLife(camera,night)
     trees(camera, night, elapsed)
     hud.update(elapsed, hour, night)
     renderer.render(scene, camera)

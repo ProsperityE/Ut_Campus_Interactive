@@ -490,6 +490,12 @@ export function createGround(scene, data) {
   for (const { tags, points } of data.lines) {
     if (tags.leisure === 'track') terrain.strip(points, 1.28, 0.006, 'plain', 0xa54b38)
   }
+  // Sparse cuts through the grass at walk junctions. Three nested tones
+  // soften their edges into the lawn instead of drawing a paved shortcut.
+  for(const [a,b] of [[[-30,152],[-20,142]],[[-4,142],[6,152]],[[-36,204],[-26,219]],[[-8,215],[1,204]]]){
+    for(const [w,y,c] of [[1.43,.0011,0xf3ecd4],[.93,.0012,0xf9dda6],[.54,.0013,0xffcd92]])
+      terrain.strip([a,b],w,y,'grass',c)
+  }
   createRoads(terrain, data.lines)
   mall(terrain)
   const lawn = data.areas.find(feature => feature.tags.name === 'South Mall')

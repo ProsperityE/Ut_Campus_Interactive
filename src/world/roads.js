@@ -6,6 +6,7 @@ const distance = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1])
 const lerp = (a, b, t) => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
 
 export function paving(tags) {
+  if (tags.name === 'Speedway' && tags.highway === 'pedestrian') return 'mall'
   if (tags.name?.endsWith('Mall')) return 'granite'
   if (['brick', 'paving_stones', 'unhewn_cobblestone'].includes(tags.surface)) return 'pavers'
   if (['fine_gravel', 'gravel', 'dirt', 'unpaved'].includes(tags.surface)) return 'gravel'
@@ -84,6 +85,32 @@ function crosswalk(terrain, from, to, style, y) {
   }
 }
 
+function streetHardware(terrain,points,half,paintLevel) {
+  let until=12
+  for(let i=1;i<points.length;i++){
+    const [x,z]=points[i-1], [u,v]=points[i]
+    const n=distance(points[i-1],points[i])
+    if(n<.01)continue
+    const dx=(u-x)/n,dz=(v-z)/n
+    for(;until<n;until+=43){
+      const point=(along,across)=>[x+(until+along)*dx-across*dz,z+(until+along)*dz+across*dx]
+      const side=half-.42, y=paintLevel+.002
+      const disc=(r,h,color)=>terrain.polygon([Array.from({length:16},(_,k)=>
+        point(Math.sin(k*Math.PI/8)*r,-1.3+r*Math.cos(k*Math.PI/8)))],h,'plain',color)
+      disc(.39,y,0x30302c)
+      disc(.34,y+.001,0x656059)
+      for(let j=-2;j<=2;j++){
+        terrain.strip([point(-.22,-1.3+j*.095),point(.22,-1.3+j*.095)],.034,y+.002,'plain',0x414141)
+      }
+      for(const sign of [-1,1]){
+        terrain.strip([point(-.59,sign*side),point(.59,sign*side)],.55,y,'plain',0x302f2f)
+        for(let j=-4;j<=4;j++)terrain.strip([point(j*.12,sign*side-.26),point(j*.12,sign*side+.26)],.054,y+.001,'plain',0x786f60)
+      }
+    }
+    until-=n
+  }
+}
+
 function road(terrain, points, tags, nodes) {
   const width = roadWidth(tags)
   const half = width / 2
@@ -117,6 +144,20 @@ function road(terrain, points, tags, nodes) {
     }
   }
   const junctions = points.map(point => nodes.get(point.join()))
+  if(!highway)junctions.forEach((node,i)=>{
+    if(!node.crossing && node.branches<3)return
+    const toward=points[i+1]??points[i-1], [x,z]=points[i]
+    const len=distance(toward,[x,z])||1
+    const dx=(toward[0]-x)/len,dz=(toward[1]-z)/len
+    for(const sign of [-1,1]){
+      const point=(u,v)=>[x+u*dx-sign*v*dz,z+u*dz+sign*v*dx]
+      const u=node.branches>2 ? node.half-.88 : 0
+      const run=(v)=>[point(u-1.06,v+half),point(u+1.06,v+half)]
+      // Return the sidewalk to grade across a curb-free crossing gap.
+      terrain.strip(run(.83),1.74,.034,'concrete',0xf2f1ea)
+      terrain.strip(run(.34),.49,.035,'tactile')
+    }
+  })
   const gaps = junctions.map(node => {
     if (node.branches > 2) return node.half + 0.6
     if (node.crossing) return 1.7
@@ -125,6 +166,7 @@ function road(terrain, points, tags, nodes) {
   interrupted(points, gaps, segment => {
     markings(terrain, segment, tags, width, markingLevel)
     if (highway) return
+    streetHardware(terrain,segment,half,markingLevel)
     for (const sign of [-1, 1]) {
       terrain.strip(segment, 0.34, markingLevel, 'plain', 0x898986, sign * (half - 0.15))
       terrain.curb(segment, 0.2, sign * (half + 0.09))
@@ -139,6 +181,24 @@ function walk(terrain, points, tags) {
   const width = mainStairs ? 29 : south ? 5.4 : roadWidth(tags)
   const surface = paving(tags)
   const y = tags.bridge === 'yes' ? 0.058 : south ? 0.02 : 0.015
+  if (surface === 'mall') {
+    terrain.strip(points,width,.025,'mall')
+    for(const side of [-1,1]){
+      terrain.strip(points,.48,.026,'granite',0xf1e5d5,side*(width/2-.24))
+      terrain.strip(points,.17,.027,'pavers',0xc99d87,side*(width/2-.56))
+      terrain.strip(points,.088,.027,'granite',0xffffff,side*3.7)
+    }
+    // Bands continue across fragmented OSM ways on a common station grid.
+    for(let i=1;i<points.length;i++){
+      const [x1,z1]=points[i-1],[x2,z2]=points[i]
+      for(let v=Math.ceil(Math.min(z1,z2)/12)*12;v<Math.max(z1,z2);v+=12) {
+        const u=x1+(v-z1)*(x2-x1)/(z2-z1)
+        const cross=t=>[u+t,v+t*.094]
+        terrain.strip([cross(-5.52),cross(5.52)],.31,.028,'granite',0xfff2dc)
+      }
+    }
+    return
+  }
   terrain.strip(points, width, y, surface)
   if (south) {
     for (const side of [-1, 1]) {
