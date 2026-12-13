@@ -81,9 +81,30 @@ export function createCollision(data) {
     return [x,z]
   }
 
+  // Only the camera sweeps against trunks. The vegetation shader feathers
+  // the wider branches and any tree closer to the player than the near plane.
+  const trunks=new Map()
+  function indexTrunks(records){
+    trunks.clear()
+    for(const {x,z,kind} of records) {
+      if(kind==='shrub')continue
+      for(let i=index(x-24);i<=index(x+24);i++)for(let j=index(z-24);j<=index(z+24);j++){
+        const id=key(i,j)
+        if(!trunks.has(id))trunks.set(id,[])
+        trunks.get(id).push({x,z,r:kind==='oak'?1.12:.78})
+      }
+    }
+  }
   function cameraDistance(x,z,dx,dz) {
     const length = Math.hypot(dx,dz)
     let distance = length
+    if (length<.01) return distance
+    for(const t of trunks.get(key(index(x),index(z)))??[]){
+      const u=t.x-x,v=t.z-z,d=(u*dx+v*dz)/length
+      if(d<3 || d>distance+t.r)continue
+      const overlap=t.r*t.r-(u*u+v*v-d*d)
+      if(overlap>0)distance=Math.min(distance,d-Math.sqrt(overlap))
+    }
     for (const item of nearby(x,z)) {
       if (!within(x,z,item,length) || !item.obstacle.height) continue
       for (const ring of item.obstacle.rings) {
@@ -103,5 +124,5 @@ export function createCollision(data) {
     }
     return Math.max(0,distance)
   }
-  return {move, nearest, cameraDistance, blocked}
+  return {indexTrunks, move, nearest, cameraDistance, blocked}
 }

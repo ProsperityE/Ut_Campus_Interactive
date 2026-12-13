@@ -335,8 +335,9 @@ function plantings(data) {
   return records
 }
 
-export function createVegetation(scene, data, playerPosition) {
+export function createVegetation(scene, data, playerPosition, collision) {
   const records = plantings(data)
+  collision.indexTrunks(records)
   const blooms=flowerBeds(scene,data.beds)
   const foliage = new THREE.MeshLambertMaterial({
     map: leafMap(), vertexColors: true, side: THREE.DoubleSide, alphaTest: .43,
@@ -367,7 +368,7 @@ export function createVegetation(scene, data, playerPosition) {
       vec2 trunk = instanceMatrix[3].xz - cameraPosition.xz;
       float t = clamp(dot(trunk, arm) / max(.01, dot(arm, arm)), 0., 1.);
       float altitude = mix(cameraPosition.y, steer.y + 1., t) - instanceMatrix[3].y;
-      float clearance = 1.2 + 4.7 * smoothstep(3.5, 6.0, altitude);
+      float clearance = 1.45 + 5.8 * smoothstep(2.3, 5.5, altitude);
       coverage = smoothstep(clearance, clearance + .78, length(trunk - arm * t));
       float phase = dot(instanceMatrix[3].xz, vec2(.21, .29)) + position.x * .32;
       transformed.x += sin(breeze + phase) * .065 * smoothstep(2.5, 11.0, position.y);

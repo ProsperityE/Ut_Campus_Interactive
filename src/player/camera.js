@@ -28,7 +28,7 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
   let heading = spawn.yaw
   let chaseYaw = spawn.yaw
   let pitch = landmarkPitch(spawn, heading, landmarks)
-  let zoom = 1
+  let zoom = 1, idle=0, running=0
   let arm = 10, hillLift = 0
   let anchorX = spawn.x, anchorZ = spawn.z
 
@@ -40,7 +40,9 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     zoom = damp(zoom, look.zoom, 10, dt)
     pitch = damp(pitch, landmarkPitch(position, heading, landmarks), 3, dt)
 
-    const run = smoothstep(Math.abs(speed), 5, 14)
+    idle=damp(idle,1-smoothstep(Math.abs(speed),.08,2),1.6,dt)
+    running=damp(running,smoothstep(Math.abs(speed),5,14),4,dt)
+    const run=running
     const fov = 58 + Math.max(0, 0.95 - camera.aspect) * 23 + run * 3
     if (camera.fov !== fov) {
       camera.fov = fov
@@ -51,14 +53,14 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     // normal play and center the animal when zooming in to see the details.
     const offset = Math.atan(0.44 * tan(degToRad(fov) / 2))
     const framing = offset * lerp(0.2, 1, smoothstep(zoom, 0.46, 0.96))
-    const elevation = clamp(offset - pitch - look.pitch, -0.04, 1.24)
-    const length = (10.1 + 0.7 * run) * zoom
+    const elevation = clamp(offset - pitch - look.pitch + run*.054, -0.04, 1.24)
+    const length = (10.1 + .89 * run + 1.06 * idle) * zoom
     const reach = length * cos(elevation)
     const dx = anchorX - position.x - sin(heading) * reach
     const dz = anchorZ - position.z + cos(heading) * reach
     const distance = hypot(dx, dz)
     const safe = collision.cameraDistance(position.x, position.z, dx, dz)
-    arm = safe < arm ? safe : damp(arm, safe, 7, dt)
+    arm = safe < arm ? safe : damp(arm, safe, 5.6, dt)
 
     // Snap inward as soon as the arm hits a wall. Raise the camera to avoid
     // clipping into the animal, then ease back out once the view clears.

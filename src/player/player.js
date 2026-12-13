@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { heightAt } from '../world/elevation.js'
 import { createInput } from '../core/input.js'
+import { createDust } from './dust.js'
 import { makeBevo } from './bevo.js'
 import { createChaseCamera } from './camera.js'
 
@@ -35,7 +36,9 @@ function contactShadow() {
   return shadow
 }
 
-export function createPlayer(scene, camera, canvas, spawn, collision, buildings = []) {
+export function createPlayer(scene, camera, canvas, spawn, collision, data) {
+  const {buildings}=data
+  const dust=createDust(scene,data)
   const input = createInput(canvas)
   const bevo = makeBevo()
   const shadow = contactShadow()
@@ -95,6 +98,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, buildings 
     shadow.position.z = position.z
     shadow.rotation.set(pitch, -yaw, bank, 'YXZ')
     shadow.material.opacity = 0.46 - airborne * 0.32
+    dust(position,yaw,actualSpeed,dt,airborne,night)
     chase.update(position, yaw, actualSpeed, controls.look, dt)
   }
 

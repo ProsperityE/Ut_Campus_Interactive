@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 7 of 10.** Next is Step 8, chase camera and ground effects.
+**Checkpoint 8 of 10.** Next is Step 9, quality choices, level of detail and a measured report.
 
 ## Reproduce the comparisons
 
@@ -88,3 +88,11 @@ Build passed. All seven `after-step6/` views passed the Chromium check with no c
 Enabled ACES filmic mapping at 0.94 exposure with sRGB output and native multisample antialiasing. Replaced the stacked cloud ellipses with a tileable six-octave density field shaded toward the sun. Dusk warms the haze and casts long shadows. The soft shadow camera follows the player's elevation and covers a 168 m square around Bevo. Distant canopies keep contact shadows. At night the clock, irregular room lights and lamp pools contrast with the orange shaft. Kept the effect local to emissive materials and light sprites to avoid full-screen post-processing costs.
 
 Build passed. All seven `after-step7/` views passed the Chromium check with no console, script or request errors. Next is Step 8, chase camera and ground effects.
+
+## Step 8 · Camera and motion
+
+The camera now lags steering slightly, pulls back at rest, rises during a gallop and tests the arm against a spatial index of trees as well as buildings and the heightfield. Near branches fade with the arm. Adjusted near and far planes to 0.17 and 2,350 m. The existing gait already drives a subtle head bob. Short-lived dust motes now start behind the hooves on mapped lawns and loose ground. Fixed-camera screenshots intentionally omit player effects.
+
+In the South Mall view the renderer submitted 761,298 triangles. The four terrain layers accounted for 425,836, including 262,638 in the landscape overlay. This is the priority for optimization.
+
+Build passed. All seven `after-step8/` views passed the Chromium check with no console, script or request errors. Next is Step 9, quality choices, level of detail and a measured report.

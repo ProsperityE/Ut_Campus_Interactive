@@ -33,12 +33,12 @@ async function start() {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, 0.22, 2100)
+  const camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, .17, 2350)
   const quality = createQuality(renderer, camera)
   prepareElevation(data)
   const collision = createCollision(data)
   const spawn = {x: -14.5, z: 173, yaw: Math.atan2(16.25,173)}
-  const player = createPlayer(scene, camera, canvas, spawn, collision, data.buildings)
+  const player = createPlayer(scene, camera, canvas, spawn, collision, data)
   const sky = createSky(scene)
 
   await progress('Laying out streets and walks…', 22)
@@ -50,7 +50,7 @@ async function start() {
   await progress('Planting the live oaks…', 74)
   const furniture = createFurniture(scene, data)
   const streetLife = createStreetLife(scene,data)
-  const trees = createVegetation(scene, data, player.position)
+  const trees = createVegetation(scene, data, player.position, collision)
   await progress('Lighting the Tower…', 92)
   const hud = createHUD(data, player, collision, sky)
 
