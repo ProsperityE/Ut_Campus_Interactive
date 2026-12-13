@@ -1,0 +1,20 @@
+{
+  "name": "bevos-campus-time-machine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "convert": "node tools/convert.js",
+    "dev": "npm run convert && vite",
+    "build": "npm run convert && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,23 @@
+const icons = {
+  pause: '<path stroke-width="4" d="M8 6v12M16 6v12"/>',
+  map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+  arrow: '<path fill="currentColor" d="m12 2 8 19-8-4-8 4Z"/>',
+  mouse: '<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  plus: '<path d="M5 12h14M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
+  target: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1"/>',
+  sun: '<circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+  moon: '<path fill="currentColor" d="M21 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>',
+}
+export function icon(name) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[name] + '</svg>'
+}
+
+export function mountIcons() {
+  for (const element of document.querySelectorAll('[data-icon]')) {
+    element.innerHTML = icon(element.dataset.icon)
+  }
+}

@@ -1,0 +1,53 @@
+const widths = {
+  motorway: 13, trunk: 13, primary: 14, secondary: 11, tertiary: 9,
+  motorway_link: 6, trunk_link: 6, primary_link: 6, secondary_link: 5.5,
+  tertiary_link: 5, residential: 7.2, unclassified: 7, living_street: 5.5,
+  service: 4.5, cycleway: 2.8, pedestrian: 5, footway: 2.2, steps: 3, path: 1.8,
+}
+
+export function roadWidth(tags) {
+  if (tags.name === 'South Mall') return 5.4
+  const width = parseFloat(tags.width)
+  if (width > 0) return width * (/ft|feet|'/.test(tags.width) ? 0.3048 : 1)
+  const lanes = parseInt(tags.lanes, 10)
+  if (lanes > 0) return lanes * 3.25 + 0.8
+  if (tags.service === 'parking_aisle') return 5.5
+  return widths[tags.highway] ?? 4
+}
+
+export function pointInRing(x, z, ring) {
+  let inside = false
+  let [ax, az] = ring[ring.length - 1]
+  for (const [bx, bz] of ring) {
+    if ((az > z) !== (bz > z) && x < ax + (bx - ax) * (z - az) / (bz - az)) inside = !inside
+    ax = bx
+    az = bz
+  }
+  return inside
+}
+
+export function pointInPolygon(x, z, rings) {
+  if (!pointInRing(x, z, rings[0])) return false
+  for (let i = 1; i < rings.length; i++) {
+    if (pointInRing(x, z, rings[i])) return false
+  }
+  return true
+}
+
+export function closestPoint(x, z, [ax, az], [bx, bz]) {
+  const dx = bx - ax, dz = bz - az
+  const t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)
+  const u = Math.max(0, Math.min(1, t))
+  return [ax + u * dx, az + u * dz]
+}
+
+export function bounds(points) {
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity
+  for (const [x, z] of points) {
+    left = Math.min(left, x)
+    right = Math.max(right, x)
+    top = Math.min(top, z)
+    bottom = Math.max(bottom, z)
+  }
+  return {left, right, top, bottom}
+}

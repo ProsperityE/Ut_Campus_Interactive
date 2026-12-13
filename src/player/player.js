@@ -1,0 +1,103 @@
+import * as THREE from 'three'
+import { createInput } from '../core/input.js'
+import { makeBevo } from './bevo.js'
+import { createChaseCamera } from './camera.js'
+
+const RADIUS = 1.15
+
+// Follow the shallow rise of Main Building’s portico in the local street grid.
+function groundAt(x, z) {
+  const across = x * 0.996195 + z * 0.087156 - 1.75
+  const south = z * 0.996195 - x * 0.087156
+  if (south < 37 || south > 44.2 || Math.abs(across) > 15.5) return 0.08
+  const up = THREE.MathUtils.clamp((44.2 - south) / 3.1, 0, 1)
+  return 0.08 + 0.75 * up * THREE.MathUtils.smoothstep(15.5 - Math.abs(across), 0, 1.4)
+}
+
+function contactShadow() {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 128
+  const context = canvas.getContext('2d')
+  const falloff = context.createRadialGradient(64, 64, 0, 64, 64, 64)
+  falloff.addColorStop(0, '#291609')
+  falloff.addColorStop(0.5, '#291609ad')
+  falloff.addColorStop(1, '#29160900')
+  context.fillStyle = falloff
+  context.fillRect(0, 0, 128, 128)
+  const material = new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(canvas),
+    transparent: true,
+    depthWrite: false,
+  })
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 4.3), material)
+  shadow.rotation.x = -Math.PI / 2
+  shadow.position.y = 0.095
+  return shadow
+}
+
+export function createPlayer(scene, camera, canvas, spawn, collision, buildings = []) {
+  const input = createInput(canvas)
+  const bevo = makeBevo()
+  const shadow = contactShadow()
+  const chase = createChaseCamera(camera, spawn, collision, buildings)
+  const position = bevo.root.position.set(spawn.x, groundAt(spawn.x,spawn.z), spawn.z)
+  scene.add(bevo.root, shadow)
+  let yaw = spawn.yaw
+  let speed = 0
+  let verticalSpeed = 0, lift = 0
+  let enabled = true
+
+  function update(dt, elapsed, night = 0) {
+    if (!enabled) return
+    const controls = input.read(dt)
+    yaw += controls.turn * dt * (controls.gallop ? 1.97 : 2.24)
+    const pace = controls.forward < 0 ? 3.5 : controls.gallop ? 14 : 4
+    const target = controls.forward * pace
+    speed = THREE.MathUtils.damp(speed, target, target ? 9 : 16, dt)
+    if (Math.abs(speed) < 0.025) speed = 0
+
+    // Subdivide long frames so a galloping steer cannot tunnel through a wall.
+    const distance = speed * dt
+    const steps = Math.ceil(Math.abs(distance) / 0.27)
+    const startX = position.x, startZ = position.z
+    for (let i = 0; i < steps; i++) {
+      const dx = Math.sin(yaw) * distance / steps
+      const dz = -Math.cos(yaw) * distance / steps
+      const [x, z] = collision.move(position.x, position.z, dx, dz, RADIUS)
+      position.x = x
+      position.z = z
+    }
+    const ground = groundAt(position.x,position.z)
+    if (controls.jump && lift === 0) verticalSpeed = 5.3
+    verticalSpeed -= dt * 12
+    lift = Math.max(0,lift + verticalSpeed * dt)
+    if (lift === 0) verticalSpeed = 0
+    position.y = ground + lift
+    shadow.position.y = ground + 0.015
+
+    const traveled = Math.hypot(position.x - startX, position.z - startZ)
+    const actualSpeed = dt ? Math.sign(speed) * traveled / dt : 0
+    const airborne = THREE.MathUtils.smoothstep(lift, 0, 0.65)
+    bevo.root.rotation.y = -yaw
+    bevo.animate(elapsed, actualSpeed, dt, airborne)
+    bevo.light.value = night
+    shadow.position.x = position.x
+    shadow.position.z = position.z
+    shadow.rotation.z = -yaw
+    shadow.material.opacity = 0.46 - airborne * 0.32
+    chase.update(position, yaw, actualSpeed, controls.look, dt)
+  }
+
+  function setEnabled(state) {
+    enabled = state
+    input.setEnabled(state)
+    if (!state) speed = 0
+  }
+
+  update(0, 0)
+  return {
+    update, position, setEnabled, setTouch: input.setTouch,
+    get yaw() { return yaw },
+    get heading() { return chase.heading },
+  }
+}

@@ -1,0 +1,358 @@
+import * as THREE from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { bounds, pointInPolygon } from '../core/geo.js'
+import { Terrain } from './terrain.js'
+import { createRoads, paving } from './roads.js'
+
+const chalk = 0xfff6da
+const close = ring => [...ring, ring[0]]
+
+function ellipse(x, z, rx, rz = rx, count = 48) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = i * 2 * Math.PI / count
+    return [x + Math.cos(angle) * rx, z + Math.sin(angle) * rz]
+  })
+}
+
+// Work in the orientation of the longest edge. Court lines and stalls then
+// follow their own surveyed rotation, not a campus-wide approximation.
+function frame(ring) {
+  let longest = 0, c = 1, s = 0
+  for (let i = 0; i < ring.length; i++) {
+    const [x, z] = ring[i], [u, v] = ring[(i + 1) % ring.length]
+    const length = Math.hypot(u - x, v - z)
+    if (length > longest) {
+      longest = length
+      c = (u - x) / length
+      s = (v - z) / length
+    }
+  }
+  const box = bounds(ring.map(([x, z]) => [c * x + s * z, c * z - s * x]))
+  return {
+    length: box.right - box.left,
+    width: box.bottom - box.top,
+    at(u, v) {
+      const x = u + box.left, z = v + box.top
+      return [c * x - s * z, s * x + c * z]
+    },
+  }
+}
+
+function parking(terrain, rings) {
+  terrain.polygon(rings, 0.01, 'asphalt', 0xdcdfe2)
+  const { length, width, at } = frame(rings[0])
+  for (let v = 0.5; v + 4.8 < width; v += 15.6) {
+    for (const side of [0, 5]) {
+      if (v + side + 4.8 > width) continue
+      for (let u = 0.6; u < length; u += 2.7) {
+        const a = at(u, v + side)
+        const b = at(u, v + side + 4.8)
+        if (pointInPolygon(...a, rings) && pointInPolygon(...b, rings)) {
+          terrain.strip([a, b], 0.09, 0.011, 'plain', 0xded9c5)
+        }
+      }
+    }
+  }
+}
+
+function pitch(terrain, rings, sport) {
+  const { length, width, at } = frame(rings[0])
+  const racket = sport === 'tennis' || sport === 'pickleball'
+  if (racket) terrain.polygon(rings, 0.008, 'plain', 0x457798)
+  else if (sport === 'basketball') terrain.polygon(rings, 0.008, 'plain', 0xbd7252)
+  else terrain.polygon(rings, 0.008, 'grass', 0x98ea9c)
+  const stripe = points => terrain.strip(points, 0.11, 0.009, 'plain', chalk)
+  stripe(close(rings[0]))
+  if (rings[0].length !== 4 || sport === 'athletics') return
+  const center = length / 2
+  const mid = width / 2
+  stripe([at(center, 0), at(center, width)])
+  if (racket) {
+    const inset = width * 0.125
+    for (const v of [inset, width - inset]) stripe([at(0, v), at(length, v)])
+    for (const u of [length * 0.23, length * 0.77]) stripe([at(u, inset), at(u, width - inset)])
+    stripe([at(length * 0.23, mid), at(length * 0.77, mid)])
+  } else if (sport === 'american_football') {
+    for (let i = 1; i < 24; i++) {
+      const u = length * i / 24
+      stripe([at(u, 0), at(u, width)])
+    }
+  } else {
+    const basketball = sport === 'basketball'
+    const radius = basketball ? 1.8 : Math.min(9.15, mid * 0.48)
+    stripe(close(ellipse(...at(center, mid), radius)))
+    for (const end of [0, length]) {
+      const u = end + (end ? -1 : 1) * Math.min(basketball ? 5.8 : 16.5, length / 4)
+      const half = Math.min(mid * 0.62, basketball ? 2.45 : 20.15)
+      stripe([at(end, mid - half), at(u, mid - half), at(u, mid + half), at(end, mid + half)])
+      if (basketball) stripe(close(ellipse(...at(u, mid), radius)))
+    }
+  }
+}
+
+function area(terrain, { tags, rings }) {
+  const { amenity, highway, leisure, natural, landuse, name, sport } = tags
+  const ring = rings[0]
+  if (amenity === 'parking') parking(terrain, rings)
+  else if (amenity === 'parking_space') terrain.strip(close(ring), 0.1, 0.012, 'plain', chalk)
+  else if (amenity === 'fountain') {
+    terrain.polygon([ellipse(-21.2, 247, 21.2, 15.7)], 0.013, 'granite')
+    terrain.polygon(rings, 0.43, 'water')
+    terrain.curb(close(ring), 0.56, 0, 0.59, 0xe5c49d)
+  } else if (natural === 'water' || leisure === 'swimming_pool') {
+    const pool = leisure === 'swimming_pool'
+    terrain.polygon(rings, 0.007, 'water', pool ? 0xcaffff : 0xb7dbbf)
+    if (pool || name === 'Turtle Pond') {
+      terrain.curb(close(ring), 0.31, 0, 0.2, pool ? 0xe0d5bf : 0x948673)
+    }
+  } else if (leisure === 'pitch') {
+    // DKR has custom endzones, lettering and a separately modelled field.
+    if (tags['@id'] !== 'way/187012995') pitch(terrain, rings, sport)
+  } else if (leisure === 'track') {
+    terrain.polygon(rings, 0.006, 'plain', 0xa54b38)
+    terrain.strip(close(ring), 0.09, 0.007, 'plain', chalk)
+  } else if (highway === 'pedestrian' || leisure === 'outdoor_seating') {
+    const stone = name?.endsWith('Mall') || tags['@id'] === 'way/129733864'
+    terrain.polygon(rings, 0.018, stone ? 'granite' : paving(tags))
+    if (stone) {
+      terrain.strip(close(ring), 0.62, 0.019, 'pavers')
+      terrain.strip(close(ring), 0.12, 0.02, 'plain', 0xe2b989)
+    }
+  } else if (natural === 'shrubbery' || landuse === 'flowerbed') {
+    terrain.polygon(rings, 0.004, 'gravel', 0xac8269)
+  } else if (landuse === 'grass' || leisure === 'park' || leisure === 'garden' ||
+             landuse === 'recreation_ground' || leisure === 'stadium') {
+    terrain.polygon(rings, 0, 'grass', name === 'South Mall' ? 0xe8ffed : 0xf5fff5)
+  } else if (['wood', 'heath', 'scrub'].includes(natural)) {
+    terrain.polygon(rings, 0.002, 'grass', 0xadc6a0)
+  } else if (landuse === 'construction' || natural === 'sand') {
+    terrain.polygon(rings, 0.001, 'gravel')
+  } else if (['residential', 'commercial', 'retail', 'industrial'].includes(landuse)) {
+    terrain.polygon(rings, -0.005, 'concrete', 0xd5d1c7)
+  }
+}
+
+function mall(terrain) {
+  // Inlaid stone bands, a central Texas star and the apron below the statue.
+  terrain.polygon([[[-13.9, 128], [-7, 128.7], [-8.5, 144], [-15.4, 143.3]]], 0.014, 'granite')
+  for (const side of [-1, 1]) {
+    const axis = [[-4.4, 64], [-9.4, 118.9]]
+    terrain.strip(axis, 0.72, 0.021, 'pavers', 0xffffff, side * 13.7)
+    terrain.strip(axis, 0.15, 0.022, 'plain', 0x9d5844, side * 13)
+  }
+  const x = -8.34, z = 106.8
+  terrain.polygon([ellipse(x, z, 5.1)], 0.021, 'pavers')
+  terrain.polygon([ellipse(x, z, 4.45)], 0.022, 'plain', 0x98513d)
+  terrain.strip(close(ellipse(x, z, 4.25)), 0.1, 0.023, 'plain', 0xe6bd81)
+  const star = Array.from({ length: 10 }, (_, i) => {
+    const angle = i * Math.PI / 5 + 0.094
+    const r = i % 2 ? 1.63 : 4.08
+    return [x + Math.sin(angle) * r, z - Math.cos(angle) * r]
+  })
+  terrain.polygon([star], 0.024, 'granite')
+}
+
+function mallGrass(scene, lawn) {
+  // Three narrow blades per clump, scattered only inside the mapped lawn.
+  const blades = new THREE.BufferGeometry()
+  blades.setAttribute('position', new THREE.Float32BufferAttribute([
+    -0.018,0,0, 0.018,0,0, 0.02,0.084,0.035,
+    0,0,-0.018, 0,0,0.018, 0.07,0.05,-0.014,
+    -0.02,0,-0.01, -0.04,0,0.01, -0.08,0.065,-0.025,
+  ], 3))
+  blades.setAttribute('normal', new THREE.Float32BufferAttribute(Array(9).fill([0,1,0]).flat(), 3))
+  const material = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
+  const grass = new THREE.InstancedMesh(blades, material, 4200)
+  const box = bounds(lawn[0])
+  const matrix = new THREE.Matrix4()
+  const color = new THREE.Color()
+  let seed = 1969, count = 0
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  for (let i = 0; i < grass.count; i++) {
+    const x = box.left + random() * (box.right - box.left)
+    const z = box.top + random() * (box.bottom - box.top)
+    if (!pointInPolygon(x, z, lawn)) continue
+    matrix.makeRotationY(random() * Math.PI * 2).setPosition(x, 0, z)
+    grass.setMatrixAt(count, matrix)
+    grass.setColorAt(count++, color.set(random() > 0.4 ? 0x849f3f : 0xb3c959))
+  }
+  grass.count = count
+  grass.receiveShadow = true
+  scene.add(grass)
+}
+
+// Merge the bronze figures, masonry and water jets in their own local frame.
+function sculpture(scene, x, z, build) {
+  const pieces = []
+  function add(geometry, color) {
+    const colors = []
+    const rgb = new THREE.Color(color)
+    for (let i = 0; i < geometry.attributes.position.count; i++) colors.push(rgb.r, rgb.g, rgb.b)
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+    pieces.push(geometry)
+  }
+  function box(color, x, y, z, w, h, d) {
+    add(new THREE.BoxGeometry(w, h, d).translate(x, y, z), color)
+  }
+  function oval(color, x, y, z, rx, ry, rz, tilt = 0) {
+    const shape = new THREE.SphereGeometry(1, 9, 7)
+    add(shape.scale(rx, ry, rz).rotateX(tilt).translate(x, y, z), color)
+  }
+  function shaft(color, a, b, r, end = r) {
+    const direction = new THREE.Vector3().subVectors(b, a)
+    const shape = new THREE.CylinderGeometry(end, r, direction.length(), 8)
+    shape.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize()))
+    add(shape.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2), color)
+  }
+  build({ add, box, oval, shaft })
+  const mesh = new THREE.Mesh(mergeGeometries(pieces), new THREE.MeshLambertMaterial({ vertexColors: true }))
+  mesh.castShadow = mesh.receiveShadow = true
+  mesh.position.set(x, 0, z)
+  mesh.rotation.y = -0.094
+  scene.add(mesh)
+}
+
+const point = (x, y, z) => new THREE.Vector3(x, y, z)
+const stone = 0xd7b692, cap = 0xf4dcbc, patina = 0x477568, bronze = 0x28443f
+
+function washington({ box, oval, shaft }) {
+  box(stone, 0, 0.17, 0, 4.5, 0.34, 4.6)
+  box(cap, 0, 0.44, 0, 3.5, 0.2, 3.6)
+  box(stone, 0, 1.49, 0, 2.8, 1.92, 2.9)
+  box(bronze, 0, 1.52, 1.46, 1.65, 1.21, 0.03)
+  for (const side of [-1, 1]) {
+    box(patina, side * 0.82, 1.52, 1.48, 0.05, 1.25, 0.04)
+    box(patina, 0, 1.52 + side * 0.6, 1.48, 1.67, 0.05, 0.04)
+    box(stone, side * 2.01, 0.18, 2.08, 1.55, 0.36, 1.21)
+    box(cap, side * 2.01, 0.38, 2.08, 1.64, 0.15, 1.31)
+    oval(0x436324, side * 2.01, 0.5, 2.08, 0.76, 0.39, 0.55)
+    for (let i = 0; i < 14; i++) {
+      const angle = i * 2.4
+      const radius = Math.sqrt(i / 14)
+      const x = side * 2.01 + 0.71 * radius * Math.cos(angle)
+      const z = 2.08 + 0.52 * radius * Math.sin(angle)
+      oval(i % 3 ? 0xe3662b : 0xffe7b9, x, 0.93 - radius * radius * 0.28, z, 0.126, 0.1, 0.124)
+    }
+  }
+  box(cap, 0, 2.54, 0, 3.12, 0.23, 3.22)
+  box(bronze, 0, 2.72, 0, 1.85, 0.2, 2.1)
+  shaft(bronze, point(0, 3.31, -0.27), point(0, 5.3, -0.04), 0.73, 0.42)
+  oval(patina, 0, 4.94, 0.05, 0.56, 0.88, 0.36)
+  oval(patina, 0, 6.09, 0, 0.29, 0.39, 0.33)
+  oval(bronze, 0, 6.2, -0.1, 0.32, 0.33, 0.33)
+  oval(patina, 0, 6.06, 0.32, 0.06, 0.08, 0.07)
+  oval(bronze, 0, 5.92, -0.41, 0.15, 0.35, 0.13)
+  shaft(patina, point(0, 5.46, 0), point(0, 5.87, 0), 0.31, 0.22)
+  for (let i = 0; i < 5; i++) oval(bronze, 0.08, 4.75 + 0.15 * i, 0.39, 0.04, 0.04, 0.036)
+  for (const side of [-1, 1]) {
+    shaft(patina, point(side * 0.35, 2.8, side * 0.14), point(side * 0.27, 4.3, 0.12), 0.16, 0.26)
+    oval(bronze, side * 0.35, 2.89, 0.11 + side * 0.14, 0.19, 0.14, 0.36)
+    const elbow = point(side * 0.7, 4.81, 0.22)
+    shaft(bronze, point(side * 0.45, 5.39, 0), elbow, 0.21, 0.17)
+    shaft(patina, elbow, point(side > 0 ? 0.92 : -0.19, 4.66, 0.63), 0.16, 0.13)
+  }
+  shaft(bronze, point(0.92, 4.73, 0.63), point(1.1, 2.8, 0.71), 0.06)
+}
+
+function plaque(scene) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 384
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#263f39'
+  ctx.fillRect(0, 0, 512, 384)
+  ctx.fillStyle = ctx.strokeStyle = '#dbc088'
+  ctx.lineWidth = 4
+  ctx.strokeRect(15, 15, 482, 354)
+  ctx.textAlign = 'center'
+  ctx.font = 'bold 50px serif'
+  ctx.fillText('GEORGE', 256, 135)
+  ctx.fillText('WASHINGTON', 256, 202)
+  ctx.fillRect(176, 234, 160, 2)
+  ctx.font = '36px serif'
+  ctx.fillText('1732 – 1799', 256, 295)
+  const map = new THREE.CanvasTexture(canvas)
+  map.colorSpace = THREE.SRGBColorSpace
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.59, 1.16), new THREE.MeshLambertMaterial({ map }))
+  face.rotation.y = -0.094
+  face.position.set(-11.5, 1.52, 137)
+  face.translateZ(1.49)
+  scene.add(face)
+}
+
+function pond({ oval, shaft }) {
+  for (const [x, z, radius] of [[1, 0, 0.59], [0, 0.1, 0.84], [-0.5, 0.8, 0.61], [2, 1, 0.52]]) {
+    oval(0x867c64, x, 0.03, z, radius, 0.45 * radius, radius * 0.8)
+    for (let i = 0; i < 5; i++) {
+      const a = i * 2.36
+      const u = x + Math.cos(a) * radius, v = z + Math.sin(a) * radius
+      shaft(0x667539, point(u, 0, v), point(u + Math.cos(a) * 0.15, 0.4 + i * 0.11, v), 0.027, 0.01)
+    }
+  }
+  for (const [x, y, z] of [[0, 0.42, 0.12], [1, 0.33, -0.1], [-1, 0.035, -1.5]]) {
+    oval(0x445933, x, y, z, 0.15, 0.11, 0.21)
+    oval(0x7f893c, x, y + 0.05, z + 0.22, 0.064, 0.051, 0.082)
+    for (const offset of [-0.135, 0.135]) {
+      oval(0x68753c, x + offset, y - 0.039, z + 0.08, 0.059, 0.043, 0.087)
+    }
+  }
+}
+
+function littlefield({ add, box, oval, shaft }) {
+  // Coppini's winged figure and three bronze sea horses face 21st Street.
+  box(stone, 0, 1.29, -7, 18, 2.6, 1.5)
+  box(cap, 0, 2.73, -7, 18.6, 0.28, 1.74)
+  for (const side of [-1, 1]) {
+    box(stone, side * 8.7, 1.55, -7, 1.97, 3.12, 2.21)
+    box(cap, side * 8.7, 3.26, -7, 2.24, 0.3, 2.42)
+    box(bronze, side * 5.4, 1.59, -6.21, 3.37, 1.44, 0.09)
+    for (let i = 0; i < 7; i++) {
+      shaft(patina, point(0, 3.4, -5.1), point(side * (2.1 + i * 0.17), 4 + i * 0.52, -6), 0.33, 0.13)
+    }
+    shaft(bronze, point(0, 4.65, -5), point(side * 1.36, 5, -4.39), 0.21, 0.14)
+  }
+  shaft(bronze, point(0, 0.23, -5), point(0, 3.06, -5), 1.18, 2)
+  shaft(patina, point(0, 2.64, -5), point(0, 4.9, -4.92), 0.86, 0.4)
+  oval(bronze, 0, 5.44, -4.91, 0.42, 0.53, 0.38)
+  for (const n of [-1, 0, 1]) {
+    const x = n * 3.17, z = -1.6 - Math.abs(n) * 1.54
+    oval(bronze, x, 1.22, z, 0.84, 1.19, 1.78, -0.52)
+    shaft(patina, point(x, 1.62, z + 0.4), point(x, 3.23, z + 1.05), 0.83, 0.57)
+    oval(bronze, x, 3.46, z + 1.27, 0.51, 0.61, 0.89)
+    oval(patina, x, 3.19, z + 1.87, 0.42, 0.42, 0.62, 0.53)
+    for (const side of [-1, 1]) {
+      oval(0x152f2e, x + side * 0.404, 3.61, z + 1.72, 0.091, 0.094, 0.102)
+      oval(0x254034, x + side * 0.192, 3.22, z + 2.31, 0.087, 0.083, 0.074)
+      shaft(patina, point(x + side * 0.25, 3.97, z + 1.07), point(x + side * 0.36, 4.46, z + 1.1), 0.16, 0.02)
+      const joint = point(x + side * 0.88, 1.73, z + 1.92)
+      shaft(bronze, point(x + side * 0.63, 1.88, z + 0.59), joint, 0.28, 0.19)
+      shaft(patina, joint, point(x + side * 0.93, 0.74, z + 1.69), 0.16, 0.22)
+    }
+  }
+  for (let i = -10; i <= 10; i++) {
+    const angle = i * Math.PI / 16
+    const dx = Math.sin(angle), dz = Math.cos(angle)
+    const arc = new THREE.QuadraticBezierCurve3(point(12 * dx, 0.43, 7.7 * dz),
+      point(9 * dx, 4.8, 5.5 * dz), point(6.5 * dx, 0.42, 3.9 * dz))
+    add(new THREE.TubeGeometry(arc, 12, 0.061, 5), 0xb4f4fa)
+    oval(0xd3fbff, 6.5 * dx, 0.45, 3.9 * dz, 0.36, 0.12, 0.25)
+  }
+}
+
+export function createGround(scene, data) {
+  const terrain = new Terrain()
+  terrain.polygon([[[-3400, -3400], [3400, -3400], [3400, 3400], [-3400, 3400]]], -0.02, 'grass', 0xeef4cd)
+  for (const feature of data.areas) area(terrain, feature)
+  for (const { tags, points } of data.lines) {
+    if (tags.leisure === 'track') terrain.strip(points, 1.28, 0.006, 'plain', 0xa54b38)
+  }
+  createRoads(terrain, data.lines)
+  mall(terrain)
+  const lawn = data.areas.find(feature => feature.tags.name === 'South Mall')
+  if (lawn) mallGrass(scene, lawn.rings)
+  sculpture(scene, -11.5, 137, washington)
+  plaque(scene)
+  sculpture(scene, -21.2, 247, littlefield)
+  sculpture(scene, -5.5, -76.8, pond)
+  return terrain.build(scene)
+}

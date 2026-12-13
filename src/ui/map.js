@@ -1,0 +1,190 @@
+import { marker, pin } from './cartography.js'
+import { normalize } from './places.js'
+import { pointInPolygon } from '../core/geo.js'
+import { icon } from './icons.js'
+
+const $ = id => document.getElementById(id)
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x))
+
+export function createMap(data, player, catalog, paint, select) {
+  const dialog = $('atlas'), canvas = $('map'), input = $('query'), results = $('results')
+  const ctx = canvas.getContext('2d')
+  const {left,right,top,bottom} = data.limits
+  const labels = []
+  let x, z, width, height, zoom, minimum, waypoint, hover, matches, drag
+
+  function screen(pos) {
+    return [width/2 + (pos.x-x)*zoom, height/2 + (pos.z-z)*zoom]
+  }
+
+  function draw() {
+    if (!dialog.open) return
+    x = clamp(x, left, right)
+    z = clamp(z, top, bottom)
+    paint(ctx,width,height,x,z,zoom)
+    if (waypoint) pin(ctx,...screen(waypoint))
+    const [px,py] = screen(player.position)
+    marker(ctx,px,py,player.heading)
+    labels.length = 0
+    ctx.font = 'bold 12px "DM Sans", sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = 3.8
+    const active = hover ?? (input.value ? matches[0] : undefined)
+    const places = active ? [active, ...catalog.places] : catalog.places
+    for (const place of places) {
+      const focused = place === active
+      if (!focused && zoom < 0.7 && !place.landmark && !place.area) continue
+      if (!focused && zoom < 1.65 && !place.ref && !place.landmark && !place.area) continue
+      const [u,v] = screen(place)
+      const text = zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
+      if (u < 0 || v < 0 || u > width || v > height) continue
+      const half = Math.min(115,ctx.measureText(text).width/2) + 5
+      if (!focused && (u < half || u > width-half || v < 15 || v > height-12)) continue
+      if (Math.abs(px-u) < 15+half && Math.abs(py-v) < 24) continue
+      if (labels.some(l => Math.abs(u-l.u) < half+l.half && Math.abs(v-l.v) < 22)) continue
+      labels.push({u,v,half,place})
+      ctx.strokeStyle = '#fff9ed'
+      ctx.fillStyle = focused ? '#c24603' : place.area ? '#375b42' : '#453934'
+      ctx.strokeText(text,u,v,230)
+      ctx.fillText(text,u,v,230)
+    }
+    const metres = [500,200,100,50,20,10].find(n => zoom*n <= 105) ?? 10
+    $('scale').style.width = (metres*zoom) + 'px'
+    $('scale').textContent = metres + ' m'
+  }
+
+  function resize() {
+    if (!dialog.open) return
+    const ratio = Math.min(2,devicePixelRatio)
+    width = canvas.clientWidth
+    height = canvas.clientHeight
+    canvas.width = width*ratio
+    canvas.height = height*ratio
+    ctx.setTransform(ratio,0,0,ratio,0,0)
+    minimum = Math.min(width/(right-left),height/(bottom-top))
+    zoom = clamp(zoom,minimum,5)
+    draw()
+  }
+  function zoomAt(factor, u = width/2, v = height/2) {
+    const old = zoom
+    zoom = clamp(old*factor,minimum,5)
+    x += (u-width/2)*(1/old - 1/zoom)
+    z += (v-height/2)*(1/old - 1/zoom)
+    draw()
+  }
+  function choose(place) {
+    select(catalog.destination(place))
+    dialog.close()
+  }
+  function list() {
+    hover = null
+    const query = normalize(input.value)
+    const tokens = query.split(' ')
+    matches = catalog.places.filter(p => tokens.every(t => p.search.includes(t)))
+    if (query) {
+      const score = p => {
+        if (p.ref?.toLowerCase() === query || normalize(p.name) === query) return 0
+        if (normalize(p.name).startsWith(query)) return 1
+        return p.search.includes(query) ? 2 : 3
+      }
+      matches.sort((a,b) => score(a)-score(b))
+      if (matches.length) {
+        x = matches[0].x
+        z = matches[0].z
+      }
+    }
+    results.replaceChildren()
+    results.scrollTop = 0
+    results.scrollLeft = 0
+    if (!matches.length) results.textContent = 'No places found'
+    for (const place of matches) {
+      const button = document.createElement('button')
+      button.innerHTML = icon('pin')
+      const name = document.createElement('span')
+      name.textContent = place.name
+      button.append(name)
+      if (place.ref) {
+        const ref = document.createElement('small')
+        ref.textContent = place.ref
+        button.append(ref)
+      }
+      button.addEventListener('click',() => choose(place))
+      button.addEventListener('mouseenter',() => {
+        hover = place
+        draw()
+      })
+      results.append(button)
+    }
+  }
+  results.addEventListener('mouseleave',() => {
+    hover = null
+    draw()
+  })
+  input.addEventListener('input', () => {
+    list()
+    draw()
+  })
+  input.addEventListener('keydown',event => {
+    if (event.key !== 'Enter' || event.isComposing || !matches.length) return
+    // Closing the dialog restores focus to its opener. Avoid triggering
+    // that button again with the same Enter key.
+    event.preventDefault()
+    choose(matches[0])
+  })
+  canvas.addEventListener('wheel',event => {
+    event.preventDefault()
+    zoomAt(Math.exp(-event.deltaY*0.0016),event.offsetX,event.offsetY)
+  },{passive:false})
+  canvas.addEventListener('pointerdown',event => {
+    if (event.button !== 0 || drag) return
+    canvas.setPointerCapture(event.pointerId)
+    drag = {id:event.pointerId,u:event.offsetX,v:event.offsetY,x,z,moved:false}
+  })
+  canvas.addEventListener('pointermove',event => {
+    if (event.pointerId !== drag?.id) return
+    const du = event.offsetX-drag.u, dv = event.offsetY-drag.v
+    if (Math.hypot(du,dv) < 4 && !drag.moved) return
+    drag.moved = true
+    x = drag.x - du/zoom
+    z = drag.z - dv/zoom
+    draw()
+  })
+  canvas.addEventListener('lostpointercapture',() => { drag = null })
+  canvas.addEventListener('pointerup',event => {
+    if (event.pointerId !== drag?.id || drag.moved) return
+    const u = event.offsetX, v = event.offsetY
+    const label = labels.find(l => Math.abs(u-l.u) < l.half && Math.abs(v-l.v) < 10)
+    if (label) return choose(label.place)
+    const tx = clamp(x+(u-width/2)/zoom,left,right)
+    const tz = clamp(z+(v-height/2)/zoom,top,bottom)
+    const building = data.buildings.find(b => pointInPolygon(tx,tz,b.rings))
+    if (building) {
+      const place = catalog.places.find(p => p.building === building)
+      return choose(place ?? {building, name: 'Waypoint'})
+    }
+    choose({x: tx, z: tz, name: 'Waypoint'})
+  })
+  $('zoom-in').onclick = () => zoomAt(1.5)
+  $('zoom-out').onclick = () => zoomAt(1/1.5)
+  $('recenter').onclick = () => {
+    x = player.position.x
+    z = player.position.z
+    zoom = Math.max(zoom,1)
+    draw()
+  }
+  dialog.querySelector('.close').onclick = () => dialog.close()
+  window.addEventListener('resize',resize)
+  return function openMap(target) {
+    waypoint = target
+    input.value = ''
+    x = 385
+    z = 95
+    dialog.showModal()
+    zoom = Math.min(canvas.clientWidth/1480,canvas.clientHeight/1450)
+    list()
+    resize()
+    input.blur()
+  }
+}

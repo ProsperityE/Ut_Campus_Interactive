@@ -1,0 +1,72 @@
+import { MathUtils } from 'three'
+
+const { clamp, damp, degToRad, lerp, smoothstep } = MathUtils
+const { atan2, sin, cos, hypot, tan } = Math
+
+// Aiming just below the top of a landmark keeps the skyline in frame as
+// Bevo approaches. Feather the correction near a wall or when looking away.
+function landmarkPitch(position, heading, landmarks) {
+  let angle = -0.106
+  for (const { x, z, height } of landmarks) {
+    const dx = x - position.x, dz = z - position.z
+    const range = hypot(dx, dz)
+    if (range < 12 || range > 340) continue
+    const alignment = (dx * sin(heading) - dz * cos(heading)) / range
+    const front = smoothstep(alignment, 0.8, 0.98)
+    const rise = atan2(height - 3, range + 10)
+    const pitch = clamp(rise - 0.405, -0.106, 0.15)
+    angle = Math.max(angle, lerp(-0.106, pitch, front * smoothstep(range, 12, 55)))
+  }
+  return angle
+}
+
+export function createChaseCamera(camera, spawn, collision, buildings) {
+  const landmarks = buildings.filter(b => b.landmark === 'mai' || b.height >= 48)
+    .map(b => b.landmark === 'mai' ? { x: 0, z: 0, height: 94 } : b)
+  let heading = spawn.yaw
+  let chaseYaw = spawn.yaw
+  let pitch = landmarkPitch(spawn, heading, landmarks)
+  let zoom = 1
+  let arm = 10
+  let anchorX = spawn.x, anchorZ = spawn.z
+
+  function update(position, yaw, speed, look, dt) {
+    chaseYaw = damp(chaseYaw, yaw, 8, dt)
+    heading = chaseYaw + look.yaw
+    anchorX = damp(anchorX, position.x, 14, dt)
+    anchorZ = damp(anchorZ, position.z, 14, dt)
+    zoom = damp(zoom, look.zoom, 10, dt)
+    pitch = damp(pitch, landmarkPitch(position, heading, landmarks), 3, dt)
+
+    const run = smoothstep(Math.abs(speed), 5, 14)
+    const fov = 58 + Math.max(0, 0.95 - camera.aspect) * 23 + run * 3
+    if (camera.fov !== fov) {
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
+
+    // Orbit around the shoulders. Leave space above for the campus during
+    // normal play and center the animal when zooming in to see the details.
+    const offset = Math.atan(0.44 * tan(degToRad(fov) / 2))
+    const framing = offset * lerp(0.2, 1, smoothstep(zoom, 0.46, 0.96))
+    const elevation = clamp(offset - pitch - look.pitch, -0.04, 1.24)
+    const length = (10.1 + 0.7 * run) * zoom
+    const reach = length * cos(elevation)
+    const dx = anchorX - position.x - sin(heading) * reach
+    const dz = anchorZ - position.z + cos(heading) * reach
+    const distance = hypot(dx, dz)
+    const safe = collision.cameraDistance(position.x, position.z, dx, dz)
+    arm = safe < arm ? safe : damp(arm, safe, 7, dt)
+
+    // Snap inward as soon as the arm hits a wall. Raise the camera to avoid
+    // clipping into the animal, then ease back out once the view clears.
+    const scale = arm / (distance || 1)
+    const close = 1 - smoothstep(arm, 1, Math.min(6, reach))
+    const rise = lerp(length * sin(elevation), Math.max(5.6, length * sin(elevation)), close)
+    camera.position.set(position.x + dx * scale, position.y + 1.12 + rise, position.z + dz * scale)
+    const back = reach * scale
+    camera.rotation.set(framing * (1 - close) - atan2(rise, back), -heading, 0, 'YXZ')
+  }
+
+  return { update, get heading() { return heading } }
+}

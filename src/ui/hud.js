@@ -1,0 +1,148 @@
+import { mountIcons, icon } from './icons.js'
+import { cartography, marker, pin } from './cartography.js'
+import { createPlaces } from './places.js'
+import { createMap } from './map.js'
+
+const $ = id => document.getElementById(id)
+
+function joystick(player) {
+  const pad = $('stick'), knob = pad.querySelector('span')
+  function steer(e) {
+    const rect = pad.getBoundingClientRect()
+    const dx = e.clientX - rect.left - rect.width/2
+    const dy = e.clientY - rect.top - rect.height/2
+    const scale = Math.max(rect.width*0.34, Math.hypot(dx,dy))
+    knob.style.transform = 'translate(' + dx/scale*34 + 'px,' + dy/scale*34 + 'px)'
+    player.setTouch(dx/scale, -dy/scale, -dy > rect.width * 0.38)
+  }
+  pad.onpointerdown = e => {
+    pad.setPointerCapture(e.pointerId)
+    steer(e)
+  }
+  pad.onpointermove = e => {
+    if (pad.hasPointerCapture(e.pointerId)) steer(e)
+  }
+  pad.onlostpointercapture = () => {
+    knob.style.transform = ''
+    player.setTouch(0,0,false)
+  }
+}
+
+export function createHUD(data, player, collision, sky) {
+  mountIcons()
+  joystick(player)
+  const menu = $('menu'), atlas = $('atlas')
+  const radar = $('radar').getContext('2d')
+  const paint = cartography(data)
+  const catalog = createPlaces(data, collision)
+  let waypoint, arrivedAt, lastMap = -1, lastMinute, dark
+  function setTarget(target) {
+    waypoint = target
+    arrivedAt = undefined
+    $('compass').hidden = false
+    $('navigation').hidden = !target
+    $('destination').textContent = target?.name ?? ''
+    $('range').textContent = ''
+    lastMap = -1
+  }
+  const openMap = createMap(data, player, catalog, paint, setTarget)
+  const paused = () => menu.open || atlas.open
+  function pause() {
+    player.setEnabled(false)
+    menu.showModal()
+  }
+  function map() {
+    player.setEnabled(false)
+    openMap(waypoint)
+  }
+  for (const dialog of [atlas, menu]) {
+    dialog.addEventListener('close', () => {
+      player.setEnabled(!paused())
+      document.activeElement.blur()
+    })
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close()
+    })
+  }
+  $('pause').onclick = pause
+  $('resume').onclick = menu.querySelector('.close').onclick = () => menu.close()
+  $('open-map').onclick = $('mini').onclick = map
+  $('clock').onclick = e => {
+    sky.toggle()
+    e.currentTarget.blur()
+  }
+  $('cancel').onclick = e => {
+    e.currentTarget.blur()
+    setTarget(null)
+  }
+  window.addEventListener('keydown', e => {
+    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
+    if (e.code === 'Escape') {
+      e.preventDefault()
+      if (atlas.open) atlas.close()
+      else if (menu.open) menu.close()
+      else pause()
+    }
+    if (e.target.closest?.('input')) return
+    if (e.code === 'KeyM') {
+      e.preventDefault()
+      if (atlas.open) atlas.close()
+      else {
+        if (menu.open) menu.close()
+        map()
+      }
+    }
+    if (e.code === 'KeyN' && !paused()) sky.toggle()
+  })
+
+  function update(elapsed,hour,night) {
+    const time = Math.floor(hour*60)
+    if (lastMinute !== time) {
+      const hours = Math.floor(time/60)
+      document.querySelector('time').textContent =
+        (hours%12 || 12) + ':' + String(time%60).padStart(2,'0') + (hours < 12 ? ' AM' : ' PM')
+      lastMinute = time
+    }
+    if (dark !== (night > 0.5)) {
+      dark = night > 0.5
+      $('weather').innerHTML = icon(dark ? 'moon' : 'sun')
+    }
+    const {x,z} = player.position
+    if (waypoint) {
+      const dx = waypoint.x - x, dz = waypoint.z - z
+      const dist = Math.hypot(dx,dz)
+      if (arrivedAt !== undefined) {
+        if (elapsed - arrivedAt > 2) setTarget(null)
+      } else if (dist < 3.4) {
+        arrivedAt = elapsed
+        $('compass').hidden = true
+        $('range').textContent = 'Arrived'
+      } else {
+        $('compass').style.transform = 'rotate('+(Math.atan2(dx,-dz) - player.heading)+'rad)'
+        $('range').textContent = Math.round(dist) + ' m'
+      }
+    }
+    if (elapsed-lastMap < 0.07) return
+    lastMap = elapsed
+    $('where').textContent = catalog.location(x,z)
+    const size = 190
+    radar.setTransform(2,0,0,2,0,0)
+    paint(radar,size,size,x,z,0.77)
+    if (waypoint) {
+      const dx = waypoint.x-x, dz = waypoint.z-z
+      const zoom = Math.min(0.77,68/Math.hypot(dx,dz))
+      const u = 95+dx*zoom, v = 95+dz*zoom
+      radar.setLineDash([4,3])
+      radar.strokeStyle = '#ae420a'
+      radar.lineWidth = 2
+      radar.beginPath()
+      radar.moveTo(95,95)
+      radar.lineTo(u,v)
+      radar.stroke()
+      radar.setLineDash([])
+      pin(radar,u,v)
+    }
+    marker(radar,95,95,player.heading)
+  }
+  return {update, get paused() { return paused() }}
+}

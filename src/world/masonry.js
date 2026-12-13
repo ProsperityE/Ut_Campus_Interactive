@@ -1,0 +1,77 @@
+import * as THREE from 'three'
+
+const palette = new Map()
+function rgb(color) {
+  if (!palette.has(color)) palette.set(color, new THREE.Color(color))
+  return palette.get(color)
+}
+
+const plainUV = [0,0, 1,0, 1,1, 0,1]
+
+// Write already-transformed faces directly into a spatial batch. The same
+// representation works for a full wall, a tile sill and lettering.
+export class Masonry {
+  positions = []
+  colors = []
+  tiles = []
+  uvs = []
+  indices = []
+
+  face(points, color, tile = 0, uv = plainUV, seed = 0) {
+    const start = this.positions.length / 3
+    const { r, g, b } = rgb(color)
+    for (let i = 0; i < points.length; i++) {
+      this.positions.push(...points[i])
+      this.uvs.push(uv[2*i], uv[2*i+1])
+      this.tiles.push(tile, seed)
+      this.colors.push(r, g, b)
+    }
+    this.indices.push(start, start+1, start+2)
+    if (points.length === 4) this.indices.push(start+2, start+3, start)
+  }
+
+  mesh(material) {
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(this.positions, 3))
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(this.uvs, 2))
+    geometry.setAttribute('tile', new THREE.Float32BufferAttribute(this.tiles, 2))
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(this.colors, 3))
+    geometry.setIndex(this.indices)
+    geometry.computeVertexNormals()
+    geometry.computeBoundingSphere()
+    const mesh = new THREE.Mesh(geometry, material)
+    mesh.castShadow = mesh.receiveShadow = true
+    return mesh
+  }
+}
+
+// Local x runs right when facing a wall, local z extends toward the street.
+export function frame(x, z, nx, nz) {
+  return (u, y, depth = 0) => [x + nz*u + nx*depth, y, z - nx*u + nz*depth]
+}
+
+export function block(batch, at, x, y, z, w, h, d, color, wallMounted = false) {
+  const left = x - w / 2, right = x + w / 2
+  const bottom = y - h / 2, top = y + h / 2
+  const front = z + d / 2, back = z - d / 2
+  const a = at(left,bottom,front), b = at(right,bottom,front)
+  const c = at(right,top,front), e = at(left,top,front)
+  const f = at(left,bottom,back), g = at(right,bottom,back)
+  const i = at(right,top,back), j = at(left,top,back)
+  batch.face([a,b,c,e], color)
+  batch.face([b,g,i,c], color)
+  batch.face([f,a,e,j], color)
+  batch.face([e,c,i,j], color)
+  batch.face([a,f,g,b], color)
+  if (!wallMounted) batch.face([g,f,j,i], color)
+}
+
+export function panel(batch, at, x, y, depth, w, h, color, tile = 0, u = 1, v = 1) {
+  const a = x - w / 2, b = x + w / 2
+  const bottom = y - h / 2, top = y + h / 2
+  const corner = at(a,bottom,depth)
+  // Stable per-wall seed for the lit-window pattern, even across LOD changes.
+  const seed = corner[0] + 2.3*corner[2] + 5.31*bottom
+  batch.face([corner,at(b,bottom,depth),at(b,top,depth),at(a,top,depth)],
+    color, tile, [0,0, u,0, u,v, 0,v], seed)
+}

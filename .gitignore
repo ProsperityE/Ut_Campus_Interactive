@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/campus.json
+.vite/
+*.log
+.DS_Store

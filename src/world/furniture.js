@@ -1,0 +1,258 @@
+import * as THREE from 'three'
+import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
+import { Masonry, block, frame } from './masonry.js'
+import { canvasTexture } from './towerKit.js'
+
+const iron = '#293633', brass = '#c89244'
+const local = frame(0, 0, 0, 1)
+const globeHeight = 5.2
+
+function placements(data) {
+  const records = []
+  const buildings = data.buildings.map(b => ({ ...bounds(b.rings[0]), ...b }))
+  const roads = data.lines.filter(({ tags }) => tags.highway && tags.name !== 'South Mall')
+    .map(({ points, tags }) => ({ points, radius: roadWidth(tags) / 2, ...bounds(points) }))
+  function place(kind, x, z, yaw) {
+    const bench = kind === 'bench'
+    const radius = bench ? 1.1 : 0.5
+    function nearby(b, r) {
+      return x >= b.left - r && x <= b.right + r && z >= b.top - r && z <= b.bottom + r
+    }
+    function close(a, b, r) {
+      const [px, pz] = closestPoint(x, z, a, b)
+      return (px - x) ** 2 + (pz - z) ** 2 < r * r
+    }
+    if (data.trees.some(([tx, tz]) => (tx - x) ** 2 + (tz - z) ** 2 < (bench ? 5 : 12))) return
+    if (records.some(p => (p.x - x) ** 2 + (p.z - z) ** 2 < 6.25)) return
+    for (const road of roads) {
+      const r = radius + road.radius
+      if (!nearby(road, r)) continue
+      if (road.points.some((p, i) => i > 0 && close(road.points[i-1], p, r))) return
+    }
+    for (const b of buildings) {
+      if (!nearby(b, 8)) continue
+      if (pointInPolygon(x, z, b.rings)) return
+      if (b.rings.some(ring => ring.some((p, i) => close(ring.at(i-1), p, radius + 0.35)))) return
+      for (const door of b.doors) {
+        const { x: dx, z: dz, nx, nz } = door
+        if (close([dx,dz], [dx + 4*nx, dz + 4*nz], radius + 1.7)) return
+        if (!door.main) continue
+        // Leave room on the right for the freestanding building sign.
+        const sign = u => [dx + 2.3*nx + u*nz, dz + 2.3*nz - u*nx]
+        if (close(sign(1.4), sign(4.5), radius + 0.2)) return
+      }
+    }
+    const matrix = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z)
+    records.push({ kind, x, z, matrix })
+  }
+
+  // Sample the two 5.4 m wide walks and the long edges of Main Mall at
+  // matching north/south stations. The lawn between them stays open.
+  function along(points, stations, offset) {
+    for (const z of stations) {
+      for (let i = 1; i < points.length; i++) {
+        const [x1, z1] = points[i-1], [x2, z2] = points[i]
+        if (Math.min(z1, z2) > z || Math.max(z1, z2) <= z) continue
+        const slope = (x2 - x1) / (z2 - z1)
+        const x = x1 + (z - z1) * slope
+        const side = Math.sign(x)
+        const angle = Math.atan(slope)
+        const edge = x - side * offset
+        place('lamp', edge, z, angle + (side > 0 ? Math.PI : 0))
+        place('bench', edge - slope * 4, z - 4, angle + side * Math.PI / 2)
+        break
+      }
+    }
+  }
+  for (const { points, tags } of data.lines) {
+    if (tags.name === 'South Mall' && tags.highway === 'footway') {
+      along(points, [135, 155, 179, 205], 3.22)
+    }
+  }
+  const mall = data.areas.find(area => area.tags.name === 'Main Mall')
+  if (mall) {
+    const ring = mall.rings[0]
+    ring.forEach((p, i) => {
+      const other = ring.at(i - 1)
+      if (Math.abs(p[1] - other[1]) > 25) along([other, p], [72, 93], 0.6)
+    })
+  }
+
+  for (const b of data.buildings) {
+    if (!b.name || !b.landmark || ['capitol', 'mai', 'stadiumWing', 'petal'].includes(b.landmark)) continue
+    const {x, z, nx, nz} = b.doors.find(d => d.main)
+    const at = frame(x, z, nx, nz)
+    const yaw = Math.atan2(nx, nz)
+    for (const offset of [-5.9, 5.9]) {
+      const [px, , pz] = at(offset, 0, 2.5)
+      place('lamp', px, pz, yaw + (offset > 0 ? Math.PI : 0))
+    }
+    const [px, , pz] = at(-8.9, 0, 2.1)
+    place('bench', px, pz, yaw)
+  }
+  return records
+}
+
+function lamppost(material) {
+  const batch = new Masonry()
+  // Cast-iron pedestal, shaft, collar and flared cup, turned as one piece.
+  const profile = [
+    [0, .29], [.15, .29], [.19, .225], [.26, .225, brass], [.31, .19],
+    [.78, .16], [.88, .174], [.94, .18, brass], [1.08, .098],
+    [4.3, .071], [4.36, .105], [4.43, .105, brass], [4.61, .087],
+    [4.79, .19], [4.84, .19, brass], [4.91, .22], [4.93, 0],
+  ]
+  for (let i = 1; i < profile.length; i++) {
+    const [y0, r0] = profile[i-1], [y1, r1, tint] = profile[i]
+    for (let j = 0; j < 12; j++) {
+      const vertex = (k, y, r) => [r * Math.cos(k*Math.PI/6), y, r * Math.sin(k*Math.PI/6)]
+      batch.face([vertex(j,y0,r0), vertex(j,y1,r1), vertex(j+1,y1,r1), vertex(j+1,y0,r0)], tint || iron)
+    }
+  }
+  for (const y of [2.11, 4.39]) {
+    block(batch, local, .68, y, 0, 1.41, .055, .056, iron)
+    block(batch, local, 1.38, y, 0, .09, .09, .09, brass)
+  }
+  return batch.mesh(material)
+}
+
+function bench(material) {
+  const batch = new Masonry()
+  // Oiled slats, two iron side frames, armrests and a small dedication plate.
+  const wood = ['#90502e', '#a9673b', '#a46034']
+  for (let i = 0; i < 5; i++) {
+    block(batch, local, 0, .493, .21 - .105*i, 2.02, .061, .095, wood[i%3])
+    block(batch, local, 0, .59 + .09*i, -.23 - .018*i, 2.02, .081, .055, wood[(i+1)%3])
+  }
+  block(batch, local, 0, .866, -.245, .34, .083, .015, brass)
+  for (const x of [-.84, .84]) {
+    for (const z of [-.22, .22]) {
+      block(batch, local, x, .225, z, .066, .45, .068, iron)
+      block(batch, local, x, .057, z, .134, .114, .125, iron)
+    }
+    block(batch, local, x, .423, 0, .074, .078, .58, iron)
+    block(batch, local, x, .70, -.333, .066, .602, .069, iron)
+    block(batch, local, x, .57, .21, .055, .30, .066, iron)
+    block(batch, local, x, .728, -.048, .082, .05, .612, iron)
+  }
+  return batch.mesh(material)
+}
+
+function banner() {
+  const map = canvasTexture(256, 512, ctx => {
+    const fold = ctx.createLinearGradient(0, 0, 256, 0)
+    for (const [stop, color] of [[0,'#ad390a'], [.33,'#da560b'], [.6,'#ba3d07'], [1,'#d25610']]) {
+      fold.addColorStop(stop, color)
+    }
+    ctx.fillStyle = fold
+    ctx.fillRect(0, 0, 256, 512)
+    ctx.fillStyle = '#fff4d9'
+    ctx.fillRect(0, 12, 256, 7)
+    ctx.fillRect(0, 493, 256, 7)
+    // Broad horns taper into upturned tips over a white blaze and muzzle.
+    ctx.translate(128, 0)
+    for (const sign of [-1, 1]) {
+      ctx.save()
+      ctx.scale(sign, 1)
+      ctx.beginPath()
+      ctx.moveTo(-1, 61)
+      ctx.lineTo(25, 64)
+      ctx.bezierCurveTo(55, 68, 100, 69, 120, 33)
+      ctx.bezierCurveTo(113, 67, 84, 80, 39, 82)
+      ctx.quadraticCurveTo(50, 82, 60, 91)
+      ctx.quadraticCurveTo(48, 99, 31, 94)
+      ctx.lineTo(16, 137)
+      ctx.lineTo(16, 146)
+      ctx.lineTo(9, 153)
+      ctx.lineTo(-1, 153)
+      ctx.fill()
+      ctx.restore()
+    }
+    ctx.textAlign = 'center'
+    ctx.font = 'bold 84px Georgia, serif'
+    for (const [i, letter] of [...'TEXAS'].entries()) ctx.fillText(letter, 0, 221 + 64*i)
+  })
+  // Both faces are readable from the adjacent walk. The reverse uses the
+  // same artwork, with its u axis flipped to follow the viewing direction.
+  const batch = new Masonry()
+  const point = (u, y) => [.14 + 1.16*u, y, .048 * Math.sin(2*Math.PI*u)]
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8, b = (i+1) / 8
+    for (const [u, v] of [[a,b], [1-a,1-b]]) {
+      batch.face([point(u,2.11), point(v,2.11), point(v,4.39), point(u,4.39)],
+        '#ffffff', 0, [a,0, b,0, b,1, a,1])
+    }
+  }
+  return batch.mesh(new THREE.MeshLambertMaterial({map, emissiveMap: map, emissive: '#ffffff'}))
+}
+
+export function createFurniture(scene, data) {
+  const records = placements(data)
+  data.furniture = records.map(({x, z}) => ({x, z}))
+  function instances(template, casts = true) {
+    const mesh = new THREE.InstancedMesh(template.geometry, template.material, records.length)
+    mesh.frustumCulled = false
+    mesh.castShadow = mesh.receiveShadow = casts
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+    scene.add(mesh)
+    return mesh
+  }
+  const material = new THREE.MeshLambertMaterial({vertexColors: true})
+  const posts = instances(lamppost(material))
+  const benches = instances(bench(material))
+  const flags = instances(banner())
+  const globes = instances(new THREE.Mesh(
+    new THREE.SphereGeometry(.345, 14, 8).translate(0, globeHeight, 0),
+    new THREE.MeshLambertMaterial({color: '#ffeac0', emissive: '#ffd689'}),
+  ), false)
+
+  // Simulate night illumination with two soft additive quads per post,
+  // avoiding a separate dynamic light and shadow map for every globe.
+  const falloff = canvasTexture(128, 128, ctx => {
+    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+    gradient.addColorStop(0, '#fff2bf')
+    gradient.addColorStop(.3, '#ffb75583')
+    gradient.addColorStop(1, '#f4983400')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 128, 128)
+  })
+  function glow(geometry) {
+    const mat = new THREE.MeshBasicMaterial({
+      map: falloff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+    return instances(new THREE.Mesh(geometry, mat), false)
+  }
+  const pools = glow(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI/2).translate(0, .087, 0))
+  const halos = glow(new THREE.PlaneGeometry(2.8, 2.8))
+  const billboard = new THREE.Matrix4()
+  const batches = [posts, benches, flags, globes, pools, halos]
+
+  return (camera, night) => {
+    flags.material.emissiveIntensity = .09 + night * .2
+    globes.material.emissiveIntensity = .1 + 1.7 * night
+    pools.material.opacity = .33 * night
+    halos.material.opacity = .82 * night
+    const eye = camera.position
+    for (const mesh of batches) mesh.count = 0
+    billboard.makeRotationFromQuaternion(camera.quaternion)
+    for (const {kind, x, z, matrix} of records) {
+      const range = (x - eye.x) ** 2 + (z - eye.z) ** 2
+      if (range > 175 ** 2 || range < .9) continue
+      if (kind === 'bench') {
+        if (range < 76 ** 2) benches.setMatrixAt(benches.count++, matrix)
+        continue
+      }
+      posts.setMatrixAt(posts.count++, matrix)
+      flags.setMatrixAt(flags.count++, matrix)
+      globes.setMatrixAt(globes.count++, matrix)
+      if (night < .01) continue
+      if (range < 90 ** 2) pools.setMatrixAt(pools.count++, matrix)
+      billboard.setPosition(x, globeHeight, z)
+      halos.setMatrixAt(halos.count++, billboard)
+    }
+    for (const mesh of batches) {
+      mesh.visible = mesh.count > 0
+      if (mesh.visible) mesh.instanceMatrix.needsUpdate = true
+    }
+  }
+}
