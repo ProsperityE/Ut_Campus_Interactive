@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 5 of 10.** Next is Step 6, tree diversity, planting and sightlines.
+**Checkpoint 6 of 10.** Next is Step 7, sky, light and atmospheric depth.
 
 ## Reproduce the comparisons
 
@@ -76,3 +76,9 @@ Replaced the narrow asphalt strip with an 11.3 m pedestrian mall. This is an est
 Added worn asphalt, grates and covers, curb gaps with tactile crossing approaches, variation and shortcuts on the grass, planter walls, lamps, bins, racks with bicycles, scooters, intersection signs and parked cars aligned with marked bays. Fixtures are representative, not a surveyed inventory. Ramp positions use mapped crossings and intersection gaps.
 
 Build passed. All seven `after-step5/` views passed the Chromium check with no console, script or request errors. Next is Step 6, tree diversity, planting and sightlines.
+
+## Step 6 · Live oaks and understory
+
+Five seeded near and medium oak forms vary the fork, trunk lean, spread and sweep of low branches. They share a lighter distant form. Layered crowns use bent normals, leaf clusters, tint and wind. Mapped trees stay at their coordinates. Supplemental planting leaves openings to Bellmont, the Union and South Mall. Elms and flowering myrtles remain intermixed. Added hedge runs outside academic walls, breaking for doors and paths, and instanced grasses and blossoms in the planters. All seven views show the intended subject, though some mapped trees still screen individual bays.
+
+Build passed. All seven `after-step6/` views passed the Chromium check with no console, script or request errors. Next is Step 7, sky, light and atmospheric depth.

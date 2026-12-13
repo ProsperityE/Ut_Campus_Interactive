@@ -226,9 +226,7 @@ function planters(scene,data) {
     for(let u=-width/2+.39;u<width/2-.28;u+=.38){
       const [px,,pz]=at(u,0)
       data.furniture.push({x:px,z:pz})
-      const h=.34+.07*Math.cos(39*u)
-      block(batch,at,u,.61+h*.5,0,.39,h,.72,'#5a712d')
-      block(batch,at,u,.62+h,.15,.2,.13,.23,u%1>.2?'#f1b13d':'#d86531')
+      data.beds.push({x:px,z:pz,y:batch.level+.59})
     }
   }
   const model=batch.mesh(new THREE.MeshLambertMaterial({vertexColors:true}))
@@ -238,6 +236,7 @@ function planters(scene,data) {
 export function createFurniture(scene, data) {
   const records = placements(data)
   data.furniture = records.map(({x, z}) => ({x, z}))
+  data.beds=[]
   planters(scene,data)
   function instances(template, casts = true) {
     const mesh = new THREE.InstancedMesh(template.geometry, template.material, records.length)

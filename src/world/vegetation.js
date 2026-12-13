@@ -1,10 +1,11 @@
 import * as THREE from 'three'
+import {flowerBeds,hedgeRows} from './beds.js'
 import { heightAt } from './elevation.js'
 import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
 
 const tau = Math.PI * 2
 const species = {
-  oak: { width: 1, height: 1, arms: 8, bark: '#826048', leaf: '#78ac4a' },
+  oak: { width: 1.04, height: .93, arms: 7, bark: '#786653', leaf: '#71924c' },
   elm: { width: .69, height: 1.36, arms: 7, bark: '#7a5c48', leaf: '#99b944' },
   myrtle: { width: .48, height: .57, arms: 5, bark: '#b58362', leaf: '#67973d' },
 }
@@ -78,9 +79,13 @@ function shadeMap() {
 
 // Build one shared, indexed mesh per species and distance. Twisted tapered
 // limbs, layered leaf sprays and roots all use the same local coordinates.
-function treeGeometry(kind, detail, isShrub = false) {
-  const { arms, bark, leaf, width, height } = species[kind]
-  const random = randomSource(arms * 47)
+function treeGeometry(kind, detail, isShrub = false, variant=0) {
+  const { bark, leaf, width, height } = species[kind]
+  const live=kind==='oak'
+  const arms=species[kind].arms+variant%3
+  const random = randomSource(arms * 47 + variant * 12313)
+  const bend=live ? (random()-.5)*1.36 : 0
+  const lean=live ? (random()-.5)*1.14 : 0
   const position = [], normal = [], color = [], uv = [], index = []
 
   function vertex(p, n, c, u, v) {
@@ -138,13 +143,13 @@ function treeGeometry(kind, detail, isShrub = false) {
   let clusterCount = 0
   function crown(x, y, z, radius) {
     // Separate random sequence keeps the boughs identical across LODs.
-    const sample = randomSource(++clusterCount * 133)
+    const sample = randomSource(++clusterCount * 133 + variant*911)
     const angle = sample() * tau
-    const tint = new THREE.Color(leaf).multiplyScalar(.58 + (y - 5) * .14 + sample() * .24)
+    const tint = new THREE.Color(leaf).multiplyScalar(.6 + (y - 5) * .133 + sample() * .33)
     const depth = radius * (kind === 'elm' ? 1.11 : .71)
     spray(x, y, z, radius * 1.15, depth, angle, .28, tint)
     spray(x, y, z, radius * 1.12, depth, angle + Math.PI / 2, -.3, tint)
-    const layers = [0, 4, 9][detail]
+    const layers = [0, 2, 7][detail]
     for (let j = 0; j < layers; j++) {
       const a = j * 2.4 + angle
       const rim = radius * (.45 + sample() * .26)
@@ -158,27 +163,31 @@ function treeGeometry(kind, detail, isShrub = false) {
     }
   }
 
-  const fork = kind === 'myrtle' ? .9 : 2.3
+  const fork = kind === 'myrtle' ? .9 : 1.62+.17*variant
   const thickness = kind === 'oak' ? .49 : .37
   if (isShrub) {
     crown(0, 7.4, 0, 4.4)
   } else if (detail) {
-    limb([[0, -.08, 0, thickness * 1.65], [-.05, .5, .06, thickness],
-      [.15, fork * .69, .18, thickness * .87], [0, fork, 0, thickness],
-      [.45, 5.2, .33, .24], [0, 8.3, .5, .045]], detail === 2 ? 11 : 5)
+    limb([[0, -.21, 0, thickness * 1.62], [bend*.18, .46, lean*.34, thickness*1.12],
+      [bend*.37, fork * .69, lean*.83, thickness * .99], [bend, fork, lean, thickness*1.07],
+      [bend*1.63, 3.8, lean+.25, .32], [bend*.7, 5.3, lean+.61, .23],
+      [1.6*bend, 7.82, lean, .045]], detail === 2 ? 11 : 5)
   } else limb([[0, 0, 0, thickness], [0, 7, .3, .2]], 4)
 
   for (let i = 0; !isShrub && i < arms; i++) {
     const a = i * tau / arms + .49 * random()
     const point = (r, y, angle, radius) => [r * Math.cos(angle), y, r * Math.sin(angle), radius]
-    const reach = 3.25 + random() * 2.55
-    const elevation = 5.65 + random() * 2.6
-    const elbow = point(1 + random() * 1.35, 2.9 + random() * 1.53, a + .36, .16)
-    const joint = point(reach * .72, elevation - 1.75, a - .19, .112)
+    const reach = live ? 3.5+random()*3.34+.42*Math.sin(a*2+variant) : 3.25+random()*2.55
+    const elevation = live ? 5.5+random()*2.7-.27*(reach-4) : 5.65+random()*2.6
+    const swing = (random()-.5)*.86
+    const elbow = point(1.28 + random() * 1.12, fork+.84+random()*1.1, a + swing, .215)
+    const joint = point(reach * .72, elevation - 1.63, a - .16, .119)
     const tip = point(reach, elevation, a, .03)
     const secondary = point(reach * .77, elevation + 1.05, a + .54, .035)
     if (detail) {
-      limb([[0, fork + .36 * Math.sin(i), 0, .235], elbow, joint, tip], detail === 2 ? 6 : 3)
+      const low=point(reach*.56,elbow[1]+.22*Math.cos(i+variant),a+swing*.27,.17)
+      const trunk=[bend,fork+.31*Math.sin(i),lean,.275]
+      limb(detail===2?[trunk,elbow,low,joint,tip]:[trunk,elbow,joint,tip],detail===2?6:3)
     }
     if (detail === 2) {
       limb([elbow, point(2.96, elevation - 1, a + .45, .105), secondary], 5)
@@ -190,7 +199,7 @@ function treeGeometry(kind, detail, isShrub = false) {
     crown(tip[0], tip[1], tip[2], 1.9 + random() * .75)
     crown(secondary[0], secondary[1], secondary[2], 2.13)
   }
-  if (!isShrub) crown(0, 8.5, 0, 3.35)
+  if (!isShrub) crown(bend, 7.92+lean, lean, 3.32)
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3))
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3))
@@ -217,11 +226,13 @@ function plantings(data) {
       }
     }
   }
-  function avoidSegment(a, b, distance) {
-    reserve(bounds([a, b]), distance, (x, z) => {
+  function avoidSegment(a, b, distance, path=false) {
+    const check = (x,z) => {
       const [px, pz] = closestPoint(x, z, a, b)
       return (x - px) ** 2 + (z - pz) ** 2 < distance * distance
-    })
+    }
+    check.path=path
+    reserve(bounds([a,b]),distance,check)
   }
   for (const {rings} of data.buildings) {
     reserve(bounds(rings[0]), 0, (x, z) => pointInPolygon(x, z, rings))
@@ -238,7 +249,7 @@ function plantings(data) {
   for (const {points, tags} of data.lines) {
     if (!tags.highway) continue
     const distance = roadWidth(tags) * .5 + .85
-    for (let i = 1; i < points.length; i++) avoidSegment(points[i - 1], points[i], distance)
+    for (let i = 1; i < points.length; i++) avoidSegment(points[i - 1], points[i], distance,true)
   }
   for (const {x, z} of data.furniture ?? []) {
     reserve({left: x, top: z, right: x, bottom: z}, 2.5,
@@ -253,17 +264,24 @@ function plantings(data) {
     const kind = mall || roll < .69 ? 'oak' : roll < .9 ? 'elm' : 'myrtle'
     let size = mappedHeight ? mappedHeight / (species[kind].height * 11) : .72 + random() * .46
     if (mall) size = .97 + random() * .24
-    const width = size * (.88 + random() * .22)
+    // Keep mapped trees, trimming the clearance next to the formal walks.
+    const axis=Math.abs(x+.096*z)
+    const clearance=mall?Math.max(.6,Math.min(1,axis/19)):1
+    const width = size * (.9 + random() * .28)*clearance
     const tint = new THREE.Color(.76 + random() * .7, .84 + random() * .32, .74 + random() * .46)
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
     matrix.scale(new THREE.Vector3(width, size, width)).setPosition(x, heightAt(x, z), z)
-    records.push({x, z, kind, matrix, tint})
+    const variant=kind==='oak' ? Math.abs(Math.floor(x*7+z*13))%5 : 0
+    records.push({x, z, kind, matrix, tint,variant})
     const spacing = 8 * (kind === 'myrtle' ? .68 : 1) * size
     reserve({left: x, top: z, right: x, bottom: z}, spacing,
       (px, pz) => (px - x) ** 2 + (pz - z) ** 2 < spacing * spacing)
   }
   function fill(x, z) {
     if (z > 20 && z < 257 && Math.abs(x + z * .096) < 28) return
+    // Gaps in supplemental planting frame Bellmont and the west loggia.
+    if(x>510 && x<549 && z>198 && z<321)return
+    if(x>-218 && x<-180 && z>-96 && z<-15)return
     const checks = cells.get(cellKey(cell(x), cell(z)))
     if (!checks?.some(blocks => blocks(x, z))) plant(x, z)
   }
@@ -312,11 +330,14 @@ function plantings(data) {
       }
     }
   }
+  const paved=(x,z)=>cells.get(cellKey(cell(x),cell(z)))?.some(f=>f.path && f(x,z))
+  hedgeRows(data,records,paved,random)
   return records
 }
 
 export function createVegetation(scene, data, playerPosition) {
   const records = plantings(data)
+  const blooms=flowerBeds(scene,data.beds)
   const foliage = new THREE.MeshLambertMaterial({
     map: leafMap(), vertexColors: true, side: THREE.DoubleSide, alphaTest: .43,
   })
@@ -367,8 +388,10 @@ export function createVegetation(scene, data, playerPosition) {
   const levels = {}
   for (const kind of Object.keys(species)) {
     const count = records.filter(record => record.kind === kind).length
-    levels[kind] = [0, 1, 2].map(detail =>
-      instanceGroup(treeGeometry(kind, detail), foliage, count, detail === 2))
+    const variants=kind==='oak'?5:1
+    levels[kind] = [0,1,2].map(detail =>
+      Array.from({length:detail===0?1:variants},(_,variant)=>
+        instanceGroup(treeGeometry(kind,detail,false,variant),foliage,count,detail===2)))
   }
   const shrubs = instanceGroup(treeGeometry('myrtle', 2, true), foliage,
     records.filter(record => record.kind === 'shrub').length, false)
@@ -388,6 +411,7 @@ export function createVegetation(scene, data, playerPosition) {
     camera.getWorldDirection(heading)
     if (camera.position.distanceToSquared(previous) < 9 && heading.dot(previousHeading) > .994 &&
       camera.aspect === previousAspect) return
+    blooms(camera.position)
     previous.copy(camera.position)
     previousHeading.copy(heading)
     previousAspect = camera.aspect
@@ -406,7 +430,7 @@ export function createVegetation(scene, data, playerPosition) {
       const shrub = kind === 'shrub'
       if (shrub && distance > 85) continue
       const detail = distance < 60 ? 2 : distance < 166 ? 1 : 0
-      const mesh = shrub ? shrubs : levels[kind][detail]
+      const mesh = shrub ? shrubs : levels[kind][detail][detail?record.variant:0]
       mesh.setColorAt(mesh.count, tint)
       mesh.setMatrixAt(mesh.count++, matrix)
       if (!shrub && distance < 150) {
@@ -422,6 +446,8 @@ export function createVegetation(scene, data, playerPosition) {
       }
     }
     for (const mesh of batches) {
+      mesh.visible=mesh.count>0
+      if(!mesh.visible)continue
       mesh.instanceMatrix.needsUpdate = true
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
     }
