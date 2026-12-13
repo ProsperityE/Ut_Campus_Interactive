@@ -47,7 +47,7 @@ with sync_playwright() as p:
         renderer.render=(s,c)=>{
           if(bird){
             c.position.y=eye;c.lookAt(...focus);scene.fog.near=1150;scene.fog.far=2450
-            scene.traverse(o=>{if(o.name==='Campus buildings' && o.castShadow)o.visible=true})
+            scene.traverse(o=>{if((o.name==='Campus buildings' && o.castShadow) || (o.renderOrder>=9 && o.renderOrder<=11))o.visible=true})
             scene.children.find(o=>o.renderOrder===-1000)?.position.copy(c.position)
           } else {fog.near=near;fog.far=far}
           render(s,c)

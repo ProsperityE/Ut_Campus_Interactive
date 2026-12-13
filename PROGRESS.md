@@ -1,6 +1,6 @@
 # Visual quality pass
 
-**Checkpoint 1 of 10.** Terrain in progress. Slope support, terrain sampling, foundations and ground draping saved. Next connect the creek, bridges and terrace geometry to the scene and check the complete step. Keep gameplay unchanged except for ground following, camera and graphics settings. Work in order and commit each checkpoint after a successful build and all seven captures. Source brief summarized in the checklist below.
+**Checkpoint 2 of 10.** Next is Step 3, facade depth and architectural materials.
 
 ## Reproduce the comparisons
 
@@ -35,3 +35,11 @@ Re-read the [Georgia Tech Simulator README](https://github.com/saahilshah178/geo
 - **8** Refine camera clearance, movement and dust.
 - **9** Add measured auto quality and Low / Medium / High, report calls, triangles and timed frames in all views.
 - **10** Capture `after-step10/` and `final/`, document controls, assess limitations and rank ten follow-ups.
+
+## Step 2 · Grading and water
+
+USGS 3DEP, Mapzen Terrarium and Skadi requests returned HTTP 403. Heights are approximations in metres relative to the Tower. `node tools/relief.js` generates the bundled 20 m grid in `data/relief.json`. It models the Forty Acres ridge, Waller Creek valley, fall toward MLK and rise to the Capitol. Footprints, water outlines, bridges and two South Mall stair alignments come from OSM.
+
+Road ribbons, landscape meshes, terraces, Waller's channel, rock banks, trees, doors, plinths, furniture and hoof support now sample this surface. Camera clearance follows the sightline. Treads overlay a smooth incline for travel. Banks and paths use finite tessellation, so thin intersections and short runs on steep grades can still show seams. The detailed relief increased triangle counts. Address that at Step 9.
+
+Build passed. All seven `after-step2/` views passed the Chromium check with no console, script or request errors. Next is Step 3, facade depth and architectural materials.

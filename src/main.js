@@ -3,6 +3,7 @@ import './ui/style.css'
 import { createCollision } from './core/collision.js'
 import { createQuality } from './core/quality.js'
 import { createSky } from './world/sky.js'
+import { prepareElevation, heightAt } from './world/elevation.js'
 import { createGround } from './world/ground.js'
 import { createBuildings } from './world/buildings.js'
 import { createTower } from './world/tower.js'
@@ -30,6 +31,7 @@ async function start() {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, 0.22, 2100)
   const quality = createQuality(renderer, camera)
+  prepareElevation(data)
   const collision = createCollision(data)
   const spawn = {x: -14.5, z: 173, yaw: Math.atan2(16.25,173)}
   const player = createPlayer(scene, camera, canvas, spawn, collision, data.buildings)
@@ -66,7 +68,7 @@ async function start() {
   document.querySelector('#hud').hidden = false
 
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) {
-    window.campusGame = {data, scene, renderer, camera, collision, player, sky, hud, render}
+    window.campusGame = {data, heightAt, scene, renderer, camera, collision, player, sky, hud, render}
   }
   requestAnimationFrame(function tick(now) {
     requestAnimationFrame(tick)

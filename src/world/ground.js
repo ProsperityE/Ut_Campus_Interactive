@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { bounds, pointInPolygon } from '../core/geo.js'
-import { heightAt } from './elevation.js'
+import { heightAt, isChannel, waterAt } from './elevation.js'
 import { Terrain } from './terrain.js'
 import { createRoads, paving } from './roads.js'
 
@@ -101,7 +101,11 @@ function area(terrain, { tags, rings }) {
     terrain.polygon(rings, 0.43, 'water')
     terrain.curb(close(ring), 0.56, 0, 0.59, 0xe5c49d)
   } else if (natural === 'water' || leisure === 'swimming_pool') {
-    if (!name && natural === 'water' && ring.length >= 100) return
+    if (isChannel({tags})) {
+      terrain.strip(close(ring), 5.2, .003, 'gravel', 0xa79e86)
+      terrain.polygon(rings, .0135, 'water', 0x7aa7a0, true)
+      return
+    }
     const pool = leisure === 'swimming_pool'
     terrain.polygon(rings, 0.007, 'water', pool ? 0xcaffff : 0xb7dbbf)
     if (pool || name === 'Turtle Pond') {
@@ -341,7 +345,51 @@ function littlefield({ add, box, oval, shaft }) {
   }
 }
 
+function riverside(scene, data) {
+  const rocks = []
+  for (const channel of data.areas.filter(isChannel)) {
+    const ring=channel.rings[0]
+    for (let i=0; i<ring.length; i++) {
+      const [x,z]=ring[i]
+      if (z < -775 || z > 1050 || heightAt(x,z)>waterAt(x,z)) continue
+      for (let j=0; j<3; j++) {
+        const a=17*i+3*j
+        const r=.38+.22*Math.cos(137*a)
+        const matrix=new THREE.Matrix4().makeRotationY(a)
+        matrix.scale(new THREE.Vector3(r*1.6,r*.86,r))
+        rocks.push(matrix.setPosition(x+Math.sin(a),waterAt(x,z)-r*.21,z+Math.cos(a)))
+      }
+    }
+  }
+  const stones=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1),
+    new THREE.MeshLambertMaterial({flatShading:true}),rocks.length)
+  rocks.forEach((m,i)=>{
+    stones.setMatrixAt(i,m)
+    stones.setColorAt(i,new THREE.Color([0x918678,0xb8a685,0x827c65][i%3]))
+  })
+  stones.receiveShadow=true
+  scene.add(stones)
+}
+
+// Treads lie just above the continuous support plane used by the hooves.
+function terraces(scene) {
+  const parts=[]
+  for(const [start,end,n] of [[55.48,62.67,15],[112.54,116.95,9]]){
+    const depth=(end-start)/n
+    for(let i=0; i<n; i++){
+      const z=start+i*depth, x=1.75-.094*z
+      const slab=new THREE.BoxGeometry(29,.25,depth+.01)
+      parts.push(slab.translate(x,heightAt(x,z)-.083,z+depth/2))
+    }
+  }
+  const steps=new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({color:0xddc5ab}))
+  steps.castShadow=steps.receiveShadow=true
+  scene.add(steps)
+}
+
 export function createGround(scene, data) {
+  terraces(scene)
+  riverside(scene,data)
   const terrain = new Terrain()
   terrain.land()
   for (const feature of data.areas) area(terrain, feature)

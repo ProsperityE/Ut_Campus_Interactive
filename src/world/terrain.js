@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { bedAt, heightAt } from './elevation.js'
+import { bedAt, heightAt, waterAt } from './elevation.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // A texture array lets walks, planting beds, streets and their markings share
@@ -182,7 +182,7 @@ export class Terrain {
   // Adjacent layers are only millimeters apart. Draw them in height order
   // with depth testing against buildings, but no writes between layers.
   batch([x, z], y) {
-    const cell = y < 0.014 ? 'base' : [Math.round(x / 240), Math.round(z / 240)].join(',')
+    const cell = [Math.round(x / 240), Math.round(z / 240)].join(',') + (y < .014 ? ':landscape' : '')
     const key = cell + ':' + y
     if (!this.batches.has(key)) {
       this.batches.set(key, { cell, y, positions: [], colors: [], uvs: [], indices: [] })
@@ -196,7 +196,7 @@ export class Terrain {
     const { r, g, b } = this.color.set(tint)
     const start = batch.positions.length / 3
     for (const [x, z] of points) {
-      const h = batch.bed ? bedAt(x,z) : heightAt(x,z)
+      const h = batch.channel ? waterAt(x,z) : batch.bed ? bedAt(x,z) : heightAt(x,z)
       batch.positions.push(x, h + batch.y, z)
       batch.colors.push(r, g, b)
       batch.uvs.push((x * cos + z * sin) / repeat, (z * cos - x * sin) / repeat, layer)
@@ -214,7 +214,7 @@ export class Terrain {
     for (let x = -1200; x < 1920; x += 240) {
       const xs = axis(x, x >= 240 && x < 720 ? 3 : 8)
       for (let z = -1200; z < 1920; z += 240) {
-        const zs = axis(z, z === 0 ? 2 : 8)
+        const zs = axis(z, z === 0 ? 2 : z>=-720 && z<960 ? 5 : 10)
         const batch = {bed:true, y:-0.08, positions:[], colors:[], uvs:[], indices:[]}
         this.batches.set('land'+x+','+z, batch)
         for (const v of zs) this.vertices(batch, xs.map(u => [u,v]), 'grass', 0xeef4cd)
@@ -228,10 +228,11 @@ export class Terrain {
     }
   }
 
-  polygon(rings, y, texture, tint = 0xffffff) {
+  polygon(rings, y, texture, tint = 0xffffff, channel = false) {
     const contours = rings.map(ring => ring.map(([x, z]) => new THREE.Vector2(x, z)))
     const faces = THREE.ShapeUtils.triangulateShape(contours[0], contours.slice(1))
     const batch = this.batch(rings[0][0], y)
+    batch.channel = channel
     const points = rings.flat()
     const start = this.vertices(batch, points, texture, tint)
     const splits = new Map()
@@ -246,7 +247,7 @@ export class Terrain {
       const z = (points[a][1]+points[b][1])/2
       const edge = Math.max(ab,bc,ca)
       // Avoid excessive tessellation of long, narrow grass strips.
-      const limit = span(x,z) * (texture === 'grass' && edge > 16 ? 1.6 : 1)
+      const limit = channel ? 10 : span(x,z) * (texture === 'grass' && edge > 16 ? 1.6 : 1)
       if (edge <= limit*limit) {
         batch.indices.push(start+a,start+b,start+c)
         return
@@ -306,7 +307,7 @@ export class Terrain {
       // Keep paint and curbs separate so they can be dropped at distance.
       const detail = batch.y >= 0.04 || batch.y === 0.026
       const key = batch.bed ? batch : batch.cell + (detail ? ':detail' : ':base')
-      if (!cells.has(key)) cells.set(key, { parts: [], base: batch.cell === 'base', detail, bed: batch.bed })
+      if (!cells.has(key)) cells.set(key, { parts: [], base: batch.cell?.endsWith(':landscape'), detail, bed: batch.bed })
       const geometry = new THREE.BufferGeometry()
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(batch.positions, 3))
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(batch.colors, 3))
@@ -325,7 +326,7 @@ export class Terrain {
       mesh.renderOrder = bed ? 9 : base ? 10 : detail ? 12 : 11
       mesh.receiveShadow = true
       scene.add(mesh)
-      if (!base && !bed) chunks.push({ mesh, range: detail ? 210 : 525 })
+      chunks.push({mesh, range: bed || base ? 850 : detail ? 210 : 525})
     }
     return (elapsed, night, position) => {
       time.value = elapsed

@@ -270,6 +270,14 @@ function plantings(data) {
   for (const [x, z, height] of data.trees) plant(x, z, height)
 
   for (const {rings, tags} of data.areas) {
+    if (tags.water === 'river' || tags.water === 'stream') {
+      const bank = rings[0]
+      for (let i=0; i<bank.length; i+=2) {
+        const [x,z] = bank[i], [u,v] = bank[(i+1)%bank.length]
+        const d = Math.hypot(u-x,v-z) || 1
+        for (const side of [-7,7]) fill(x+side*(z-v)/d,z+side*(u-x)/d)
+      }
+    }
     const bed = tags.natural === 'shrubbery' || tags.landuse === 'flowerbed'
     const wooded = tags.natural === 'wood'
     if (!bed && !wooded && tags.landuse !== 'grass' && !['park', 'garden'].includes(tags.leisure)) continue
