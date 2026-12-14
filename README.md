@@ -20,9 +20,12 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
 | T or Esc → Fast travel | Choose a major landmark for immediate travel. Arriving clears the previous waypoint. |
 | N or clock | Jump instantly to 10 am or 10 pm |
+| H or Help | Show all controls. Press H again or Esc to return. |
 | Esc or pause button | Close a story or the map, pause or resume. Adjust time, foliage density and graphics quality. |
 
 On the map, select **View history** for a landmark or **About this building** for a short card. In 1883 and 1969, switch to **Future sites** to preview places still to come. Travel stays in the current era. Click outside a story or press **Esc** to return.
+
+**Bevo size** in the pause menu scales Bevo, the chase camera and his collision radius together. Choose 1× (default), 1.5× or 2×. The size lasts through fast travel and era changes until you reload.
 
 The default day lasts 24 real minutes. **Esc** opens the time slider and clock presets. Paused freezes sunlight while you explore. Slow takes 96 minutes per day, Normal 24 and Fast 4.
 

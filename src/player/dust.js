@@ -81,14 +81,14 @@ export function createDust(scene,data) {
   scene.add(mesh)
   let stride=0, foot=1, cursor=0
   const motes=Array.from({length:count},()=>({age:1}))
-  function draw(position,yaw,speed,dt,airborne,night){
+  function draw(position,yaw,speed,dt,airborne,night,size){
     const pace=Math.abs(speed)
     stride+=pace*dt
     if(stride>.91 && airborne<.05 && pace>1.6){
       stride%=.91
       foot*=-1
-      const x=position.x-.72*Math.sin(yaw)+foot*.34*Math.cos(yaw)
-      const z=position.z+.72*Math.cos(yaw)+foot*.34*Math.sin(yaw)
+      const x=position.x+size*(-.72*Math.sin(yaw)+foot*.34*Math.cos(yaw))
+      const z=position.z+size*(.72*Math.cos(yaw)+foot*.34*Math.sin(yaw))
       const kind=surface(x,z)
       for(let i=0;i<kind*3;i++){
         const id=cursor++%count

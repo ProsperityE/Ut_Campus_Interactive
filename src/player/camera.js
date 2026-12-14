@@ -32,7 +32,9 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
   let arm = 10, hillLift = 0
   let anchorX = spawn.x, anchorZ = spawn.z
 
-  function update(position, yaw, speed, look, dt) {
+  function update(position, yaw, speed, look, dt, size) {
+    camera.userData.bevoScale = size
+    const shoulder = 1.12 * size
     chaseYaw = damp(chaseYaw, yaw, 8, dt)
     heading = chaseYaw + look.yaw
     anchorX = damp(anchorX, position.x, 14, dt)
@@ -54,7 +56,7 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     const offset = Math.atan(0.44 * tan(degToRad(fov) / 2))
     const framing = offset * lerp(0.2, 1, smoothstep(zoom, 0.46, 0.96))
     const elevation = clamp(offset - pitch - look.pitch + run*.054, -0.04, 1.24)
-    const length = (10.1 + .89 * run + 1.06 * idle) * zoom
+    const length = (10.1 + .89 * run + 1.06 * idle) * zoom * size
     const reach = length * cos(elevation)
     const dx = anchorX - position.x - sin(heading) * reach
     const dz = anchorZ - position.z + cos(heading) * reach
@@ -65,8 +67,8 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     // Snap inward as soon as the arm hits a wall. Raise the camera to avoid
     // clipping into the animal, then ease back out once the view clears.
     const scale = arm / (distance || 1)
-    const close = 1 - smoothstep(arm, 1, Math.min(6, reach))
-    const desired = lerp(length * sin(elevation), Math.max(5.6, length * sin(elevation)), close)
+    const close = 1 - smoothstep(arm, size, Math.min(6 * size, reach))
+    const desired = lerp(length * sin(elevation), Math.max(5.6 * size, length * sin(elevation)), close)
     // Raise the whole sightline over intervening crests. Immediately clear
     // uphill terrain, then ease back to the preferred height on the descent.
     const samples = Math.max(1, Math.ceil(arm / .75))
@@ -74,26 +76,31 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     for (let i = 1; i <= samples; i++) {
       const t = i / samples
       const ground = heightAt(position.x + dx * scale * t, position.z + dz * scale * t)
-      needed = Math.max(needed, (ground + .56 - position.y - 1.12) / t - desired)
+      needed = Math.max(needed, (ground + .56 - position.y - shoulder) / t - desired)
     }
     hillLift = Math.max(needed, damp(hillLift, needed, 8, dt))
     const rise = desired + hillLift
-    camera.position.set(position.x + dx * scale, position.y + 1.12 + rise, position.z + dz * scale)
+    camera.position.set(position.x + dx * scale, position.y + shoulder + rise, position.z + dz * scale)
     const back = reach * scale
     camera.rotation.set(framing * (1 - close) - atan2(rise, back), -heading, 0, 'YXZ')
+  }
+
+  function reframe(position) {
+    anchorX = position.x
+    anchorZ = position.z
+    hillLift = 0
+    arm = Infinity // snap to the first safe distance, even if it is longer
   }
 
   // A new destination is a camera cut. The zero-time update that follows
   // still checks the new sightline against walls, trees and the terrain.
   function reset(position, yaw) {
     heading = chaseYaw = yaw
-    anchorX = position.x
-    anchorZ = position.z
+    reframe(position)
     pitch = landmarkPitch(position, yaw, landmarks)
-    running = hillLift = 0
+    running = 0
     idle = zoom = 1
-    arm = Infinity // snap to the first safe distance, even if it is longer
   }
 
-  return { update, reset, get heading() { return heading } }
+  return { update, reset, reframe, get heading() { return heading } }
 }

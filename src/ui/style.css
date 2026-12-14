@@ -161,6 +161,8 @@ kbd {
   border-bottom-width: 2px;
   background: #fff0dc1e;
 }
+#help { padding: 8px 4px; border-radius: 9px; }
+#help:hover { color: var(--gold); }
 #open-map { background: var(--orange); color: white; padding: 8px 14px 8px 10px; border-radius: 11px; }
 #open-map:hover, .primary:hover { background: #d7611c; }
 #open-map i { display:none; }
@@ -296,12 +298,14 @@ dd kbd { border-color: #b9aa94; background: white; }
   pointer-events: none;
 }
 @media (max-width: 990px) {
+  footer > div:has([data-icon=mouse]) { display: none; }
   footer { gap: 14px; font-size: 13px; padding-left: 12px; }
   #navigation { top: calc(var(--edge) + 86px); left: var(--edge); transform: none; max-width: 235px; }
 }
 @media (max-width: 840px), (pointer: coarse) {
   footer > div { display: none; }
   footer { padding: 5px; border-radius: 16px; }
+  #help { padding: 9px 6px; }
   #open-map i { display: inline; }
   #open-map { padding: 9px 15px; font-size: 15px; }
   .brand { gap: 8px; padding: 7px 12px 7px 8px; border-radius: 14px; }
@@ -333,7 +337,7 @@ dd kbd { border-color: #b9aa94; background: white; }
     border: 2px solid #fff9;
   }
   #stick span { background: #fff9e8c7; border: 2px solid white; border-radius: 50%; width: 42px; height: 42px; }
-  #open-map kbd, dl { display: none; }
+  #open-map kbd, #help kbd { display: none; }
   .touch-instructions { display: block; }
 }
 @media (max-width: 670px) {

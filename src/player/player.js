@@ -46,6 +46,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   let chase = createChaseCamera(camera, spawn, collision, buildings)
   const position = bevo.root.position.set(spawn.x, groundAt(data,spawn.x,spawn.z), spawn.z)
   scene.add(bevo.root, shadow)
+  let size = 1
   let yaw = spawn.yaw
   let speed = 0
   let verticalSpeed = 0, lift = 0
@@ -67,7 +68,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     for (let i = 0; i < steps; i++) {
       const dx = Math.sin(yaw) * distance / steps
       const dz = -Math.cos(yaw) * distance / steps
-      const [x, z] = collision.move(position.x, position.z, dx, dz, RADIUS)
+      const [x, z] = collision.move(position.x, position.z, dx, dz, RADIUS * size)
       position.x = x
       position.z = z
     }
@@ -85,12 +86,12 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     // the stance keeps the body steady as it crosses a change of grade.
     const sx = Math.sin(yaw), cz = Math.cos(yaw)
     const hoof = (side, front) => groundAt(data,
-      position.x + side * .33 * cz + front * .73 * sx,
-      position.z + side * .33 * sx - front * .73 * cz)
+      position.x + size * (side * .33 * cz + front * .73 * sx),
+      position.z + size * (side * .33 * sx - front * .73 * cz))
     const fl = hoof(-1,1), fr = hoof(1,1), bl = hoof(-1,-1), br = hoof(1,-1)
     const ground = (fl + fr + bl + br) / 4
-    const pitch = Math.atan2(fl + fr - bl - br, 2.92)
-    const bank = Math.atan2(fr + br - fl - bl, 1.32)
+    const pitch = Math.atan2(fl + fr - bl - br, 2.92 * size)
+    const bank = Math.atan2(fr + br - fl - bl, 1.32 * size)
     position.y = ground + lift
     shadow.position.y = ground + 0.015
 
@@ -103,15 +104,30 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     shadow.position.z = position.z
     shadow.rotation.set(pitch, -yaw, bank, 'YXZ')
     shadow.material.opacity = 0.46 - airborne * 0.32
-    dust(position,yaw,actualSpeed,dt,airborne,night)
-    chase.update(position, yaw, actualSpeed, look, dt)
+    dust(position,yaw,actualSpeed,dt,airborne,night,size)
+    chase.update(position, yaw, actualSpeed, look, dt, size)
+  }
+
+  function setSize(value, elapsed, night) {
+    if (size === value || ![1, 1.5, 2].includes(value)) return
+    size = value
+    bevo.root.scale.setScalar(size)
+    shadow.scale.setScalar(size)
+    // Growing beside a wall needs a little more room. Keep the same view
+    // direction, zoom, and jump state when adjusting the support points.
+    const site = collision.clearSite(position.x, position.z, RADIUS * size)
+    position.x = site.x
+    position.z = site.z
+    chase.reframe(position)
+    pose(0, elapsed, night, 0, input.read(0).look)
   }
 
   // Apply the arrival pose even when the travel dialog has paused input.
   // Keep the position object shared with lighting, vegetation and the HUD.
   function teleport(destination, elapsed = 0, night = 0) {
-    position.x = destination.x
-    position.z = destination.z
+    const site = collision.clearSite(destination.x, destination.z, RADIUS * size)
+    position.x = site.x
+    position.z = site.z
     yaw = destination.yaw
     speed = verticalSpeed = lift = 0
     const look = input.reset()
@@ -128,15 +144,16 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
 
   update(0, 0)
   return {
-    update, position, setEnabled, teleport, setTouch: input.setTouch,
+    update, position, setEnabled, setSize, teleport, setTouch: input.setTouch,
     setWorld(next,obstacles,elapsed,night){
       data=next
       collision=obstacles
       dust.setWorld(data)
       chase=createChaseCamera(camera,{x:position.x,z:position.z,yaw},collision,data.buildings)
-      const site=collision.clearSite(position.x,position.z,RADIUS)
-      teleport({...site,yaw},elapsed,night)
+      teleport({x:position.x,z:position.z,yaw},elapsed,night)
     },
+    get size() { return size },
+    get radius() { return RADIUS * size },
     get yaw() { return yaw },
     get heading() { return chase.heading },
   }

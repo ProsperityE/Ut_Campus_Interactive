@@ -50,6 +50,7 @@
       <div><kbd>Shift</kbd>Gallop</div>
       <div><kbd>Space</kbd>Jump</div>
       <div><i data-icon="mouse"></i>Look</div>
+      <button id="help" aria-label="Help and controls (H)"><kbd>H</kbd>Help</button>
       <button id="open-map"><kbd>M</kbd><i data-icon="map"></i>Map</button>
     </footer>
     <div id="stick"><span></span></div>
@@ -67,7 +68,7 @@
       <div id="stops"></div>
     </div>
     <div id="settings-panel">
-    <details id="controls"><summary>Controls</summary>
+    <details id="controls"><summary>Controls and help</summary>
     <dl>
       <dt>Walk / back up</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>
       <dt>Turn</dt><dd><kbd>A</kbd> <kbd>D</kbd></dd>
@@ -77,7 +78,10 @@
       <dt>Day / night</dt><dd><kbd>N</kbd></dd>
       <dt>Fast travel</dt><dd><kbd>T</kbd></dd>
       <dt>1883 / 1969 / Today</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+      <dt>Read nearby history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
+      <dt>Help</dt><dd><kbd>H</kbd></dd>
+      <dt>Pause / close</dt><dd><kbd>Esc</kbd></dd>
     </dl>
     <p class="touch-instructions">Steer with the joystick. Push it all the way forward to gallop. Drag the view to look around.</p>
     </details>
@@ -88,6 +92,14 @@
       <div role="group" aria-label="Clock speed" id="rates">
         <button value="0">Paused</button><button value="0.25">Slow</button>
         <button value="1" aria-pressed="true">Normal</button><button value="6">Fast</button>
+      </div>
+    </section>
+    <section id="bevo-size" class="settings">
+      <div><strong>Bevo size</strong><span>Camera follows size</span></div>
+      <div role="group" aria-label="Bevo size">
+        <button value="1" aria-pressed="true">1×</button>
+        <button value="1.5" aria-pressed="false">1.5×</button>
+        <button value="2" aria-pressed="false">2×</button>
       </div>
     </section>
     <section id="foliage" class="settings">

@@ -63,7 +63,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
   const menu = $('menu'), atlas = $('atlas')
   const radar = $('radar').getContext('2d')
   let paint = cartography(data)
-  let catalog = createPlaces(data, collision)
+  let catalog = createPlaces(data, collision, player)
   let waypoint, arrivedAt, lastMap = -1, lastMinute, dark
   function setTarget(target) {
     waypoint = target
@@ -156,6 +156,30 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
       if (e.target === dialog) dialog.close()
     })
   }
+  const controls = $('controls')
+  function help() {
+    if (atlas.open) atlas.close()
+    if (menu.open && controls.open && !$('settings-panel').hidden) {
+      menu.close()
+      return
+    }
+    pause()
+    controls.open = true
+    controls.querySelector('summary').focus({preventScroll:true})
+    controls.scrollIntoView({block:'nearest'})
+  }
+  menu.addEventListener('close', () => { controls.open = false })
+  $('help').onclick = help
+  $('bevo-size').onclick = e => {
+    const option = e.target.closest('button')
+    if (!option || option.value === String(player.size)) return
+    player.setSize(Number(option.value), playTime, sky.clock.night)
+    for (const button of $('bevo-size').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(option === button))
+    }
+    lastMap = -1
+    redraw(0)
+  }
   $('pause').onclick = ()=>pause()
   $('resume').onclick = menu.querySelector('.close').onclick = () => menu.close()
   $('open-map').onclick = $('mini').onclick = map
@@ -181,6 +205,10 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
       else pause()
     }
     if (e.target.closest?.('input[type=search]')) return
+    if (e.code === 'KeyH') {
+      e.preventDefault()
+      help()
+    }
     if (e.code === 'KeyT') {
       e.preventDefault()
       if(atlas.open)atlas.close()
@@ -256,7 +284,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
     setWorld(next,obstacles){
       data=next
       collision=obstacles
-      catalog=createPlaces(data,collision)
+      catalog=createPlaces(data, collision, player)
       paint=cartography(data)
       openMap.setWorld(data,catalog,paint)
       refreshStops()

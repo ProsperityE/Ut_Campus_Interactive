@@ -1,6 +1,8 @@
 import { bounds, closestPoint, pointInPolygon } from './geo.js'
 
 const cell = 32
+// Include the longest camera arm at 2× size and 1.8× zoom, plus a trunk radius.
+const padding = 46
 const key = (a, b) => a + 1024 * b
 const index = n => Math.floor(n / cell)
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi))
@@ -14,8 +16,8 @@ export function createCollision(data) {
   for (const obstacle of obstacles) {
     const {left, right, top, bottom} = bounds(obstacle.rings[0])
     const item = {obstacle, left, right, top, bottom}
-    for (let i = index(left-26); i <= index(right+26); i++) {
-      for (let j = index(top-26); j <= index(bottom+26); j++) {
+    for (let i = index(left-padding); i <= index(right+padding); i++) {
+      for (let j = index(top-padding); j <= index(bottom+padding); j++) {
         const id = key(i,j)
         if (!grid.has(id)) grid.set(id, [])
         grid.get(id).push(item)
@@ -88,10 +90,11 @@ export function createCollision(data) {
     trunks.clear()
     for(const {x,z,kind} of records) {
       if(kind==='shrub')continue
-      for(let i=index(x-24);i<=index(x+24);i++)for(let j=index(z-24);j<=index(z+24);j++){
+      const trunk={x,z,r:kind==='oak'?1.12:.78}
+      for(let i=index(x-padding);i<=index(x+padding);i++)for(let j=index(z-padding);j<=index(z+padding);j++){
         const id=key(i,j)
         if(!trunks.has(id))trunks.set(id,[])
-        trunks.get(id).push({x,z,r:kind==='oak'?1.12:.78})
+        trunks.get(id).push(trunk)
       }
     }
   }

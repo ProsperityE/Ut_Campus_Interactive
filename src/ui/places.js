@@ -28,7 +28,7 @@ export function normalize(text) {
   return text.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
 }
 
-export function createPlaces(data, collision) {
+export function createPlaces(data, collision, player) {
   const places = []
   const zones = []
   for (const area of data.areas) {
@@ -88,7 +88,7 @@ export function createPlaces(data, collision) {
   function accessible(x,z) {
     const {left, right, top, bottom} = data.limits
     return x >= left && x <= right && z >= top && z <= bottom &&
-      !collision.blocked(x,z,1.2) && !water.some(area => pointInPolygon(x,z,area.rings))
+      !collision.blocked(x,z,player.radius+.05) && !water.some(area => pointInPolygon(x,z,area.rings))
   }
 
   function destination(place) {
@@ -114,10 +114,11 @@ export function createPlaces(data, collision) {
     return {x,z,name}
   }
   function safe(x,z) {
-    if(!accessible(x,z) || collision.nearTrunk(x,z,1.4) || approachAt(data,x,z,1.3)!==undefined)return false
-    if(data.furniture?.some(p=>(p.x-x)**2+(p.z-z)**2<2.4**2))return false
+    const span=player.radius+.05
+    if(!accessible(x,z) || collision.nearTrunk(x,z,span+.2) || approachAt(data,x,z,span+.1)!==undefined)return false
+    if(data.furniture?.some(p=>(p.x-x)**2+(p.z-z)**2<(span+1.2)**2))return false
     const here=heightAt(x,z)
-    return [[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]].every(([a,b])=>
+    return [[span,0],[-span,0],[0,span],[0,-span]].every(([a,b])=>
       Math.abs(heightAt(x+a,z+b)-here)<.29 && !water.some(area=>pointInPolygon(x+a,z+b,area.rings)))
   }
 
@@ -135,7 +136,8 @@ export function createPlaces(data, collision) {
         const point=facing(u,v,door)
         const length=Math.hypot(d,side)
         if(collision.cameraDistance(u,v,x-u,z-v)<length-1.2)continue
-        if(collision.cameraDistance(u,v,(u-x)*10/length,(v-z)*10/length)>6)return point
+        const reach=10*player.size/length
+        if(collision.cameraDistance(u,v,(u-x)*reach,(v-z)*reach)>6*player.size)return point
         alternate??=point
       }
       if(alternate)return alternate

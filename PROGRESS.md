@@ -1,6 +1,6 @@
 # Phase 3 · Visibility, history and controls
 
-**Phase 3 checkpoint · Step 2 of 4.** Next are Bevo size and controls help.
+**Phase 3 checkpoint · Step 3 of 4.** Next is the ten-view review and a list of historical uncertainties.
 
 ## Step 1 · Landmark sightlines
 
@@ -17,6 +17,14 @@ Production build and Chromium setting changes passed without console errors. `no
 Click an orange **i** within 120 m, press **E** near an entrance or use the map. The right-hand panel pauses play and releases the camera. Closing it returns to the previous view. The map separates future sites from current destinations. The 1969 stadium entry covers the first artificial turf season. The general UT story is in the top bar.
 
 The production build and Chromium checks passed with no console, script or HTTP errors. The checks covered mouse and keyboard access, outside click, returning to the map, history during all three eras, a future site without travel actions, a short card at Roberts Hall and the Capitol. `node tools/history-sources.mjs` checked landmark coverage and links in the data.
+
+## Step 3 · Bevo size and Help
+
+**Esc → Bevo size** gives 1×, 1.5× and 2×. Each new page starts at 1×. The model, hoof contacts, shadow, dust origins, collision radius, foliage clearance and chase distance scale together. If growing would intersect a wall, the player moves to the nearest clear ground. Fast travel and changing eras keep the chosen size.
+
+**H** or **Help** opens the keyboard controls, including era keys, fast travel and history. Press **H** again or **Esc** to return. Map search accepts a typed H.
+
+The production build passed. `python3 tools/test-controls.py` checked Help, all three sizes, camera distance, clearance when growing next to a wall, fast travel to Gregory and a change to 1969 at 2×. Chromium reported no console, script or HTTP errors.
 
 # Landmarks and eras
 

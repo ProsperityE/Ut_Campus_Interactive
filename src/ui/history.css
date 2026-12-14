@@ -95,6 +95,9 @@
   #near-history { bottom:calc(var(--edge) + 105px); left:auto; right:var(--edge); transform:none; max-width:49vw }
   #near-history kbd { display:none }
 }
+@media (pointer:coarse) {
+  #near-history { bottom:calc(var(--edge) + 195px) }
+}
 @media (prefers-reduced-motion:reduce) {
   .story-marker span, #story[open] { animation:none }
 }
