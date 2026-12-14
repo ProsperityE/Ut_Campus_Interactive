@@ -19,6 +19,8 @@ const mainNames = {
   pma: 'Physics, Math & Astronomy Building',
 }
 export function nameOf(object) {
+  if(object.eraName)return object.eraName
+  if(object.construction)return object.name+' (under construction)'
   return mainNames[object.landmark] || landmarks[object.landmark]?.name || object.name
 }
 export function normalize(text) {
@@ -30,7 +32,7 @@ export function createPlaces(data, collision) {
   const zones = []
   for (const area of data.areas) {
     const {name} = area.tags
-    if (!name || !/Mall$|park|plaza|pond|fountain|field|stadium|quad/i.test(name)) continue
+    if (!name || !/Battle Oaks|Mall$|park|plaza|pond|fountain|field|stadium|quad/i.test(name)) continue
     const {left, right, top, bottom} = bounds(area.rings[0])
     const x = (left+right)/2, z = (top+bottom)/2
     const place = {name, x, z, area, search: normalize(name)}
@@ -42,7 +44,7 @@ export function createPlaces(data, collision) {
     if (!building.name) continue
     const {x, z, ref, landmark, tags, name} = building
     const display = nameOf(building)
-    const search = normalize([ref, display, name, tags.alt_name, tags.loc_name, aliases[landmark]].join(' '))
+    const search = normalize([ref, display, name, tags.alt_name, tags.loc_name, building.eraName?'':aliases[landmark]].join(' '))
     places.push({name: display, x, z, ref, search, building, landmark})
   }
   const priorities = ['mai','South Mall','Turtle Pond','Littlefield Fountain','unb','pcl','std','mca','lbj','bma']
@@ -58,6 +60,7 @@ export function createPlaces(data, collision) {
     if (building) return nameOf(building)
     const zone = zones.find(p => pointInPolygon(x,z,p.area.rings))
     if (zone) return zone.name
+    if(data.era?.id==='1883')return 'College Hill'
     if (z > 642) return 'Capitol District'
     if (x < -250) return 'West Campus'
     if (x > 525) return 'East Campus'

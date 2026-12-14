@@ -372,6 +372,7 @@ export function createVenues(scene, data) {
   const makers = { std: stadium, mca: arena, lbj: library, bma: blanton, pac: concertHall, capitol }
   const meshes = []
   for (const building of data.buildings) {
+    if(building.construction || building.landmark==='std'&&building.height<30)continue
     const build = makers[building.landmark]
     if (!build) continue
     const model = build(atlas.uv, building, data)

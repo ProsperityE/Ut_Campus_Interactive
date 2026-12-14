@@ -39,7 +39,9 @@ const pads = [
   [946,128,18,18,18],[191,564,73,64,48],[-91,1265,107,62,71],
 ].map(([x,z,w,d,m,y])=>({x,z,w,d,m,y:y??measured(x,z)}))
 
+let founding=false
 function grade(x,z) {
+  if(founding)return measured(x,z)
   let y=graded(x,z)
   for (const p of pads) {
     const gap=Math.max(Math.abs(x-p.x)-p.w, Math.abs(z-p.z)-p.d)
@@ -85,6 +87,7 @@ function stroke(points, radius, target) {
 }
 
 export function prepareElevation(data) {
+  founding=data.era?.id==='1883'
   gradeSurvey(data)
   cut.fill(0)
   deck.fill(0)
@@ -111,7 +114,7 @@ export function prepareElevation(data) {
     }
   }
   for(const line of data.lines) if(line.tags.bridge==='yes')stroke(line.points,roadWidth(line.tags)/2+1,deck)
-  softenRoads((x,z)=>grade(x,z)-channelDepth(x,z,true))
+  if(!founding)softenRoads((x,z)=>grade(x,z)-channelDepth(x,z,true))
 }
 function channelDepth(x,z,bridge) {
   const u=(x-left)/pitch,v=(z-top)/pitch

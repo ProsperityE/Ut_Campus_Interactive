@@ -1,6 +1,6 @@
 # Landmarks and eras
 
-**Current checkpoint · Step 3 of 5.** Next are data-driven eras, transitions and period-specific navigation.
+**Current checkpoint · Step 4 of 5.** Next is the fixed-camera review across the three eras and twelve landmark pairs.
 
 ## Step 1 · EER stippling
 
@@ -25,6 +25,20 @@ Build and Chromium console check passed. Next is the twelve-building comparison,
 Built a shared instanced trim system with a generated normal map and distance culling. The second iteration corrected rotated steel and roof trim, glazing response and door panels. The clearest changes are the recessed EER trusses, Gearing court, Union entrance tower and Gregory gable. Some walls still have flat color, the FAC base is darker than the photo and SAC relies on distant evidence. Five public stairways now use the same model for hoof support and landing selection. Ran Low, Medium and High in the production build. All twelve views rendered without console or request failures.
 
 Build and Chromium console check passed. Next are data-driven eras, transitions and period-specific navigation.
+
+## Step 4 · The Founding, Mid-Century and Today
+
+The new [era filter](src/data/eras.js) applies [sourced dates](src/data/dates.js) to the same campus export used by the map, collision, minimap and fast travel. An exact OSM start_date takes precedence. Buildings with unknown dates appear only in Today. Demolished buildings drop out after their last year, including the Erwin Center. Near future sites, faint outlines and up to two labels show names and dates. The next two years of openings are construction sites.
+
+- **1883** uses the measured hill without modern grades. The west wing of Old Main opened in January 1884, so its Gothic windows, brickwork, slate roof and timber scaffolding represent work in progress. The central tower and eastern wing in the [later photos](reference/photos/old-main) came after 1883. Three dirt tracks, fence runs, gas lamps and the distribution of meadow grass are illustrative. The Battle Oaks use approximate locations. No modern streets are backdated to the founding.
+- **1969** includes Jester and the limestone core, with cranes at the LBJ Library, Sid Richardson and Burdine. A low, open-ended Texas Memorial Stadium replaces today's decks and end zones. The [historic stadium postcard](https://commons.wikimedia.org/wiki/File:The_University_of_Texas_Memorial_Stadium,_Austin,_Texas_(30265720570).jpg) informs the horseshoe shape. The seating and street network are approximations. Speedway has two lanes and moving instanced sedans. The cars are visual only.
+- **Today** retains pedestrian Speedway and DKR. The Tower glows burnt orange after dark in both Tower eras. In 1883, lanterns illuminate the approach to Old Main.
+
+The buttons and **1 / 2 / 3** trigger a roughly two-second ripple, spinning year and moving, fading building groups. First visits build and cache the destination before the animation. Reduced motion shortens the transition. Bevo retains position and heading, follows the changed ground level, and moves to nearby open ground if the new era puts a building around him. Travel selections and waypoints reset.
+
+The production [browser test](tools/test-eras.py) visited Today → 1883 → 1969 → Today → 1969. It exercised the era buttons and keys, fast travel, night toggle, map search, teleportation and the absence of future destinations. Separate checks covered OSM date precedence, a blocked destination and stable coordinates on the South Mall.
+
+Build and Chromium console check passed. Next is the fixed-camera review across the three eras and twelve landmark pairs.
 
 # Playtest fixes
 

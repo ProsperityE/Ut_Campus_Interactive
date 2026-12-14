@@ -13,7 +13,7 @@ function groundAt(data,x,z) {
   const y = Math.max(heightAt(x,z),approachAt(data,x,z)??-Infinity) + .08
   const across = x * 0.996195 + z * 0.087156 - 1.75
   const south = z * 0.996195 - x * 0.087156
-  if (south < 37 || south > 44.2 || Math.abs(across) > 15.5) return y
+  if (data.era?.id==='1883' || south < 37 || south > 44.2 || Math.abs(across) > 15.5) return y
   const up = THREE.MathUtils.clamp((44.2 - south) / 3.1, 0, 1)
   return y + 0.75 * up * THREE.MathUtils.smoothstep(15.5 - Math.abs(across), 0, 1.4)
 }
@@ -43,7 +43,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   const input = createInput(canvas)
   const bevo = makeBevo()
   const shadow = contactShadow()
-  const chase = createChaseCamera(camera, spawn, collision, buildings)
+  let chase = createChaseCamera(camera, spawn, collision, buildings)
   const position = bevo.root.position.set(spawn.x, groundAt(data,spawn.x,spawn.z), spawn.z)
   scene.add(bevo.root, shadow)
   let yaw = spawn.yaw
@@ -129,6 +129,14 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   update(0, 0)
   return {
     update, position, setEnabled, teleport, setTouch: input.setTouch,
+    setWorld(next,obstacles,elapsed,night){
+      data=next
+      collision=obstacles
+      dust.setWorld(data)
+      chase=createChaseCamera(camera,{x:position.x,z:position.z,yaw},collision,data.buildings)
+      const site=collision.clearSite(position.x,position.z,RADIUS)
+      teleport({...site,yaw},elapsed,night)
+    },
     get yaw() { return yaw },
     get heading() { return chase.heading },
   }

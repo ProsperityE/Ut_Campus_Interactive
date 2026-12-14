@@ -4,13 +4,9 @@ import { createCollision } from './core/collision.js'
 import { createQuality } from './core/quality.js'
 import { createSky } from './world/sky.js'
 import { prepareElevation, heightAt } from './world/elevation.js'
-import { createGround } from './world/ground.js'
-import { createBuildings } from './world/buildings.js'
-import { createTower } from './world/tower.js'
-import { createVenues } from './world/venues.js'
-import { createFurniture } from './world/furniture.js'
-import { createStreetLife } from './world/streetLife.js'
-import { createVegetation } from './world/vegetation.js'
+import { campusAt } from './data/eras.js'
+import { buildCampus } from './world/campus.js'
+import { timeMachine } from './ui/timeMachine.js'
 import { createPlayer } from './player/player.js'
 import { createHUD } from './ui/hud.js'
 
@@ -25,7 +21,8 @@ async function progress(message, value) {
 async function start() {
   const response = await fetch(import.meta.env.BASE_URL + 'campus.json')
   if (!response.ok) throw new Error('Campus data unavailable')
-  const data = await response.json()
+  const base = await response.json()
+  const data = campusAt(base,'today')
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'})
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -41,40 +38,59 @@ async function start() {
   const player = createPlayer(scene, camera, canvas, spawn, collision, data)
   const sky = createSky(scene)
 
-  await progress('Laying out streets and walks…', 22)
-  const ground = createGround(scene, data)
-  await progress('Building the Forty Acres…', 45)
-  const buildings = createBuildings(scene, data)
-  const tower = createTower(scene, data)
-  const venues = createVenues(scene, data)
-  await progress('Planting the live oaks…', 74)
-  const furniture = createFurniture(scene, data)
-  const streetLife = createStreetLife(scene,data)
-  const trees = createVegetation(scene, data, player.position, collision)
+  await progress('Building the Forty Acres…', 38)
+  let current=buildCampus(scene,data,collision,player.position)
+  const cache=new Map([['today',current]])
   await progress('Lighting the Tower…', 92)
   const hud = createHUD(data, player, collision, sky, render)
-
   let elapsed = 0, last
   function render(dt,wallTime=dt) {
     elapsed += dt
     player.update(dt, elapsed, sky.clock.night)
     const {hour, night} = sky.update(wallTime, camera, player.position)
-    ground(elapsed, night, player.position)
-    buildings(camera, night)
-    tower(camera, night, hour)
-    venues(camera, night)
-    furniture(camera, night)
-    streetLife(camera,night)
-    trees(camera, night, elapsed)
+    current.update(camera,night,hour,elapsed)
     hud.update(elapsed, hour, night)
     renderer.render(scene, camera)
   }
+  function load(id){
+    if(!cache.has(id)){
+      const next=campusAt(base,id)
+      prepareElevation(next)
+      try {
+        cache.set(id,buildCampus(scene,next,createCollision(next),player.position))
+      } finally {
+        prepareElevation(current.data)
+      }
+    }
+    return cache.get(id)
+  }
+  function activate(next){
+    current=next
+    prepareElevation(next.data)
+    player.setWorld(next.data,next.collision,elapsed,sky.clock.night)
+    hud.setWorld(next.data,next.collision)
+    last=undefined
+  }
+  const machine=timeMachine(scene,player,hud,heightAt,{
+    current:()=>current,load,activate,draw:()=>render(0),
+    prime:next=>next.update(camera,sky.clock.night,sky.clock.hour,elapsed)
+  })
   render(0)
   loading.remove()
   document.querySelector('#hud').hidden = false
 
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) {
-    window.campusGame = {data, heightAt, scene, renderer, camera, collision, player, sky, hud, render}
+    window.campusGame = {
+      get data(){return current.data}, get collision(){return current.collision},
+      heightAt,scene,renderer,camera,player,sky,hud,render,machine,
+      setEra(id){
+        machine.show(id)
+        const next=load(id)
+        current.root.visible=false
+        next.root.visible=true
+        activate(next)
+      }
+    }
   }
   requestAnimationFrame(function tick(now) {
     requestAnimationFrame(tick)

@@ -570,11 +570,22 @@ function waterFeatures(scene,data,terrain){
 }
 
 export function createGround(scene, data) {
-  terraces(scene)
+  const first=data.era?.id==='1883'
+  if(!first)terraces(scene)
   const banks=riverside(scene,data)
   const terrain = new Terrain()
   terrain.land()
-  for (const feature of data.areas) area(terrain, feature)
+  for (const feature of data.areas)if(feature.tags.name!=='Battle Oaks')area(terrain,feature)
+  if(first){
+    for(const {points,tags} of data.lines){
+      const w=Number(tags.width)
+      terrain.strip(points,w+.45,.001,'gravel',0xdbb382)
+      terrain.strip(points,w,.004,'gravel',0xd5a673)
+      for(const side of [-1,1])terrain.strip(points,w*.14,.008,'gravel',0xb68b61,side*w*.28)
+    }
+    const draw=terrain.build(scene)
+    return (t,night,pos)=>{draw(t,night,pos);banks(pos)}
+  }
   for (const { tags, points } of data.lines) {
     if (tags.leisure === 'track') terrain.strip(points, 1.28, 0.006, 'plain', 0xa54b38)
   }
@@ -594,7 +605,7 @@ export function createGround(scene, data) {
   sculpture(scene, -5.5, -76.8, pond)
   const water=waterFeatures(scene,data,terrain)
   // The library forecourt and the broad travertine podium are distinct from asphalt walks.
-  terrain.polygon([[[161,362],[180,364],[177,400],[158,399]]],.019,'granite',0xefe2d0)
+  if(data.era?.id!=='1969')terrain.polygon([[[161,362],[180,364],[177,400],[158,399]]],.019,'granite',0xefe2d0)
   terrain.polygon([[[951,-18],[1009,-4],[990,71],[932,56]]],.019,'granite',0xf8f3eb)
   for(let j=-6;j<=6;j++)for(let i=-8;i<=7;i++){
     const paving = (u,v) => [973+.968*u-.251*v,23+.251*u+.968*v]

@@ -10,7 +10,7 @@ const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi))
 export function createCollision(data) {
   const grid = new Map()
   const pedestal = {height: 5, rings: [[[-13.4,135.2],[-9.6,135.2],[-9.6,138.8],[-13.4,138.8]]]}
-  const obstacles = [...data.buildings, pedestal, ...data.areas.filter(a => a.tags.amenity === 'fountain')]
+  const obstacles = [...data.buildings, ...(data.era?.id==='1883'?[]:[pedestal]), ...data.areas.filter(a => a.tags.amenity === 'fountain')]
   for (const obstacle of obstacles) {
     const {left, right, top, bottom} = bounds(obstacle.rings[0])
     const item = {obstacle, left, right, top, bottom}
@@ -127,5 +127,20 @@ export function createCollision(data) {
   function nearTrunk(x,z,margin) {
     return trunks.get(key(index(x),index(z)))?.some(t=>(t.x-x)**2+(t.z-z)**2<(t.r+margin)**2)
   }
-  return {indexTrunks, move, nearest, cameraDistance, blocked, nearTrunk}
+  // Keep the exact coordinates across eras unless the destination has a
+  // solid wall or closed building there. Search expanding circles in metres.
+  function clearSite(x,z,margin){
+    if(!blocked(x,z,margin))return {x,z}
+    for(let r=.5;r<200;r+=.5){
+      const n=Math.ceil(Math.min(120,8*r))
+      for(let i=0;i<n;i++){
+        const angle=2*Math.PI*i/n
+        const u=x+r*Math.cos(angle),v=z+r*Math.sin(angle)
+        if(u<left||u>right||v<top||v>bottom||blocked(u,v,margin)||nearTrunk(u,v))continue
+        return {x:u,z:v}
+      }
+    }
+    return {x,z}
+  }
+  return {clearSite,indexTrunks, move, nearest, cameraDistance, blocked, nearTrunk}
 }

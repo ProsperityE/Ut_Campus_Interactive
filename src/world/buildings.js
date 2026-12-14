@@ -346,13 +346,13 @@ function shell(body, detail, building, spec, lookup, reveals, instance) {
   signature(body,building,spec,lookup.get(archetypes.curtain)+1)
 }
 
-export function createBuildings(scene,data) {
+export function createBuildings(scene,data,selection=data.buildings) {
   const trim=createTrim(scene)
   const reveals=createReveals(scene)
   const groups = new Map()
   const styles = new Set([archetypes.curtain])
   const names = []
-  for (const building of data.buildings) {
+  for (const building of selection) {
     if (building.landmark === 'mai' || building.landmark === 'petal') continue
     const key = Math.floor(building.x/155) + ',' + Math.floor(building.z/155)
     if (!groups.has(key)) groups.set(key,[])

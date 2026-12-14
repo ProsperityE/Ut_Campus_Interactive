@@ -223,7 +223,7 @@ export function plantings(data) {
     // Frame the long view across the South Mall with mature spreading oaks.
     const mall = Math.abs(x + z * .096) < 40 && z > 50 && z < 225
     const roll = random()
-    const kind = mall || roll < .69 ? 'oak' : roll < .9 ? 'elm' : 'myrtle'
+    const kind = mall || mappedHeight===14 || mappedHeight===15 || roll < .69 ? 'oak' : roll < .9 ? 'elm' : 'myrtle'
     let size = mappedHeight ? mappedHeight / (species[kind].height * 11) : .72 + random() * .46
     if (mall) size = .97 + random() * .24
     // Keep mapped trees, trimming the clearance next to the formal walks.
@@ -300,14 +300,14 @@ export function plantings(data) {
       }
     }
   }
-  hedgeRows(data,records,(x,z)=>blocked(x,z,'shrub'),random)
+  if(data.era?.id!=='1883')hedgeRows(data,records,(x,z)=>blocked(x,z,'shrub'),random)
   return records
 }
 
 export function createVegetation(scene, data, playerPosition, collision) {
   const records = plantings(data)
   collision.indexTrunks(records)
-  const wells=createTreeWells(scene,records)
+  const wells=data.era?.id==='1883'?()=>{}:createTreeWells(scene,records)
   const blooms=flowerBeds(scene,data.beds)
   const foliage = new THREE.MeshLambertMaterial({
     map: leafMap(), vertexColors: true, side: THREE.DoubleSide, alphaTest: .43,

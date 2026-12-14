@@ -61,8 +61,8 @@ export function createHUD(data, player, collision, sky, redraw) {
   joystick(player)
   const menu = $('menu'), atlas = $('atlas')
   const radar = $('radar').getContext('2d')
-  const paint = cartography(data)
-  const catalog = createPlaces(data, collision)
+  let paint = cartography(data)
+  let catalog = createPlaces(data, collision)
   let waypoint, arrivedAt, lastMap = -1, lastMinute, dark
   function setTarget(target) {
     waypoint = target
@@ -75,8 +75,8 @@ export function createHUD(data, player, collision, sky, redraw) {
   }
   const openMap = createMap(data, player, catalog, paint, setTarget, travel)
   const showTime=timeSettings(sky)
-  let traveling=false, playTime=0
-  const paused = () => traveling || menu.open || atlas.open
+  let warping=false, traveling=false, playTime=0
+  const paused = () => warping || traveling || menu.open || atlas.open
 
   async function travel(landing) {
     if(!landing || traveling)return
@@ -100,24 +100,28 @@ export function createHUD(data, player, collision, sky, redraw) {
     }
   }
 
-  const stops=['mai','unb','fac','South Mall','Littlefield Fountain','Turtle Pond',
+  const stops=['old','Battle Oaks','mai','gea','unb','fac','South Mall','Littlefield Fountain','Turtle Pond',
     'btl','gre','pcl','std','mca','gdc','eer','lbj','bma','pac','wel','pma','wcp','jes','hrc']
-  for(const key of stops){
-    const place=catalog.places.find(p=>p.landmark===key||p.name===key)
-    if(!place)continue
-    const button=document.createElement('button')
-    button.innerHTML=icon('pin')
-    const title=document.createElement('span')
-    title.textContent=place.name
-    button.append(title)
-    if(place.ref){
-      const ref=document.createElement('small')
-      ref.textContent=place.ref
-      button.append(ref)
+  function refreshStops(){
+    $('stops').replaceChildren()
+    for(const key of stops){
+      const place=catalog.places.find(p=>p.landmark===key||p.name===key)
+      if(!place)continue
+      const button=document.createElement('button')
+      button.innerHTML=icon('pin')
+      const title=document.createElement('span')
+      title.textContent=place.name
+      button.append(title)
+      if(place.ref){
+        const ref=document.createElement('small')
+        ref.textContent=place.ref
+        button.append(ref)
+      }
+      button.onclick=()=>travel(catalog.arrival(place))
+      $('stops').append(button)
     }
-    button.onclick=()=>travel(catalog.arrival(place))
-    $('stops').append(button)
   }
+  refreshStops()
 
   function showPanel(fast){
     $('settings-tab').setAttribute('aria-pressed',String(!fast))
@@ -161,7 +165,7 @@ export function createHUD(data, player, collision, sky, redraw) {
     setTarget(null)
   }
   window.addEventListener('keydown', e => {
-    if (traveling || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
+    if (warping || traveling || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
     if (e.code === 'Escape') {
       e.preventDefault()
       if (atlas.open) atlas.close()
@@ -234,5 +238,22 @@ export function createHUD(data, player, collision, sky, redraw) {
     }
     marker(radar,95,95,player.heading)
   }
-  return {update, get paused() { return paused() }}
+  return {update, get paused() { return paused() },
+    setWarping(value){
+      warping=value
+      player.setEnabled(!paused())
+      $('hud').inert=value
+    },
+    setWorld(next,obstacles){
+      data=next
+      collision=obstacles
+      catalog=createPlaces(data,collision)
+      paint=cartography(data)
+      openMap.setWorld(data,catalog,paint)
+      refreshStops()
+      setTarget(null)
+      document.querySelector('.era').textContent=data.era.id==='today'?'Today':data.era.id
+      document.querySelector('#atlas h2').textContent='Campus map · '+document.querySelector('.era').textContent
+    }
+  }
 }

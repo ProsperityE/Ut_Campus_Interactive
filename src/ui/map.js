@@ -206,7 +206,7 @@ export function createMap(data, player, catalog, paint, select, travel) {
   }
   dialog.querySelector('.close').onclick = () => dialog.close()
   window.addEventListener('resize',resize)
-  return function openMap(target) {
+  function openMap(target) {
     waypoint = target
     input.value = ''
     x = 385
@@ -217,4 +217,14 @@ export function createMap(data, player, catalog, paint, select, travel) {
     resize()
     input.blur()
   }
+  openMap.setWorld=(next,places,painter)=>{
+    data=next
+    catalog=places
+    paint=painter
+    hover=waypoint=undefined
+    clear()
+    results.replaceChildren()
+    labels.length=0
+  }
+  return openMap
 }

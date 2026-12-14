@@ -23,6 +23,12 @@
       </button>
       <button id="pause" data-icon="pause" class="circle glass" aria-label="Pause game" title="Pause and controls (Esc)"></button>
     </div>
+    <nav class="glass" id="eras" aria-label="Travel through time">
+      <button value="1883" title="1883 — The Founding (1)" aria-label="1883 — The Founding" aria-pressed="false">1883<span>The Founding</span></button>
+      <button value="1969" title="1969 — Mid-Century (2)" aria-label="1969 — Mid-Century" aria-pressed="false">1969<span>Mid-Century</span></button>
+      <button value="today" title="Today (3)" aria-pressed="true">Today</button>
+    </nav>
+    <output id="year-roll" hidden aria-live="off"></output>
     <button id="mini" aria-label="Open campus map" title="Campus map (M)">
       <span class="dial">
         <canvas width="380" height="380" id="radar"></canvas><span class="north">N</span>
@@ -65,6 +71,7 @@
       <dt>Look / zoom</dt><dd>Drag / scroll</dd>
       <dt>Day / night</dt><dd><kbd>N</kbd></dd>
       <dt>Fast travel</dt><dd><kbd>T</kbd></dd>
+      <dt>1883 / 1969 / Today</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
     </dl>
     <p class="touch-instructions">Steer with the joystick. Push it all the way forward to gallop. Drag the view to look around.</p>

@@ -144,8 +144,9 @@ function textureArray() {
   return texture
 }
 
+let texturesByLayer
 function terrainMaterial(time) {
-  const surfaces = textureArray()
+  const surfaces = texturesByLayer ??= textureArray()
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, depthWrite: false })
   material.onBeforeCompile = shader => {
     shader.uniforms.surfaces = { value: surfaces }

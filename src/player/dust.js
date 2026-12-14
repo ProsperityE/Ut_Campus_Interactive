@@ -47,7 +47,7 @@ function surfaceIndex(data) {
 }
 
 export function createDust(scene,data) {
-  const surface=surfaceIndex(data)
+  let surface=surfaceIndex(data)
   const count=36
   const cloud=new THREE.BufferGeometry()
   const xyz=new THREE.BufferAttribute(new Float32Array(count*3),3)
@@ -81,7 +81,7 @@ export function createDust(scene,data) {
   scene.add(mesh)
   let stride=0, foot=1, cursor=0
   const motes=Array.from({length:count},()=>({age:1}))
-  return (position,yaw,speed,dt,airborne,night)=>{
+  function draw(position,yaw,speed,dt,airborne,night){
     const pace=Math.abs(speed)
     stride+=pace*dt
     if(stride>.91 && airborne<.05 && pace>1.6){
@@ -110,4 +110,10 @@ export function createDust(scene,data) {
     material.uniforms.sun.value=1-.86*night
     if(active)xyz.needsUpdate=alpha.needsUpdate=true
   }
+  draw.setWorld = next=>{
+    surface=surfaceIndex(next)
+    for(const m of motes)m.age=1
+    mesh.visible=false
+  }
+  return draw
 }

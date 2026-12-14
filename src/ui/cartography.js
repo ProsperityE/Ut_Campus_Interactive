@@ -18,13 +18,13 @@ function areaColor(tags) {
 export function cartography(data) {
   const {left, top, right, bottom} = data.limits
   const atlas = document.createElement('canvas')
-  const ratio = 4096 / Math.max(right-left,bottom-top)
+  const ratio = (data.era?.id==='today'?4096:2304) / Math.max(right-left,bottom-top)
   atlas.width = Math.ceil((right-left)*ratio)
   atlas.height = Math.ceil((bottom-top)*ratio)
   const c = atlas.getContext('2d', {alpha: false})
   c.scale(ratio, ratio)
   c.translate(-left,-top)
-  c.fillStyle = '#e9e2cd'
+  c.fillStyle = data.era?.id==='1883'?'#c7cf98':'#e9e2cd'
   c.fillRect(left,top,right-left,bottom-top)
   for (const {rings,tags} of data.areas) {
     const fill = areaColor(tags)
@@ -60,7 +60,7 @@ export function cartography(data) {
   }
   strokes(streets,'#c9bfab',2.3)
   strokes(streets,'#fffdf5',0.4)
-  strokes(walks,'#fff9e9',0.65)
+  strokes(walks,data.era?.id==='1883'?'#c8945a':'#fff9e9',0.65)
   for (const [x,z] of data.trees) {
     c.beginPath()
     c.arc(x,z,2.7,0,2*Math.PI)
@@ -75,7 +75,7 @@ export function cartography(data) {
       c.closePath()
     }
     const core = b.ref || b.tags.building === 'university'
-    c.fillStyle = b.landmark ? '#d38553' : core ? '#dca880' : '#ccbca7'
+    c.fillStyle = b.construction ? '#ce9c42' : b.landmark ? '#d38553' : core ? '#dca880' : '#ccbca7'
     c.strokeStyle = core ? '#a46d49' : '#b09f8d'
     c.fill('evenodd')
     c.stroke()

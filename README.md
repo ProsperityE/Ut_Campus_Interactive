@@ -1,16 +1,17 @@
 # Bevo’s Campus Time Machine
 
-Phase 1 is a present-day, outdoor exploration game for a WebGL 2 browser. Use Node.js 22.12+ and npm. From the project root run
+Explore UT Austin as Bevo in 1883, 1969 and Today in a WebGL 2 browser. Use Node.js 22.12+ and npm. From the project root run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address Vite prints. For a static site run `npm run build` and serve `dist/` over HTTP. Use `npm run preview` to try the production build locally. The fonts and map ship with the site.
+In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the address Vite prints. For a static site run `npm run build` and serve `dist/` over HTTP. Use `npm run preview` to try the production build locally. The fonts and map ship with the site.
 
 | Control | Action |
 | --- | --- |
+| 1 / 2 / 3 or the era buttons | Visit **1883 — The Founding**, **1969 — Mid-Century** or **Today** |
 | W / S, A / D or arrow keys | Walk forward or backward, turn |
 | Shift + W | Gallop |
 | Space | Jump |
@@ -24,6 +25,12 @@ The default day lasts 24 real minutes. **Esc** opens the time slider and clock p
 
 On touchscreens, steer with the joystick, push forward to gallop and drag the scene to look around.
 
+## Traveling through time
+
+Start on the South Mall in Today. Face the Tower, press **1** to visit Old Main under construction, then **N** to see the gas lamps. In **2**, head to Speedway for two-way traffic or use **T** to visit Texas Memorial Stadium. Return with **3** to see the expanded bowl and pedestrian mall.
+
+Changing era keeps Bevo at the same coordinates and adjusts his height. If a building occupies that spot, he moves to nearby open ground. The map, minimap, search and travel list switch together and clear the previous waypoint. Walk toward a future landmark to see its footprint and expected year. The first visit to each era prepares its scenery, which can take a moment.
+
 ## Graphics and comparisons
 
 Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
@@ -36,6 +43,8 @@ Both dev and build run `npm run convert`. It projects the supplied `data/ut_camp
 
 Edit looks in `src/data/buildings.js` and custom geometry in `src/world/`. The original `HISTORY` records are preserved in `src/data/history.js` for later phases.
 
-For later work, `src/main.js` creates the scene from a single campus dataset. Apply era filters before creating collision, map and world objects so they stay in sync. The frame loop passes elapsed time, player position and lighting to each animated system. `collision.nearest(x, z, range)` returns the nearby named building, including its map ID and campus code when available, for future history panels.
+[Date records](src/data/dates.js) give sources for each landmark. [Era selection](src/data/eras.js) applies exact OSM start dates first, omits demolished sites and keeps undated buildings in Today. The past campuses are interpretations on modern measured topography. The 1883 paths are illustrative, and the Old Main model shows the west wing that opened in 1884. Historical road alignments, stadium seating and period vegetation are approximate. Landmarks due within the next two years appear under construction.
+
+[Campus assembly](src/world/campus.js) builds each era on first visit. The player, collision system and HUD use the same active dataset. For future history panels, `collision.nearest(x, z, range)` returns the nearby named building, including its map ID and campus code when available. To run the era navigation smoke test after a build, use `python3 tools/test-eras.py` with Python Playwright and Chromium installed at `/usr/bin/chromium`.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The converted map database is available under the same license. [Georgia Tech Simulator](https://github.com/saahilshah178/georgiatech_simulator) informed the preprocessing, facade and level-of-detail techniques. The [Austin 3D photogrammetry survey](https://github.com/seanhlewis/utimagery) provided visual references for the Tower and stadium.
