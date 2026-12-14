@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 5 of 6 complete.** Next is the ten-view review and push.
+**Fix round · Step 6 of 6 complete.** All ten views are in [screenshots/fix-round](screenshots/fix-round).
 
 ## Fix 0 · Reference study
 
@@ -52,6 +52,18 @@ Choose a landmark or search result on the M map to set a waypoint or teleport. B
 The destination search found landing candidates for all named places. Tested the FAC waypoint, teleported to Perry-Castañeda Library from search and to DKR from the T menu, and checked the arrival view and location label.
 
 Production build and Chromium console check passed. Next is the ten-view review and push.
+
+## Fix 6 · Review and comparison
+
+Compared the [seven previous views](screenshots/final) with [ten updated captures](screenshots/fix-round). Run `python3 tools/views.py fix-round` with Vite on port 5173 to reproduce them. The [comparison viewer](screenshots/index.html) opens on this pair of releases and keeps the earlier comparisons available.
+
+- The clearest change is on Guadalupe. The Union used to meet the lawn with a narrow strip of stone. Its downhill face now exposes a vented foundation. The tree in the sidewalk has a stone well. [Looking west from the Union](screenshots/fix-round/09-union-guadalupe.jpg), the nearest tower has balconies and a different color and roofline from its neighbors. Its windows still repeat across several floors.
+- [The FAC path](screenshots/fix-round/08-fac-walkway.jpg) has windows and a side door opposite Hogg, with planting beds along the wall and clear pavement. The Main Building entrance now has a broader level landing. The change in elevation is subtle from the starting lawn. [The wide view](screenshots/fix-round/10-terrain.jpg) shows the change in grade from the twin stairways at Littlefield Fountain up the long lawn toward the Tower. The Capitol base now fades with the haze beyond the ground draw distance.
+- Speedway retains its paving and the Tower retains its night lighting. DKR's bowl is visible in the overview. The mapped oaks partly obscure its lettering from San Jacinto.
+
+Chromium reported no console, request or script errors across the ten captures. Tested the viewer controls and all seven image pairs over localhost because the managed browser blocks direct file URLs. Software rendering verifies appearance here. Laptop performance remains unmeasured for this update. The new South Mall view draws about 470,000 triangles compared with 321,000 previously.
+
+Production build and Chromium console check passed. All ten views are in [screenshots/fix-round](screenshots/fix-round).
 
 # Visual quality pass
 

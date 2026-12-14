@@ -61,6 +61,7 @@
         <option value="after-step8">8 · Camera</option>
         <option value="after-step9">9 · Performance</option>
         <option value="after-step10">10 · Review</option>
+        <option value="fix-round" selected>Playtest fixes</option>
       </select>
     </section>
     <figure id="compare">
@@ -71,14 +72,17 @@
     </figure>
     <p>Drag the divider or use the arrow keys. Choose a location below to keep comparing the same two stages.</p>
     <nav aria-label="Fixed camera locations"></nav>
-    <h2>More landmark views</h2>
-    <aside></aside>
+    <h2>Campus after the fixes</h2>
+    <aside id="extra"></aside>
+    <h2>Earlier landmark studies</h2>
+    <aside id="studies"></aside>
   </main>
-  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The terrain is an approximation. The overhead view uses a longer draw distance.</footer>
+  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The playtest fixes use USGS 3DEP terrain with modeled grades and terraces. The overhead view uses a longer draw distance.</footer>
   <script>
     const photos = {}
     const path = file => photos[file] || file
     const views = [['01-south-mall','South Mall'],['02-main','Main entrance'],['03-speedway','Speedway'],['04-union','Texas Union'],['05-stadium','San Jacinto'],['06-campus','Campus'],['07-night','Tower at night']]
+    const extra = [['08-fac-walkway','Flawn Academic Center walkway'],['09-union-guadalupe','Texas Union toward Guadalupe'],['10-terrain','South Mall terraces']]
     const details = [['08-bowl','DKR Stadium'],['09-fountain','Littlefield Fountain'],['10-waller','Waller Creek'],['11-turtle','Turtle Pond']]
     const byId = id => document.getElementById(id)
     const stage = byId('stage')
@@ -89,31 +93,37 @@
       index = i
       const [file, title] = views[i]
       byId('title').textContent = title
-      byId('before').src = path('before/'+file+'.jpg')
-      byId('before').alt = title+' before the visual pass'
+      const fixes = stage.value==='fix-round'
+      byId('left').textContent = fixes ? 'Previous' : 'Before'
+      byId('before').src = path((fixes ? 'final/' : 'before/')+file+'.jpg')
+      byId('before').alt = title+(fixes ? ' before the playtest fixes' : ' before the visual pass')
       byId('after').src = path(stage.value+'/'+file+'.jpg')
       byId('after').alt = title+' · '+stage.selectedOptions[0].label
-      byId('right').textContent = stage.selectedIndex ? 'Step '+stage.selectedIndex : 'Final'
+      byId('right').textContent = fixes ? 'Updated' : stage.selectedIndex ? 'Step '+stage.selectedIndex : 'Final'
       Array.from(nav.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
     }
     views.forEach(([file,title],i)=>{
       const button=document.createElement('button')
       const img = new Image()
-      img.src = path('final/'+file+'.jpg')
+      img.src = path('fix-round/'+file+'.jpg')
       img.alt = ''
       button.append(img,title)
       button.onclick=()=>show(i)
       nav.append(button)
     })
-    for(const [file,title] of details){
-      const link=document.createElement('a')
-      const img=new Image()
-      link.href=img.src=path('details/'+file+'.jpg')
-      img.alt=''
-      link.append(img,title)
-      link.download=file+'.jpg'
-      document.querySelector('aside').append(link)
+    function gallery(container, folder, items) {
+      for (const [file,title] of items) {
+        const link=document.createElement('a')
+        const img=new Image()
+        link.href=img.src=path(folder+'/'+file+'.jpg')
+        img.alt=''
+        link.append(img,title)
+        link.download=file+'.jpg'
+        byId(container).append(link)
+      }
     }
+    gallery('extra','fix-round',extra)
+    gallery('studies','details',details)
     stage.onchange=()=>show(index)
     divider.oninput=()=>byId('compare').style.setProperty('--split',divider.value+'%')
     show(index)

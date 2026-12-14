@@ -265,7 +265,7 @@ function capitol(uv, building) {
   const granite = 0xd69f83
   const pink = 0xf2bc9a
   const ring = mesh.ring(building)
-  mesh.slab(ring, 0, building.height, granite, 0xb78573)
+  mesh.slab(ring, -1, building.height, granite, 0xb78573)
   mesh.closeUp(() => edges(ring, (x, z, angle, length) => {
     const [cx, cz] = offset(x, z, angle, length / 2, .15)
     for (const y of [4, 12.6, 28.6, 33.7]) {
@@ -334,8 +334,26 @@ export function createVenues(scene, data) {
     vertexColors: true,
   })
   const backdrop = material.clone()
-  // Keep the distant pink dome legible through the main scene's shorter fog.
-  backdrop.fog = false
+  // The ground falls out of view before the Capitol. Let its lower storeys
+  // fade with the ground while the drum and dome rise above the haze.
+  backdrop.transparent = true
+  backdrop.forceSinglePass = true
+  backdrop.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader.replace('#include <fog_vertex>', `
+      #include <fog_vertex>
+      #ifdef USE_FOG
+        vFogDepth *= mix(1., .29, smoothstep(16., 62., position.y));
+      #endif
+    `)
+    // Let the sky itself show through at the horizon, where there is
+    // no longer a terrain mesh behind the building to receive fog.
+    shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
+      #include <fog_fragment>
+      #ifdef USE_FOG
+        gl_FragColor.a *= 1. - smoothstep(.45, .96, fogFactor);
+      #endif
+    `)
+  }
   backdrop.color.setHex(0xe8ded8)
   backdrop.emissiveMap = null
   const makers = { std: stadium, mca: arena, lbj: library, bma: blanton, pac: concertHall, capitol }

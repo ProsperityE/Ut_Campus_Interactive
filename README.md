@@ -28,7 +28,7 @@ On touchscreens, steer with the joystick, push forward to gallop and drag the sc
 
 Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
 
-Open [screenshots/index.html](screenshots/index.html) directly from the extracted project folder to compare the original and final views. Choose a location, pick a step and drag the divider. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
+Open [screenshots/index.html](screenshots/index.html) directly from the extracted project folder to compare the playtest fixes with the previous release. Drag the divider or use the arrow keys. The menu also compares the earlier steps with the original views. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
 
 ## Map and models
 

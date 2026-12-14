@@ -11,6 +11,12 @@ views = [
     ('06-campus',[341,1260,325],[341,0,105]),
     ('07-night',[-14,3.3,173],[2,31,0]),
 ]
+if sys.argv[1]=='fix-round':
+    views += [
+        ('08-fac-walkway',[-63,3,-61],[-140,5,-69]),
+        ('09-union-guadalupe',[-188,3.6,-38],[-305,20,-84]),
+        ('10-terrain',[-12,12,263],[-6,5,111]),
+    ]
 if sys.argv[1]=='details':
     views = [
         ('08-bowl',[732,174,85],[653,17,262]),
@@ -41,7 +47,7 @@ with sync_playwright() as p:
       const render=renderer.render.bind(renderer), fog=scene.fog, gl=renderer.getContext()
       window.shot=([id,pos,focus,sample])=>{
         const bird=id.startsWith('06'), night=id.startsWith('07')
-        if(night){sky.toggle();sky.update(1.1,camera,player.position)}
+        sky.setHour(night ? 22 : 10)
         const h=g.heightAt?.(pos[0],pos[2])||0
         player.position.set(pos[0],h+.08,pos[2])
         const eye=pos[1]+h
