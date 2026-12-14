@@ -85,7 +85,8 @@ export function entrances(batch, letteringBatch, write, building, spec, data) {
   const historic = spec.cornice === 'carved'
   const trim = spec.trim
   const glassOffset = building.landmark === 'lbj' ? 0.22 : 0
-  for (const {x, z, nx, nz, main, width} of building.doors) {
+  for (const {x, z, nx, nz, main, width, kind} of building.doors) {
+    if(kind==='court')continue
     // Lower entries can open through a daylight basement on steep blocks.
     const flat = frame(x+nx*glassOffset,z+nz*glassOffset,nx,nz)
     const localGrade = (u,v) => {

@@ -79,7 +79,7 @@ function library(uv, building) {
   mesh.slab(ring, 0, top, 0xe6dbc6, 0xc2b9ac)
   edges(ring, (x, z, angle, length) => {
     const facesPlaza = Math.abs(sin(angle)) > .8
-    const span = facesPlaza ? length * .68 : length * .48
+    const span = facesPlaza ? length - 4 : length - 2.2
     const [cx, cz] = offset(x, z, angle, length / 2, .04)
     mesh.box(cx, cz, .2, length, .64, .14, 0xafa596, angle)
     // Large book-matched slabs with fine flush joints. The monumental
@@ -98,22 +98,35 @@ function library(uv, building) {
       const [wx, wz] = offset(x, z, angle, (i + .5) * length / panes, .18)
       mesh.panel(wx, wz, top - 7.32, length / panes - .29, 3.95, angle, 0xb9a68f, 'slits')
     }
-    mesh.box(cx, cz, top - 3.15, length+1.6, 3.18, 1.65, cream, angle)
+    mesh.box(cx, cz, top - 3.15, length+4.8, 3.18, 4.92, cream, angle)
+    for (let i=0;i<length;i+=1.35){
+      const [sx,sz]=offset(cx,cz,angle,i-length/2,1.12)
+      mesh.box(sx,sz,top-3.66,.17,.55,2.61,0xd4c8ad,angle)
+    }
+    if(!facesPlaza){
+      for(const side of [-1,1]){
+        const [sx,sz]=offset(cx,cz,angle,side*(length/2-.74),1.6)
+        mesh.box(sx,sz,0,1.5,top-3.18,3.4,cream,angle)
+      }
+      mesh.box(cx,cz,7.3,length,.91,4.46,cream,angle)
+      mesh.box(cx,cz,4.3,length,.86,3.2,cream,angle)
+    }
     mesh.box(cx, cz, top - 3.32, length+1.62, .19, 1.68, 0x928574, angle)
     mesh.box(cx, cz, top - 7.75, length, .28, .48, 0xbbaa95, angle)
-    mesh.box(cx, cz, .8, span, 5.76, .18, 0x4d4139, angle)
+    if(facesPlaza) return
+    mesh.box(cx, cz, .8, span, 6.58, .18, 0x4d4139, angle)
     for (let i = -1; i <= 1; i++) {
       const [px, pz] = offset(cx, cz, angle, span * i / 3, .14)
       mesh.panel(px, pz, .12, span / 3 - .12, 6.35, angle, 0xd5c09b, 'slits')
     }
     mesh.box(cx, cz, 6.5, span + .3, .18, 1.2, 0x938876, angle)
-    if (facesPlaza) {
+    if (length>30) {
       const [px, pz] = offset(cx, cz, angle, 0, .19)
       mesh.panel(px, pz, 8, 27, 1.93, angle, white, 'library')
       for (const side of [-1, 1]) {
         const [fx, fz] = offset(cx, cz, angle, side * 22, 5.7)
         mesh.box(fx, fz, 0, 1.65, 1.28, 1.65, 0x958575, angle)
-        mesh.box(fx, fz, 1.28, .12, 15.2, .12, 0xadb0af, angle)
+        mesh.box(fx, fz, 1.28, .22, 15.2, .22, 0xadb0af, angle)
         const [bx, bz] = offset(fx, fz, angle, 1.75, 0)
         mesh.box(bx, bz, 14.2, 3.5, 2.2, .04, side > 0 ? 0x954835 : 0x30455d, angle)
       }

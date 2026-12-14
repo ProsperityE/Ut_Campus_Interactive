@@ -229,7 +229,11 @@ export function plantings(data) {
     // Keep mapped trees, trimming the clearance next to the formal walks.
     const axis=Math.abs(x+.096*z)
     const bellmont = x>522 && x<537 && z>202 && z<317
-    const clearance=mall?Math.max(.6,Math.min(1,axis/19)):bellmont?.76:1
+    const approach=(x>258 && x<357 && Math.abs(z+249-.087*(x-310))<15)
+      ||(z> -180 && z< -135 && Math.abs(x-16)<15)
+      ||(z>5 && z<44 && x> -198 && x< -159)
+      ||(x>180 && x<236 && Math.abs(z-254)<17)
+    const clearance=approach?.52:mall?Math.max(.6,Math.min(1,axis/19)):bellmont?.76:1
     const width = size * (.9 + random() * .28)*clearance
     const tint = new THREE.Color(.76 + random() * .7, .84 + random() * .32, .74 + random() * .46)
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
@@ -246,6 +250,8 @@ export function plantings(data) {
     if(x>510 && x<549 && z>198 && z<321)return
     if(x>-218 && x<-180 && z>-96 && z<-15)return
     if(x>-153&&x<-45&&z>-76&&z< -49)return
+    if(x>255 && x<358 && Math.abs(z+249-.087*(x-310))<13)return
+    if(x>3 && x<31 && z> -178 && z< -133)return
     if(!blocked(x,z))plant(x,z)
   }
   for (const [x, z, height] of data.trees) plant(x,z,height,true)

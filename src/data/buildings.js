@@ -42,15 +42,20 @@ export const archetypes = {
 // about five degrees clockwise relative to true north, [left,north,right,south].
 export const landmarks = {
   mai: { ...historic, name: 'Main Building', rows: 2, columns: 2, feature: 'clock tower, lantern colonnade and observation deck' },
+  gea: {
+    ...historic, name: 'Mary E. Gearing Hall', wall:'#ebd1a5', arches:false,
+    columns:2, rows:3, bay:4.4, feature:'gearing-court',
+    hips:[[-24,-196,28,-180],[-24,-182,-10,-163],[14,-182,28,-164]]
+  },
   unb: {
     ...historic, name: 'Texas Union', wall: '#eaca94', trim: '#f6e1be', columns: 2,
-    bay: 5, rows: 3, arches: 'all', feature: 'union-balconies', gallery: true,
+    bay: 5, rows: 3, arches: 'all', feature: 'union-balconies', gallery: false,
     hips: [[-189,-87,-155,22],[-183,-118,-166,-71],[-203,-59,-171,-35],[-182,6,-135,24]]
   },
   gre: {
     ...historic, name: 'Gregory Gymnasium', material: 'brick', wall: '#ca9162', trim: '#ffe3b4',
     columns: 2, rows: 2, arches: 'all', bay: 5.7, opening: 0.64, feature: 'field-house',
-    hips: [[255,213,342,257],[264,160,326,218],[321,164,376,203]]
+    hips: [[264,160,326,214],[321,164,376,203]]
   },
   btl: {
     ...historic, name: 'Battle Hall', wall: '#f4d99e', trim: '#fff0c1', bay: 4.9, columns: 2,
@@ -67,7 +72,7 @@ export const landmarks = {
     arches: 'ground', feature: 'tile-medallions', hips: [[71,84,122,105],[71,93,92,115]]
   },
   wel: {
-    ...historic, name: 'Welch Hall', wall: '#d9bd93', bay: 4.6, columns: 2, rows: 4,
+    ...historic, name: 'Welch Hall', material:'brick', wall: '#bb7754', bay: 4.6, columns: 2, rows: 4, arches:false,
     cornice: 'stone', entrance: 'portico', feature: 'lab-lanterns',
     hips: [[97,-132,192,-108],[98,-117,121,-59],[107,-77,184,-59],[169,-121,192,25],[145,-32,178,-6]]
   },
@@ -110,8 +115,9 @@ export const landmarks = {
     feature: 'jester-arcade'
   },
   wcp: {
-    ...modern, name: 'Student Activity Center', wall: '#e2b780', glass: '#49777f',
-    rows: 6, columns: 3, bay: 5.6, roofColor: '#7c8475', feature: 'orange-fins'
+    ...historic, name: 'Student Activity Center', wall: '#e7d7b7', glass: '#49777f',
+    rows: 4, columns: 1, arches:false, opening:.32, bay: 4, feature: 'roof-court',
+    hips:[[236,101,291,125],[318,65,348,144]]
   },
   std: { ...concrete, name: 'Darrell K Royal–Texas Memorial Stadium', bay: 8, rows: 9, feature: 'decked bowl and video board' },
   mca: { ...modern, name: 'Moody Center', wall: '#b98859', roofColor: '#78756c', rows: 3, feature: 'ribbed arena canopy' },

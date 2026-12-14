@@ -29,7 +29,7 @@ function ridge(batch, a, b, color) {
   }
 }
 
-function hip(batch, detail, at, box, y, color) {
+export function hip(batch, detail, at, box, y, color) {
   const [x1,z1,x2,z2] = box
   const left = x1-0.75, right = x2+0.75, front = z2+0.75, back = z1-0.75
   const run = Math.min(right-left, front-back)/2

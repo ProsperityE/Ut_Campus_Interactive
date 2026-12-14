@@ -6,7 +6,8 @@ export function indexApproach(data, flight) {
   const {x,z,half,length}=flight
   const radius=half+length+1
   const ids=new Set()
-  for(const u of [x-radius,x,x+radius])for(const v of [z-radius,z,z+radius])ids.add(key(u,v))
+  for(let i=Math.floor((x-radius)/12);i<=Math.floor((x+radius)/12);i++)
+    for(let j=Math.floor((z-radius)/12);j<=Math.floor((z+radius)/12);j++)ids.add(i+j*2048)
   for(const k of ids){
     if(!grid.has(k))grid.set(k,[])
     grid.get(k).push(flight)

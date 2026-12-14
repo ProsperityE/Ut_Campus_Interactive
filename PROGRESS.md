@@ -1,6 +1,6 @@
 # Landmarks and eras
 
-**Current checkpoint · Step 2 of 5.** Next is the twelve-building comparison, starting at EER.
+**Current checkpoint · Step 3 of 5.** Next are data-driven eras, transitions and period-specific navigation.
 
 ## Step 1 · EER stippling
 
@@ -17,6 +17,14 @@ Saved [37 Commons reference files](reference/photos) with a source page, author 
 The [Gearing](reference/photos/gea) roof and [Student Activity Center](reference/photos/sac) are visible in tower panoramas. SAC has no usable street-level close-up, so only its visible massing and roof can be matched. [FAC](reference/photos/fac) has one good exterior at night and one approach view. For [Old Main](reference/photos/old-main) the 1903 photograph and two public-domain postcards show the later completed Gothic building. The 1883 model needs to distinguish this from the west wing that actually stood under construction.
 
 Build and Chromium console check passed. Next is the twelve-building comparison, starting at EER.
+
+## Step 3 · Landmark elevations and entrances
+
+[Twelve studies and five observations per building](screenshots/landmarks/README.md) follow the requested order. Reproduce with `python3 tools/views.py landmarks/after` on port 5173. Both sides use the same camera without instanced foliage so the buildings remain visible. Tree wells and contact shading remain in the studies. The street views approximate the photo directions, with a wider lens at some sites. No reference photograph is a texture.
+
+Built a shared instanced trim system with a generated normal map and distance culling. The second iteration corrected rotated steel and roof trim, glazing response and door panels. The clearest changes are the recessed EER trusses, Gearing court, Union entrance tower and Gregory gable. Some walls still have flat color, the FAC base is darker than the photo and SAC relies on distant evidence. Five public stairways now use the same model for hoof support and landing selection. Ran Low, Medium and High in the production build. All twelve views rendered without console or request failures.
+
+Build and Chromium console check passed. Next are data-driven eras, transitions and period-specific navigation.
 
 # Playtest fixes
 

@@ -24,7 +24,24 @@ if sys.argv[1]=='details':
         ('10-waller',[455,4.5,263],[471,1.8,295]),
         ('11-turtle',[-5,1.6,-68],[-9,1,-80]),
     ]
-out=Path('screenshots')/sys.argv[1]
+study = sys.argv[1] in ('landmarks/before','landmarks/after')
+if study:
+    views = [
+        ["eer",[284,3.5,-251.6],[364,18,-245]],
+        ["gea",[13,2.5,-139],[17,7,-179]],
+        ["unb",[-203,2.3,44],[-178,8,10]],
+        ["gre",[188,3,252],[234,9,256]],
+        ["pcl",[194,3,279],[129,10,351]],
+        ["btl",[-37,2.5,88],[-74,6.5,77]],
+        ["wel",[156,3.2,-142],[154,6,-119]],
+        ["gdc",[213,2.7,-68],[250,12,-36]],
+        ["fac",[-163,3,45],[-95,12,-8]],
+        ["lbj",[914,4,77],[972,21,23]],
+        ["hrc",[-118,2.6,158],[-155,8,199]],
+        ["sac",[15,76,6],[282,6,129]],
+    ]
+    if len(sys.argv)>2: views = [v for v in views if v[0] in sys.argv[2:]]
+out=Path('screenshots')/('landmarks' if study else sys.argv[1])
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
@@ -46,8 +63,10 @@ with sync_playwright() as p:
       scene.getObjectByName('Bevo').visible=false
       const render=renderer.render.bind(renderer), fog=scene.fog, gl=renderer.getContext()
       window.shot=([id,pos,focus,sample])=>{
+        const study=id.length===3
         const bird=id.startsWith('06'), night=id.startsWith('07')
-        sky.setHour(night ? 22 : 10)
+        sky.setHour(night || id==='fac' ? 22 : 10)
+        camera.fov=({sac:13,wel:46,unb:57,pcl:36,fac:47,eer:42})[id]||58
         const h=g.heightAt?.(pos[0],pos[2])||0
         player.position.set(pos[0],h+.08,pos[2])
         const eye=pos[1]+h
@@ -59,6 +78,10 @@ with sync_playwright() as p:
         camera.updateProjectionMatrix()
         // Overhead uses horizontal distances for detail selection and a longer fog range.
         renderer.render=(s,c)=>{
+          // Architectural elevations use identical unobscured sightlines.
+          if(study) scene.traverse(o=>{
+            if(o.isInstancedMesh && o.material?.alphaTest>.4)o.visible=false
+          })
           if(bird){
             c.position.y=eye;c.lookAt(...focus);scene.fog.near=1150;scene.fog.far=2450
             scene.traverse(o=>{if(o.userData.shell || o.geometry?.userData.shellCount || (o.renderOrder>=9 && o.renderOrder<=11))o.visible=true})
@@ -81,8 +104,10 @@ with sync_playwright() as p:
     }""")
     results=[]
     for name,pos,focus in views:
-        jpg,c,t,ms=pg.evaluate("a=>shot(a)",[name,pos,focus,int(sys.argv[2]) if len(sys.argv)>2 else 0])
-        (out/(name+'.jpg')).write_bytes(base64.b64decode(jpg.split(',')[1]))
+        jpg,c,t,ms=pg.evaluate("a=>shot(a)",[name,pos,focus,int(sys.argv[2]) if not study and len(sys.argv)>2 else 0])
+        path = out/name/(sys.argv[1].split('/')[1]+'.jpg') if study else out/(name+'.jpg')
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(base64.b64decode(jpg.split(',')[1]))
         results.append([name,c,t,ms])
         print(results[-1],flush=True)
     b.close()

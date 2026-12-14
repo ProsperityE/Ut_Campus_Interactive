@@ -596,6 +596,13 @@ export function createGround(scene, data) {
   // The library forecourt and the broad travertine podium are distinct from asphalt walks.
   terrain.polygon([[[161,362],[180,364],[177,400],[158,399]]],.019,'granite',0xefe2d0)
   terrain.polygon([[[951,-18],[1009,-4],[990,71],[932,56]]],.019,'granite',0xf8f3eb)
+  for(let j=-6;j<=6;j++)for(let i=-8;i<=7;i++){
+    const paving = (u,v) => [973+.968*u-.251*v,23+.251*u+.968*v]
+    const x=6*i,z=6*j
+    if(Math.abs(x)<18&&Math.abs(z)<30)continue
+    terrain.polygon([[paving(x,z),paving(x+6,z),paving(x+6,z+6),paving(x,z+6)]],.022,'granite',0xf2e8da)
+    terrain.polygon([[paving(x,z),paving(x+5.1,z),paving(x+5.1,z+5.1),paving(x,z+5.1)]],.025,'granite',0xb5b2a6)
+  }
   const draw=terrain.build(scene)
   return (elapsed,night,pos)=>{
     draw(elapsed,night,pos)

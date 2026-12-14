@@ -263,6 +263,16 @@ export function createFacades(styles) {
       // The bay seed and material index are constants per face. Even tiny
       // perspective interpolation errors scramble the blinds and room lights.
       vec4 vBay = vec4(vUV, vTile);
+      // Modelled glazing and signed stone panels share the plain atlas layer.
+      if(vTile.x == 0.){
+        float blue = diffuseColor.b-diffuseColor.r;
+        if(blue>.04){
+          vec3 reflection = inverseTransformDirection(reflect(-normalize(vViewPosition),normalize(vNormal)),viewMatrix);
+          float up = smoothstep(-.08,.45,reflection.y);
+          totalEmissiveRadiance += (1.-night)*mix(vec3(.011,.013,.018),vec3(.07,.14,.21),up);
+          totalEmissiveRadiance += night*smoothstep(.22,.38,blue)*vec3(1.15,.88,.49);
+        }
+      }
       vec4 paint = texture(facades, vBay.xyz);
       diffuseColor.rgb *= paint.rgb;
       if (vBay.z == 1.) {

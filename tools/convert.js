@@ -21,7 +21,7 @@ function projectLine(coords, closed = false) {
   return points
 }
 
-const landmarks = new Set('MAI UNB GRE BTL SUT GAR WEL PAI PCL FAC HRC GDC EER PMA JES JCD WCP STD MCA LBJ BMA PAC'.split(' '))
+const landmarks = new Set('MAI GEA UNB GRE BTL SUT GAR WEL PAI PCL FAC HRC GDC EER PMA JES JCD WCP STD MCA LBJ BMA PAC'.split(' '))
 const stadiumParts = new Set([126030906, 126030913, 1419045023, 1419045025, 1419901606, 1419901607])
 function lookupLandmark(id, ref) {
   const number = Number(id.split('/')[1])
@@ -137,7 +137,24 @@ function doorsFor(ring) {
   doors[0].main = true
   return doors
 }
-for (const building of buildings) building.doors = doorsFor(building.rings[0])
+// Public approaches seen in the landmark photographs. Keep secondary
+// mapped doors, but aim travel at the court or historic front stair.
+const approaches = {
+  EER:[360.64,-241.85,-.9962,-.0872,17],
+  GEA:[18.12,-179.02,-.084,.99647,16],
+  UNB:[-177.62,11.06,-.087,.9962,12],
+  GRE:[234.07,256.36,-.9962,-.087,28],
+  WEL:[154.43,-118.79,.092,-.99576,12],
+}
+for (const b of buildings) {
+  b.doors = doorsFor(b.rings[0])
+  const front=approaches[b.ref]
+  if(!front)continue
+  const [x,z,nx,nz,width]=front
+  b.doors=b.doors.filter(d=>d.kind!=='inferred' && Math.hypot(d.x-x,d.z-z)>width/2)
+  for(const d of b.doors)d.main=false
+  b.doors.unshift({x,z,nx,nz,width,kind:'court',main:true})
+}
 
 const audit = assignHeights(buildings)
 writeFileSync(new URL('../data/default-heights.csv', import.meta.url), audit)
