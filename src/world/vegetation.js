@@ -311,31 +311,28 @@ export function createVegetation(scene, data, playerPosition, collision) {
   foliage.onBeforeCompile = shader => {
     shader.uniforms.breeze = wind
     shader.uniforms.steer = steer
-    // Fade a whole tree as its trunk crosses the chase arm. Keep the ground
-    // shadow continuous, even when the camera passes through the trunk.
-    shader.fragmentShader = 'varying float coverage;\n' + shader.fragmentShader.replace('#include <alphatest_fragment>', `
+    // Clear only the part of a tree that covers the camera-to-steer line.
+    // Clipping in world space avoids a screen-door pattern across the scenery.
+    // The shadow pass keeps its independent leaf alpha test.
+    shader.fragmentShader = 'uniform vec3 steer; varying vec3 treePoint;\n' + shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #include <alphatest_fragment>
-      if (coverage < 1.) {
-        float noise = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))));
-        if (noise >= coverage) discard;
-      }
+      vec3 arm = steer + vec3(0., 1., 0.) - cameraPosition;
+      vec3 rel = treePoint - cameraPosition;
+      float t = clamp(dot(rel, arm) / max(.01, dot(arm, arm)), 0., 1.);
+      vec3 gap = rel - t * arm;
+      if (dot(gap,gap) < mix(1.2, 2.4, t)) discard;
     `)
     // Undo the darkening of leaf edges from transparent texels in mipmaps.
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
       #include <map_fragment>
       diffuseColor.rgb /= max(.4, sampledDiffuseColor.a);
     `)
-    shader.vertexShader = 'uniform float breeze; uniform vec3 steer; varying float coverage;\n' +
+    shader.vertexShader = 'uniform float breeze; varying vec3 treePoint;\n' +
       shader.vertexShader.replace('#include <begin_vertex>', `
       #include <begin_vertex>
-      vec2 arm = steer.xz - cameraPosition.xz;
-      vec2 trunk = instanceMatrix[3].xz - cameraPosition.xz;
-      float t = clamp(dot(trunk, arm) / max(.01, dot(arm, arm)), 0., 1.);
-      float altitude = mix(cameraPosition.y, steer.y + 1., t) - instanceMatrix[3].y;
-      float clearance = 1.45 + 5.8 * smoothstep(2.3, 5.5, altitude);
-      coverage = smoothstep(clearance, clearance + .78, length(trunk - arm * t));
       float phase = dot(instanceMatrix[3].xz, vec2(.21, .29)) + position.x * .32;
       transformed.x += sin(breeze + phase) * .065 * smoothstep(2.5, 11.0, position.y);
+      treePoint = (instanceMatrix * vec4(transformed, 1.)).xyz;
     `)
   }
   const batches = []

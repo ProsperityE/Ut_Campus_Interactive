@@ -1,3 +1,15 @@
+# Landmarks and eras
+
+**Current checkpoint · Step 1 of 5.** Next is the Commons photo inventory for twelve buildings and Old Main.
+
+## Step 1 · EER stippling
+
+Reproduced the dots on the west court glazing and across scenery seen through a tree. The blinds and reflections depended on a floating-point seed and tile number interpolated across a triangle. The seed is now constant per face. Removed the screen-space noise used to hide obstructing branches. A world-space cutout clears the line of sight from Bevo to the camera. Leaves still cast alpha-tested shadows and PCF soft filtering stays on. The cut can be visible on a branch close to the camera.
+
+Compared [before](screenshots/shadows/before.jpg) and [after](screenshots/shadows/after.jpg) near the west door and checked [the shaded lawn](screenshots/shadows/lawn.jpg) and south entrance.
+
+Build and Chromium console check passed. Next is the Commons photo inventory for twelve buildings and Old Main.
+
 # Playtest fixes
 
 **Fix round · Step 6 of 6 complete.** All ten views are in [screenshots/fix-round](screenshots/fix-round).

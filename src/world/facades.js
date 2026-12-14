@@ -250,14 +250,19 @@ export function createFacades(styles) {
     shader.uniforms.response = {value:response}
     shader.vertexShader = `
       attribute vec2 tile;
-      varying vec4 vBay;
-    ` + shader.vertexShader.replace('#include <uv_vertex>', 'vBay = vec4(uv, tile);')
+      varying vec2 vUV;
+      flat varying vec2 vTile;
+    ` + shader.vertexShader.replace('#include <uv_vertex>', 'vUV = uv; vTile = tile;')
     shader.fragmentShader = `
       uniform highp sampler2DArray facades;
       uniform float night;
       uniform sampler2D response;
-      varying vec4 vBay;
+      varying vec2 vUV;
+      flat varying vec2 vTile;
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
+      // The bay seed and material index are constants per face. Even tiny
+      // perspective interpolation errors scramble the blinds and room lights.
+      vec4 vBay = vec4(vUV, vTile);
       vec4 paint = texture(facades, vBay.xyz);
       diffuseColor.rgb *= paint.rgb;
       if (vBay.z == 1.) {
