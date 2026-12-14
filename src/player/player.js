@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { approachAt } from '../world/approaches.js'
 import { heightAt } from '../world/elevation.js'
 import { createInput } from '../core/input.js'
 import { createDust } from './dust.js'
@@ -8,8 +9,8 @@ import { createChaseCamera } from './camera.js'
 const RADIUS = 1.15
 
 // Follow the shallow rise of Main Building’s portico in the local street grid.
-function groundAt(x, z) {
-  const y = heightAt(x, z) + 0.08
+function groundAt(data,x,z) {
+  const y = Math.max(heightAt(x,z),approachAt(data,x,z)??-Infinity) + .08
   const across = x * 0.996195 + z * 0.087156 - 1.75
   const south = z * 0.996195 - x * 0.087156
   if (south < 37 || south > 44.2 || Math.abs(across) > 15.5) return y
@@ -43,7 +44,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   const bevo = makeBevo()
   const shadow = contactShadow()
   const chase = createChaseCamera(camera, spawn, collision, buildings)
-  const position = bevo.root.position.set(spawn.x, groundAt(spawn.x,spawn.z), spawn.z)
+  const position = bevo.root.position.set(spawn.x, groundAt(data,spawn.x,spawn.z), spawn.z)
   scene.add(bevo.root, shadow)
   let yaw = spawn.yaw
   let speed = 0
@@ -73,7 +74,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     // Fit the support plane to the four hoof positions. Averaging over
     // the stance keeps the body steady as it crosses a change of grade.
     const sx = Math.sin(yaw), cz = Math.cos(yaw)
-    const hoof = (side, front) => groundAt(
+    const hoof = (side, front) => groundAt(data,
       position.x + side * .33 * cz + front * .73 * sx,
       position.z + side * .33 * sx - front * .73 * cz)
     const fl = hoof(-1,1), fr = hoof(1,1), bl = hoof(-1,-1), br = hoof(1,-1)

@@ -121,10 +121,34 @@ export const landmarks = {
   // Six historic academic halls framing South Mall.
   cal: { ...historic, wall: '#f2d4a1', bay: 4.4, columns: 2, rows: 4, feature: 'tile-medallions', hips: [[-79,148,-60,222],[-86,175,-32,194]] },
   mez: { ...historic, wall: '#ebcc97', columns: 2, bay: 4.6, rows: 3, feature: 'tile-medallions', hips: [[59,149,80,223],[34,176,82,195]] },
+  hma: { ...historic, name:'Hogg Memorial Auditorium', bay:4.7, rows:2, columns:2,
+    wall:'#efd0a2', arches:'all', feature:'tile-medallions', entrance:'portico' },
   par: { ...historic, columns: 2, rows: 4, bay: 4.1, feature: 'union-balconies' },
   bat: { ...historic, columns: 2, rows: 4, bay: 4.1, feature: 'union-balconies' },
   ben: { ...historic, columns: 2, rows: 3, bay: 4.6, feature: 'decorated-loggia' },
   hrh: { ...historic, columns: 2, rows: 3, bay: 4.6, feature: 'decorated-loggia' }
+}
+
+// Reuse a small set of atlas layers. The massing seed is independent of
+// the finish, so even towers sharing a cladding system have different tops.
+const brickVariants = [
+  brick,
+  {...brick,wall:'#9d563b',trim:'#d9bda1',bay:3.75,columns:1,opening:.59},
+  {...brick,wall:'#b68160',trim:'#e0c9ac',bay:5.25,columns:3,opening:.78},
+  {...brick,wall:'#975948',trim:'#e1d9c6',bay:4.7,columns:2,opening:.56,entrance:'canopy'},
+  {...brick,wall:'#ce9872',trim:'#e9d8b7',bay:3.9,columns:1,arches:'ground'},
+]
+const towerVariants = [
+  {...dorm,wall:'#a26648',trim:'#f1debf',glass:'#3c5661',bay:4.4,tower:1},
+  {...modern,wall:'#d7cbb4',trim:'#656564',glass:'#598394',bay:5.4,tower:2},
+  {...concrete,wall:'#d5d0bf',trim:'#e5d8c1',glass:'#335062',bay:4.1,columns:2,opening:.75,tower:3},
+  {...modern,wall:'#52636d',trim:'#c1b296',glass:'#648497',bay:6.3,tower:4},
+  {...dorm,wall:'#824338',trim:'#c4ae91',bay:3.6,columns:1,tower:5},
+]
+const towerNames=new Map([['The Castilian',0],['Skyloft Austin',1],['2400 Nueces',2],
+  ['Moontower',3],['Inspire on 22nd',4],['Union on 24th',1]])
+export function styleSeed(building) {
+  return Math.abs(Math.round(building.x*1373+building.z*3011))
 }
 
 export function buildingStyle(building) {
@@ -134,8 +158,12 @@ export function buildingStyle(building) {
 
   const type = tags.building
   const [x, z] = rings[0][0]
+  const seed=styleSeed(building)
+  const masonry=brickVariants[seed%brickVariants.length]
   if (type === 'roof' || type === 'pavilion') return archetypes.canopy
   if (type === 'garage' || type === 'parking' || /garage/i.test(name)) return archetypes.garage
+  if(height>=32 && !['hospital','church','service'].includes(type))
+    return towerVariants[towerNames.get(name)??seed%towerVariants.length]
   if (type === 'hospital') return archetypes.medical
   if (type === 'service' || /plant|chilling|cooling/i.test(name)) return archetypes.workshop
   if (type === 'church' || type === 'mosque' || /chapel/i.test(name)) return archetypes.chapel
@@ -146,12 +174,12 @@ export function buildingStyle(building) {
     if (/laborator|engineering|science|computer|medical|technology|media/i.test(name)) return modern
     if (height > 26) return concrete
     if (x < 235 && z > -350 && z < 260 || /hall|memorial|museum/i.test(name)) return historic
-    return brick
+    return masonry
   }
   if (height > 38 || type === 'office') return archetypes.curtain
   if (height > 20 || type === 'government' || type === 'public') return concrete
   if (type === 'retail' || type === 'commercial' || (x < -190 && x > -315 && z < 570)) return shop
   if (height < 5) return archetypes.workshop
   if (height < 11 && x < -310) return archetypes.house
-  return brick
+  return masonry
 }

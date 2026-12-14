@@ -4,7 +4,7 @@ import { buildingName, entrances, lettering } from './entrances.js'
 import { createReveals } from './reveals.js'
 import { createFacades } from './facades.js'
 import { block, frame, Masonry, panel, floorLevel } from './masonry.js'
-import { campus, roof } from './roofs.js'
+import { campus, roof, upperWing } from './roofs.js'
 import { heightAt } from './elevation.js'
 
 const bespoke = new Set(['std','mca','lbj','bma','pac','capitol','stadiumWing'])
@@ -150,6 +150,26 @@ function historicDetail(batch, at, length, h, spec, bays, rows, cuts) {
   }
 }
 
+function balconies(body,detail,at,length,h,spec,bays,rows){
+  const size=length/bays, floor=h/rows
+  const stride=2+spec.tower%3
+  // Group vertical stacks and alternate the open end of each balcony.
+  for(let i=0;i<bays;i++){
+    const x=size*(i+.5)-length/2
+    if(i%stride===0)block(body,at,x-size*.48,h/2,.15,.36,h,.38,spec.trim,true)
+    if((i+spec.tower)%stride!==0)continue
+    for(let j=2;j<rows;j++){
+      const y=floor*j
+      const width=size*.94
+      block(body,at,x,y,.64,width,.2,1.44,spec.trim,true)
+      panel(body,at,x,y+.61,1.28,width,.83,spec.tower%2?'#536064':'#66838c')
+      block(detail,at,x,y+1.09,1.31,width+.13,.074,.12,'#393636')
+      for(const edge of [-1,1])block(detail,at,x+edge*width*.47,y+.58,.63,.09,1.08,1.36,spec.trim)
+    }
+  }
+  block(body,at,0,floor*2,.33,length+.25,.52,1,spec.trim,true)
+}
+
 function modernDetail(batch, at, length, h, spec, bays, rows) {
   const { feature, trim } = spec
   const storey = h/rows
@@ -264,7 +284,7 @@ function foundation(body, detail, at, length, spec) {
     const [x,,z] = at(u,0)
     return heightAt(x,z) - body.level
   }
-  const count = Math.ceil(length / 5)
+  const count = Math.ceil(length / 2.5)
   const span = length / count
   const color = spec.material === 'limestone' ? '#b79874' : '#a79b89'
   let a = grade(-length/2), low = a
@@ -282,19 +302,42 @@ function foundation(body, detail, at, length, spec) {
   }
   const drop = Math.max(.3,.55-low)
   panel(body,at,0,-drop/2,0,length,drop,color)
+  if(length<1.1)return
+  // A continuous cap and stepped ashlar courses read at eye level on slopes.
+  block(detail,at,0,-.083,.04,length,.164,.21,spec.trim,true)
+  for(let row=1;row*.52<drop-.2;row++){
+    const y=-row*.52
+    panel(detail,at,0,y,.009,length,.027,'#736352')
+    for(let u=-length/2+(row%2?.7:1.65);u<length/2;u+=1.8)
+      if(grade(u)<y+.48)panel(detail,at,u,y+.26,.01,.021,.52,'#897864')
+  }
+  if(drop>2.7 && length>4.5){
+    const n=Math.ceil(length/4.5)
+    for(let i=0;i<n;i++){
+      const u=length*((i+.5)/n-.5)
+      const foot=grade(u)
+      if(foot> -2.1)continue
+      block(detail,at,u,foot/2,.095,.42,.3-foot,.37,spec.trim,true)
+      if(grade(u+1)<-1.9){
+        panel(detail,at,u+1,-1.1,.034,1.06,.61,'#413c36')
+        for(let j=0;j<4;j++)panel(detail,at,u+1,-1.31+j*.14,.05,1,.05,'#86796b')
+      }
+    }
+  }
 }
 
 function shell(body, detail, building, spec, lookup, reveals) {
-  const { rings, height: h, tags } = building
+  const { rings, tags } = building
+  const open=spec===archetypes.canopy
+  const tile=lookup.get(spec)
+  const h=upperWing(body,building,spec,tile+1)
   const rows = spec.rows || Number(tags['building:levels']) || Math.max(1,Math.round(h/3.8))
   const tint = spec.feature ? '#ffffff' : ['#f4eee7','#fafafa','#fff3ef','#eee3d4'][Math.abs(Math.round(building.x))%4]
-  roof(body,building,spec,detail)
-  const tile=lookup.get(spec)
+  roof(body,h===building.height?building:{...building,height:h},spec,detail)
   if (!spec.feature) {
     const seed=Math.abs(Math.sin(building.x*31+building.z*137))
     spec={...spec,bay:spec.bay*(.89+.24*seed)}
   }
-  const open = spec === archetypes.canopy
   const carved = spec.cornice === 'carved'
   rings.forEach((ring,index) => {
     for (const {at,length} of edges(ring,index > 0)) {
@@ -319,6 +362,16 @@ function shell(body, detail, building, spec, lookup, reveals) {
         at(length/2+depth,h-0.24),at(length/2+depth,h-0.24,depth)],carved ? '#875936' : '#786955')
       if (carved && (building.name || building.ref)) historicDetail(detail,at,length,h,spec,bays,rows,cuts)
       if (!carved) modernDetail(detail,at,length,h,spec,bays,rows)
+      if (spec.tower && length>6) balconies(body,detail,at,length,h,spec,bays,rows)
+      if (length>=4 && (!spec.opening || spec.feature==='sun-screen')) {
+        // Recessed panels and projecting piers break up windowless library
+        // walls. The FAC uses deeper vertical fins facing the north walkway.
+        for(let i=0;i<bays;i++){
+          const u=((i+.5)/bays-.5)*length
+          if(!spec.opening)panel(detail,at,u,h*.54,.12,length/bays*.67,h*.59,'#948774')
+          block(detail,at,u-length/bays*.45,h*.54,.22,.27,h*.84,.53,spec.trim,true)
+        }
+      }
     }
   })
   signature(body,building,spec,lookup.get(archetypes.curtain)+1)
@@ -362,7 +415,7 @@ export function createBuildings(scene,data) {
           if (length > .03) foundation(body,detail,at,length,spec)
         }
       })
-      entrances(detail,letters,signs.write,building,spec)
+      entrances(detail,letters,signs.write,building,spec,data)
     }
     add(body,facade.material,820,true)
     add(detail,facade.material,125,false)

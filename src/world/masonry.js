@@ -15,7 +15,7 @@ export function floorLevel(building, data) {
   for (const ring of building.rings) {
     let [a,b] = ring.at(-1)
     for (const [u,v] of ring) {
-      const count = Math.max(1, Math.ceil(Math.hypot(u-a,v-b) / 8))
+      const count = Math.max(1, Math.ceil(Math.hypot(u-a,v-b) / 2.5))
       for (let i=0; i<count; i++) {
         level = Math.max(level, heightAt(a+(u-a)*i/count, b+(v-b)*i/count))
       }
@@ -23,7 +23,9 @@ export function floorLevel(building, data) {
       b = v
     }
   }
-  return level
+  // Raise the floor above the uphill edge. A low service shed or a
+  // shelter needs only a curb, while a hall gets a full stone base.
+  return level + (building.height<5 ? .1 : building.ref ? .52 : .34)
 }
 
 const palette = new Map()

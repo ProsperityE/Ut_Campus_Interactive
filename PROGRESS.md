@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 1 of 6 complete.** Next is the building height audit, foundations, entrances and skyline.
+**Fix round · Step 2 of 6 complete.** Next is tree wells and hardscape clearance.
 
 ## Fix 0 · Reference study
 
@@ -20,6 +20,14 @@ Downloaded the [USGS 3DEP bare-earth DEM](https://elevation.nationalmap.gov/arcg
 Replaced the synthetic grid. Ground, roads, buildings and Bevo use the same surface. Roads get a smoothed profile, cross grading and a second pass that eases sharp approaches to bridges and building pads. The 3DEP crest south of the Tower sits about 10.3 m above Littlefield. The South and West Mall flights, cheek walls, landings and intervening lawn follow these survey levels. Smaller plazas have flat landings. Exact stair counts, grading around venues and the extra creek cut are modeled. Outside the downloaded extent the ground extends the nearest edge. Vite flags the bundle size because of the embedded grid.
 
 Production build and Chromium console check passed. Next is the building height audit, foundations, entrances and skyline.
+
+## Fix 2 · Building bases, elevations and skyline
+
+[The height audit](data/default-heights.csv) lists all 354 footprints without height or above-ground level tags, including IDs, net area, location, assigned metres and rationale. The converter uses building use, footprint size, stable variation and a few named exceptions. There are 91 distinct estimates. Tagged heights and special venue dimensions remain intact. These are modeling estimates, not a new building survey.
+
+Raised floors now meet the upper side of each ordinary footprint. Foundation caps, courses, piers and vents articulate exposed lower storeys. Entry flights have landings, rails and smooth support under Bevo. Some steep sites have a lower street entrance. Flat roofs use an inset test for upper wings, screened mechanical rooms and stair cores. Varied brickwork and tower palettes, projecting balconies and caps distinguish the West Campus buildings. Inspected the FAC north walkway beside Hogg, the south entry and the view toward Guadalupe. The entrance nameplate sits beyond the projecting fins.
+
+Production build and Chromium console check passed. Next is tree wells and hardscape clearance.
 
 # Visual quality pass
 

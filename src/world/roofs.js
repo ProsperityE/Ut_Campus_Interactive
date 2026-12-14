@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { pointInPolygon } from '../core/geo.js'
+import { styleSeed } from '../data/buildings.js'
 import { block, frame, panel } from './masonry.js'
 
 export const campus = frame(0, 0, -Math.sin(Math.PI/36), Math.cos(Math.PI/36))
@@ -154,6 +156,61 @@ function flatDetails(detail, building, spec, triangles, points) {
       for(let i=1;i<7;i++) detail.face([rim(0),rim(i+1),rim(i)],'#434749')
     }
   }
+}
+
+// Fit a recessed upper wing inside a flat roof. Test a lattice aligned
+// with its longest edge so L-shaped wings and open courtyards stay clear.
+export function upperWing(batch, building, spec, tile) {
+  const {rings,height:h}=building
+  if(spec.roof!=='flat'||spec.feature||h<11||spec.material==='parking')return h
+  const seed=styleSeed(building)
+  if(!spec.tower && seed%4===0)return h
+  const {at,box:[l,n,r,s]}=rectangle(rings[0])
+  const stepX=(r-l)/16, stepZ=(s-n)/16
+  if(Math.min(stepX,stepZ)<.6)return h
+  const runs=Array(16).fill(0)
+  let best=0, rect
+  for(let j=1;j<16;j++){
+    for(let i=1;i<16;i++){
+      const [x,,z]=at(l+stepX*i,0,n+stepZ*j)
+      runs[i]=pointInPolygon(x,z,rings)?runs[i]+1:0
+      let depth=runs[i]
+      for(let a=i;a>0 && depth>0;a--){
+        depth=Math.min(depth,runs[a])
+        const area=(i-a)*(depth-1)
+        if(area>best && (i-a)*stepX>=6 && (depth-1)*stepZ>=5){
+          best=area
+          rect=[l+(a+i)*stepX/2,n+(2*j-depth+1)*stepZ/2,(i-a)*stepX,(depth-1)*stepZ]
+        }
+      }
+    }
+  }
+  if(!rect)return h
+  const [cx,cz,width,depth]=rect
+  const floors=spec.tower?1+seed%3:1
+  const rise=Math.min(h*.26,3.45*floors),base=h-rise
+  const w=width*(spec.tower?.88:.74),d=depth*(seed%2?.85:.68)
+  const x=cx+(seed%2?1:-1)*(width-w)/2
+  block(batch,at,x,base+rise/2,cz,w,rise,d,spec.wall)
+  for(const sign of [-1,1]){
+    panel(batch,at,x,base+rise/2,cz+sign*(d/2+.025),w-.2,rise,spec.trim,tile,Math.max(1,Math.round(w/spec.bay)),floors)
+    const side=(u,y,v)=>at(x+sign*(w/2+v),y,cz+u)
+    panel(batch,side,0,base+rise/2,.025,d-.2,rise,spec.trim,tile,Math.max(1,Math.round(d/spec.bay)),floors)
+  }
+  block(batch,at,x,h-.1,cz,w+.5,.27,d+.5,spec.trim)
+  // Stair core and screened mechanical penthouse. Vary the cap silhouette.
+  const u=x+(seed%2?1:-1)*w*.26
+  const top=spec.tower?2.6+(seed%5)*.54:1.7
+  const a=Math.min(w*.4,9),b=Math.min(d*.68,6)
+  block(batch,at,u,h+top/2,cz,a,top,b,seed%2?spec.trim:spec.wall)
+  for(const sign of [-1,1])for(let i=0;i<4;i++)
+    panel(batch,at,u,h+.44+i*.26,cz+sign*(b/2+.03),a*.8,.16,'#465154')
+  block(batch,at,u,h+top,cz,a+.48,.23,b+.48,spec.trim)
+  if(spec.tower && seed%2){
+    for(let i=-1;i<=1;i++)block(batch,at,u+i*a*.37,h+top+.97,cz,.14,1.94,.14,'#757879')
+    block(batch,at,u,h+top+1.97,cz,a,.16,b*.91,'#596264')
+  }
+  return base
 }
 
 export function roof(batch, building, spec, detail) {

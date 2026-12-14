@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { indexApproach } from './approaches.js'
 import { heightAt } from './elevation.js'
 import { block, frame, panel } from './masonry.js'
 
@@ -78,7 +79,7 @@ export function buildingName(b, spec) {
   return spec.name || b.name
 }
 
-export function entrances(batch, letteringBatch, write, building, spec) {
+export function entrances(batch, letteringBatch, write, building, spec, data) {
   if (!spec.entrance || building.height < 2.7) return
   const name = buildingName(building, spec)
   const historic = spec.cornice === 'carved'
@@ -86,19 +87,30 @@ export function entrances(batch, letteringBatch, write, building, spec) {
   const glassOffset = building.landmark === 'lbj' ? 0.22 : 0
   for (const {x, z, nx, nz, main, width} of building.doors) {
     // Lower entries can open through a daylight basement on steep blocks.
-    // Keep the short flight within the character's wall clearance.
     const flat = frame(x+nx*glassOffset,z+nz*glassOffset,nx,nz)
     const localGrade = (u,v) => {
       const [sx,,sz] = flat(u,0,v)
       return heightAt(sx,sz) - batch.level
     }
-    const street = localGrade(0,1.08)
-    const rise = Math.max(.16,Math.min(.5,.16-street, .16+localGrade(0,0)-street+.34))
-    const steps = Math.ceil(rise/.18)
-    const at = (u,y,d) => flat(u,y+street+rise,d)
     const type = main ? spec.entrance : 'side'
     const grand = main && name && width >= 3.8
-    const w = Math.min(Math.max(1, width - 0.56), type === 'garage' ? 4.5 : grand ? 2.65 : main ? 1.65 : 1.18)
+    const w = Math.min(Math.max(1,width-.56),type==='garage'?4.5:grand?2.65:main?1.65:1.18)
+    const raised=main && type!=='garage' && building.height>=4
+    const landing=raised ? (grand?1.6:1.18) : .42
+    const stairWidth=raised ? Math.min(width+.25,w+(grand?2.9:1.45)) : w+.67
+    const run=grand?.41:.33
+    const cap=grand?8:raised?5:2
+    // Lower doors on steep streets enter the downhill storey. Keep the
+    // threshold above local grade, even if the approach is uphill.
+    let steps=raised?3:1, street,rise,length
+    for(let pass=0;pass<3;pass++){
+      length=landing+run*steps
+      street=localGrade(0,length)
+      const minimum=Math.max(raised?.33:.12,localGrade(0,0)-street+.13)
+      rise=Math.max(minimum,Math.min(-street,cap*.166))
+      if(pass<2)steps=Math.min(cap,Math.ceil(rise/.17))
+    }
+    const at = (u,y,d) => flat(u,y+street+rise,d)
     const h = grand ? 2.94 : 2.38
     const glass = ['glass', 'awning', 'canopy'].includes(type)
     const door = historic ? '#58331f' : glass ? '#365e69' : '#4a4032'
@@ -123,12 +135,29 @@ export function entrances(batch, letteringBatch, write, building, spec) {
         block(batch, at, u, h-0.13, 0.25, 0.49, 0.26, 0.51, trim, true)
       }
     }
-    for (let step=0; step<steps; step++) {
-      const tread = rise*(1-step/steps)
-      const depth = 1.08-.3*(steps-step-1)
-      const thickness = tread+.24
-      block(batch,at,0,tread-rise-thickness/2,depth/2,w+.97,thickness,depth,
-        step%2 ? '#b7a58a' : '#c8b49a',true)
+    const slab=(from,to,y,color)=>{
+      const bottom=Math.min(localGrade(-stairWidth/2,from),localGrade(stairWidth/2,to),street)-street-rise-.24
+      block(batch,at,0,(y+bottom)/2,(from+to)/2,stairWidth,y-bottom,to-from,color,true)
+    }
+    slab(0,landing,0,'#d7c4a9')
+    for(let i=0;i<steps;i++){
+      const y=-rise*(i+.5)/steps, start=landing+run*i
+      slab(start,start+run,y,i%2?'#c4b59f':'#cebea7')
+      panel(batch,at,0,y-.023,start+run+.004,stairWidth,.047,'#eee0c6')
+    }
+    if(raised){
+      const [ax,,az]=flat(0,0,0)
+      indexApproach(data,{x:ax,z:az,nx,nz,y:batch.level+street+rise,half:stairWidth/2,length,landing,rise})
+      for(const sign of [-1,1]){
+        const u=sign*(stairWidth/2-.105)
+        for(const d of [.24,landing,length-.08]){
+          const y=-rise*Math.max(0,(d-landing)/(length-landing))
+          block(batch,at,u,y+.4,d,.062,1.06,.062,iron)
+        }
+        block(batch,at,u,.92,(landing+.24)/2,.085,.08,landing-.24,iron)
+        const rail=(x,y,d)=>at(x,y-rise*(d-landing)/(length-landing),d)
+        block(batch,rail,u,.92,(length+landing)/2,.085,.08,length-landing+.1,iron)
+      }
     }
     if (type === 'arch') carvedArch(batch, at, w, h, trim)
     else {
@@ -145,12 +174,13 @@ export function entrances(batch, letteringBatch, write, building, spec) {
     }
     if (!main || !name) continue
     const y = type === 'arch' ? h+w/2+0.86 : h + 0.56
-    const length = Math.max(w + 0.8, Math.min(width - 0.22, 8.5, name.length*0.36 + 1.2))
-    block(batch, at, 0, y, 0.17, length, 0.7, 0.35, trim, true)
-    block(batch, at, 0, y+0.39, 0.22, length + 0.24, 0.12, 0.45, trim, true)
-    write(letteringBatch, at, name, 0.018, y-0.04, 0.355, length-0.2, 0.51, '#977a59')
-    write(letteringBatch, at, name, 0, y-0.02, 0.38, length-0.2, 0.51, '#331e14')
-    write(letteringBatch, at, name, 0, y, 0.41, length-0.2, 0.51, copper)
+    const labelWidth = Math.max(w + 0.8, Math.min(width - 0.22, 8.5, name.length*0.36 + 1.2))
+    const fascia=(u,v,d)=>at(u,v,d+(spec.feature==='sun-screen'?.57:.12))
+    block(batch, fascia, 0, y, 0.17, labelWidth, 0.7, 0.35, trim, true)
+    block(batch, fascia, 0, y+0.39, 0.22, labelWidth + 0.24, 0.12, 0.45, trim, true)
+    write(letteringBatch, fascia, name, 0.018, y-0.04, 0.355, labelWidth-0.2, 0.51, '#977a59')
+    write(letteringBatch, fascia, name, 0, y-0.02, 0.38, labelWidth-0.2, 0.51, '#331e14')
+    write(letteringBatch, fascia, name, 0, y, 0.41, labelWidth-0.2, 0.51, copper)
     const signLevel = localGrade(w/2+2,2.3)
     const signAt = (u,y,d) => flat(u,y+signLevel,d)
     frontSign(batch, letteringBatch, write, signAt, name, w/2+2, 2.3)

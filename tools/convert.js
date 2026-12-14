@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { assignHeights } from './heights.js'
 import { bounds, closestPoint, pointInRing } from '../src/core/geo.js'
 
 const source = JSON.parse(readFileSync(new URL('../data/ut_campus.geojson', import.meta.url)))
@@ -30,21 +31,6 @@ function lookupLandmark(id, ref) {
   if (landmarks.has(ref)) return ref.toLowerCase()
 }
 
-const defaultHeights = {
-  university: 15.2, apartments: 15.2, commercial: 9, house: 6, retail: 6, detached: 6.5,
-  dormitory: 22.8, church: 14, roof: 3.8, stadium: 28, parking: 15, garage: 4,
-  office: 19, hospital: 26, government: 18, shed: 3, service: 4, grandstand: 7, bridge: 6,
-}
-function heightOf(tags, box) {
-  const h = parseFloat(tags.height)
-  if (h > 0) return cm(h * (/'|ft|feet/.test(tags.height) ? 0.3048 : 1))
-  const levels = parseFloat(tags['building:levels'])
-  if (levels > 0) return cm(levels * 3.8)
-  const area = (box.right - box.left) * (box.bottom - box.top)
-  if (levels === 0 && tags['building:levels:underground']) return 0.35
-  return defaultHeights[tags.building] ?? (area < 80 ? 4 : area < 500 ? 7.6 : area < 2000 ? 11.4 : 19)
-}
-
 const buildings = [], areas = [], lines = [], trees = [], entrances = []
 for (const {id, properties: tags, geometry} of source.features) {
   const {coordinates, type} = geometry
@@ -70,7 +56,7 @@ for (const {id, properties: tags, geometry} of source.features) {
       const ref = tags.ref ?? ''
       buildings.push({
         id, rings, tags, ref, name: tags.name ?? '', landmark: lookupLandmark(id, ref),
-        height: heightOf(tags, box), x: cm((box.left + box.right) / 2), z: cm((box.top + box.bottom) / 2),
+        x: cm((box.left + box.right) / 2), z: cm((box.top + box.bottom) / 2),
       })
     }
   }
@@ -152,6 +138,9 @@ function doorsFor(ring) {
   return doors
 }
 for (const building of buildings) building.doors = doorsFor(building.rings[0])
+
+const audit = assignHeights(buildings)
+writeFileSync(new URL('../data/default-heights.csv', import.meta.url), audit)
 
 const limits = bounds(buildings.flatMap(b => b.rings[0]))
 const data = {origin, limits, buildings, areas, lines, trees, copyright: source.copyright}
