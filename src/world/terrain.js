@@ -199,9 +199,10 @@ function edges(points, left, right) {
 // More samples along the terraces and the creek than on ordinary streets.
 // All edges use the same spacing rule, so shared polygon edges stay welded.
 function span(x, z) {
-  if (Math.abs(x + 0.094*z) < 54 && z > 25 && z < 260) return 1.5
+  if (Math.abs(x + 0.094*z) < 60 && z > 25 && z < 260) return 1.4
+  if(x<0 && x>-222 && z>0 && z<60)return 1.6
   if (x > 325 && x < 585) return 3
-  return 9
+  return 5
 }
 
 function drapePairs(points, left, right) {
@@ -260,10 +261,10 @@ export class Terrain {
       return Array.from({length:n+1}, (_,i) => origin + spacing*i)
     }
     for (let x = -1200; x < 1920; x += 240) {
-      const xs = axis(x, x >= 240 && x < 720 ? 4 : 10)
+      const xs = axis(x, x >= -480 && x < 1200 ? 5 : 12)
       for (let z = -1200; z < 1920; z += 240) {
-        const zs = axis(z, z === 0 ? 2 : z>=-720 && z<960 ? 6 : 12)
-        const batch = {bed:true, y:-0.08, positions:[], colors:[], uvs:[], indices:[]}
+        const zs = axis(z, z === 0 ? 2 : z>=-720 && z<1200 ? 5 : 12)
+        const batch = {bed:true, y:-0.16, positions:[], colors:[], uvs:[], indices:[]}
         this.batches.set('land'+x+','+z, batch)
         for (const v of zs) this.vertices(batch, xs.map(u => [u,v]), 'grass', 0xeef4cd)
         for (let j = 1; j < zs.length; j++) {
@@ -300,7 +301,7 @@ export class Terrain {
       // short edges when their chords depart from the actual surface.
       const offset=start*3+1
       const chord=(batch.positions[offset+a*3]+batch.positions[offset+b*3])*.5
-      const flat=edge<32*32 && Math.abs((channel?waterAt(x,z):heightAt(x,z))+y-chord)<.035
+      const flat=edge<18*18 && Math.abs((channel?waterAt(x,z):heightAt(x,z))+y-chord)<.035
       if (edge <= limit*limit || flat) {
         batch.indices.push(start+a,start+b,start+c)
         return

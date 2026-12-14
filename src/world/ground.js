@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { bounds, pointInPolygon, roadWidth } from '../core/geo.js'
-import { bedAt, heightAt, isChannel, waterAt } from './elevation.js'
+import { bedAt, heightAt, isChannel, waterAt, southFlights, westFlights } from './elevation.js'
 import { Terrain } from './terrain.js'
 import { createRoads, paving } from './roads.js'
 
@@ -471,14 +471,37 @@ function riverside(scene, data) {
 // Treads lie just above the continuous support plane used by the hooves.
 function terraces(scene) {
   const parts=[]
-  for(const [start,end,n] of [[55.48,62.67,15],[112.54,116.95,9]]){
+  function flight({start,end,high,low,width},west,offset=0){
+    const n=Math.max(2,Math.round(Math.abs(high-low)/.155))
     const depth=(end-start)/n
-    for(let i=0; i<n; i++){
-      const z=start+i*depth, x=1.75-.094*z
-      const slab=new THREE.BoxGeometry(29,.25,depth+.01)
-      parts.push(slab.translate(x,heightAt(x,z)-.083,z+depth/2))
+    const direction=west?Math.PI/2:0
+    function slab(t,u,y,w,h,d){
+      const x=west?-t:1.75-.094*t
+      const z=west?43-.085*t:t
+      const box=new THREE.BoxGeometry(w,h,d).rotateY(-direction)
+      parts.push(box.translate(west?x:x+u,y,z+(west?u:0)))
+    }
+    for(let i=0;i<n;i++){
+      const t=start+depth*(i+.5)
+      const top=high+(low-high)*i/n+.068
+      slab(t,offset,top-.21,width,.42,depth+.015)
+      // Solid cheek walls, with stepped coping.
+      for(const sign of [-1,1]){
+        const side=offset+sign*(width/2+.25)
+        slab(t,side,top-.14,.49,1.12,depth+.04)
+        slab(t,side,top+.47,.61,.12,depth+.05)
+      }
+    }
+    // Exposed ends of the upper terrace beyond the broad central stair.
+    if(!west && !offset)for(const sign of [-1,1]){
+      const h=high-low+.64
+      slab(start+.07,sign*(width/2+6.6),high+.26-h/2,12.7,h,.72)
+      slab(start+.07,sign*(width/2+6.6),high+.31,12.85,.14,.81)
     }
   }
+  for(const f of southFlights.slice(0,2))flight(f,false)
+  for(const offset of [-20.6,20.6])flight(southFlights[2],false,offset)
+  for(const f of westFlights)flight(f,true)
   const steps=new THREE.Mesh(mergeGeometries(parts),new THREE.MeshLambertMaterial({color:0xddc5ab}))
   steps.castShadow=steps.receiveShadow=true
   scene.add(steps)

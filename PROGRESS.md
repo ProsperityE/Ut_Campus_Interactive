@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 0 of 6 complete.** Next is real 3DEP elevation and grading.
+**Fix round · Step 1 of 6 complete.** Next is the building height audit, foundations, entrances and skyline.
 
 ## Fix 0 · Reference study
 
@@ -12,6 +12,14 @@ Sparse-cloned [Georgia Tech Simulator at fe01823](https://github.com/saahilshah1
 - `vegetation.js` tests planting against building and hardscape masks and supplies grates for mapped trees. `landmarks/furniture.js` reserves space before placement. Test entire planting beds and keep door approaches free.
 
 Production build and Chromium console check passed. Next is real 3DEP elevation and grading.
+
+## Fix 1 · Real terrain
+
+Downloaded the [USGS 3DEP bare-earth DEM](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) for 30.274° to 30.2925° N, 97.7455° to 97.7265° W. The 380 × 370 GeoTIFF covers the exact rectangle at 4.81 × 5.54 m spacing. The **lowest elevation was 143.45 m and the highest was 186.31 m**. All 140,600 samples were valid. After a 3 × 3 binomial filter the range is 143.46–186.26 m. `tools/relief.py` checks the georeferencing and bakes centimetres into [the local heightmap](data/relief.json). No runtime elevation service is needed.
+
+Replaced the synthetic grid. Ground, roads, buildings and Bevo use the same surface. Roads get a smoothed profile, cross grading and a second pass that eases sharp approaches to bridges and building pads. The 3DEP crest south of the Tower sits about 10.3 m above Littlefield. The South and West Mall flights, cheek walls, landings and intervening lawn follow these survey levels. Smaller plazas have flat landings. Exact stair counts, grading around venues and the extra creek cut are modeled. Outside the downloaded extent the ground extends the nearest edge. Vite flags the bundle size because of the embedded grid.
+
+Production build and Chromium console check passed. Next is the building height audit, foundations, entrances and skyline.
 
 # Visual quality pass
 
