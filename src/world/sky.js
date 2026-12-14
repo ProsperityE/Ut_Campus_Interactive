@@ -116,23 +116,21 @@ export function createSky(scene, hour = 10) {
   sun.shadow.normalBias = 0.065
   const dayHaze = new THREE.Color(0xd0e4f6), duskHaze = new THREE.Color(0xff9a62)
   const nightHaze = new THREE.Color(0x425386)
-  let jump, time = 0
-  const clock = {hour, night: 0}
+  let time=0
+  const clock={hour,night:0,speed:1,changed:false}
 
+  function setHour(value) {
+    hour=clock.hour=(value%24+24)%24
+    clock.changed=true
+  }
   function toggle() {
-    const night = jump ? !jump.night : clock.night < 0.5
-    const target = night ? 22 : 10
-    jump = {from: hour, to: target + 24*Math.round((hour-target)/24), age: 0, night}
+    setHour(hour>=6 && hour<18?22:10)
   }
 
   function update(dt, camera, player) {
-    if (jump) {
-      jump.age += dt
-      hour = lerp(jump.from, jump.to, smoothstep(jump.age,0,1.08))
-      if (jump.age >= 1.08) jump = null
-    } else {
-      hour += dt / 10
-    }
+    const changed=clock.changed
+    clock.changed=false
+    if(!changed)hour=(hour+dt*clock.speed/60)%24
     time += dt
     const a = (hour - 6) * tau / 24
     const height = Math.sin(a)
@@ -157,7 +155,7 @@ export function createSky(scene, hour = 10) {
       sun.shadow.mapSize.setScalar(quality.shadow)
       lastShadow=-Infinity
     }
-    sun.shadow.needsUpdate=dt===0 || !!jump || time-lastShadow>=quality.interval ||
+    sun.shadow.needsUpdate=dt===0 || changed || time-lastShadow>=quality.interval ||
       oldTarget.distanceToSquared(sun.target.position)>2
     if(sun.shadow.needsUpdate){
       oldTarget.copy(sun.target.position)
@@ -168,5 +166,5 @@ export function createSky(scene, hour = 10) {
     clock.hour = (hour%24 + 24)%24
     return clock
   }
-  return {update, toggle, clock}
+  return {update, toggle, setHour, clock}
 }

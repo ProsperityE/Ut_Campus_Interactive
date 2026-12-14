@@ -16,8 +16,10 @@ Open the address Vite prints. For a static site run `npm run build` and serve `d
 | Space | Jump |
 | Drag, scroll | Orbit, zoom |
 | M or minimap | Open the campus map. Click a place or map point to navigate. Drag to pan and scroll to zoom. |
-| N or clock | Switch between day and night during the four-minute cycle |
-| Esc or pause button | Pause, resume or close the map. Choose Low, Medium or High under Graphics quality. |
+| N or clock | Jump instantly to 10 am or 10 pm |
+| Esc or pause button | Pause, resume or close the map. Adjust time and graphics quality. |
+
+The default day lasts 24 real minutes. **Esc** opens the time slider and clock presets. Paused freezes sunlight while you explore. Slow takes 96 minutes per day, Normal 24 and Fast 4.
 
 On touchscreens, steer with the joystick, push forward to gallop and drag the scene to look around.
 

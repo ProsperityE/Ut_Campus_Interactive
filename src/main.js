@@ -55,10 +55,10 @@ async function start() {
   const hud = createHUD(data, player, collision, sky)
 
   let elapsed = 0, last
-  function render(dt) {
+  function render(dt,wallTime=dt) {
     elapsed += dt
     player.update(dt, elapsed, sky.clock.night)
-    const {hour, night} = sky.update(dt, camera, player.position)
+    const {hour, night} = sky.update(wallTime, camera, player.position)
     ground(elapsed, night, player.position)
     buildings(camera, night)
     tower(camera, night, hour)
@@ -79,13 +79,14 @@ async function start() {
   requestAnimationFrame(function tick(now) {
     requestAnimationFrame(tick)
     if (document.hidden || hud.paused) {
+      if (!document.hidden && sky.clock.changed) render(0)
       last = undefined
       return
     }
     const delta = last === undefined ? 0 : (now-last)/1000
     last = now
     quality(delta)
-    render(Math.min(delta, 0.1))
+    render(Math.min(delta, 0.1),delta)
   })
 }
 

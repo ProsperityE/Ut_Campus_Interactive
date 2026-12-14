@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 3 of 6 complete.** Next is the 24-minute clock and time controls.
+**Fix round · Step 4 of 6 complete.** Next is fast travel from the map, pause menu and T.
 
 ## Fix 0 · Reference study
 
@@ -36,6 +36,14 @@ Mapped trees keep their coordinates. Those touching paved surfaces now get slope
 Reviewed the West Mall tree wells and FAC walkway in Chromium. A placement audit on the map layers found no generated centers inside their exclusion margins. Canopies can still overhang a walk, and the underlying map may place a real trunk close to other features.
 
 Production build and Chromium console check passed. Next is the 24-minute clock and time controls.
+
+## Fix 4 · Clock and pause menu
+
+Default daylight now advances one game hour per real minute of active play, independent of the physics time cap. Esc exposes a minute-resolution slider with a lighting preview. Paused freezes the sky clock while exploring. Slow takes 96 minutes per day and Fast takes four. The controls reference folds away to keep graphics settings accessible.
+
+A simulated 60 seconds advanced 10 am to 11 am and 1,440 seconds completed a full day. Checked all four presets in the production UI, moved the slider to 6:52 am and verified that N switches immediately to 10 pm and back to 10 am even with a stopped clock.
+
+Production build and Chromium console check passed. Next is fast travel from the map, pause menu and T.
 
 # Visual quality pass
 

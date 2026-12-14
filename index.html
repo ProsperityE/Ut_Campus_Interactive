@@ -47,6 +47,7 @@
     <button aria-label="Resume game" class="close circle" data-icon="close"></button>
     <img src="/bevo.svg" alt="">
     <h2 id="paused">Game paused</h2>
+    <details id="controls"><summary>Controls</summary>
     <dl>
       <dt>Walk / back up</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>
       <dt>Turn</dt><dd><kbd>A</kbd> <kbd>D</kbd></dd>
@@ -57,7 +58,17 @@
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
     </dl>
     <p class="touch-instructions">Steer with the joystick. Push it all the way forward to gallop. Drag the view to look around.</p>
-    <section id="quality" aria-labelledby="quality-label">
+    </details>
+    <section id="time-settings" class="settings">
+      <div><label for="time-of-day">Time of day</label><output id="clock-readout" for="time-of-day"></output></div>
+      <input id="time-of-day" type="range" min="0" max="1439" step="1" value="600">
+      <div><strong>Clock speed</strong><span id="day-length">24 min per day</span></div>
+      <div role="group" aria-label="Clock speed" id="rates">
+        <button value="0">Paused</button><button value="0.25">Slow</button>
+        <button value="1" aria-pressed="true">Normal</button><button value="6">Fast</button>
+      </div>
+    </section>
+    <section id="quality" class="settings" aria-labelledby="quality-label">
       <div><strong id="quality-label">Graphics quality</strong><span id="quality-state" aria-live="polite"></span></div>
       <div role="group" aria-label="Graphics quality">
         <button value="low">Low</button><button value="medium">Medium</button><button value="high">High</button>

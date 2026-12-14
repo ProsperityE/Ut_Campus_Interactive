@@ -5,6 +5,34 @@ import { createMap } from './map.js'
 
 const $ = id => document.getElementById(id)
 
+function formatTime(minutes){
+  const h=Math.floor(minutes/60)
+  return (h%12||12)+':'+String(minutes%60).padStart(2,'0')+(h<12?' AM':' PM')
+}
+
+function timeSettings(sky){
+  const slider=$('time-of-day'),rates=$('rates')
+  function readout(minutes){
+    $('clock-readout').textContent=formatTime(minutes)
+    slider.setAttribute('aria-valuetext',formatTime(minutes))
+  }
+  slider.oninput=()=>{
+    readout(slider.valueAsNumber)
+    sky.setHour(slider.valueAsNumber/60)
+  }
+  rates.onclick=e=>{
+    const choice=e.target.closest('button')
+    if(!choice)return
+    const speed=sky.clock.speed=Number(choice.value)
+    for(const b of rates.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===choice))
+    $('day-length').textContent=speed?(24/speed)+' min per day':'Clock stopped'
+  }
+  return ()=>{
+    slider.value=Math.floor(sky.clock.hour*60+1e-8)%1440
+    readout(slider.valueAsNumber)
+  }
+}
+
 function joystick(player) {
   const pad = $('stick'), knob = pad.querySelector('span')
   function steer(e) {
@@ -46,9 +74,11 @@ export function createHUD(data, player, collision, sky) {
     lastMap = -1
   }
   const openMap = createMap(data, player, catalog, paint, setTarget)
+  const showTime=timeSettings(sky)
   const paused = () => menu.open || atlas.open
   function pause() {
     player.setEnabled(false)
+    showTime()
     menu.showModal()
   }
   function map() {
@@ -96,11 +126,9 @@ export function createHUD(data, player, collision, sky) {
   })
 
   function update(elapsed,hour,night) {
-    const time = Math.floor(hour*60)
+    const time = Math.floor(hour*60+1e-8)%1440
     if (lastMinute !== time) {
-      const hours = Math.floor(time/60)
-      document.querySelector('time').textContent =
-        (hours%12 || 12) + ':' + String(time%60).padStart(2,'0') + (hours < 12 ? ' AM' : ' PM')
+      document.querySelector('time').textContent = formatTime(time)
       lastMinute = time
     }
     if (dark !== (night > 0.5)) {

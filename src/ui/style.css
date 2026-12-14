@@ -190,14 +190,22 @@ dialog {
   text-align: center;
   box-shadow: 0 20px 70px #0005;
 }
-#quality { margin: 17px 0 21px; font-size: 14px; }
-#quality div { display:flex; justify-content:space-between; align-items:center; }
-#quality div + div { margin-top:9px; padding:4px; background:#ede4d6; border-radius:14px; }
-#quality-state { color:#6e5847; font-size:12px; }
-#quality button { padding:9px 0; flex:1; border-radius:11px; transition:transform .2s; }
-#quality button:hover { background:#ffffff92; }
-#quality button[aria-pressed=true] { background:var(--ink);color:var(--cream); }
-#quality button:focus-visible { outline-color:var(--orange); }
+#menu { overflow:auto; scrollbar-width:thin; }
+#controls { margin-top:16px; text-align:left; font-size:14px; }
+#controls summary { cursor:pointer; color:#794321; font-weight:650; }
+#controls dl { margin:10px 0; padding:10px 0; row-gap:7px; }
+.settings { margin:17px 0 21px; font-size:14px; }
+.settings div { display:flex; justify-content:space-between; align-items:center; }
+.settings [role=group] { margin-top:9px; padding:4px; background:#ede4d6; border-radius:14px; }
+.settings span { color:#6e5847; font-size:12px; }
+.settings button { padding:9px 0; flex:1; border-radius:11px; transition:transform .2s; }
+.settings button:hover { background:#ffffff92; }
+.settings button[aria-pressed=true] { background:var(--ink);color:var(--cream); }
+.settings button:focus-visible { outline-color:var(--orange); }
+#time-of-day { display:block; width:100%; height:26px; margin:6px 0 14px; accent-color:var(--orange); cursor:pointer; }
+#clock-readout { color:#953e0a; font-weight:700; font-variant-numeric:tabular-nums; }
+#time-settings label { font-weight:700; }
+@media(max-width:390px){ #menu { padding:20px 15px; } .settings button { font-size:13px; } }
 @media (max-height:720px) {
   #menu {padding:16px 25px;}
   #menu img { height:40px; width:40px; }
