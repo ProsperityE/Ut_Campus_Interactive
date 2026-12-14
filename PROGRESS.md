@@ -1,3 +1,18 @@
+# Playtest fixes
+
+**Fix round · Step 0 of 6 complete.** Next is real 3DEP elevation and grading.
+
+## Fix 0 · Reference study
+
+Sparse-cloned [Georgia Tech Simulator at fe01823](https://github.com/saahilshah178/georgiatech_simulator/tree/fe01823) under `reference/georgiatech_simulator`. This ignored directory sits outside the Vite entry graph. The MIT-licensed implementation informed these choices. No code, artwork or campus data was imported.
+
+- `tools/build_campus.py` smooths street profiles and blends their widths into a centimetre elevation grid. `terrain.js` interpolates on the same triangle diagonal as the mesh. Use a shared elevation query, grade both road edges, and resample plazas around grade changes.
+- `world/buildings.js` tracks ground along each wall. `facade/features.js` sizes stoops and steps from the floor height and adds porticos and setback volumes. Keep UT floors horizontal and expose a foundation against the downhill edge.
+- `facade/spec.js` layers a type, stable variation and named overrides. Make per-wall articulation and tower tops independent from the shared window shader.
+- `vegetation.js` tests planting against building and hardscape masks and supplies grates for mapped trees. `landmarks/furniture.js` reserves space before placement. Test entire planting beds and keep door approaches free.
+
+Production build and Chromium console check passed. Next is real 3DEP elevation and grading.
+
 # Visual quality pass
 
 **Checkpoint 10 of 10.** Visual pass complete. The first follow-up is a hardware-accelerated laptop benchmark.

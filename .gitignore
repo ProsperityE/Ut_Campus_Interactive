@@ -4,3 +4,5 @@ public/campus.json
 .vite/
 *.log
 .DS_Store
+
+/reference/
