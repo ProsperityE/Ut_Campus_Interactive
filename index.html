@@ -17,6 +17,9 @@
       <img src="/bevo.svg" alt="">
       <div><h1>Bevo’s Campus</h1><div class="subtitle">Time Machine</div></div>
     </header>
+    <button id="ut-history" class="glass" aria-label="Three Moments in UT History">
+      <i data-icon="book"></i><span>Three Moments in UT History</span>
+    </button>
     <div class="topright">
       <button id="clock" class="glass" title="Switch day or night (N)" aria-label="Switch day or night">
         <span id="weather"></span><time></time><span class="era">Today</span>
@@ -29,6 +32,8 @@
       <button value="today" title="Today (3)" aria-pressed="true">Today</button>
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
+    <div id="stories" aria-label="Nearby history"></div>
+    <button id="near-history" class="glass" hidden><kbd>E</kbd> <span></span></button>
     <button id="mini" aria-label="Open campus map" title="Campus map (M)">
       <span class="dial">
         <canvas width="380" height="380" id="radar"></canvas><span class="north">N</span>
@@ -104,6 +109,10 @@
     <section class="sidebar">
       <h2 id="map-title">Campus map</h2>
       <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Search campus" aria-label="Search campus" autocomplete="off"></label>
+      <div id="map-layers" hidden>
+        <button value="active" aria-pressed="true">This era</button>
+        <button value="future" aria-pressed="false">Future sites</button>
+      </div>
       <div id="results"></div>
     </section>
     <section id="plan">
@@ -118,12 +127,32 @@
       <div id="place-actions" role="group" aria-labelledby="selected-place" hidden>
         <strong id="selected-place"></strong>
         <button id="dismiss-place" data-icon="close" aria-label="Clear selection"></button>
+        <button id="read-place"><i data-icon="book"></i> <span>View history</span></button>
         <div><button id="set-waypoint">Set waypoint</button>
           <button id="teleport" class="primary">Teleport here</button></div>
       </div>
       <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
     </section>
     <button aria-label="Close campus map" class="close circle" data-icon="close"></button>
+  </dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <article>
+      <header>
+        <span class="eyebrow"><i data-icon="book"></i> <span id="story-era"></span></span>
+        <button aria-label="Close history" class="close circle" data-icon="close" autofocus></button>
+        <h2 id="story-title"></h2>
+        <span id="story-built"></span>
+        <p id="story-description"></p>
+      </header>
+      <section>
+        <h3 id="story-heading"></h3>
+        <ol id="moments"></ol>
+        <details id="story-sources">
+          <summary>Sources</summary>
+          <ul></ul>
+        </details>
+      </section>
+    </article>
   </dialog>
   <div id="travel-fade" hidden></div>
   <script type="module" src="/src/main.js"></script>

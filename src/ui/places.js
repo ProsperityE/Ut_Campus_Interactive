@@ -1,3 +1,4 @@
+import {HISTORY,storyKey} from '../data/history.js'
 import { heightAt } from '../world/elevation.js'
 import { approachAt } from '../world/approaches.js'
 import { landmarks } from '../data/buildings.js'
@@ -40,13 +41,28 @@ export function createPlaces(data, collision) {
     places.push(place)
   }
 
+  if(!places.some(p=>p.name==='Battle Oaks')){
+    places.push({name:'Battle Oaks',x:-174,z:-160,search:'battle oaks'})
+  }
   for (const building of data.buildings) {
     if (!building.name) continue
     const {x, z, ref, landmark, tags, name} = building
-    const display = nameOf(building)
-    const search = normalize([ref, display, name, tags.alt_name, tags.loc_name, building.eraName?'':aliases[landmark]].join(' '))
+    const story=storyKey(building,name)
+    const display = HISTORY[story]?.names?.[data.era.id]??nameOf(building)
+    const search = normalize([ref, display, name, HISTORY[story]?.names?.[data.era.id]?nameOf(building):'', tags.alt_name, tags.loc_name, building.eraName?'':aliases[landmark]].join(' '))
     places.push({name: display, x, z, ref, search, building, landmark})
   }
+  for(const place of places)place.story=storyKey(place.building,place.name)
+  const future=[]
+  for(const building of data.future){
+    const name=nameOf(building)
+    const story=storyKey(building,name)
+    if(!story)continue
+    const {x,z,ref,landmark}=building
+    future.push({name,story,x,z,ref,landmark,building,future:true,
+      search:normalize([name,ref,building.name,aliases[landmark]].join(' '))})
+  }
+  future.sort((a,b)=>a.name.localeCompare(b.name))
   const priorities = ['mai','South Mall','Turtle Pond','Littlefield Fountain','unb','pcl','std','mca','lbj','bma']
   function order(place) {
     const n = priorities.indexOf(place.landmark || place.name)
@@ -134,5 +150,5 @@ export function createPlaces(data, collision) {
     }
     return null
   }
-  return {places, location, destination, arrival}
+  return {places, future, location, destination, arrival}
 }

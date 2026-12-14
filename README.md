@@ -16,10 +16,13 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | Shift + W | Gallop |
 | Space | Jump |
 | Drag, scroll | Orbit, zoom |
+| E or an orange **i** | Read a nearby history. The top bar opens **Three Moments in UT History**. |
 | M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
 | T or Esc → Fast travel | Choose a major landmark for immediate travel. Arriving clears the previous waypoint. |
 | N or clock | Jump instantly to 10 am or 10 pm |
-| Esc or pause button | Pause, resume or close the map. Adjust time and graphics quality. |
+| Esc or pause button | Close a story or the map, pause or resume. Adjust time, foliage density and graphics quality. |
+
+On the map, select **View history** for a landmark or **About this building** for a short card. In 1883 and 1969, switch to **Future sites** to preview places still to come. Travel stays in the current era. Click outside a story or press **Esc** to return.
 
 The default day lasts 24 real minutes. **Esc** opens the time slider and clock presets. Paused freezes sunlight while you explore. Slow takes 96 minutes per day, Normal 24 and Fast 4.
 
@@ -43,10 +46,10 @@ The [previous comparison viewer](screenshots/index.html) shows the playtest fixe
 
 Both dev and build run `npm run convert`. It projects the supplied `data/ut_campus.geojson` into `public/campus.json` using a WGS84 local grid at the Tower (30.2861, −97.7394). One unit is one meter. X points east and Z points south. Heights use the OSM height, then levels × 3.8 m, then a type estimate. The game bundles a smoothed USGS 3DEP heightmap in `data/relief.json` at approximately 5 m spacing. No elevation requests are made during play or the normal build. To refresh the survey, run `python3 tools/relief.py` with Pillow installed and network access to [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer). `src/world/grading.js` and `elevation.js` shape roads, plazas, creek banks, bridges and terraces on the measured terrain. Rooflines, landmark details, plantings and missing door locations are procedural interpretations of the survey.
 
-Edit looks in `src/data/buildings.js` and custom geometry in `src/world/`. The original `HISTORY` records are preserved in `src/data/history.js` for later phases.
+Edit looks in `src/data/buildings.js` and custom geometry in `src/world/`. Edit the cards and their citations in [history.js](src/data/history.js). Run `node tools/history-sources.mjs` to check coverage and regenerate [the source index](HISTORY_SOURCES.md).
 
 [Date records](src/data/dates.js) give sources for each landmark. [Era selection](src/data/eras.js) applies exact OSM start dates first, omits demolished sites and keeps undated buildings in Today. The past campuses are interpretations on modern measured topography. The 1883 paths are illustrative, and the Old Main model shows the west wing that opened in 1884. Historical road alignments, stadium seating and period vegetation are approximate. Landmarks due within the next two years appear under construction.
 
-[Campus assembly](src/world/campus.js) builds each era on first visit. The player, collision system and HUD use the same active dataset. For future history panels, `collision.nearest(x, z, range)` returns the nearby named building, including its map ID and campus code when available. To run the era navigation smoke test after a build, use `python3 tools/test-eras.py` with Python Playwright and Chromium installed at `/usr/bin/chromium`.
+[Campus assembly](src/world/campus.js) builds each era on first visit. The player, collision system and HUD use the same active dataset. Use `python3 tools/test-history.py` to exercise history, map and era interactions on a production build. To run the era navigation smoke test after a build, use `python3 tools/test-eras.py` with Python Playwright and Chromium installed at `/usr/bin/chromium`.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The converted map database is available under the same license. [Georgia Tech Simulator](https://github.com/saahilshah178/georgiatech_simulator) informed the preprocessing, facade and level-of-detail techniques. The [Austin 3D photogrammetry survey](https://github.com/seanhlewis/utimagery) provided visual references for the Tower and stadium.

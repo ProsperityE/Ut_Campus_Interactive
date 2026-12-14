@@ -1,6 +1,6 @@
 # Phase 3 · Visibility, history and controls
 
-**Phase 3 checkpoint · Step 1 of 4.** Next are sourced history cards and map interactions.
+**Phase 3 checkpoint · Step 2 of 4.** Next are Bevo size and controls help.
 
 ## Step 1 · Landmark sightlines
 
@@ -9,6 +9,14 @@ The [five views](screenshots/corridors) use ordinary leaf rendering at Medium. T
 The pause menu saves foliage density separately from graphics quality. Medium keeps 1,468 of 2,056 supplemental trees in Today, a 28.6% reduction. Low and High change that subset. The graphics preset still controls draw distance and detail. Trunk collision uses the selected set. The foliage shader clears the near field, thins leaf clusters around the sightline and leaves the separate shadow pass intact. A branch very close to Bevo can still show a cut edge.
 
 Production build and Chromium setting changes passed without console errors. `node tools/test-foliage.mjs` checked corridors, protected oaks and Medium density in each era.
+
+## Step 2 · Three Moments in History
+
+[The source index](HISTORY_SOURCES.md) links every timeline entry, preview and short card to its evidence. There are 38 distinct three-moment histories, including UT, Old Main, all authored looks, the Battle Oaks and the Capitol. The 335 additional named buildings have short map cards. Of those, 111 also have a matched UT directory record. Years from that directory are labeled **UT record** when an opening date is unclear. The cards use original wording and load locally.
+
+Click an orange **i** within 120 m, press **E** near an entrance or use the map. The right-hand panel pauses play and releases the camera. Closing it returns to the previous view. The map separates future sites from current destinations. The 1969 stadium entry covers the first artificial turf season. The general UT story is in the top bar.
+
+The production build and Chromium checks passed with no console, script or HTTP errors. The checks covered mouse and keyboard access, outside click, returning to the map, history during all three eras, a future site without travel actions, a short card at Roberts Hall and the Capitol. `node tools/history-sources.mjs` checked landmark coverage and links in the data.
 
 # Landmarks and eras
 

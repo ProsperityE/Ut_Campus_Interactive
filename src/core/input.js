@@ -21,6 +21,7 @@ export function createInput(canvas) {
   }
 
   function clear() {
+    if(pointer!==null && canvas.hasPointerCapture(pointer))canvas.releasePointerCapture(pointer)
     held.clear()
     pointer = null
     jump = false

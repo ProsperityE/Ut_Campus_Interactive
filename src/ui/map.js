@@ -6,13 +6,15 @@ import { icon } from './icons.js'
 const $ = id => document.getElementById(id)
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x))
 
-export function createMap(data, player, catalog, paint, select, travel) {
+export function createMap(data, player, catalog, paint, select, travel, showStory) {
   const dialog = $('atlas'), canvas = $('map'), input = $('query'), results = $('results')
   const ctx = canvas.getContext('2d')
   const {left,right,top,bottom} = data.limits
   const labels = []
   const actions=$('place-actions')
-  let selected, landing
+  const layers=$('map-layers'), read=$('read-place')
+  let selected, landing, future=false
+  const placesInView=()=>future?catalog.future:catalog.places
   let x, z, width, height, zoom, minimum, waypoint, hover, matches, drag
 
   function screen(pos) {
@@ -34,23 +36,39 @@ export function createMap(data, player, catalog, paint, select, travel) {
     ctx.lineJoin = 'round'
     ctx.lineWidth = 3.8
     const active = selected ?? hover ?? (input.value ? matches[0] : undefined)
-    const places = active ? [active, ...catalog.places] : catalog.places
+    const visible=placesInView()
+    const places = active ? [active, ...visible] : visible
     for (const place of places) {
       const focused = place === active
-      if (!focused && zoom < 0.7 && !place.landmark && !place.area) continue
-      if (!focused && zoom < 1.65 && !place.ref && !place.landmark && !place.area) continue
+      if (!focused && zoom < 0.7 && !place.landmark && !place.area && !place.story) continue
+      if (!focused && zoom < 1.65 && !place.ref && !place.landmark && !place.area && !place.story) continue
       const [u,v] = screen(place)
       const text = zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
       if (u < 0 || v < 0 || u > width || v > height) continue
-      const half = Math.min(115,ctx.measureText(text).width/2) + 5
+      const badge=place.story || (place.building && (focused || zoom>=1.65))
+      const half = Math.min(115,ctx.measureText(text).width/2) + (badge ? 14 : 5)
       if (!focused && (u < half || u > width-half || v < 15 || v > height-12)) continue
       if (Math.abs(px-u) < 15+half && Math.abs(py-v) < 24) continue
       if (labels.some(l => Math.abs(u-l.u) < half+l.half && Math.abs(v-l.v) < 22)) continue
-      labels.push({u,v,half,place})
+      labels.push({u,v,half,place,badge})
+      if(badge){
+        ctx.save()
+        ctx.fillStyle=future?'#724f3f':'#b84502'
+        ctx.beginPath()
+        ctx.arc(u-half+9,v,9,0,Math.PI*2)
+        ctx.lineWidth=2
+        ctx.strokeStyle='#fff9ed'
+        ctx.fill()
+        ctx.stroke()
+        ctx.font='bold 14px Georgia, serif'
+        ctx.fillStyle='white'
+        ctx.fillText('i',u-half+9,v+.5)
+        ctx.restore()
+      }
       ctx.strokeStyle = '#fff9ed'
       ctx.fillStyle = focused ? '#c24603' : place.area ? '#375b42' : '#453934'
-      ctx.strokeText(text,u,v,230)
-      ctx.fillText(text,u,v,230)
+      ctx.strokeText(text,u+(badge?10:0),v,230)
+      ctx.fillText(text,u+(badge?10:0),v,230)
     }
     const metres = [500,200,100,50,20,10].find(n => zoom*n <= 105) ?? 10
     $('scale').style.width = (metres*zoom) + 'px'
@@ -83,7 +101,10 @@ export function createMap(data, player, catalog, paint, select, travel) {
   }
   function choose(place) {
     selected=place
-    landing=catalog.arrival(place)
+    landing=place.future?null:catalog.arrival(place)
+    read.hidden=!(place.story||place.building)
+    read.querySelector('span').textContent=place.future?'Preview future site':place.story?'View history':'About this building'
+    $('set-waypoint').parentElement.hidden=!!place.future
     $('selected-place').textContent=place.name
     $('teleport').disabled=!landing
     $('teleport').title=landing?'':'No clear arrival point nearby'
@@ -92,7 +113,22 @@ export function createMap(data, player, catalog, paint, select, travel) {
     x=place.x
     z=place.z+Math.min(height*.13,57)/zoom
     draw()
-    $('set-waypoint').focus({preventScroll:true})
+    const focus=place.future?read:$('set-waypoint')
+    focus.focus({preventScroll:true})
+  }
+  read.onclick=()=>showStory(selected)
+  function setLayer(next){
+    future=next
+    layers.hidden=!catalog.future.length
+    for(const b of layers.children)b.setAttribute('aria-pressed',String(future===(b.value==='future')))
+    input.placeholder=future?'Search future sites':'Search campus'
+    input.value=''
+    list()
+  }
+  layers.onclick=e=>{
+    if(!e.target.value)return
+    setLayer(e.target.value==='future')
+    draw()
   }
   $('dismiss-place').onclick=()=>{clear();draw()}
   $('set-waypoint').onclick=()=>{
@@ -105,7 +141,7 @@ export function createMap(data, player, catalog, paint, select, travel) {
     hover = null
     const query = normalize(input.value)
     const tokens = query.split(' ')
-    matches = catalog.places.filter(p => tokens.every(t => p.search.includes(t)))
+    matches = placesInView().filter(p => tokens.every(t => p.search.includes(t)))
     if (query) {
       const score = p => {
         if (p.ref?.toLowerCase() === query || normalize(p.name) === query) return 0
@@ -124,7 +160,7 @@ export function createMap(data, player, catalog, paint, select, travel) {
     if (!matches.length) results.textContent = 'No places found'
     for (const place of matches) {
       const button = document.createElement('button')
-      button.innerHTML = icon('pin')
+      button.innerHTML = place.story?'<i class="history-badge" aria-hidden="true">i</i>':icon('pin')
       const name = document.createElement('span')
       name.textContent = place.name
       button.append(name)
@@ -179,7 +215,11 @@ export function createMap(data, player, catalog, paint, select, travel) {
     if (event.pointerId !== drag?.id || drag.moved) return
     const u = event.offsetX, v = event.offsetY
     const label = labels.find(l => Math.abs(u-l.u) < l.half && Math.abs(v-l.v) < 10)
-    if (label) return choose(label.place)
+    if (label) {
+      if(label.badge && u<label.u-label.half+19)return showStory(label.place)
+      return choose(label.place)
+    }
+    if(future)return
     const tx = clamp(x+(u-width/2)/zoom,left,right)
     const tz = clamp(z+(v-height/2)/zoom,top,bottom)
     const building = data.buildings.find(b => pointInPolygon(tx,tz,b.rings))
@@ -213,7 +253,7 @@ export function createMap(data, player, catalog, paint, select, travel) {
     z = 95
     dialog.showModal()
     zoom = Math.min(canvas.clientWidth/1480,canvas.clientHeight/1450)
-    list()
+    setLayer(false)
     resize()
     input.blur()
   }
