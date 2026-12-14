@@ -233,7 +233,7 @@ export function makeBevo() {
       leg.position.y = 0.008 + 0.838 * cos(leg.rotation.x) + Math.max(0.13 * reach, -0.183 * reach) + lift
     }
   }
-  return { root, animate, light }
+  return { root, animate, light, resetGait() { phase = motion = 0 } }
 }
 
 // Drape the blanket over the back. Breaks in the grid describe woven borders

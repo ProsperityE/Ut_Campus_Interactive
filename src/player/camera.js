@@ -83,5 +83,17 @@ export function createChaseCamera(camera, spawn, collision, buildings) {
     camera.rotation.set(framing * (1 - close) - atan2(rise, back), -heading, 0, 'YXZ')
   }
 
-  return { update, get heading() { return heading } }
+  // A new destination is a camera cut. The zero-time update that follows
+  // still checks the new sightline against walls, trees and the terrain.
+  function reset(position, yaw) {
+    heading = chaseYaw = yaw
+    anchorX = position.x
+    anchorZ = position.z
+    pitch = landmarkPitch(position, yaw, landmarks)
+    running = hillLift = 0
+    idle = zoom = 1
+    arm = Infinity // snap to the first safe distance, even if it is longer
+  }
+
+  return { update, reset, get heading() { return heading } }
 }

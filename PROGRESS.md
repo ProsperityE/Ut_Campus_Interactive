@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 4 of 6 complete.** Next is fast travel from the map, pause menu and T.
+**Fix round · Step 5 of 6 complete.** Next is the ten-view review and push.
 
 ## Fix 0 · Reference study
 
@@ -44,6 +44,14 @@ Default daylight now advances one game hour per real minute of active play, inde
 A simulated 60 seconds advanced 10 am to 11 am and 1,440 seconds completed a full day. Checked all four presets in the production UI, moved the slider to 6:52 am and verified that N switches immediately to 10 pm and back to 10 am even with a stopped clock.
 
 Production build and Chromium console check passed. Next is fast travel from the map, pause menu and T.
+
+## Fix 5 · Fast travel
+
+Choose a landmark or search result on the M map to set a waypoint or teleport. Bare ground still sets a waypoint directly. T opens the same 21 destinations available on the pause menu. Arrivals favor clear ground facing the entrance, leave space for the camera and reset movement, jumping and navigation during a short fade.
+
+The destination search found landing candidates for all named places. Tested the FAC waypoint, teleported to Perry-Castañeda Library from search and to DKR from the T menu, and checked the arrival view and location label.
+
+Production build and Chromium console check passed. Next is the ten-view review and push.
 
 # Visual quality pass
 

@@ -52,7 +52,7 @@ async function start() {
   const streetLife = createStreetLife(scene,data)
   const trees = createVegetation(scene, data, player.position, collision)
   await progress('Lighting the Tower…', 92)
-  const hud = createHUD(data, player, collision, sky)
+  const hud = createHUD(data, player, collision, sky, render)
 
   let elapsed = 0, last
   function render(dt,wallTime=dt) {

@@ -56,7 +56,7 @@ function joystick(player) {
   }
 }
 
-export function createHUD(data, player, collision, sky) {
+export function createHUD(data, player, collision, sky, redraw) {
   mountIcons()
   joystick(player)
   const menu = $('menu'), atlas = $('atlas')
@@ -73,13 +73,68 @@ export function createHUD(data, player, collision, sky) {
     $('range').textContent = ''
     lastMap = -1
   }
-  const openMap = createMap(data, player, catalog, paint, setTarget)
+  const openMap = createMap(data, player, catalog, paint, setTarget, travel)
   const showTime=timeSettings(sky)
-  const paused = () => menu.open || atlas.open
-  function pause() {
+  let traveling=false, playTime=0
+  const paused = () => traveling || menu.open || atlas.open
+
+  async function travel(landing) {
+    if(!landing || traveling)return
+    traveling=true
+    player.setEnabled(false)
+    const veil=$('travel-fade')
+    const duration=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:145
+    veil.hidden=false
+    if(atlas.open)atlas.close()
+    if(menu.open)menu.close()
+    try {
+      await veil.animate([{opacity:0},{opacity:1}],duration).finished
+      setTarget(null)
+      player.teleport(landing,playTime,sky.clock.night)
+      redraw(0)
+      await veil.animate([{opacity:1},{opacity:0}],duration).finished
+    } finally {
+      veil.hidden=true
+      traveling=false
+      player.setEnabled(true)
+    }
+  }
+
+  const stops=['mai','unb','fac','South Mall','Littlefield Fountain','Turtle Pond',
+    'btl','gre','pcl','std','mca','gdc','eer','lbj','bma','pac','wel','pma','wcp','jes','hrc']
+  for(const key of stops){
+    const place=catalog.places.find(p=>p.landmark===key||p.name===key)
+    if(!place)continue
+    const button=document.createElement('button')
+    button.innerHTML=icon('pin')
+    const title=document.createElement('span')
+    title.textContent=place.name
+    button.append(title)
+    if(place.ref){
+      const ref=document.createElement('small')
+      ref.textContent=place.ref
+      button.append(ref)
+    }
+    button.onclick=()=>travel(catalog.arrival(place))
+    $('stops').append(button)
+  }
+
+  function showPanel(fast){
+    $('settings-tab').setAttribute('aria-pressed',String(!fast))
+    $('travel-tab').setAttribute('aria-pressed',String(fast))
+    $('settings-panel').hidden=fast
+    $('travel-panel').hidden=!fast
+    menu.scrollTop=0
+    if(fast)$('stops').scrollTop=0
+  }
+  $('settings-tab').onclick=()=>showPanel(false)
+  $('travel-tab').onclick=()=>showPanel(true)
+  function pause(fast=false) {
     player.setEnabled(false)
     showTime()
-    menu.showModal()
+    showPanel(fast)
+    if(!menu.open)menu.showModal()
+    if(fast)$('travel-tab').focus()
   }
   function map() {
     player.setEnabled(false)
@@ -94,7 +149,7 @@ export function createHUD(data, player, collision, sky) {
       if (e.target === dialog) dialog.close()
     })
   }
-  $('pause').onclick = pause
+  $('pause').onclick = ()=>pause()
   $('resume').onclick = menu.querySelector('.close').onclick = () => menu.close()
   $('open-map').onclick = $('mini').onclick = map
   $('clock').onclick = e => {
@@ -106,14 +161,20 @@ export function createHUD(data, player, collision, sky) {
     setTarget(null)
   }
   window.addEventListener('keydown', e => {
-    if (e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
+    if (traveling || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
     if (e.code === 'Escape') {
       e.preventDefault()
       if (atlas.open) atlas.close()
       else if (menu.open) menu.close()
       else pause()
     }
-    if (e.target.closest?.('input')) return
+    if (e.target.closest?.('input[type=search]')) return
+    if (e.code === 'KeyT') {
+      e.preventDefault()
+      if(atlas.open)atlas.close()
+      if(menu.open&&!$('travel-panel').hidden)menu.close()
+      else pause(true)
+    }
     if (e.code === 'KeyM') {
       e.preventDefault()
       if (atlas.open) atlas.close()
@@ -126,6 +187,7 @@ export function createHUD(data, player, collision, sky) {
   })
 
   function update(elapsed,hour,night) {
+    playTime=elapsed
     const time = Math.floor(hour*60+1e-8)%1440
     if (lastMinute !== time) {
       document.querySelector('time').textContent = formatTime(time)

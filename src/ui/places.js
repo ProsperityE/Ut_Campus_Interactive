@@ -1,3 +1,5 @@
+import { heightAt } from '../world/elevation.js'
+import { approachAt } from '../world/approaches.js'
 import { landmarks } from '../data/buildings.js'
 import { bounds, pointInPolygon } from '../core/geo.js'
 
@@ -92,5 +94,42 @@ export function createPlaces(data, collision) {
     }
     return {x,z,name}
   }
-  return {places, location, destination}
+  function safe(x,z) {
+    if(!accessible(x,z) || collision.nearTrunk(x,z,1.4) || approachAt(data,x,z,1.3)!==undefined)return false
+    if(data.furniture?.some(p=>(p.x-x)**2+(p.z-z)**2<2.4**2))return false
+    const here=heightAt(x,z)
+    return [[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]].every(([a,b])=>
+      Math.abs(heightAt(x+a,z+b)-here)<.29 && !water.some(area=>pointInPolygon(x+a,z+b,area.rings)))
+  }
+
+  // Face the door from the open side. Allow the camera to pull in on a
+  // narrow walk, and try another door if the main entrance has no room.
+  function arrival(place) {
+    const doors=place.building?.doors??[]
+    const facing=(x,z,target)=>({x,z,yaw:Math.atan2(target.x-x,z-target.z)})
+    for(const door of doors) {
+      const {x,z,nx,nz}=door
+      let alternate
+      for(const d of [10,8,6,13,5,16])for(const side of [0,2,-2,4,-4]){
+        const u=x+nx*d+nz*side,v=z+nz*d-nx*side
+        if(!safe(u,v))continue
+        const point=facing(u,v,door)
+        const length=Math.hypot(d,side)
+        if(collision.cameraDistance(u,v,x-u,z-v)<length-1.2)continue
+        if(collision.cameraDistance(u,v,(u-x)*10/length,(v-z)*10/length)>6)return point
+        alternate??=point
+      }
+      if(alternate)return alternate
+    }
+    const target=doors[0]??place
+    // Find dry ground outside fountains and ponds, or along another
+    // facade if an OSM entrance lies inside a second footprint.
+    for(let r=5;r<=120;r+=2)for(let i=0;i<24;i++){
+      const a=i*Math.PI/12
+      const x=target.x+r*Math.sin(a), z=target.z+r*Math.cos(a)
+      if(safe(x,z))return facing(x,z,target)
+    }
+    return null
+  }
+  return {places, location, destination, arrival}
 }

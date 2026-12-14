@@ -15,7 +15,8 @@ Open the address Vite prints. For a static site run `npm run build` and serve `d
 | Shift + W | Gallop |
 | Space | Jump |
 | Drag, scroll | Orbit, zoom |
-| M or minimap | Open the campus map. Click a place or map point to navigate. Drag to pan and scroll to zoom. |
+| M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
+| T or Esc → Fast travel | Choose a major landmark for immediate travel. Arriving clears the previous waypoint. |
 | N or clock | Jump instantly to 10 am or 10 pm |
 | Esc or pause button | Pause, resume or close the map. Adjust time and graphics quality. |
 

@@ -71,6 +71,16 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
       position.x = x
       position.z = z
     }
+    if (controls.jump && lift === 0) verticalSpeed = 5.3
+    verticalSpeed -= dt * 12
+    lift = Math.max(0,lift + verticalSpeed * dt)
+    if (lift === 0) verticalSpeed = 0
+    const traveled = Math.hypot(position.x - startX, position.z - startZ)
+    const actualSpeed = dt ? Math.sign(speed) * traveled / dt : 0
+    pose(dt, elapsed, night, actualSpeed, controls.look)
+  }
+
+  function pose(dt, elapsed, night, actualSpeed, look) {
     // Fit the support plane to the four hoof positions. Averaging over
     // the stance keeps the body steady as it crosses a change of grade.
     const sx = Math.sin(yaw), cz = Math.cos(yaw)
@@ -81,15 +91,9 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     const ground = (fl + fr + bl + br) / 4
     const pitch = Math.atan2(fl + fr - bl - br, 2.92)
     const bank = Math.atan2(fr + br - fl - bl, 1.32)
-    if (controls.jump && lift === 0) verticalSpeed = 5.3
-    verticalSpeed -= dt * 12
-    lift = Math.max(0,lift + verticalSpeed * dt)
-    if (lift === 0) verticalSpeed = 0
     position.y = ground + lift
     shadow.position.y = ground + 0.015
 
-    const traveled = Math.hypot(position.x - startX, position.z - startZ)
-    const actualSpeed = dt ? Math.sign(speed) * traveled / dt : 0
     const airborne = THREE.MathUtils.smoothstep(lift, 0, 0.65)
     const stance = 1 - airborne
     bevo.root.rotation.set(pitch * stance, -yaw, bank * stance, 'YXZ')
@@ -100,7 +104,20 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     shadow.rotation.set(pitch, -yaw, bank, 'YXZ')
     shadow.material.opacity = 0.46 - airborne * 0.32
     dust(position,yaw,actualSpeed,dt,airborne,night)
-    chase.update(position, yaw, actualSpeed, controls.look, dt)
+    chase.update(position, yaw, actualSpeed, look, dt)
+  }
+
+  // Apply the arrival pose even when the travel dialog has paused input.
+  // Keep the position object shared with lighting, vegetation and the HUD.
+  function teleport(destination, elapsed = 0, night = 0) {
+    position.x = destination.x
+    position.z = destination.z
+    yaw = destination.yaw
+    speed = verticalSpeed = lift = 0
+    const look = input.reset()
+    chase.reset(position, yaw)
+    bevo.resetGait()
+    pose(0, elapsed, night, 0, look)
   }
 
   function setEnabled(state) {
@@ -111,7 +128,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
 
   update(0, 0)
   return {
-    update, position, setEnabled, setTouch: input.setTouch,
+    update, position, setEnabled, teleport, setTouch: input.setTouch,
     get yaw() { return yaw },
     get heading() { return chase.heading },
   }

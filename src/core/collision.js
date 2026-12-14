@@ -124,5 +124,8 @@ export function createCollision(data) {
     }
     return Math.max(0,distance)
   }
-  return {indexTrunks, move, nearest, cameraDistance, blocked}
+  function nearTrunk(x,z,margin) {
+    return trunks.get(key(index(x),index(z)))?.some(t=>(t.x-x)**2+(t.z-z)**2<(t.r+margin)**2)
+  }
+  return {indexTrunks, move, nearest, cameraDistance, blocked, nearTrunk}
 }

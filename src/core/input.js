@@ -86,5 +86,12 @@ export function createInput(canvas) {
     if (!enabled) clear()
   }
 
-  return { read, setEnabled, setTouch }
+  function reset() {
+    clear()
+    look.yaw = look.pitch = 0
+    look.zoom = 1
+    return look
+  }
+
+  return { read, setEnabled, setTouch, reset }
 }

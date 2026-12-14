@@ -47,6 +47,15 @@
     <button aria-label="Resume game" class="close circle" data-icon="close"></button>
     <img src="/bevo.svg" alt="">
     <h2 id="paused">Game paused</h2>
+    <div class="pause-tabs" role="group" aria-label="Pause menu">
+      <button id="settings-tab" aria-pressed="true" aria-controls="settings-panel">Settings</button>
+      <button id="travel-tab" aria-pressed="false" aria-controls="travel-panel">Fast travel <kbd>T</kbd></button>
+    </div>
+    <div id="travel-panel" hidden>
+      <p>Choose a landmark to teleport there.</p>
+      <div id="stops"></div>
+    </div>
+    <div id="settings-panel">
     <details id="controls"><summary>Controls</summary>
     <dl>
       <dt>Walk / back up</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>
@@ -55,6 +64,7 @@
       <dt>Jump</dt><dd><kbd>Space</kbd></dd>
       <dt>Look / zoom</dt><dd>Drag / scroll</dd>
       <dt>Day / night</dt><dd><kbd>N</kbd></dd>
+      <dt>Fast travel</dt><dd><kbd>T</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
     </dl>
     <p class="touch-instructions">Steer with the joystick. Push it all the way forward to gallop. Drag the view to look around.</p>
@@ -74,6 +84,7 @@
         <button value="low">Low</button><button value="medium">Medium</button><button value="high">High</button>
       </div>
     </section>
+    </div>
     <button id="resume" class="primary">Resume exploring</button>
   </dialog>
   <dialog id="atlas" aria-labelledby="map-title">
@@ -83,18 +94,25 @@
       <div id="results"></div>
     </section>
     <section id="plan">
-      <canvas id="map" aria-label="Click to set a waypoint"></canvas>
+      <canvas id="map" aria-label="Choose a landmark or click open ground to set a waypoint"></canvas>
       <div class="map-buttons">
         <button aria-label="Zoom in" data-icon="plus" id="zoom-in"></button>
         <button aria-label="Zoom out" data-icon="minus" id="zoom-out"></button>
         <button aria-label="Center on Bevo" data-icon="target" id="recenter"></button>
       </div>
       <span id="scale"></span>
-      <span id="tip">Click anywhere to set a waypoint</span>
+      <span id="tip">Select a place or click to drop a pin</span>
+      <div id="place-actions" role="group" aria-labelledby="selected-place" hidden>
+        <strong id="selected-place"></strong>
+        <button id="dismiss-place" data-icon="close" aria-label="Clear selection"></button>
+        <div><button id="set-waypoint">Set waypoint</button>
+          <button id="teleport" class="primary">Teleport here</button></div>
+      </div>
       <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
     </section>
     <button aria-label="Close campus map" class="close circle" data-icon="close"></button>
   </dialog>
+  <div id="travel-fade" hidden></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

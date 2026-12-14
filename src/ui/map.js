@@ -6,11 +6,13 @@ import { icon } from './icons.js'
 const $ = id => document.getElementById(id)
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x))
 
-export function createMap(data, player, catalog, paint, select) {
+export function createMap(data, player, catalog, paint, select, travel) {
   const dialog = $('atlas'), canvas = $('map'), input = $('query'), results = $('results')
   const ctx = canvas.getContext('2d')
   const {left,right,top,bottom} = data.limits
   const labels = []
+  const actions=$('place-actions')
+  let selected, landing
   let x, z, width, height, zoom, minimum, waypoint, hover, matches, drag
 
   function screen(pos) {
@@ -22,7 +24,7 @@ export function createMap(data, player, catalog, paint, select) {
     x = clamp(x, left, right)
     z = clamp(z, top, bottom)
     paint(ctx,width,height,x,z,zoom)
-    if (waypoint) pin(ctx,...screen(waypoint))
+    if (selected || waypoint) pin(ctx,...screen(selected??waypoint))
     const [px,py] = screen(player.position)
     marker(ctx,px,py,player.heading)
     labels.length = 0
@@ -31,7 +33,7 @@ export function createMap(data, player, catalog, paint, select) {
     ctx.textBaseline = 'middle'
     ctx.lineJoin = 'round'
     ctx.lineWidth = 3.8
-    const active = hover ?? (input.value ? matches[0] : undefined)
+    const active = selected ?? hover ?? (input.value ? matches[0] : undefined)
     const places = active ? [active, ...catalog.places] : catalog.places
     for (const place of places) {
       const focused = place === active
@@ -74,11 +76,32 @@ export function createMap(data, player, catalog, paint, select) {
     z += (v-height/2)*(1/old - 1/zoom)
     draw()
   }
+  function clear(){
+    selected=landing=null
+    actions.hidden=true
+    $('tip').hidden=false
+  }
   function choose(place) {
-    select(catalog.destination(place))
+    selected=place
+    landing=catalog.arrival(place)
+    $('selected-place').textContent=place.name
+    $('teleport').disabled=!landing
+    $('teleport').title=landing?'':'No clear arrival point nearby'
+    $('tip').hidden=true
+    actions.hidden=false
+    x=place.x
+    z=place.z+Math.min(height*.13,57)/zoom
+    draw()
+    $('set-waypoint').focus({preventScroll:true})
+  }
+  $('dismiss-place').onclick=()=>{clear();draw()}
+  $('set-waypoint').onclick=()=>{
+    select(catalog.destination(selected))
     dialog.close()
   }
+  $('teleport').onclick=()=>travel(landing)
   function list() {
+    clear()
     hover = null
     const query = normalize(input.value)
     const tokens = query.split(' ')
@@ -162,13 +185,20 @@ export function createMap(data, player, catalog, paint, select) {
     const building = data.buildings.find(b => pointInPolygon(tx,tz,b.rings))
     if (building) {
       const place = catalog.places.find(p => p.building === building)
-      return choose(place ?? {building, name: 'Waypoint'})
+      if(place)return choose(place)
+      select(catalog.destination({building, name:'Waypoint'}))
+      dialog.close()
+      return
     }
-    choose({x: tx, z: tz, name: 'Waypoint'})
+    const area=catalog.places.find(p=>p.area && pointInPolygon(tx,tz,p.area.rings))
+    if(area)return choose(area)
+    select(catalog.destination({x:tx,z:tz,name:'Waypoint'}))
+    dialog.close()
   })
   $('zoom-in').onclick = () => zoomAt(1.5)
   $('zoom-out').onclick = () => zoomAt(1/1.5)
   $('recenter').onclick = () => {
+    clear()
     x = player.position.x
     z = player.position.z
     zoom = Math.max(zoom,1)

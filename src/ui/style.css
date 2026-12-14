@@ -359,3 +359,30 @@ dd kbd { border-color: #b9aa94; background: white; }
   .brand img { display:none; }
   #navigation { max-width: 155px; }
 }
+
+.pause-tabs { display:flex; gap:4px; margin-top:15px; border-bottom:1px solid #decfba; }
+.pause-tabs button { padding:10px 2px; flex:1; color:#685946; border-bottom:3px solid transparent; font-size:15px; }
+.pause-tabs button[aria-pressed=true] { color:#a43e07; border-color:var(--orange); }
+.pause-tabs kbd { font-size:11px; border-color:#bcab93; }
+#travel-panel p { margin:16px 0 9px; color:#6d5a47; font-size:14px; }
+#stops { max-height:clamp(145px,42dvh,335px); overflow-y:auto; scrollbar-width:thin; margin:0 -7px 18px; }
+#stops button { width:100%; display:flex; text-align:left; align-items:center; gap:10px; border-radius:10px; padding:11px 8px; font-size:14px; }
+#stops button:hover, #stops button:focus-visible { background:#f3e3cf; outline-offset:-3px; }
+#stops svg { color:var(--orange); width:17px; }
+#stops small { margin-left:auto; color:#785637; }
+#place-actions { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); width:min(335px,calc(100% - 28px));
+  padding:16px; background:#fff9ed; color:var(--ink); border:1px solid #dbcbb5; border-radius:16px; box-shadow:0 6px 24px #23190540; }
+#place-actions strong { display:block; padding:0 24px 12px 1px; font:650 19px/1.2 var(--serif); }
+#dismiss-place { position:absolute; right:11px; top:11px; padding:4px; }
+#place-actions div { display:flex; gap:8px; }
+#place-actions div button { flex:1; width:auto; font-size:14px; padding:12px 6px; border-radius:10px; }
+#set-waypoint { background:#efdfc9; }
+#set-waypoint:hover { background:#e6c9a4; }
+#teleport:disabled { opacity:.55; cursor:default; }
+#travel-fade { position:fixed; inset:0; background:#14202a; z-index:30; }
+@media(max-width:840px){
+  #place-actions { bottom:25px; padding:12px; }
+  #plan:has(#place-actions:not([hidden])) .map-buttons { bottom:auto; top:12px; }
+  #plan:has(#place-actions:not([hidden])) #scale { display:none; }
+  #tip { max-width:94%; white-space:normal; }
+}
