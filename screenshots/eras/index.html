@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../public/bevo.svg">
+<title>Campus eras and landmarks · Bevo’s Campus Time Machine</title>
+<style>
+  * { box-sizing:border-box }
+  :root { --rust:#a5430b; --ink:#1b3035; --line:#d9d2c3; --paper:#faf7ef; --muted:#606862; color:var(--ink); background:var(--paper); font:16px/1.4 system-ui,sans-serif }
+  body { margin:0 auto; max-width:1450px; padding:0 clamp(14px,3vw,48px) }
+  header, .bar, .modes, #years, #stepper { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  header { border-bottom:1px solid var(--line); padding:16px 0; justify-content:space-between }
+  .brand { display:flex; align-items:center; gap:10px; font:bold clamp(20px,2vw,26px)/1 Georgia,serif; letter-spacing:-.03em }
+  .brand img { width:42px; height:42px }
+  button { color:inherit; background:none; cursor:pointer; font:600 14px/1.3 system-ui,sans-serif; border:0; padding:10px 14px; border-radius:6px }
+  button:hover { background:#eee6d9 }
+  :focus-visible, figure:focus-within { outline:3px solid var(--rust); outline-offset:3px }
+  [hidden] { display:none !important }
+  .modes, #years { gap:3px; padding:3px; border:1px solid var(--line); border-radius:9px }
+  .modes button[aria-pressed=true] { color:white; background:var(--ink) }
+  #years button { min-width:71px }
+  #years button[aria-pressed=true] { background:var(--rust); color:white }
+  .bar { justify-content:space-between; margin:22px 0 16px }
+  small, h2 { margin:0; color:var(--rust); font:bold 11px/1.5 system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase }
+  h1 { margin:2px 0 0; font:bold clamp(26px,3vw,42px)/1.1 Georgia,serif; letter-spacing:-.035em }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(240px,22vw,298px); gap:clamp(16px,2.1vw,32px) }
+  figure { margin:0; position:relative; overflow:hidden; aspect-ratio:8/5; background:#e7e2d8; border-radius:9px; --split:42% }
+  figure img, #slider { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+  #old { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+  #handle { position:absolute; width:2px; height:100%; left:var(--split); background:white; transform:translateX(-50%); box-shadow:0 0 5px #0006 }
+  #handle:after { content:'↔'; display:grid; place-items:center; width:39px; height:39px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:white; font-size:22px; box-shadow:0 1px 9px #0005 }
+  figure b { position:absolute; top:12px; left:12px; background:#182731eb; padding:6px 12px; font-size:13px; color:white; border-radius:5px }
+  #right { left:auto; right:12px; background:#993d0cec }
+  #slider { pointer-events:auto; margin:0; cursor:ew-resize; appearance:none; opacity:0; touch-action:pan-y }
+  #slider::-webkit-slider-thumb { appearance:none; width:1px; height:100% }
+  #stepper button { border:1px solid var(--line); min-width:44px; font-size:18px }
+  #index { min-width:65px; text-align:center; font-variant-numeric:tabular-nums }
+  p { margin:12px 0; color:#374b4d; max-width:80ch; font-size:15px; line-height:1.55 }
+  #hint { color:var(--muted); font-size:13px; margin-top:4px }
+  h2 { margin-bottom:8px }
+  nav { display:grid; gap:3px; margin:0 0 18px }
+  nav button { display:flex; gap:12px; align-items:center; padding:6px 8px; text-align:left; border:1px solid transparent }
+  nav button[aria-pressed=true] { color:var(--rust); border-color:#c4845d; background:#f6e9d9 }
+  nav img { width:clamp(56px,5.4vw,78px); border-radius:4px; aspect-ratio:8/5 }
+  #sites button { min-height:39px; font-size:13px }
+  #sites span { font-variant-numeric:tabular-nums; opacity:.7; font-size:12px }
+  footer { color:var(--muted); border-top:1px solid var(--line); margin:16px 0; padding:14px 0; font-size:12px }
+  footer a { color:inherit }
+  @media(max-width:940px) {
+    .layout { grid-template-columns:1fr; gap:12px }
+    nav { grid-template-columns:repeat(4,1fr) }
+    nav button { flex-direction:column; align-items:start; gap:5px; font-size:12px }
+    nav img { width:100% }
+    #sites { grid-template-columns:repeat(2,1fr) }
+    #sites button { flex-direction:row; align-items:center; gap:10px }
+  }
+  @media(max-width:600px) {
+    header { padding:13px 0 10px }
+    .modes, #years { width:100% }
+    .modes button, #years button { flex:1 }
+    .bar { margin:12px 0 14px }
+    .brand img { width:35px; height:35px }
+    nav button { padding:4px }
+    #sites { grid-template-columns:1fr }
+    p { font-size:14px; margin:7px 0 }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="../../public/bevo.svg" alt="">Bevo’s Campus Time Machine</div>
+  <div class="modes" role="group" aria-label="Review">
+    <button id="epochs" aria-pressed="true">Campus eras</button>
+    <button id="studies" aria-pressed="false">12 landmarks</button>
+  </div>
+</header>
+<main>
+  <div class="bar">
+    <div aria-live="polite"><small id="period"></small><h1 id="title"></h1></div>
+    <div id="years" role="group" aria-label="Campus era">
+      <button value="1883">1883</button><button value="1969">1969</button><button value="today">Today</button>
+    </div>
+    <div id="stepper" hidden>
+      <button id="prev" aria-label="Previous landmark">←</button><span id="index"></span><button id="next" aria-label="Next landmark">→</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div>
+      <figure>
+        <img id="photo" alt="">
+        <div id="compare" hidden>
+          <img id="old" alt="">
+          <b>Before</b><b id="right">After</b>
+          <div id="handle"></div>
+          <input id="slider" aria-label="Percentage of the original view visible" type="range" min="0" max="100" value="42">
+        </div>
+      </figure>
+      <p id="caption"></p>
+      <p id="hint"></p>
+    </div>
+    <aside id="campus">
+      <h2>Same view in each era</h2>
+      <nav id="views" aria-label="Fixed camera views"></nav>
+      <h2>Closer look</h2>
+      <nav id="extras" aria-label="Era details"></nav>
+    </aside>
+    <aside id="buildings" hidden>
+      <h2>Before and after</h2>
+      <nav id="sites" aria-label="Landmark studies"></nav>
+    </aside>
+  </div>
+</main>
+<footer>Game screenshots · UT Austin · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Terrain from USGS 3DEP. The historical views are interpretations on modern surveyed terrain.</footer>
+<script>
+  const photos = {}
+  const path = file => photos[file] || file
+  const find = id => document.getElementById(id)
+  const periods = {'1883':'1883 · The Founding','1969':'1969 · Mid-Century',today:'Today'}
+  const views = [
+    ['01-south-mall','South Mall',
+      'Look uphill from the same spot on the lawn. The dirt approach to Old Main gives way to formal terraces, a bronze statue and the Tower.'],
+    ['03-speedway','Speedway',
+      'Follow the line of the future mall across open ground. In 1969 sedans drive past Gregory Gym. Today a broad brick walk runs beneath the trees.'],
+    ['05-stadium','Stadium site',
+      'From San Jacinto, compare the open meadow, the low edge of Texas Memorial Stadium and the taller west stands of today’s DKR.'],
+    ['06-campus','Campus from above',
+      'Waller Creek runs north to south through all three views. The open areas in 1969 include buildings whose dates are still unknown. This camera uses a longer draw distance.']
+  ]
+  const bowl = ['memorial-bowl','Stadium bowl','From above the south end zone, compare the open horseshoe and running track of 1969 with today’s enclosed tiers and video board.']
+  const night = ['07-night','Tower at night','The illuminated clock faces and burnt-orange crown mark the north end of the South Mall.']
+  const extra = {
+    '1883': [
+      ['old-main','Old Main','The first wing was still under construction in 1883. Its pointed entrance, pale stone trim and slate roof draw on later photographs of the completed building.'],
+      ['07-gaslight','Gas lamps','Amber lanterns trace the approach to the unfinished west wing. The dirt track and lamp positions are illustrative.']
+    ],
+    '1969': [bowl,night,['lbj-cranes','LBJ Library','Scaffolding and a tower crane mark the future library site. The library opened in May 1971.']],
+    today: [bowl,night]
+  }
+  const sites = [
+    ['eer','Engineering Education and Research Center','Spot the diagonal steel trusses in the recessed atrium between the two limestone towers.'],
+    ['gea','Mary E. Gearing Hall','The entrance court gains a raised landing, ironwork, lamps and chimneys above the eaves.'],
+    ['unb','Texas Union','A taller entrance tower, balcony and open loggia break the old roofline.'],
+    ['gre','Gregory Gym','The three entry arches sit under a stepped line of openings in the gable.'],
+    ['pcl','Perry-Castañeda Library','Compare the corner piers and deep square window bays with the original horizontal bands.'],
+    ['btl','Battle Hall','Look at the tall arched windows, small roundels and the brackets beneath the tiled eaves.'],
+    ['wel','Welch Hall','A pale stone portal frames the arched transom and doors against the brick wall.'],
+    ['gdc','Gates Dell Complex','A projecting roof, terracotta screens and horizontal ledges shade the ribbon windows.'],
+    ['fac','Flawn Academic Center','The upper screens and recessed glazing are easiest to see against the illuminated Tower. The base is still darker than the reference.'],
+    ['lbj','LBJ Library','Look for the deeper reading-room overhang, entry slots and broad paved approach.'],
+    ['hrc','Harry Ransom Center','The stone frame and graphic panels give the glazed base a second layer.'],
+    ['sac','Student Activity Center','The distant reference supports the tiled roof and raised rooftop volumes. Street-level details remain uncertain.']
+  ]
+  let year='1883', view=views[0], site=0, landmarks=false
+  const selected = (el,active) => el.setAttribute('aria-pressed',String(active))
+  const shot = item => path(year+'/'+item[0]+'.jpg')
+  function present() {
+    const [id,title,description] = landmarks ? sites[site] : view
+    find('title').textContent=title
+    find('caption').textContent=description
+    find('period').textContent=landmarks?'Landmark study':periods[year]
+    if(landmarks){
+      const folder='../landmarks/'+id+'/'
+      find('old').src=path(folder+'before.jpg')
+      find('old').alt=title+' before the detail pass'
+      find('photo').src=path(folder+'after.jpg')
+      find('photo').alt=title+' after the detail pass'
+      find('index').textContent=(site+1)+' / '+sites.length
+      find('hint').textContent='Drag the divider or focus it and use the arrow keys. Both views hide tree foliage to expose the facade.'
+    }else{
+      find('photo').src=shot(view)
+      find('photo').alt=title+' · '+periods[year]
+      find('hint').textContent=views.includes(view)?'Switch years above to keep this camera in place.':'Choose one of the four fixed views to compare the same location in all three eras.'
+    }
+    Array.from(find('sites').children).forEach((el,i)=>selected(el,i===site))
+    for(const el of document.querySelectorAll('#campus button')) selected(el,el.value===view[0])
+  }
+  function chooseSite(i){
+    site=(i+sites.length)%sites.length
+    present()
+  }
+  sites.forEach(([,title],i)=>{
+    const b=document.createElement('button'), n=document.createElement('span')
+    n.textContent=String(i+1).padStart(2,'0')
+    b.append(n,title)
+    b.onclick=()=>chooseSite(i)
+    find('sites').append(b)
+  })
+  function setYear(id){
+    year=id
+    if(!views.includes(view) && !extra[year].includes(view)) view=views[0]
+    for(const b of find('years').children) selected(b,b.value===year)
+    for(const [list,items] of [['views',views],['extras',extra[year]]]){
+      find(list).replaceChildren(...items.map(item=>{
+        const b=document.createElement('button'), img=new Image()
+        b.value=item[0]
+        img.src=shot(item)
+        img.alt=''
+        b.append(img,item[1])
+        b.onclick=()=>{ view=item; present() }
+        return b
+      }))
+    }
+    present()
+  }
+  function mode(study){
+    landmarks=study
+    selected(find('epochs'),!study)
+    selected(find('studies'),study)
+    find('campus').hidden=find('years').hidden=study
+    find('buildings').hidden=find('stepper').hidden=find('compare').hidden=!study
+    present()
+  }
+  find('slider').oninput=e=>document.querySelector('figure').style.setProperty('--split',e.target.value+'%')
+  find('epochs').onclick=()=>mode(false)
+  find('studies').onclick=()=>mode(true)
+  find('prev').onclick=()=>chooseSite(site-1)
+  find('next').onclick=()=>chooseSite(site+1)
+  for(const b of find('years').children) b.onclick=()=>setYear(b.value)
+  setYear(year)
+</script>
+</body>
+</html>

@@ -35,7 +35,9 @@ Changing era keeps Bevo at the same coordinates and adjusts his height. If a bui
 
 Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
 
-Open [screenshots/index.html](screenshots/index.html) directly from the extracted project folder to compare the playtest fixes with the previous release. Drag the divider or use the arrow keys. The menu also compares the earlier steps with the original views. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
+Open [screenshots/eras/index.html](screenshots/eras/index.html) directly from the extracted project folder to switch between all three eras at four locations. Select **12 landmarks** for the paired entrance and facade studies. With Vite running on port 5173, `python3 tools/views.py eras` captures the era views using Python Playwright and Chromium.
+
+The [previous comparison viewer](screenshots/index.html) shows the playtest fixes. Drag the divider or use the arrow keys. The menu also compares the earlier steps with the original views. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
 
 ## Map and models
 

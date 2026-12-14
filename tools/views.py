@@ -24,6 +24,24 @@ if sys.argv[1]=='details':
         ('10-waller',[455,4.5,263],[471,1.8,295]),
         ('11-turtle',[-5,1.6,-68],[-9,1,-80]),
     ]
+era_review = sys.argv[1]=='eras'
+if era_review:
+    views = [v for v in views if v[0][:2] in ('01','03','05','06')]
+    details = {
+        '1883': [
+            ('old-main',[-49,4.1,69],[-23,12.5,12]),
+            ('07-gaslight',[-26,3.3,84],[-23,10,12]),
+        ],
+        '1969': [
+            ('memorial-bowl',[673,118,430],[653,5,222]),
+            ('lbj-cranes',[920,6,105],[973,24,23]),
+            ('07-night',[-14,3.3,173],[2,31,0]),
+        ],
+        'today': [
+            ('memorial-bowl',[673,118,430],[653,5,222]),
+            ('07-night',[-14,3.3,173],[2,31,0]),
+        ]
+    }
 study = sys.argv[1] in ('landmarks/before','landmarks/after')
 if study:
     views = [
@@ -66,7 +84,7 @@ with sync_playwright() as p:
         const study=id.length===3
         const bird=id.startsWith('06'), night=id.startsWith('07')
         sky.setHour(night || id==='fac' ? 22 : 10)
-        camera.fov=({sac:13,wel:46,unb:57,pcl:36,fac:47,eer:42})[id]||58
+        camera.fov=({'old-main':39,sac:13,wel:46,unb:57,pcl:36,fac:47,eer:42})[id]||58
         const h=g.heightAt?.(pos[0],pos[2])||0
         player.position.set(pos[0],h+.08,pos[2])
         const eye=pos[1]+h
@@ -103,12 +121,26 @@ with sync_playwright() as p:
       }
     }""")
     results=[]
-    for name,pos,focus in views:
-        jpg,c,t,ms=pg.evaluate("a=>shot(a)",[name,pos,focus,int(sys.argv[2]) if not study and len(sys.argv)>2 else 0])
-        path = out/name/(sys.argv[1].split('/')[1]+'.jpg') if study else out/(name+'.jpg')
+    shots = [(None,*view) for view in views]
+    if era_review:
+        shots = [(era,*view) for era,extra in details.items() for view in views+extra]
+        if len(sys.argv)>2:
+            shots = [s for s in shots if s[0]+'/'+s[1] in sys.argv[2:]]
+    if not shots:
+        raise SystemExit('No matching views')
+    samples = int(sys.argv[2]) if not (study or era_review) and len(sys.argv)>2 else 0
+    current = 'today'
+    for era,name,pos,focus in shots:
+        if era and era!=current:
+            pg.evaluate("id=>window.campusGame.setEra(id)",era)
+            current=era
+        jpg,c,t,ms=pg.evaluate("a=>shot(a)",[name,pos,focus,samples])
+        if era: path = out/era/(name+'.jpg')
+        elif study: path = out/name/(sys.argv[1].split('/')[1]+'.jpg')
+        else: path = out/(name+'.jpg')
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(base64.b64decode(jpg.split(',')[1]))
-        results.append([name,c,t,ms])
+        results.append([str(path.relative_to(out)) if era else name,c,t,ms])
         print(results[-1],flush=True)
     b.close()
     assert not errors,errors

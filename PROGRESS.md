@@ -1,6 +1,6 @@
 # Landmarks and eras
 
-**Current checkpoint · Step 4 of 5.** Next is the fixed-camera review across the three eras and twelve landmark pairs.
+**Current checkpoint · Step 5 of 5.** The landmark and era round is complete. History panels, NPCs and sound remain for later phases.
 
 ## Step 1 · EER stippling
 
@@ -39,6 +39,31 @@ The buttons and **1 / 2 / 3** trigger a roughly two-second ripple, spinning year
 The production [browser test](tools/test-eras.py) visited Today → 1883 → 1969 → Today → 1969. It exercised the era buttons and keys, fast travel, night toggle, map search, teleportation and the absence of future destinations. Separate checks covered OSM date precedence, a blocked destination and stable coordinates on the South Mall.
 
 Build and Chromium console check passed. Next is the fixed-camera review across the three eras and twelve landmark pairs.
+
+## Step 5 · Visual review
+
+Open the [offline review](screenshots/eras/index.html) from a local copy, or browse [1883](screenshots/eras/1883), [1969](screenshots/eras/1969), [Today](screenshots/eras/today) and [the twelve landmark pairs](screenshots/landmarks/README.md). The viewer includes all 43 game images. The four standard views keep the same horizontal camera and target in each era. Height follows the ground. The overhead comparison extends the draw distance. Seven extra views cover the west wing, gas lamps, stadium bowls, LBJ site and Tower at night. The landmark divider uses the original Step 3 pairs with foliage hidden in both images.
+
+**What reads well.** Speedway gives the strongest sense of elapsed time. Looking north from one spot shows a meadow, a double yellow line with sedans, then brick and shade trees. Old Main’s pointed entrance, slate roof and scaffolding make the west wing recognizable against the sky. From above the south end zone, the running track and open end of the 1969 bowl make the later expansion easy to see. The EER trusses, Union tower and Gearing entrance change the buildings’ silhouettes and shadow lines. The South Mall stays recognizable between the two Tower eras.
+
+**What still looks artificial.** The early aerial views show repeating grass and evenly scattered crowns. The wheel tracks on the founding approach are too straight and clean. The 1969 view leaves conspicuous gaps beyond the core because we lack dates for much of the export. Some roads end in empty fields. The stadium is harder to read behind a tree from San Jacinto than from above. At street level the brick on Gregory and the dark glazing on PCL and FAC still look flat. SAC lacks a close reference. The paired studies also leave visible tree wells and contact shadows where foliage is hidden.
+
+### Next ten improvements, in priority order
+
+1. Source a 1969 campus plan and add dated, documented buildings missing around the mall, Jester and stadium, including demolished predecessors.
+2. Trace historical street and path endpoints from period plans so the mid-century roads connect to real destinations.
+3. Break up the grass tiling using slope, drainage and patches of exposed soil on the hill.
+4. Use archival landscape views to place oak groves, clearings and denser growth along Waller Creek.
+5. Vary the dirt-track edges and rut depths, especially at the junction in front of Old Main.
+6. Check the 1883 construction state against west-wing elevations and early photographs before refining the scaffolding and roof.
+7. Source a 1969 stadium seating plan and west elevation for the gates, track and stands facing San Jacinto.
+8. Add relief, coursing and deeper window reveals to Gregory’s brick gable and PCL’s piers.
+9. Obtain a street-level SAC reference and a daylight FAC entrance view before refining their ground floors.
+10. Profile cold era changes, graphics memory and frame times on integrated laptop graphics before optimizing the cached scenes.
+
+Reproduce the three-era set with `python3 tools/views.py eras` against Vite on port 5173. Append a view such as `1883/old-main` to capture only that image. Chromium reported no console, request or script errors for the game captures. All images decoded in both the repository viewer and the self-contained export. Checked the divider, era and landmark controls and narrow-screen layout. Software rendering here does not establish laptop frame rates. Vite still warns about the large application chunk.
+
+Build and Chromium console check passed. The landmark and era round is complete. History panels, NPCs and sound remain for later phases.
 
 # Playtest fixes
 
