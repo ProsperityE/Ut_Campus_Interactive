@@ -2,7 +2,9 @@ import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import {flowerBeds,hedgeRows} from './beds.js'
 import { heightAt } from './elevation.js'
-import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
+import { plantingSites } from './planting.js'
+import { createTreeWells } from './treeWells.js'
+import { bounds, pointInPolygon, roadWidth } from '../core/geo.js'
 
 const tau = Math.PI * 2
 const species = {
@@ -194,8 +196,8 @@ function treeGeometry(kind, detail, isShrub = false, variant=0) {
       limb([elbow, point(2.96, elevation - 1, a + .45, .105), secondary], 5)
       limb([joint, point(reach + .06, elevation - 1, a - .25, .06),
         point(reach + .46, elevation, a - .14, .012)], 4)
-      const length = 1.1 + Math.cos(i * 14) * .48
-      limb([[0, .57, 0, .24], point(.64, .15, a, .19), point(length, -.09, a + .36, .04)], 5)
+      const length = .86 + Math.cos(i * 14) * .21
+      limb([[0, .57, 0, .24], point(.56, .11, a, .17), point(length, -.09, a + .36, .04)], 5)
     }
     crown(tip[0], tip[1], tip[2], 1.9 + random() * .75)
     crown(secondary[0], secondary[1], secondary[2], 2.13)
@@ -213,52 +215,11 @@ function treeGeometry(kind, detail, isShrub = false, variant=0) {
 
 // Local clearance tests keep generated saplings off roads, walks and steps,
 // out of buildings and water, and away from existing mapped trees.
-function plantings(data) {
+export function plantings(data) {
   const random = randomSource(2605)
-  const cells = new Map()
-  const cell = value => Math.floor(value / 18)
-  const cellKey = (column, row) => column + 1000 * row
-  function reserve(box, margin, check) {
-    for (let x = cell(box.left - margin); x <= cell(box.right + margin); x++) {
-      for (let z = cell(box.top - margin); z <= cell(box.bottom + margin); z++) {
-        const key = cellKey(x, z)
-        if (!cells.has(key)) cells.set(key, [])
-        cells.get(key).push(check)
-      }
-    }
-  }
-  function avoidSegment(a, b, distance, path=false) {
-    const check = (x,z) => {
-      const [px, pz] = closestPoint(x, z, a, b)
-      return (x - px) ** 2 + (z - pz) ** 2 < distance * distance
-    }
-    check.path=path
-    reserve(bounds([a,b]),distance,check)
-  }
-  for (const {rings} of data.buildings) {
-    reserve(bounds(rings[0]), 0, (x, z) => pointInPolygon(x, z, rings))
-    for (const ring of rings) {
-      ring.forEach((p, i) => avoidSegment(p, ring[(i + 1) % ring.length], 2.7))
-    }
-  }
-  for (const {tags, rings} of data.areas) {
-    if (tags.natural === 'water' || tags.highway || tags.amenity === 'parking' ||
-      ['stadium', 'pitch', 'swimming_pool', 'track'].includes(tags.leisure)) {
-      reserve(bounds(rings[0]), 0, (x, z) => pointInPolygon(x, z, rings))
-    }
-  }
-  for (const {points, tags} of data.lines) {
-    if (!tags.highway) continue
-    const distance = roadWidth(tags) * .5 + .85
-    for (let i = 1; i < points.length; i++) avoidSegment(points[i - 1], points[i], distance,true)
-  }
-  for (const {x, z} of data.furniture ?? []) {
-    reserve({left: x, top: z, right: x, bottom: z}, 2.5,
-      (px, pz) => (px - x) ** 2 + (pz - z) ** 2 < 2.5 ** 2)
-  }
-
+  const {blocked,reserve}=plantingSites(data)
   const records = []
-  function plant(x, z, mappedHeight) {
+  function plant(x, z, mappedHeight, mapped=false) {
     // Frame the long view across the South Mall with mature spreading oaks.
     const mall = Math.abs(x + z * .096) < 40 && z > 50 && z < 225
     const roll = random()
@@ -274,20 +235,20 @@ function plantings(data) {
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
     matrix.scale(new THREE.Vector3(width, size, width)).setPosition(x, heightAt(x, z), z)
     const variant=kind==='oak' ? Math.abs(Math.floor(x*7+z*13))%5 : 0
-    records.push({x, z, kind, matrix, tint,variant})
+    records.push({x,z,kind,matrix,tint,variant,mapped,well:mapped&&blocked(x,z,'well')})
     const spacing = 8 * (kind === 'myrtle' ? .68 : 1) * size
-    reserve({left: x, top: z, right: x, bottom: z}, spacing,
-      (px, pz) => (px - x) ** 2 + (pz - z) ** 2 < spacing * spacing)
+    reserve(x,z,spacing,'spacing')
+    reserve(x,z,1.05,'trunk')
   }
   function fill(x, z) {
     if (z > 20 && z < 257 && Math.abs(x + z * .096) < 28) return
     // Gaps in supplemental planting frame Bellmont and the west loggia.
     if(x>510 && x<549 && z>198 && z<321)return
     if(x>-218 && x<-180 && z>-96 && z<-15)return
-    const checks = cells.get(cellKey(cell(x), cell(z)))
-    if (!checks?.some(blocks => blocks(x, z))) plant(x, z)
+    if(x>-153&&x<-45&&z>-76&&z< -49)return
+    if(!blocked(x,z))plant(x,z)
   }
-  for (const [x, z, height] of data.trees) plant(x, z, height)
+  for (const [x, z, height] of data.trees) plant(x,z,height,true)
 
   for (const {rings, tags} of data.areas) {
     if (tags.water === 'river' || tags.water === 'stream') {
@@ -308,6 +269,7 @@ function plantings(data) {
         const x = col + spacing * random(), z = row + spacing * random()
         if (!pointInPolygon(x, z, rings)) continue
         if (bed) {
+          if(blocked(x,z,'shrub'))continue
           const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
           matrix.scale(new THREE.Vector3(.27, .16 + random() * .06, .27)).setPosition(x, heightAt(x, z) - .4, z)
           const tint = new THREE.Color(tags.landuse === 'flowerbed' ? '#fff0fb' : '#86b75a')
@@ -332,14 +294,14 @@ function plantings(data) {
       }
     }
   }
-  const paved=(x,z)=>cells.get(cellKey(cell(x),cell(z)))?.some(f=>f.path && f(x,z))
-  hedgeRows(data,records,paved,random)
+  hedgeRows(data,records,(x,z)=>blocked(x,z,'shrub'),random)
   return records
 }
 
 export function createVegetation(scene, data, playerPosition, collision) {
   const records = plantings(data)
   collision.indexTrunks(records)
+  const wells=createTreeWells(scene,records)
   const blooms=flowerBeds(scene,data.beds)
   const foliage = new THREE.MeshLambertMaterial({
     map: leafMap(), vertexColors: true, side: THREE.DoubleSide, alphaTest: .43,
@@ -415,6 +377,7 @@ export function createVegetation(scene, data, playerPosition, collision) {
     if (camera.position.distanceToSquared(previous) < 9 && heading.dot(previousHeading) > .994 &&
       camera.aspect === previousAspect && revision===quality.revision) return
     revision=quality.revision
+    wells(camera.position)
     blooms(camera.position)
     previous.copy(camera.position)
     previousHeading.copy(heading)

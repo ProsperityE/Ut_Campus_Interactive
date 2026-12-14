@@ -16,8 +16,8 @@ export function hedgeRows(data,records,paved,random) {
         if(b.doors.some(d=>Math.hypot(d.x-px,d.z-pz)<4.4)||paved(px,pz)||pointInPolygon(px,pz,b.rings)) continue
         const matrix=new THREE.Matrix4().makeRotationY(random()*6.28)
         matrix.scale(new THREE.Vector3(.34,.19+.05*random(),.31)).setPosition(px,heightAt(px,pz)-.39,pz)
-        records.push({x:px,z:pz,kind:'shrub',matrix,tint:new THREE.Color(0x95b373)})
-        if (b.landmark && t%6<1.24) data.beds.push({x:px,z:pz,y:heightAt(px,pz)+.33})
+        records.push({x:px,z:pz,kind:'shrub',bed:true,matrix,tint:new THREE.Color(0x95b373)})
+        if (b.landmark && t%6<1.24) data.beds.push({x:px,z:pz,y:heightAt(px,pz)+.12})
       }
     })
   }

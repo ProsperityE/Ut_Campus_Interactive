@@ -1,6 +1,6 @@
 # Playtest fixes
 
-**Fix round · Step 2 of 6 complete.** Next is tree wells and hardscape clearance.
+**Fix round · Step 3 of 6 complete.** Next is the 24-minute clock and time controls.
 
 ## Fix 0 · Reference study
 
@@ -28,6 +28,14 @@ Production build and Chromium console check passed. Next is the building height 
 Raised floors now meet the upper side of each ordinary footprint. Foundation caps, courses, piers and vents articulate exposed lower storeys. Entry flights have landings, rails and smooth support under Bevo. Some steep sites have a lower street entrance. Flat roofs use an inset test for upper wings, screened mechanical rooms and stair cores. Varied brickwork and tower palettes, projecting balconies and caps distinguish the West Campus buildings. Inspected the FAC north walkway beside Hogg, the south entry and the view toward Guadalupe. The entrance nameplate sits beyond the projecting fins.
 
 Production build and Chromium console check passed. Next is tree wells and hardscape clearance.
+
+## Fix 3 · Planting and paving
+
+Mapped trees keep their coordinates. Those touching paved surfaces now get slope-aligned soil pockets, slotted grates and limestone coping. Generated trees and shrubs use the same spatial index for mapped surfaces, sidewalk widths, building rings, entry and mall steps, door approaches, furniture and water. Hedges sit in edged beds with flower clusters. Additional planting avoids the view corridors around the Tower, Union, FAC and stadium.
+
+Reviewed the West Mall tree wells and FAC walkway in Chromium. A placement audit on the map layers found no generated centers inside their exclusion margins. Canopies can still overhang a walk, and the underlying map may place a real trunk close to other features.
+
+Production build and Chromium console check passed. Next is the 24-minute clock and time controls.
 
 # Visual quality pass
 
