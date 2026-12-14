@@ -1,3 +1,5 @@
+import {battleOak} from '../data/eras.js'
+import {sightlines} from './sightlines.js'
 import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import {flowerBeds,hedgeRows} from './beds.js'
@@ -217,29 +219,30 @@ function treeGeometry(kind, detail, isShrub = false, variant=0) {
 // out of buildings and water, and away from existing mapped trees.
 export function plantings(data) {
   const random = randomSource(2605)
+  const room = sightlines(data)
+  const rank = randomSource(7236)
   const {blocked,reserve}=plantingSites(data)
   const records = []
   function plant(x, z, mappedHeight, mapped=false) {
     // Frame the long view across the South Mall with mature spreading oaks.
     const mall = Math.abs(x + z * .096) < 40 && z > 50 && z < 225
     const roll = random()
-    const kind = mall || mappedHeight===14 || mappedHeight===15 || roll < .69 ? 'oak' : roll < .9 ? 'elm' : 'myrtle'
+    const protectedOak=battleOak(x,z)
+    const kind = protectedOak || mall || mappedHeight===14 || mappedHeight===15 || roll < .69 ? 'oak' : roll < .9 ? 'elm' : 'myrtle'
     let size = mappedHeight ? mappedHeight / (species[kind].height * 11) : .72 + random() * .46
     if (mall) size = .97 + random() * .24
-    // Keep mapped trees, trimming the clearance next to the formal walks.
-    const axis=Math.abs(x+.096*z)
-    const bellmont = x>522 && x<537 && z>202 && z<317
-    const approach=(x>258 && x<357 && Math.abs(z+249-.087*(x-310))<15)
-      ||(z> -180 && z< -135 && Math.abs(x-16)<15)
-      ||(z>5 && z<44 && x> -198 && x< -159)
-      ||(x>180 && x<236 && Math.abs(z-254)<17)
-    const clearance=approach?.52:mall?Math.max(.6,Math.min(1,axis/19)):bellmont?.76:1
-    const width = size * (.9 + random() * .28)*clearance
+    if(protectedOak)size=1.36
+    const space=protectedOak ? Infinity : room(x,z)
+    const radius={oak:10,elm:6,myrtle:4}[kind]
+    const natural=size*(.9+random()*.28)
+    // Prefer trimming lateral spread on mapped trees along a corridor edge.
+    const width=Math.min(natural,space/radius)
     const tint = new THREE.Color(.76 + random() * .7, .84 + random() * .32, .74 + random() * .46)
     const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
     matrix.scale(new THREE.Vector3(width, size, width)).setPosition(x, heightAt(x, z), z)
     const variant=kind==='oak' ? Math.abs(Math.floor(x*7+z*13))%5 : 0
-    records.push({x,z,kind,matrix,tint,variant,mapped,well:mapped&&blocked(x,z,'well')})
+    if(width<natural*(mapped ? .34 : .85))return
+    records.push({x,z,kind,matrix,tint,variant,mapped,rank:mapped?0:rank(),well:mapped&&blocked(x,z,'well')})
     const spacing = 8 * (kind === 'myrtle' ? .68 : 1) * size
     reserve(x,z,spacing,'spacing')
     reserve(x,z,1.05,'trunk')
@@ -254,7 +257,7 @@ export function plantings(data) {
     if(x>3 && x<31 && z> -178 && z< -133)return
     if(!blocked(x,z))plant(x,z)
   }
-  for (const [x, z, height] of data.trees) plant(x,z,height,true)
+  for (const [x, z, height] of data.trees) plant(x,z,height,data.era?.id!=='1883'||battleOak(x,z))
 
   for (const {rings, tags} of data.areas) {
     if (tags.water === 'river' || tags.water === 'stream') {
@@ -275,7 +278,7 @@ export function plantings(data) {
         const x = col + spacing * random(), z = row + spacing * random()
         if (!pointInPolygon(x, z, rings)) continue
         if (bed) {
-          if(blocked(x,z,'shrub'))continue
+          if(room(x,z)<1 || blocked(x,z,'shrub'))continue
           const matrix = new THREE.Matrix4().makeRotationY(random() * tau)
           matrix.scale(new THREE.Vector3(.27, .16 + random() * .06, .27)).setPosition(x, heightAt(x, z) - .4, z)
           const tint = new THREE.Color(tags.landuse === 'flowerbed' ? '#fff0fb' : '#86b75a')
@@ -300,13 +303,18 @@ export function plantings(data) {
       }
     }
   }
-  if(data.era?.id!=='1883')hedgeRows(data,records,(x,z)=>blocked(x,z,'shrub'),random)
+  if(data.era?.id!=='1883')hedgeRows(data,records,(x,z)=>room(x,z)<1 || blocked(x,z,'shrub'),random)
   return records
 }
 
 export function createVegetation(scene, data, playerPosition, collision) {
   const records = plantings(data)
-  collision.indexTrunks(records)
+  let density
+  function selectTrees() {
+    density=quality.density
+    collision.indexTrunks(records.filter(tree=>tree.rank<=density))
+  }
+  selectTrees()
   const wells=data.era?.id==='1883'?()=>{}:createTreeWells(scene,records)
   const blooms=flowerBeds(scene,data.beds)
   const foliage = new THREE.MeshLambertMaterial({
@@ -314,19 +322,29 @@ export function createVegetation(scene, data, playerPosition, collision) {
   })
   const wind = {value: 0}
   const steer = {value: playerPosition}
+  const steerScale = {value: 1}
   foliage.onBeforeCompile = shader => {
     shader.uniforms.breeze = wind
     shader.uniforms.steer = steer
+    shader.uniforms.steerScale = steerScale
     // Clear only the part of a tree that covers the camera-to-steer line.
     // Clipping in world space avoids a screen-door pattern across the scenery.
     // The shadow pass keeps its independent leaf alpha test.
-    shader.fragmentShader = 'uniform vec3 steer; varying vec3 treePoint;\n' + shader.fragmentShader.replace('#include <alphatest_fragment>', `
+    shader.fragmentShader = 'uniform vec3 steer; uniform float steerScale; varying vec3 treePoint;\n' + shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #include <alphatest_fragment>
-      vec3 arm = steer + vec3(0., 1., 0.) - cameraPosition;
+      vec3 arm = steer + vec3(0., steerScale, 0.) - cameraPosition;
       vec3 rel = treePoint - cameraPosition;
       float t = clamp(dot(rel, arm) / max(.01, dot(arm, arm)), 0., 1.);
       vec3 gap = rel - t * arm;
-      if (dot(gap,gap) < mix(1.2, 2.4, t)) discard;
+      // A clear near field prevents the camera from entering a leaf card.
+      // Feather the sides by thinning the leaf texture in world space.
+      float edge = min(length(rel) - 1.85,
+        length(gap) - mix(1.38, 1.76 * steerScale, t));
+      if (edge < 0.) discard;
+      if (edge < 1.45 && vMapUv.x < .5) {
+        float leaves = sampledDiffuseColor.a * sampledDiffuseColor.g;
+        if (leaves < 1. - smoothstep(0., 1.45, edge)) discard;
+      }
     `)
     // Undo the darkening of leaf edges from transparent texels in mipmaps.
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
@@ -376,6 +394,8 @@ export function createVegetation(scene, data, playerPosition, collision) {
   return (camera, night, elapsed) => {
     wind.value = elapsed * 1.7
     steer.value = playerPosition ?? camera.position
+    steerScale.value = camera.userData.bevoScale ?? 1
+    if(density!==quality.density)selectTrees()
     camera.getWorldDirection(heading)
     if (camera.position.distanceToSquared(previous) < 9 && heading.dot(previousHeading) > .994 &&
       camera.aspect === previousAspect && revision===quality.revision) return
@@ -393,6 +413,7 @@ export function createVegetation(scene, data, playerPosition, collision) {
     const limit = Math.cos(halfAngle + .3)
     for (const mesh of batches) mesh.count = 0
     for (const record of records) {
+      if(record.rank>density)continue
       const {x, z, matrix, tint, kind} = record
       const dx = x - previous.x, dz = z - previous.z
       const distance = Math.sqrt(dx * dx + dz * dz)

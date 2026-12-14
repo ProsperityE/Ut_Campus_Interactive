@@ -7,9 +7,32 @@ const tiers = {
 // Keep the same object when switching so the world can apply changes
 // without regenerating its static batches or losing the player's position.
 export const quality={...tiers.medium, name:'medium', revision:0}
+const densities = {low:.38, medium:.70, high:1}
+const foliageKey='bevo.foliage.v1'
+quality.density=densities.medium
+
+function foliageControl() {
+  const controls=document.querySelector('#foliage')
+  function apply(name) {
+    if(!Object.hasOwn(densities,name))name='medium'
+    quality.density=densities[name]
+    quality.revision++
+    controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===name)))
+  }
+  let saved
+  try { saved=localStorage.getItem(foliageKey) } catch { /* Private browsing */ }
+  apply(saved)
+  controls.onclick=e=>{
+    if(!Object.hasOwn(densities,e.target.value))return
+    apply(e.target.value)
+    try { localStorage.setItem(foliageKey,e.target.value) } catch { /* Session only */ }
+  }
+}
+
 const storageKey='bevo.graphics.v1'
 
 export function createQuality(renderer,camera) {
+  foliageControl()
   const controls=document.querySelector('#quality')
   const message=document.querySelector('#quality-state')
   let selected

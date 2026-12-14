@@ -37,6 +37,9 @@ function midcenturyLines(lines){
 }
 
 const oaks=[[-182.6,-165.08,14],[-166.29,-163.91,15],[-173,-153.46,14]]
+export function battleOak(x,z) {
+  return oaks.some(([u,v])=>x===u && z===v)
+}
 function foundingTrees(lines){
   let seed=1883
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -94,6 +97,6 @@ export function campusAt(base,id){
     areas.push({tags:{name:'Battle Oaks',leisure:'park'},rings:[[[-191,-174],[-158,-174],[-158,-144],[-191,-144]]]})
   }
   const trees=today?base.trees:first?foundingTrees(lines):base.trees.filter(([x,z],i)=>
-    (i%3===0||Math.abs(x)<185&&Math.abs(z)<240)&&Math.abs(x+.096*z-217)>6)
+    battleOak(x,z)||(i%3===0||Math.abs(x)<185&&Math.abs(z)<240)&&Math.abs(x+.096*z-217)>6)
   return {...base,era,buildings,lines,areas,trees,future,beds:[],furniture:[]}
 }

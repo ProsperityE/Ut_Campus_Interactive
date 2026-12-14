@@ -1,6 +1,18 @@
+# Phase 3 · Visibility, history and controls
+
+**Phase 3 checkpoint · Step 1 of 4.** Next are sourced history cards and map interactions.
+
+## Step 1 · Landmark sightlines
+
+The [five views](screenshots/corridors) use ordinary leaf rendering at Medium. The Tower is visible from the Union, though FAC still hides part of the base. The Main Mall, Speedway, Gregory entrance and EER trusses read clearly. The same corridor tests cover every authored entrance, including the buildings identified by campus code. The cone widens to 20 m at 60 m. Trees at the edges keep their mapped positions where a narrower crown fits. All three Battle Oaks stay live oaks in all eras.
+
+The pause menu saves foliage density separately from graphics quality. Medium keeps 1,468 of 2,056 supplemental trees in Today, a 28.6% reduction. Low and High change that subset. The graphics preset still controls draw distance and detail. Trunk collision uses the selected set. The foliage shader clears the near field, thins leaf clusters around the sightline and leaves the separate shadow pass intact. A branch very close to Bevo can still show a cut edge.
+
+Production build and Chromium setting changes passed without console errors. `node tools/test-foliage.mjs` checked corridors, protected oaks and Medium density in each era.
+
 # Landmarks and eras
 
-**Current checkpoint · Step 5 of 5.** The landmark and era round is complete. History panels, NPCs and sound remain for later phases.
+**Step 5 of 5.** The landmark and era round is complete.
 
 ## Step 1 · EER stippling
 
