@@ -1,6 +1,6 @@
 # Landmarks and eras
 
-**Current checkpoint · Step 1 of 5.** Next is the Commons photo inventory for twelve buildings and Old Main.
+**Current checkpoint · Step 2 of 5.** Next is the twelve-building comparison, starting at EER.
 
 ## Step 1 · EER stippling
 
@@ -9,6 +9,14 @@ Reproduced the dots on the west court glazing and across scenery seen through a 
 Compared [before](screenshots/shadows/before.jpg) and [after](screenshots/shadows/after.jpg) near the west door and checked [the shaded lawn](screenshots/shadows/lawn.jpg) and south entrance.
 
 Build and Chromium console check passed. Next is the Commons photo inventory for twelve buildings and Old Main.
+
+## Step 2 · Reference photographs
+
+Saved [37 Commons reference files](reference/photos) with a source page, author or uploader and license for every image in the corresponding sources.md. They are separate from Vite's entry graph and public directory. No reference files appear in dist. No personal photographs were attached for this round.
+
+The [Gearing](reference/photos/gea) roof and [Student Activity Center](reference/photos/sac) are visible in tower panoramas. SAC has no usable street-level close-up, so only its visible massing and roof can be matched. [FAC](reference/photos/fac) has one good exterior at night and one approach view. For [Old Main](reference/photos/old-main) the 1903 photograph and two public-domain postcards show the later completed Gothic building. The 1883 model needs to distinguish this from the west wing that actually stood under construction.
+
+Build and Chromium console check passed. Next is the twelve-building comparison, starting at EER.
 
 # Playtest fixes
 
