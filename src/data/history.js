@@ -97,7 +97,7 @@ function card(name,built,desc,sources,moments,options={}){
 }
 const jester = card('Jester Center',1969,'Jester East and West give the south side of campus its pair of residence hall towers.',
   [directory('JES'),directory('JCD'),s.jesterEast,s.jesterWest],[
-    [1969,'Jester joins the campus. Its namesake, Beauford Jester, earned two degrees at UT before serving as a regent.',directory('JES'),s.jesterBio],
+    [1969,'Jester joined the campus. Its namesake, Beauford Jester, earned two degrees at UT before serving as a regent.',directory('JES'),s.jesterBio],
     [1986,'On the night of the first official Hex Rally, the Longhorn Band marched past Jester, drawing students out of their dorms.',s.hexRally],
     [2013,'Students could visit a museum without leaving Jester. The Gallery of Texas Cultures was part of UT’s residence hall museum program.',s.residenceArt]
   ],{variants:{1969:{0:[1969,'You’re here for Jester’s first year. Its namesake chaired the Board of Regents when UT was planning the Tower.',directory('JES'),s.jesterBio]}}})
@@ -159,7 +159,7 @@ export const HISTORY = {
     ],{teaser:[1926,'The history department will get a new home the same year it awards its first doctorate.',s.garrison]}),
   wel: card('Welch Hall',1930,'The old Chemistry Building is part of today’s Welch Hall. Its attic once held a remarkable lab.',
     [directory('WEL'),s.spinach],[
-      [1941,'UT researchers isolated folic acid after hauling four tons of spinach into their attic lab.',s.spinach],
+      [1941,'Four tons of spinach went up to an attic lab. The result was the isolation of folic acid.',s.spinach],
       [2018,'A photographer spotted UT’s famous white squirrel outside Welch. Keep an eye on the trees when you visit.',s.squirrel],
       [2024,'UT announced plans for an instrument in the basement to watch electrons move through materials on incredibly short timescales.',s.welchLab]
     ],{label:'UT record'}),
@@ -173,7 +173,7 @@ export const HISTORY = {
     [s.pcl,s.pclNames,s.stacks,directory('PCL')],[
       [1927,'Carlos Castañeda became librarian of UT’s Genaro García Collection, a resource for studying Latin America.',s.castaneda],
       [1964,'Ervin Perry earned his doctorate and joined UT’s civil engineering faculty that September.',s.perry],
-      [1977,'The main collection moved out of the Tower and into the newly finished library here.',s.stacks]
+      [1977,'UT’s library collection headed south. Books that once filled the Tower stacks found new shelves here.',s.stacks]
     ],{label:'Opened',teaser:[1977,'Books from the Tower will make the trip south to this new library.',s.stacks]}),
   fac: card('Flawn Academic Center',1963,'Just west of the Tower, undergraduates got a library where they could browse the shelves themselves.',
     [s.stacks,s.tower,s.facPhoto],[
@@ -210,7 +210,7 @@ export const HISTORY = {
   wcp: card('William C. Powers, Jr. Student Activity Center',2011,'Students helped fund this gathering spot with a ballroom, a black box theater and dance rehearsal space.',
     [s.activity],[
       [2006,'Students voted to fund a new activity center. The proposal earned 68 percent support.',s.activity],
-      [2011,'The doors opened on February 7. The next year the building earned LEED Gold for efficient use of resources.',s.activity],
+      [2011,'Students walked in on February 7. A year later the center earned LEED Gold for resource efficiency.',s.activity],
       [2019,'UT named the center for former president Bill Powers. That’s where the initials WCP come from.',s.activity]
     ]),
   std: card('Darrell K Royal–Texas Memorial Stadium',1924,'The home of Longhorn football started as a memorial to Texans who served in World War I.',
@@ -225,13 +225,13 @@ export const HISTORY = {
   mca: card('Moody Center',2022,'Basketball and big concert tours share this arena on the east side of campus.',
     [s.arena,s.moodyGift],[
       [2019,'A $130 million grant from the Moody Foundation gave the planned arena its name.',s.moodyGift],
-      [2020,'A construction sign marked the future home of Moody Center. Picture the arena as an active building site.',s.moodySite],
+      [2020,'Before the first concert, a construction sign announced what was coming to this spot.',s.moodySite],
       [2022,'The opening concert lineup started with two nights of John Mayer.',s.arena]
     ]),
   lbj: card('LBJ Presidential Library',1971,'President Lyndon B. Johnson’s papers are preserved here alongside museum exhibits.',
     [s.lbj,s.destinations],[
       [1971,'The library was dedicated on May 22. Presidents Johnson and Nixon stood together outside.',s.lbj,s.nixon],
-      [2017,'A photograph from inside the museum shows visitors could look into a replica of Johnson’s Oval Office.',s.ovalOffice],
+      [2017,'A museum photo captures a presidential view inside a replica of Johnson’s Oval Office.',s.ovalOffice],
       [2024,'A conference brought people together here to discuss trust in the news and the future of journalism.',s.lbjConference]
     ],{variants:{1969:{0:[1971,'The building is still going up on this visit. On May 22, 1971, Presidents Nixon and Johnson will stand outside the finished library.',s.lbj,s.nixon]}}}),
   bma: card('Blanton Museum of Art',2006,'Art spills out of the galleries and onto the museum grounds at UT’s southern edge.',
@@ -302,7 +302,7 @@ export const HISTORY = {
     ]),
   oaks: card('Battle Oaks',null,'These three live oaks were already growing here when the university opened.',
     [s.oaks],[
-      [1883,'UT held its first opening ceremony in September. The trees were already part of the original Forty Acres.',s.oaks,s.catalog],
+      [1883,'As students gathered for UT’s opening in September, these trees already stood on the Forty Acres.',s.oaks,s.catalog],
       [2017,'A UT photography guide paired the oaks with the nearby Barbara Jordan statue as a place to take pictures.',s.oaks],
       [2019,'A UT photographer caught a blue jay near the grove. Sometimes it pays to look up!',s.oakPhoto]
     ]),
@@ -331,6 +331,58 @@ export const HISTORY = {
       [1971,'The Barker Center and Texas State Historical Association moved here from the Old Library Building.',s.battle,s.briscoe]
     ],{label:'UT record',teaser:[1971,'Researchers will trade the Old Library Building for a new home here.',s.battle]}),
 }
+
+// Each lead uses the sources of the indexed moment. Keep memorial text out of
+// discovery, tip and reward pools, including when visiting a historical era.
+const leads={
+  ut:['Campus',0,'UT’s first class of 221 students had just eight professors.'],
+  old:['Founding',1,'UT’s first law students headed downstairs to a basement classroom.'],
+  mai:['Landmark',1,'A crew once spelled “UT” in lights using individual office windows.'],
+  gea:['Courtyard',1,'This courtyard lines up with the Tower and a fountain across campus.'],
+  unb:['Student life',1,'An expansion nearly doubled the building and gave students an underground hangout.'],
+  gre:['Sports',0,'The original gym could fit 4,000 spectators.'],
+  btl:['Library',0,'Seven levels of shelving filled up in just twelve years.'],
+  sut:['Architecture',2,'The hall got its name exactly two years after William Sutton died.'],
+  gar:['History',1,'This hall and UT’s first history doctorate share a birth year.'],
+  wel:['Science',0,'It took four tons of spinach in an attic lab to isolate folic acid.'],
+  pai:['Astronomy',1,'UT’s summer guide pointed stargazers to this hall and Robert Lee Moore Hall.'],
+  pcl:['Library',2,'UT’s main library collection made the move here from inside the Tower.'],
+  fac:['Library',0,'Here you could pick a book off the shelf. At the Tower, staff had to fetch it.'],
+  hrc:['Museum',2,'A bronze James Joyce was among the faces visitors could meet here.'],
+  gdc:['Computing',1,'Computer scientists marked the groundbreaking with a street fair called DigCS.'],
+  eer:['Engineering',1,'The groundbreaking invitation described a 430,000-square-foot building.'],
+  pma:['Science',1,'Three floors below ground, a laser helped recreate conditions found in space.'],
+  jes:['Residence',2,'Jester residents could visit a museum without leaving their building.'],
+  wcp:['Student life',0,'Students voted to pay for this center. The proposal won 68% support.'],
+  std:['Sports',0,'The first game here came before the stadium’s Thanksgiving dedication.'],
+  mca:['Arena',2,'John Mayer kicked off the concert lineup with two nights on stage.'],
+  lbj:['Museum',1,'Visitors could peek into a replica of the Oval Office.'],
+  bma:['Art',2,'One of the outdoor galleries is for listening.'],
+  pac:['Performance',0,'Eleven bronze bells took a journey from Old Main to the concert hall grounds.'],
+  cal:['Architecture',1,'The man this hall honors spent twelve years overseeing campus construction.'],
+  mez:['Courtyard',2,'Three halls got a makeover together, including a new ivy trellis.'],
+  hma:['Performance',2,'Renovators removed an entire orchestra pit.'],
+  par:['Campus',2,'The hall received its name eighteen years after its namesake retired.'],
+  bat:['Courtyard',1,'UT honored the namesakes of three neighboring buildings in one month.'],
+  ben:['Courtyard',1,'Fifteen buildings joined campus while Harry Benedict was president.'],
+  hrh:['Music',2,'Restorers removed all 1,604 organ pipes for cleaning.'],
+  fountain:['Landscape',1,'You can line up the fountain and the Tower in a single photo.'],
+  pond:['Nature',1,'Students keep records of the turtles that live here.'],
+  oaks:['Nature',0,'These oaks were already here when UT welcomed its first students.'],
+  tmm:['Museum',1,'A herd of sculpted mustangs stood guard outside the museum.'],
+  lfh:['Residence',2,'A private home became part of the university.'],
+  capitol:['Architecture',2,'A helicopter helped take down the original statue on the dome.'],
+  srh:['Archives',2,'Two history organizations moved here together from the old library.']
+}
+for(const [key,[category,i,hook]] of Object.entries(leads)){
+  const card=HISTORY[key]
+  card.category=category
+  card.hook=hook
+  card.evidence=card.moments[i].slice(2)
+}
+HISTORY.pac.evidence.push(...HISTORY.pac.moments[1].slice(2))
+HISTORY.mai.note='In 1966, a shooting at the Tower took lives and injured many people. We remember those who died and everyone affected.'
+HISTORY.mai.noteSource=s.tower
 
 export function storyKey(building,name){
   const area={'Turtle Pond':'pond','Littlefield Fountain':'fountain','Battle Oaks':'oaks'}

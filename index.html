@@ -32,6 +32,12 @@
       <button value="today" title="Today (3)" aria-pressed="true">Today</button>
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
+    <div id="scores" class="glass"><span id="places-score"></span></div>
+    <div id="notices" role="status" aria-live="polite"></div>
+    <button id="discovery" hidden>
+      <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
+      <span class="hook"></span><em><kbd>E</kbd> Read more</em>
+    </button>
     <div id="stories" aria-label="Nearby history"></div>
     <button id="near-history" class="glass" hidden><kbd>E</kbd> <span></span></button>
     <button id="mini" aria-label="Open campus map" title="Campus map (M)">
@@ -159,6 +165,7 @@
       <section>
         <h3 id="story-heading"></h3>
         <ol id="moments"></ol>
+        <details id="story-more"><summary>Read more</summary><p></p><p></p></details>
         <details id="story-sources">
           <summary>Sources</summary>
           <ul></ul>

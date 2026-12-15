@@ -29,7 +29,12 @@ function populate(place,era){
   if(preview)tag.textContent='Not built yet'+(year?' — '+dateKind+year:'')
   else if(underWay)tag.textContent='Under construction'+(year?' · '+(key==='old'?'West wing ':card.label?'UT record ':'Opens ')+year:'')
   else tag.textContent=(key==='ut'?'Founded':card.label??'Built')+': '+year
-  $('story-description').textContent=card.desc
+  const more=$('story-more')
+  more.hidden=preview
+  more.open=false
+  more.querySelector('p').textContent=card.desc
+  more.querySelector('p+p').textContent=card.note??''
+  $('story-description').textContent=preview?card.desc:'Did you know? '+(card.hook??card.moments.at(-1)[1])
 
   const list=$('moments'), links=$('story-sources')
   links.open=false
@@ -39,7 +44,8 @@ function populate(place,era){
   $('story-heading').textContent=preview?'A look ahead':key==='ut'?'Three Moments in UT History':
     moments.length===3?'Three Moments in History':key?'From the archive':'On the campus map'
   const sources=new Map()
-  for(const url of card.sources)sources.set(url,new Set())
+  for(const url of [...card.sources,...(card.evidence??[])])sources.set(url,new Set())
+  if(card.noteSource)sources.set(card.noteSource,new Set())
   for(const [date,body,...urls] of moments){
     const li=element('li','')
     if(date)li.append(element('strong',date))
@@ -182,5 +188,5 @@ export function createHistory(camera,player,data,catalog,resume){
     }
     for(const {button} of markers)button.hidden=!occupied.some(b=>b.button===button)
   }
-  return {update,setWorld,show,close,interact,get open(){return dialog.open}}
+  return {update,setWorld,show,close,interact,get active(){return active?.place},get open(){return dialog.open}}
 }

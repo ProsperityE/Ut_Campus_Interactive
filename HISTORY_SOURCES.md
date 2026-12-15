@@ -12,6 +12,8 @@ The earlier [Phase 1 notes](https://github.com/ProsperityE/Ut_Campus_Interactive
 
 Founded 1883 · The nickname “Forty Acres” comes from the size of UT’s original campus. [tower.utexas.edu](https://tower.utexas.edu/history/) · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions)
 
+**Did you know?** UT’s first class of 221 students had just eight professors. [tower.utexas.edu](https://tower.utexas.edu/history/)
+
 - **1883** UT welcomed 221 students and eight professors. Classes began at the temporary Capitol while the first campus building took shape. [tower.utexas.edu](https://tower.utexas.edu/history/)
 - **1937** The Main Building and Tower opened. Behind those tall windows were stacks of library books. [tower.utexas.edu](https://tower.utexas.edu/history/)
 - **2016** Dell Medical School opened its doors to its first 50 students, bringing a new class of future doctors to campus. [dellmed.utexas.edu](https://dellmed.utexas.edu/about-dell-med/history)
@@ -20,6 +22,8 @@ Founded 1883 · The nickname “Forty Acres” comes from the size of UT’s ori
 
 West wing 1884 · UT’s first building grew in three parts, starting with the Gothic west wing in front of you. [tarlton.law.utexas.edu](https://tarlton.law.utexas.edu/ut-law-buildings/old-main) · [tower.utexas.edu](https://tower.utexas.edu/history/)
 
+**Did you know?** UT’s first law students headed downstairs to a basement classroom. [tarlton.law.utexas.edu](https://tarlton.law.utexas.edu/ut-law-buildings/old-main)
+
 - **1883** On September 15, UT held its opening ceremony in the unfinished west wing. Imagine attending an opening day on a building site! [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
 - **1884** The first wing was ready in January. If you studied law, your classroom was downstairs in the basement. [tarlton.law.utexas.edu](https://tarlton.law.utexas.edu/ut-law-buildings/old-main)
 - **1899** The east wing finished the building a decade after the center went up. Old Main now held everything from a library to a gym. [tarlton.law.utexas.edu](https://tarlton.law.utexas.edu/ut-law-buildings/old-main) · [tower.utexas.edu](https://tower.utexas.edu/history/)
@@ -27,6 +31,10 @@ West wing 1884 · UT’s first building grew in three parts, starting with the G
 ## Main Building & Tower
 
 Built 1937 · A library in the sky became the landmark that lights up Austin after a Longhorn win. [tower.utexas.edu](https://tower.utexas.edu/history/) · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions)
+
+**Did you know?** A crew once spelled “UT” in lights using individual office windows. [tower.utexas.edu](https://tower.utexas.edu/history/)
+
+In 1966, a shooting at the Tower took lives and injured many people. We remember those who died and everyone affected. [tower.utexas.edu](https://tower.utexas.edu/history/)
 
 - **1937** The library’s stacks climbed the Tower. On October 19, people as far away as Round Rock could see its first official lighting. [tower.utexas.edu](https://tower.utexas.edu/history/)
 - **1962** A crew switched on individual office lights to spell out “UT” after an unbeaten football season. [tower.utexas.edu](https://tower.utexas.edu/history/)
@@ -37,6 +45,8 @@ Built 1937 · A library in the sky became the landmark that lights up Austin aft
 
 Built 1933 · This courtyard north of the Tower once welcomed students to the Home Economics Building. [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gearing-mary-edna) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/cret-paul-philippe)
 
+**Did you know?** This courtyard lines up with the Tower and a fountain across campus. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/cret-paul-philippe) · [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
+
 - **1912** Mary Gearing came to UT to start a home economics program. Her first classrooms were in a two-room wooden outbuilding. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gearing-mary-edna)
 - **1933** Paul Cret put Home Economics on the same line as the Tower and Littlefield Fountain. Look back from the courtyard to see the alignment. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/cret-paul-philippe) · [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
 - **1976** UT renamed the building for Gearing, more than six decades after she started the program. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gearing-mary-edna)
@@ -45,6 +55,8 @@ Built 1933 · This courtyard north of the Tower once welcomed students to the Ho
 ## Texas Union
 
 Built 1933 · The Union is a meeting place for student groups, music fans and bowlers. [universityunions.utexas.edu](https://universityunions.utexas.edu/texas-union/virtual-tour)
+
+**Did you know?** An expansion nearly doubled the building and gave students an underground hangout. [universityunions.utexas.edu](https://universityunions.utexas.edu/texas-union/virtual-tour)
 
 - **1933** Paul Cret’s student union opened. He also designed the Main Building and Tower. [universityunions.utexas.edu](https://universityunions.utexas.edu/texas-union/virtual-tour)
 - **1960** An expansion nearly doubled the Union’s size. New spaces included a theater and the below-street recreation area known as the Union Underground. [universityunions.utexas.edu](https://universityunions.utexas.edu/texas-union/virtual-tour)
@@ -55,6 +67,8 @@ Built 1933 · The Union is a meeting place for student groups, music fans and bo
 
 Built 1930 · An early home for spectator sports grew into a place to swim and work out between classes. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
 
+**Did you know?** The original gym could fit 4,000 spectators. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gregory-thomas-watt)
+
 - **1930** Gregory Gym opened with room for 4,000 spectators. Its namesake, Thomas Gregory, helped raise the money. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gregory-thomas-watt)
 - **1936** The student yearbook captured “Fite Nite” inside Gregory. This was the big arena on campus. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/)
 - **2022** The new Moody Center arrived with 15,000 seats. You can still make a splash at Gregory’s indoor and outdoor pools. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
@@ -63,6 +77,8 @@ Built 1930 · An early home for spectator sports grew into a place to swim and w
 ## Battle Hall
 
 Opened 1911 · This building gave UT its first dedicated library and helped set the look of the campus. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [UT News](https://news.utexas.edu/2026/11/04/battle-hall-reborn/)
+
+**Did you know?** Seven levels of shelving filled up in just twelve years. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [UT News](https://news.utexas.edu/2026/11/04/battle-hall-reborn/)
 
 - **1911** Cass Gilbert’s library opened. Its seven levels of shelving were already full by 1923. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [UT News](https://news.utexas.edu/2026/11/04/battle-hall-reborn/)
 - **1973** The Old Library Building became Battle Hall, honoring classics professor William Battle. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
@@ -73,6 +89,8 @@ Opened 1911 · This building gave UT its first dedicated library and helped set 
 
 Built 1918 · Cass Gilbert designed both this former Education Building and nearby Battle Hall. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
 
+**Did you know?** The hall got its name exactly two years after William Sutton died. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/sutton-william-seneca)
+
 - **1918** The Education Building was finished. It was Gilbert’s second completed building at UT. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
 - **1923** Education dean William Sutton stepped up as acting university president. He had also organized summer sessions at UT. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/sutton-william-seneca)
 - **1930** On November 26, UT named this building for Sutton, two years to the day after his death. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/sutton-william-seneca)
@@ -80,6 +98,8 @@ Built 1918 · Cass Gilbert designed both this former Education Building and near
 ## Garrison Hall
 
 Built 1926 · This home for history students carries the name of one of UT’s earliest historians. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/garrison-george-pierce) · [UT News](https://news.utexas.edu/2026/09/17/video-garrison-halls-centennial/)
+
+**Did you know?** This hall and UT’s first history doctorate share a birth year. [UT News](https://news.utexas.edu/2026/09/17/video-garrison-halls-centennial/)
 
 - **1884** George Garrison joined UT to teach English literature and history. Four years later he led the new history department. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/garrison-george-pierce)
 - **1926** Garrison Hall opened in the same year the history department awarded its first doctorate. [UT News](https://news.utexas.edu/2026/09/17/video-garrison-halls-centennial/)
@@ -90,13 +110,17 @@ Built 1926 · This home for history students carries the name of one of UT’s e
 
 UT record 1930 · The old Chemistry Building is part of today’s Welch Hall. Its attic once held a remarkable lab. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/WEL/) · [UT News](https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/)
 
-- **1941** UT researchers isolated folic acid after hauling four tons of spinach into their attic lab. [UT News](https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/)
+**Did you know?** It took four tons of spinach in an attic lab to isolate folic acid. [UT News](https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/)
+
+- **1941** Four tons of spinach went up to an attic lab. The result was the isolation of folic acid. [UT News](https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/)
 - **2018** A photographer spotted UT’s famous white squirrel outside Welch. Keep an eye on the trees when you visit. [Commons record](https://commons.wikimedia.org/?curid=128958739)
 - **2024** UT announced plans for an instrument in the basement to watch electrons move through materials on incredibly short timescales. [UT News](https://news.utexas.edu/2024/10/10/gift-from-love-titos-helps-build-instrument-to-track-ultrafast-electrons-in-nanomaterials/)
 
 ## Painter Hall
 
 UT record 1933 · This building has a public telescope and an entrance commemorating a turning point in access to UT. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PAI/) · [outreach.as.utexas.edu](https://outreach.as.utexas.edu/public/painter.html) · [utincontext.la.utexas.edu](https://utincontext.la.utexas.edu/sweatt-v-painter-gallery-and-entry/)
+
+**Did you know?** UT’s summer guide pointed stargazers to this hall and Robert Lee Moore Hall. [UT News](https://news.utexas.edu/2016/05/19/summer-guide-to-history-and-science-on-campus/)
 
 - **1950** Heman Sweatt won his Supreme Court case challenging segregation in legal education and started law classes at UT that September. [utincontext.la.utexas.edu](https://utincontext.la.utexas.edu/sweatt-v-painter-gallery-and-entry/) · [law.utexas.edu](https://law.utexas.edu/news/2020/09/17/history-made-70-years-ago-this-week-heman-sweatt-enrolls/)
 - **2016** UT’s summer guide invited visitors to look at the night sky from both Painter Hall and Robert Lee Moore Hall. [UT News](https://news.utexas.edu/2016/05/19/summer-guide-to-history-and-science-on-campus/)
@@ -106,14 +130,18 @@ UT record 1933 · This building has a public telescope and an entrance commemora
 
 Opened 1977 · UT’s main research library honors two scholars, Carlos Castañeda and Ervin Perry. [lib.utexas.edu](https://www.lib.utexas.edu/visit-us/locations/pcl) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/perry-castaneda-library) · [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/) · [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PCL/)
 
+**Did you know?** UT’s main library collection made the move here from inside the Tower. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/)
+
 - **1927** Carlos Castañeda became librarian of UT’s Genaro García Collection, a resource for studying Latin America. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/castaneda-carlos-eduardo)
 - **1964** Ervin Perry earned his doctorate and joined UT’s civil engineering faculty that September. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/perry-ervin-sewell)
-- **1977** The main collection moved out of the Tower and into the newly finished library here. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/)
+- **1977** UT’s library collection headed south. Books that once filled the Tower stacks found new shelves here. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/)
 - **Preview · 1977** Books from the Tower will make the trip south to this new library. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/)
 
 ## Flawn Academic Center
 
 Built 1963 · Just west of the Tower, undergraduates got a library where they could browse the shelves themselves. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/) · [tower.utexas.edu](https://tower.utexas.edu/history/) · [Commons record](https://commons.wikimedia.org/?curid=10962226)
+
+**Did you know?** Here you could pick a book off the shelf. At the Tower, staff had to fetch it. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/) · [tower.utexas.edu](https://tower.utexas.edu/history/)
 
 - **1963** The Undergraduate Library opened with open stacks. At the Tower, students still had to request books from staff. [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/) · [tower.utexas.edu](https://tower.utexas.edu/history/)
 - **1985** UT renamed the Academic Center for retiring president Peter Flawn. [UT News](https://news.utexas.edu/2017/05/07/ut-austin-mourns-death-of-former-president-peter-flawn/)
@@ -124,6 +152,8 @@ Built 1963 · Just west of the Tower, undergraduates got a library where they co
 
 Built 1972 · This research library and museum lets you trace how writers and artists made their work. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/harry-ransom-humanities-research-center) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
 
+**Did you know?** A bronze James Joyce was among the faces visitors could meet here. [Commons record](https://commons.wikimedia.org/?curid=52968863)
+
 - **1957** UT established the Humanities Research Center as Harry Ransom expanded its rare book and manuscript collections. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/harry-ransom-humanities-research-center)
 - **1972** The collections moved from the Academic Center to their new home here. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/harry-ransom-humanities-research-center)
 - **2015** Visitors could see a sculpted portrait of novelist James Joyce. The bronze bust dates to 1938. [Commons record](https://commons.wikimedia.org/?curid=52968863)
@@ -132,6 +162,8 @@ Built 1972 · This research library and museum lets you trace how writers and ar
 ## Gates Dell Complex
 
 Built 2013 · Two computer science buildings meet at a glass atrium on Speedway. [UT News](https://news.utexas.edu/2013/03/06/gates-computer-science-complex-and-dell-hall-begin-new-era-of-computing-education-and-research/)
+
+**Did you know?** Computer scientists marked the groundbreaking with a street fair called DigCS. [UT News](https://news.utexas.edu/2010/10/29/university-of-texas-at-austin-breaks-ground-on-new-gates-computer-science-complex-and-dell-hall/)
 
 - **2006** A Dell Foundation gift to the UT System included $10 million for the future complex. [UT News](https://news.utexas.edu/2013/03/06/gates-computer-science-complex-and-dell-hall-begin-new-era-of-computing-education-and-research/)
 - **2010** A street fair called DigCS celebrated the groundbreaking. [UT News](https://news.utexas.edu/2010/10/29/university-of-texas-at-austin-breaks-ground-on-new-gates-computer-science-complex-and-dell-hall/)
@@ -142,6 +174,8 @@ Built 2013 · Two computer science buildings meet at a glass atrium on Speedway.
 
 Built 2017 · The EER brings engineering students together to build projects and learn across disciplines. [UT News](https://news.utexas.edu/2017/09/25/new-engineering-building-to-open-at-ut-austin/) · [UT News](https://news.utexas.edu/2013/01/04/national-instruments-co-founder-contributes-10-million-to-cockrell-school-of-engineering-for-the-engineering-education-and-research-center/)
 
+**Did you know?** The groundbreaking invitation described a 430,000-square-foot building. [UT News](https://news.utexas.edu/2015/02/24/media-advisory-cockrell-school-to-hold-groundbreaking-ceremony-for-engineering-education-and-research-center/)
+
 - **2013** National Instruments co-founder James Truchard gave $10 million to help create a hands-on student project center. [UT News](https://news.utexas.edu/2013/01/04/national-instruments-co-founder-contributes-10-million-to-cockrell-school-of-engineering-for-the-engineering-education-and-research-center/)
 - **2015** The Cockrell School invited the campus to celebrate the groundbreaking for its 430,000-square-foot building. [UT News](https://news.utexas.edu/2015/02/24/media-advisory-cockrell-school-to-hold-groundbreaking-ceremony-for-engineering-education-and-research-center/)
 - **2017** The school celebrated the EER’s grand opening in September. Walk out toward Speedway for a view of its west face. [UT News](https://news.utexas.edu/2017/09/25/new-engineering-building-to-open-at-ut-austin/)
@@ -149,6 +183,8 @@ Built 2017 · The EER brings engineering students together to build projects and
 ## Physics, Math & Astronomy Building
 
 UT record 1972 · At PMA you can follow science from a basement laser lab to rooftop stargazing. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PMA/) · [UT News](https://news.utexas.edu/2011/08/29/the-worlds-most-powerful-laser/) · [outreach.as.utexas.edu](https://outreach.as.utexas.edu/public/parties.html)
+
+**Did you know?** Three floors below ground, a laser helped recreate conditions found in space. [UT News](https://news.utexas.edu/2011/08/29/the-worlds-most-powerful-laser/)
 
 - **1972** The building joined UT’s campus inventory. Count the floors on your way up — the directory lists 19. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PMA/)
 - **2011** UT took viewers three floors down to see the Texas Petawatt laser, used to recreate extreme conditions found in space. [UT News](https://news.utexas.edu/2011/08/29/the-worlds-most-powerful-laser/)
@@ -158,7 +194,9 @@ UT record 1972 · At PMA you can follow science from a basement laser lab to roo
 
 Built 1969 · Jester East and West give the south side of campus its pair of residence hall towers. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JES/) · [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JCD/) · [housing.utexas.edu](https://housing.utexas.edu/housing/residence-halls/residence-hall-locations/jester-east-hall) · [housing.utexas.edu](https://housing.utexas.edu/housing/residence-halls/residence-hall-locations/jester-west-hall)
 
-- **1969** Jester joins the campus. Its namesake, Beauford Jester, earned two degrees at UT before serving as a regent. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JES/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/jester-beauford-halbert)
+**Did you know?** Jester residents could visit a museum without leaving their building. [UT News](https://news.utexas.edu/2013/01/18/living-and-learning/)
+
+- **1969** Jester joined the campus. Its namesake, Beauford Jester, earned two degrees at UT before serving as a regent. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JES/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/jester-beauford-halbert)
 - **1986** On the night of the first official Hex Rally, the Longhorn Band marched past Jester, drawing students out of their dorms. [UT News](https://news.utexas.edu/2026/11/22/texas-hexes/)
 - **2013** Students could visit a museum without leaving Jester. The Gallery of Texas Cultures was part of UT’s residence hall museum program. [UT News](https://news.utexas.edu/2013/01/18/living-and-learning/)
 - **1969 visit · 1969** You’re here for Jester’s first year. Its namesake chaired the Board of Regents when UT was planning the Tower. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JES/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/jester-beauford-halbert)
@@ -167,13 +205,17 @@ Built 1969 · Jester East and West give the south side of campus its pair of res
 
 Built 2011 · Students helped fund this gathering spot with a ballroom, a black box theater and dance rehearsal space. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
 
+**Did you know?** Students voted to pay for this center. The proposal won 68% support. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
+
 - **2006** Students voted to fund a new activity center. The proposal earned 68 percent support. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
-- **2011** The doors opened on February 7. The next year the building earned LEED Gold for efficient use of resources. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
+- **2011** Students walked in on February 7. A year later the center earned LEED Gold for resource efficiency. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
 - **2019** UT named the center for former president Bill Powers. That’s where the initials WCP come from. [universityunions.utexas.edu](https://universityunions.utexas.edu/visit/wcp/virtual-tour)
 
 ## Darrell K Royal–Texas Memorial Stadium
 
 Built 1924 · The home of Longhorn football started as a memorial to Texans who served in World War I. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
+
+**Did you know?** The first game here came before the stadium’s Thanksgiving dedication. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
 
 - **1924** The Longhorns played their first game here on November 8. The stadium was dedicated on Thanksgiving Day. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
 - **1996** UT added the name of Darrell K Royal, the coach who led Texas to three national championships. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
@@ -185,22 +227,28 @@ Built 1924 · The home of Longhorn football started as a memorial to Texans who 
 
 Built 2022 · Basketball and big concert tours share this arena on the east side of campus. [UT News](https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/) · [UT News](https://news.utexas.edu/2019/11/09/moody-foundation-donates-130m-to-ut-new-arena-to-be-named-moody-center/)
 
+**Did you know?** John Mayer kicked off the concert lineup with two nights on stage. [UT News](https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/)
+
 - **2019** A $130 million grant from the Moody Foundation gave the planned arena its name. [UT News](https://news.utexas.edu/2019/11/09/moody-foundation-donates-130m-to-ut-new-arena-to-be-named-moody-center/)
-- **2020** A construction sign marked the future home of Moody Center. Picture the arena as an active building site. [Commons record](https://commons.wikimedia.org/?curid=90683860)
+- **2020** Before the first concert, a construction sign announced what was coming to this spot. [Commons record](https://commons.wikimedia.org/?curid=90683860)
 - **2022** The opening concert lineup started with two nights of John Mayer. [UT News](https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/)
 
 ## LBJ Presidential Library
 
 Built 1971 · President Lyndon B. Johnson’s papers are preserved here alongside museum exhibits. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/lyndon-baines-johnson-library-and-museum) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
 
+**Did you know?** Visitors could peek into a replica of the Oval Office. [Commons record](https://commons.wikimedia.org/?curid=60613497)
+
 - **1971** The library was dedicated on May 22. Presidents Johnson and Nixon stood together outside. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/lyndon-baines-johnson-library-and-museum) · [Commons record](https://commons.wikimedia.org/?curid=4808009)
-- **2017** A photograph from inside the museum shows visitors could look into a replica of Johnson’s Oval Office. [Commons record](https://commons.wikimedia.org/?curid=60613497)
+- **2017** A museum photo captures a presidential view inside a replica of Johnson’s Oval Office. [Commons record](https://commons.wikimedia.org/?curid=60613497)
 - **2024** A conference brought people together here to discuss trust in the news and the future of journalism. [Commons record](https://commons.wikimedia.org/?curid=147608598)
 - **1969 visit · 1971** The building is still going up on this visit. On May 22, 1971, Presidents Nixon and Johnson will stand outside the finished library. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/lyndon-baines-johnson-library-and-museum) · [Commons record](https://commons.wikimedia.org/?curid=4808009)
 
 ## Blanton Museum of Art
 
 UT record 2006 · Art spills out of the galleries and onto the museum grounds at UT’s southern edge. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/BMA/) · [UT News](https://news.utexas.edu/2023/05/15/blanton-museums-redesigned-grounds-open-to-the-public/)
+
+**Did you know?** One of the outdoor galleries is for listening. [UT News](https://news.utexas.edu/2023/05/15/blanton-museums-redesigned-grounds-open-to-the-public/)
 
 - **1998** Before this building opened, the museum acquired the Suida-Manning collection, with works by artists including Rubens and Veronese. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/university-of-texas-at-austin)
 - **2021** Construction began on a project to turn the grounds between the museum buildings into an outdoor art space. [UT News](https://news.utexas.edu/2023/05/15/blanton-museums-redesigned-grounds-open-to-the-public/) · [UT News](https://news.utexas.edu/2021/01/12/blanton-museum-of-art-announces-new-grounds-initiative-that-will-transform-museum-experience/)
@@ -211,6 +259,8 @@ UT record 2006 · Art spills out of the galleries and onto the museum grounds at
 
 Built 1981 · The performing arts complex brings live entertainment to campus under the watch of some very old bells. [UT News](https://news.utexas.edu/2023/10/19/hogg-heaven/) · [UT News](https://news.utexas.edu/2026/02/05/with-bells-on/) · [utexas.edu](https://www.utexas.edu/campus-life/arts-and-culture)
 
+**Did you know?** Eleven bronze bells took a journey from Old Main to the concert hall grounds. [UT News](https://news.utexas.edu/2026/02/05/with-bells-on/) · [UT News](https://news.utexas.edu/2023/10/19/hogg-heaven/) · [UT News](https://news.utexas.edu/2026/02/05/with-bells-on/)
+
 - **1929** Albert Burleson donated 11 bronze bells to UT. They first hung in Old Main. [UT News](https://news.utexas.edu/2026/02/05/with-bells-on/)
 - **1981** The performing arts complex opened, and the bells returned to campus from storage to stand beside Bass. [UT News](https://news.utexas.edu/2023/10/19/hogg-heaven/) · [UT News](https://news.utexas.edu/2026/02/05/with-bells-on/)
 - **2019** The Tonight Show taped an episode inside the hall, dressed up in burnt orange and white. [UT News](https://news.utexas.edu/2019/11/18/jimmy-fallon-came-to-uts-campus-and-it-was-as-fun-as-you-would-think/)
@@ -220,6 +270,8 @@ Built 1981 · The performing arts complex brings live entertainment to campus un
 
 Built 1968 · A math teacher who helped build the campus gave this hall its name. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/calhoun-john-william)
 
+**Did you know?** The man this hall honors spent twelve years overseeing campus construction. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/calhoun-john-william)
+
 - **1909** John Calhoun became a UT mathematics instructor after working as a tutor. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/calhoun-john-william)
 - **1925** He became university comptroller. Over the next twelve years he helped oversee construction on campus. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/calhoun-john-william)
 - **1968** The new hall was completed and named for Calhoun. By then he had even served as interim president. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/calhoun-john-william)
@@ -227,6 +279,8 @@ Built 1968 · A math teacher who helped build the campus gave this hall its name
 ## Mezes Hall
 
 Dedicated 1953 · Look for the ivy-covered trellis connecting the courtyards of Mezes and Benedict. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/mezes-sidney-edward) · [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
+
+**Did you know?** Three halls got a makeover together, including a new ivy trellis. [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
 
 - **1908** Sidney Mezes became UT president. He helped bring architect Cass Gilbert to campus. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/mezes-sidney-edward) · [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
 - **1953** In April the university dedicated this building to Mezes. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/mezes-sidney-edward)
@@ -237,6 +291,8 @@ Dedicated 1953 · Look for the ivy-covered trellis connecting the courtyards of 
 
 Built 1933 · A stage for everything from student productions to symphony orchestras near the Battle Oaks. [UT News](https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/) · [UT News](https://news.utexas.edu/2023/10/19/hogg-heaven/)
 
+**Did you know?** Renovators removed an entire orchestra pit. [UT News](https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/)
+
 - **1933** The auditorium opened. In its early decades it was one of Austin’s leading performance spaces. [UT News](https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/)
 - **2012** John Legend joined the long list of artists who have played this stage. [UT News](https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/)
 - **2023** Hogg reopened after a major renovation. The renovation included removing the orchestra pit. [UT News](https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/)
@@ -246,6 +302,8 @@ Built 1933 · A stage for everything from student productions to symphony orches
 
 UT record 1955 · This hall commemorates an English professor who spent more than two decades as a dean. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PAR/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/parlin-hanson-tufts)
 
+**Did you know?** The hall received its name eighteen years after its namesake retired. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/parlin-hanson-tufts)
+
 - **1908** Hanson Parlin joined UT as an English instructor. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/parlin-hanson-tufts)
 - **1923** Parlin became a full professor. He went on to spend 21 years as dean of Arts and Sciences. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/parlin-hanson-tufts)
 - **1968** UT gave the hall his name, eighteen years after he retired. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/parlin-hanson-tufts)
@@ -253,6 +311,8 @@ UT record 1955 · This hall commemorates an English professor who spent more tha
 ## Batts Hall
 
 Dedicated 1953 · Robert Batts helped plan UT’s building program long before this hall carried his name. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/batts-robert-lynn)
+
+**Did you know?** UT honored the namesakes of three neighboring buildings in one month. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/batts-robert-lynn) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/mezes-sidney-edward)
 
 - **1927** Batts joined the Board of Regents. As chair he helped plan how UT would pay for new buildings. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/batts-robert-lynn)
 - **1953** UT dedicated the hall to Batts in April, the same month it honored Benedict and Mezes nearby. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/batts-robert-lynn) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/mezes-sidney-edward)
@@ -262,6 +322,8 @@ Dedicated 1953 · Robert Batts helped plan UT’s building program long before t
 
 Dedicated 1953 · Meet the mathematician and astronomer behind the name on this South Mall hall. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell) · [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
 
+**Did you know?** Fifteen buildings joined campus while Harry Benedict was president. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell)
+
 - **1899** Harry Benedict joined the faculty to teach math. He later became a professor of applied mathematics and astronomy. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell)
 - **1927** Benedict was elected UT president. Fifteen buildings were added to campus during his presidency. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell)
 - **1953** UT dedicated Benedict Hall in April. Decades later, the courtyard beside Mezes gained its ivy-covered trellis. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/benedict-harry-yandell) · [UT News](https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/)
@@ -269,6 +331,8 @@ Dedicated 1953 · Meet the mathematician and astronomer behind the name on this 
 ## Homer Rainey Hall
 
 UT record 1941 · Behind these walls, Jessen Auditorium is home to a pipe organ with a second life. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/HRH/) · [UT News](https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/)
+
+**Did you know?** Restorers removed all 1,604 organ pipes for cleaning. [UT News](https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/)
 
 - **1963** The Aeolian-Skinner company built the organ that would eventually come to Rainey Hall. [UT News](https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/)
 - **2012** Rescued from a Houston church, the organ was restored and dedicated with a December recital. [UT News](https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/)
@@ -278,6 +342,8 @@ UT record 1941 · Behind these walls, Jessen Auditorium is home to a pipe organ 
 
 Built 1933 · A World War I memorial anchors the south end of the view toward the Tower. [Commons record](https://commons.wikimedia.org/?curid=51849826) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/cret-paul-philippe)
 
+**Did you know?** You can line up the fountain and the Tower in a single photo. [Commons record](https://commons.wikimedia.org/?curid=862259)
+
 - **1933** Pompeo Coppini’s fountain was unveiled in memory of students and alumni who died in World War I. [Commons record](https://commons.wikimedia.org/?curid=51849826) · [Commons record](https://commons.wikimedia.org/?curid=52869233)
 - **2003** A campus photograph frames the fountain with the Main Building rising straight behind it. Try lining up the same view. [Commons record](https://commons.wikimedia.org/?curid=862259)
 - **2025** UT recommended the fountain as a classic backdrop for student portraits. [UT News](https://news.utexas.edu/2025/12/08/finding-your-perfect-photo-backdrop-on-the-forty-acres/)
@@ -285,6 +351,8 @@ Built 1933 · A World War I memorial anchors the south end of the view toward th
 ## Turtle Pond
 
 Built 1939 · Watch for red-eared sliders in this outdoor classroom for biology students. [biodiversity.utexas.edu](https://biodiversity.utexas.edu/community-engagement/turtle-pond)
+
+**Did you know?** Students keep records of the turtles that live here. [UT News](https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/)
 
 - **1939** UT built the botanical ponds as a research site for the biology department. [biodiversity.utexas.edu](https://biodiversity.utexas.edu/community-engagement/turtle-pond)
 - **2022** Student volunteers began recording information about the turtles living here. [UT News](https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/)
@@ -294,13 +362,17 @@ Built 1939 · Watch for red-eared sliders in this outdoor classroom for biology 
 
 These three live oaks were already growing here when the university opened. [UT News](https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/)
 
-- **1883** UT held its first opening ceremony in September. The trees were already part of the original Forty Acres. [UT News](https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/) · [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
+**Did you know?** These oaks were already here when UT welcomed its first students. [UT News](https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/) · [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
+
+- **1883** As students gathered for UT’s opening in September, these trees already stood on the Forty Acres. [UT News](https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/) · [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
 - **2017** A UT photography guide paired the oaks with the nearby Barbara Jordan statue as a place to take pictures. [UT News](https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/)
 - **2019** A UT photographer caught a blue jay near the grove. Sometimes it pays to look up! [UT News](https://news.utexas.edu/2019/06/26/nature-on-the-forty-acres-in-photos/)
 
 ## Texas Science & Natural History Museum
 
 Opened 1939 · The original Texas Memorial Museum brings UT’s natural history collections to visitors. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/texas-memorial-museum) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
+
+**Did you know?** A herd of sculpted mustangs stood guard outside the museum. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/texas-memorial-museum)
 
 - **1939** The doors opened in January, several months after construction finished. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/texas-memorial-museum)
 - **1948** The Mustangs sculpture by Alexander Phimister Proctor was dedicated in front of the museum. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/texas-memorial-museum)
@@ -310,6 +382,8 @@ Opened 1939 · The original Texas Memorial Museum brings UT’s natural history 
 
 Built 1894 · This Victorian residence has a Texas Historical Commission marker telling its story. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/LFH/) · [Commons record](https://commons.wikimedia.org/?curid=145014573)
 
+**Did you know?** A private home became part of the university. [Commons record](https://commons.wikimedia.org/?curid=145014573)
+
 - **1894** George Littlefield built the home from a design by James Wahrenberger. [Commons record](https://commons.wikimedia.org/?curid=145014573)
 - **1911** Littlefield joined UT’s Board of Regents. He helped fund buildings, grants and library collections. [Commons record](https://commons.wikimedia.org/?curid=145014573)
 - **1935** The house passed to the university. [Commons record](https://commons.wikimedia.org/?curid=145014573)
@@ -318,6 +392,8 @@ Built 1894 · This Victorian residence has a Texas Historical Commission marker 
 
 Built 1888 · Follow the view south from the Tower to the pink granite seat of state government. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/capitol) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/cret-paul-philippe)
 
+**Did you know?** A helicopter helped take down the original statue on the dome. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/capitol)
+
 - **1887** Work began on the Capitol dome. The granite for the building came from near Marble Falls. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/capitol)
 - **1888** The Goddess of Liberty was raised to the top in February. The public got a first look inside that April. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/capitol)
 - **1986** A new aluminum statue replaced the original zinc figure. Workers had taken down the original by helicopter. [Handbook of Texas](https://www.tshaonline.org/handbook/entries/capitol)
@@ -325,6 +401,8 @@ Built 1888 · Follow the view south from the Tower to the pink granite seat of s
 ## Sid Richardson Hall
 
 UT record 1970 · A destination for researchers interested in the history of Texas. [UT directory](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/SRH/) · [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [briscoecenter.org](https://briscoecenter.org/about/)
+
+**Did you know?** Two history organizations moved here together from the old library. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [briscoecenter.org](https://briscoecenter.org/about/)
 
 - **1950** Before the move here, the Barker Texas History Center opened in the former university library. [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
 - **1970** A January photograph in the Briscoe Center collection gives us an early look at the new hall. [briscoecenter.org](https://briscoecenter.org/about/)

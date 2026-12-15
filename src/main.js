@@ -42,7 +42,7 @@ async function start() {
   let current=buildCampus(scene,data,collision,player.position)
   const cache=new Map([['today',current]])
   await progress('Lighting the Tower…', 92)
-  const hud = createHUD(data, player, collision, sky, render, camera)
+  const hud = createHUD(data, player, collision, sky, render, camera, scene, base, renderer)
   let elapsed = 0, last
   function render(dt,wallTime=dt) {
     elapsed += dt

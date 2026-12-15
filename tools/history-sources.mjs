@@ -33,6 +33,9 @@ for (const [key,card] of Object.entries(HISTORY)){
   text.push('## '+card.name)
   const tag=card.built? (key==='ut'?'Founded':key==='old'?'West wing':card.label??'Built')+' '+card.built+' · ':''
   text.push(tag+card.desc+' '+links(card.sources))
+  assert(card.hook && card.evidence.length,key)
+  text.push('**Did you know?** '+card.hook+' '+links(card.evidence))
+  if(card.note)text.push(card.note+' '+links([card.noteSource]))
   const rows=[]
   function row([date,body,...urls],prefix=''){
     assert(date && body,key)

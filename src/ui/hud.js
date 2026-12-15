@@ -1,3 +1,4 @@
+import {createGame} from '../game/game.js'
 import { mountIcons, icon } from './icons.js'
 import { cartography, marker, pin } from './cartography.js'
 import { createPlaces } from './places.js'
@@ -57,7 +58,7 @@ function joystick(player) {
   }
 }
 
-export function createHUD(data, player, collision, sky, redraw, camera) {
+export function createHUD(data, player, collision, sky, redraw, camera, scene, base, renderer) {
   mountIcons()
   joystick(player)
   const menu = $('menu'), atlas = $('atlas')
@@ -79,6 +80,8 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
   const showTime=timeSettings(sky)
   let warping=false, traveling=false, playTime=0
   const paused = () => warping || traveling || menu.open || atlas.open || history.open
+
+  const game=createGame({data,catalog,collision,player,camera,sky,scene,renderer,history,paused,redraw,setTarget,travel},base)
 
   async function travel(landing) {
     if(!landing || traveling)return
@@ -197,7 +200,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
       if(e.code==='Escape') { e.preventDefault(); history.close() }
       return
     }
-    if(e.code==='KeyE' && !paused())history.interact()
+    if(e.code==='KeyE' && !paused())game.interact()
     if (e.code === 'Escape') {
       e.preventDefault()
       if (atlas.open) atlas.close()
@@ -229,6 +232,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
   function update(elapsed,hour,night) {
     playTime=elapsed
     history.update(warping || traveling)
+    game.update(elapsed)
     const time = Math.floor(hour*60+1e-8)%1440
     if (lastMinute !== time) {
       document.querySelector('time').textContent = formatTime(time)
@@ -275,7 +279,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
     }
     marker(radar,95,95,player.heading)
   }
-  return {update, get paused() { return paused() },
+  return {update, game, get paused() { return paused() },
     setWarping(value){
       warping=value
       player.setEnabled(!paused())
@@ -289,6 +293,7 @@ export function createHUD(data, player, collision, sky, redraw, camera) {
       openMap.setWorld(data,catalog,paint)
       refreshStops()
       history.setWorld(data,catalog)
+      game.setWorld(data,catalog,collision)
       setTarget(null)
       document.querySelector('.era').textContent=data.era.id==='today'?'Today':data.era.id
       document.querySelector('#atlas h2').textContent='Campus map · '+document.querySelector('.era').textContent

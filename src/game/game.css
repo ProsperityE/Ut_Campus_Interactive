@@ -1,0 +1,29 @@
+#scores,#notices,#discovery {position:absolute}
+#scores {right:var(--edge);top:calc(var(--edge) + 64px);padding:10px 15px;border-radius:14px;display:flex;align-items:center;gap:14px;font-size:13px;font-variant-numeric:tabular-nums}
+#places-score:before {content:'◆ ';color:var(--gold)}
+#notices {left:50%;top:calc(var(--edge) + 124px);transform:translateX(-50%);display:grid;gap:5px;justify-items:center;z-index:3}
+#notices div {padding:10px 18px;border-radius:24px;font-size:14px;text-align:center;animation:notice 3.7s both}
+@keyframes notice {from{opacity:0;transform:translateY(-10px)}8%,86%{opacity:1;transform:none}to{opacity:0}}
+#discovery {pointer-events:auto;bottom:var(--edge);left:var(--edge);width:min(345px,35vw);display:grid;gap:6px;text-align:left;background:#fff8eafa;color:var(--ink);border-radius:17px;padding:17px 20px;box-shadow:0 9px 32px #28190c42;z-index:2;border-top:4px solid var(--orange)}
+#discovery small {display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;letter-spacing:.07em;color:#994209;font-size:11px}
+#discovery small b {background:#b74a09;color:white;padding:3px 7px;border-radius:6px}
+#discovery strong {font:650 23px/1.06 var(--serif)}
+#discovery .blurb,#discovery .hook {font:500 14px/1.32 'DM Sans',sans-serif}
+#discovery .hook {font-weight:650;color:#8b390a}
+#discovery em {font-size:13px;font-style:normal}
+#discovery kbd {height:19px;background:#eadac4}
+#hud:has(#discovery:not([hidden])) #mini {bottom:calc(var(--edge) + 263px);--size:112px}
+#story-more {margin-bottom:17px}
+#story-more summary {color:#983d08;cursor:pointer;font-weight:bold}
+#story-more p:not(:empty){padding-top:12px}
+@media(max-height:690px),(max-width:850px){
+  #discovery {bottom:calc(var(--edge) + 74px);width:min(325px,70vw);padding:12px;gap:4px}
+  #discovery .blurb,#discovery .hook {font-size:12px}
+  #discovery strong {font-size:18px}
+  #hud:has(#discovery:not([hidden])) #mini {display:none}
+  #notices {width:80vw;top:26%}
+}
+@media(max-width:670px){
+  #scores {top:calc(var(--edge) + 106px);font-size:11px;padding:7px 9px}
+  #notices {top:34%}
+}
