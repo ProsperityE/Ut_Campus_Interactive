@@ -48,3 +48,19 @@
   #action {bottom:calc(var(--edge) + 142px);max-width:90vw;white-space:normal}
   #discovery {bottom:calc(var(--edge) + 116px)}
 }
+#objective {position:absolute;top:calc(var(--edge) + 116px);right:var(--edge);padding:15px 17px;width:min(266px,31vw);border-radius:16px;display:grid;gap:6px}
+#objective small,#objective-time {font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+#objective strong {font:600 20px var(--serif)}
+#objective button {padding:6px 10px;background:#ffffff13;border-radius:9px;margin-right:6px;font-size:12px}
+#challenge {text-align:left;max-width:min(440px,93vw)}
+#challenge small {color:#9e440c;text-transform:uppercase;letter-spacing:.12em}
+#challenge h2 {margin:10px 0;font:650 33px var(--serif)}
+#challenge p {font-size:16px;font-weight:500;line-height:1.6;white-space:pre-line}
+#challenge div {display:flex;gap:12px;margin-top:20px}
+#challenge button {padding:12px 18px;border-radius:12px}
+#challenge button:not(.primary){background:#e8dcc9}
+@media(max-width:710px){
+  #objective {top:calc(var(--edge) + 144px);width:44vw;padding:9px}
+  #objective strong {font-size:15px}
+  #objective button {font-size:11px;padding:5px}
+}

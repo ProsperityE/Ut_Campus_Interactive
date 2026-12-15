@@ -10,7 +10,27 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
   const dialog = $('atlas'), canvas = $('map'), input = $('query'), results = $('results')
   const ctx = canvas.getContext('2d')
   const {left,right,top,bottom} = data.limits
-  const labels = []
+  const labels = [], missionPins=[]
+  function markMissions(){
+    missionPins.length=0
+    if(future)return
+    const spots=openMap.game.missions.list()
+    ctx.save()
+    for(const m of spots){
+      const [u,v]=screen(m)
+      missionPins.push({u,v,m})
+      ctx.translate(u,v)
+      ctx.fillStyle='#21303c'
+      ctx.strokeStyle='#fff7db'
+      ctx.lineWidth=2.5
+      ctx.beginPath();ctx.arc(0,0,13,0,2*Math.PI);ctx.fill();ctx.stroke()
+      ctx.fillStyle='#ffbd46'
+      ctx.beginPath();ctx.moveTo(-4,-7);ctx.lineTo(8,-3);ctx.lineTo(-3,1);ctx.fill()
+      ctx.fillRect(-5,-7,2,15)
+      ctx.translate(-u,-v)
+    }
+    ctx.restore()
+  }
   const actions=$('place-actions')
   const layers=$('map-layers'), read=$('read-place')
   let selected, landing, future=false
@@ -70,6 +90,7 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
       ctx.strokeText(text,u+(badge?10:0),v,230)
       ctx.fillText(text,u+(badge?10:0),v,230)
     }
+    markMissions()
     const metres = [500,200,100,50,20,10].find(n => zoom*n <= 105) ?? 10
     $('scale').style.width = (metres*zoom) + 'px'
     $('scale').textContent = metres + ' m'
@@ -214,6 +235,8 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
   canvas.addEventListener('pointerup',event => {
     if (event.pointerId !== drag?.id || drag.moved) return
     const u = event.offsetX, v = event.offsetY
+    const start=missionPins.find(p=>Math.hypot(p.u-u,p.v-v)<15)
+    if(start)return openMap.game.missions.open(start.m)
     const label = labels.find(l => Math.abs(u-l.u) < l.half && Math.abs(v-l.v) < 10)
     if (label) {
       if(label.badge && u<label.u-label.half+19)return showStory(label.place)

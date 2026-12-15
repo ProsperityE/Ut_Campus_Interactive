@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 2 of 10.** Next are eight timed missions.
+**Round A checkpoint · Step 3 of 10.** Next are hidden stars.
 
 ## Step 1 · Discover places as you explore
 
@@ -13,6 +13,12 @@ Production build and the Step 1 Chromium check passed with no console, HTTP or s
 Choose Walk, Scooter or Bike with 1/2/3, Tab or the mode bar. Era shortcuts moved to Shift+1/2/3 and the era buttons still work. Shift spends boost or stamina, Space hops on a bike, and approaches and steep grades cap speed. E borrows a ride near a scooter or rack. Racks act as shared pickup points and stay visible. The 1969 bikes are fictional gameplay props.
 
 Production build and Chromium passed without errors. The exercise covered acceleration, energy drain, cycling modes, borrowing a bike and both historical restrictions.
+
+## Step 3 · Race eight routes and deliver across eras
+
+Gold flags on the map and in the world start missions. Mint flags mark checkpoints. The HUD shows progress, the next objective, elapsed time and the medal still in reach. Retry restores the starting era and mode. Choosing another destination ends the run. Old Main Errand, Made in the Shade and Time Courier start in 1883. 1969 Courier, Reel Rush and Postcard from ’69 start in 1969. Late for Class and Speedway Dash start today. The two deliveries require an era change after pickup.
+
+The production build and Chromium passed without errors, including a medal, retry, timeout and a cross-era delivery. `node tools/test-routes.mjs` sampled all eight routes every 25 cm with clearance for 2× Bevo. These are automated route checks. Medal times still need human playtesting.
 
 # Phase 3 · Visibility, history and controls
 

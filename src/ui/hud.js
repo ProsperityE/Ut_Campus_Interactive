@@ -76,15 +76,21 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
     lastMap = -1
   }
   const history=createHistory(camera,player,data,catalog,()=>player.setEnabled(!paused()))
-  const openMap = createMap(data, player, catalog, paint, setTarget, travel, history.show)
+  const openMap = createMap(data, player, catalog, paint, target=>{
+    if(game.missions.current)game.missions.cancel()
+    setTarget(target)
+  }, travel, history.show)
   const showTime=timeSettings(sky)
   let warping=false, traveling=false, playTime=0
-  const paused = () => warping || traveling || menu.open || atlas.open || history.open
+  const paused = () => warping || traveling || menu.open || atlas.open || history.open || game.modal
 
   const game=createGame({data,catalog,collision,player,camera,sky,scene,renderer,history,paused,redraw,setTarget,travel},base)
 
+  openMap.game=game
   async function travel(landing) {
     if(!landing || traveling)return
+    if(game.missions.current)game.missions.cancel()
+    game.action=null
     traveling=true
     player.setEnabled(false)
     const veil=$('travel-fade')
@@ -192,10 +198,12 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
   }
   $('cancel').onclick = e => {
     e.currentTarget.blur()
-    setTarget(null)
+    if(game.missions.current)game.missions.cancel()
+    else setTarget(null)
   }
   window.addEventListener('keydown', e => {
     if (warping || traveling || e.repeat || e.altKey || e.metaKey || e.ctrlKey) return
+    if(game.modal)return
     if(history.open){
       if(e.code==='Escape') { e.preventDefault(); history.close() }
       return
@@ -229,10 +237,10 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
     if (e.code === 'KeyN' && !paused()) sky.toggle()
   })
 
-  function update(elapsed,hour,night) {
+  function update(elapsed,hour,night,wallTime) {
     playTime=elapsed
     history.update(warping || traveling)
-    game.update(elapsed)
+    game.update(elapsed,wallTime)
     const time = Math.floor(hour*60+1e-8)%1440
     if (lastMinute !== time) {
       document.querySelector('time').textContent = formatTime(time)
@@ -248,7 +256,7 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
       const dist = Math.hypot(dx,dz)
       if (arrivedAt !== undefined) {
         if (elapsed - arrivedAt > 2) setTarget(null)
-      } else if (dist < 3.4) {
+      } else if (dist < 3.4 && !waypoint.mission) {
         arrivedAt = elapsed
         $('compass').hidden = true
         $('range').textContent = 'Arrived'
@@ -293,8 +301,8 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
       openMap.setWorld(data,catalog,paint)
       refreshStops()
       history.setWorld(data,catalog)
-      game.setWorld(data,catalog,collision)
       setTarget(null)
+      game.setWorld(data,catalog,collision)
       document.querySelector('.era').textContent=data.era.id==='today'?'Today':data.era.id
       document.querySelector('#atlas h2').textContent='Campus map · '+document.querySelector('.era').textContent
     }

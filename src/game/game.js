@@ -1,9 +1,10 @@
+import {missionBoard} from './missions.js'
 import {riding} from './riding.js'
 import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{}})
+const defaults=()=>({places:{},records:{}})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -23,6 +24,25 @@ export function createGame(context,base){
       setTimeout(()=>item.remove(),3700)
     }
   }
+  const modal=document.querySelector('#challenge')
+  g.popup=(title,text,choices=[])=>{
+    document.querySelector('#atlas').close()
+    modal.querySelector('h2').textContent=title
+    modal.querySelector('p').textContent=text
+    const actions=modal.querySelector('div')
+    actions.replaceChildren()
+    for(const [label,fn] of [...choices,['Close']]){
+      const b=document.createElement('button')
+      b.textContent=label
+      if(fn)b.className='primary'
+      b.onclick=()=>{modal.close();fn?.()}
+      actions.append(b)
+    }
+    g.player.setEnabled(false)
+    modal.showModal()
+  }
+  Object.defineProperty(g,'modal',{get:()=>modal.open})
+  modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
   g.offer=(label,perform)=>{
     g.action=perform
@@ -31,17 +51,19 @@ export function createGame(context,base){
   prompt.onclick=()=>g.action?.()
   g.discovery=discovery(g,base)
   g.rides=riding(g)
+  g.missions=missionBoard(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
     g.rides.key(e)
   })
-  g.update=elapsed=>{
+  g.update=(elapsed,wallTime)=>{
     const dt=Math.max(0,elapsed-g.time)
     g.time=elapsed
     if(g.paused())return
     g.action=null
     g.discovery.update()
     g.rides.update()
+    g.missions.update(wallTime??dt)
     prompt.hidden=!g.action
   }
   g.setWorld=(data,catalog,collision)=>{
@@ -50,6 +72,7 @@ export function createGame(context,base){
     g.action=null
     prompt.hidden=true
     g.rides.refresh()
+    g.missions.sync()
   }
   g.interact=()=>{
     if(g.action)return g.action()

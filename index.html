@@ -51,6 +51,10 @@
       <div><strong id="destination"></strong><span id="range"></span></div>
       <button id="cancel" data-icon="close" aria-label="Clear waypoint"></button>
     </div>
+    <div id="objective" class="glass" hidden>
+      <small id="objective-title"></small><strong id="objective-help"></strong><span id="objective-time"></span>
+      <div><button id="quest-retry">Retry</button><button id="quest-cancel">End run</button></div>
+    </div>
     <button id="action" class="glass" hidden><kbd>E</kbd> <span></span></button>
     <div id="modes" class="glass" role="group" aria-label="Ride mode">
       <button><kbd>1</kbd>Walk</button><button><kbd>2</kbd>Scooter</button><button><kbd>3</kbd>Bike</button>
@@ -175,6 +179,9 @@
         </details>
       </section>
     </article>
+  </dialog>
+  <dialog id="challenge" aria-labelledby="challenge-title">
+    <small>Campus challenge</small><h2 id="challenge-title"></h2><p></p><div></div>
   </dialog>
   <div id="travel-fade" hidden></div>
   <script type="module" src="/src/main.js"></script>

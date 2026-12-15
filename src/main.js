@@ -49,7 +49,7 @@ async function start() {
     player.update(dt, elapsed, sky.clock.night)
     const {hour, night} = sky.update(wallTime, camera, player.position)
     current.update(camera,night,hour,elapsed)
-    hud.update(elapsed, hour, night)
+    hud.update(elapsed, hour, night,wallTime)
     renderer.render(scene, camera)
   }
   function load(id){
@@ -75,6 +75,7 @@ async function start() {
     current:()=>current,load,activate,draw:()=>render(0),
     prime:next=>next.update(camera,sky.clock.night,sky.clock.hour,elapsed)
   })
+  hud.game.changeEra=machine.travel
   render(0)
   loading.remove()
   document.querySelector('#hud').hidden = false
