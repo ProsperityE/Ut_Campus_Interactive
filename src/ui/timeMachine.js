@@ -105,7 +105,7 @@ export function timeMachine(scene,player,hud,heightAt,options){
   for(const b of buttons)b.onclick=()=>{b.blur();travel(b.value)}
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||hud.paused||e.target.closest?.('input'))return
-    const index=Number(e.key)-1
+    const index=e.shiftKey?['Digit1','Digit2','Digit3'].indexOf(e.code):-1
     if(eras[index]){e.preventDefault();travel(eras[index].id)}
   })
   return {show,travel,get busy(){return busy}}

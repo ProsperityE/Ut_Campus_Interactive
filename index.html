@@ -27,9 +27,9 @@
       <button id="pause" data-icon="pause" class="circle glass" aria-label="Pause game" title="Pause and controls (Esc)"></button>
     </div>
     <nav class="glass" id="eras" aria-label="Travel through time">
-      <button value="1883" title="1883 — The Founding (1)" aria-label="1883 — The Founding" aria-pressed="false">1883<span>The Founding</span></button>
-      <button value="1969" title="1969 — Mid-Century (2)" aria-label="1969 — Mid-Century" aria-pressed="false">1969<span>Mid-Century</span></button>
-      <button value="today" title="Today (3)" aria-pressed="true">Today</button>
+      <button value="1883" title="1883 — The Founding (Shift+1)" aria-label="1883 — The Founding" aria-pressed="false">1883<span>The Founding</span></button>
+      <button value="1969" title="1969 — Mid-Century (Shift+2)" aria-label="1969 — Mid-Century" aria-pressed="false">1969<span>Mid-Century</span></button>
+      <button value="today" title="Today (Shift+3)" aria-pressed="true">Today</button>
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
     <div id="scores" class="glass"><span id="places-score"></span></div>
@@ -51,11 +51,12 @@
       <div><strong id="destination"></strong><span id="range"></span></div>
       <button id="cancel" data-icon="close" aria-label="Clear waypoint"></button>
     </div>
+    <button id="action" class="glass" hidden><kbd>E</kbd> <span></span></button>
+    <div id="modes" class="glass" role="group" aria-label="Ride mode">
+      <button><kbd>1</kbd>Walk</button><button><kbd>2</kbd>Scooter</button><button><kbd>3</kbd>Bike</button>
+      <div><output>0 km/h</output><meter min="0" max="1" value="1" aria-label="Ride energy"></meter></div>
+    </div>
     <footer class="glass">
-      <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Move</div>
-      <div><kbd>Shift</kbd>Gallop</div>
-      <div><kbd>Space</kbd>Jump</div>
-      <div><i data-icon="mouse"></i>Look</div>
       <button id="help" aria-label="Help and controls (H)"><kbd>H</kbd>Help</button>
       <button id="open-map"><kbd>M</kbd><i data-icon="map"></i>Map</button>
     </footer>
@@ -83,7 +84,9 @@
       <dt>Look / zoom</dt><dd>Drag / scroll</dd>
       <dt>Day / night</dt><dd><kbd>N</kbd></dd>
       <dt>Fast travel</dt><dd><kbd>T</kbd></dd>
-      <dt>1883 / 1969 / Today</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+      <dt>Walk / scooter / bike</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or <kbd>Tab</kbd></dd>
+      <dt>Boost / sprint</dt><dd><kbd>Shift</kbd></dd>
+      <dt>1883 / 1969 / Today</dt><dd><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Read nearby history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
       <dt>Help</dt><dd><kbd>H</kbd></dd>

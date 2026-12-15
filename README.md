@@ -11,7 +11,8 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 
 | Control | Action |
 | --- | --- |
-| 1 / 2 / 3 or the era buttons | Visit **1883 — The Founding**, **1969 — Mid-Century** or **Today** |
+| 1 / 2 / 3 or Tab | Walk, scooter or bicycle. Hold Shift to gallop, boost or sprint. Space hops on the bike. E borrows a parked ride. |
+| Shift + 1 / 2 / 3 or the era buttons | Visit **1883 — The Founding**, **1969 — Mid-Century** or **Today** |
 | W / S, A / D or arrow keys | Walk forward or backward, turn |
 | Shift + W | Gallop |
 | Space | Jump |
@@ -33,7 +34,7 @@ On touchscreens, steer with the joystick, push forward to gallop and drag the sc
 
 ## Traveling through time
 
-Start on the South Mall in Today. Face the Tower, press **1** to visit Old Main under construction, then **N** to see the gas lamps. In **2**, head to Speedway for two-way traffic or use **T** to visit Texas Memorial Stadium. Return with **3** to see the expanded bowl and pedestrian mall.
+Start on the South Mall in Today. Face the Tower, press **Shift + 1** to visit Old Main under construction, then **N** to see the gas lamps. In **1969**, head to Speedway for two-way traffic or use **T** to visit Texas Memorial Stadium. Return with **Shift + 3** to see the expanded bowl and pedestrian mall.
 
 Changing era keeps Bevo at the same coordinates and adjusts his height. If a building occupies that spot, he moves to nearby open ground. The map, minimap, search and travel list switch together and clear the previous waypoint. Walk toward a future landmark to see its footprint and expected year. The first visit to each era prepares its scenery, which can take a moment.
 

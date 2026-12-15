@@ -99,6 +99,16 @@ function parkCars(rings, random, place) {
   }
 }
 
+export function periodBikes(scene,data){
+  const stops=[[-14,169],[190,242],[188,96],[525,241],[-176,29],[176,-113],[-33,-55]]
+  const mesh=new THREE.InstancedMesh(model('rack'),new THREE.MeshLambertMaterial({vertexColors:true}),stops.length)
+  mesh.castShadow=true
+  stops.forEach(([x,z],i)=>{
+    mesh.setMatrixAt(i,new THREE.Matrix4().makeTranslation(x,heightAt(x,z)+.04,z))
+    data.furniture.push({kind:'rack',x,z})
+  })
+  scene.add(mesh)
+}
 export function createStreetLife(scene,data) {
   const random=THREE.MathUtils.seededRandom
   random(516)
@@ -114,7 +124,7 @@ export function createStreetLife(scene,data) {
       const near=([tx,tz])=>(tx-x)**2+(tz-z)**2 < radius**2
       if(data.trees.some(near)||sites.some(p=>near([p.x,p.z])))return
       if(data.buildings.some(b=>Math.abs(b.x-x)<140&&Math.abs(b.z-z)<160&&pointInPolygon(x,z,b.rings)))return
-      sites.push({x,z})
+      sites.push({kind,x,z})
     }
     const m=new THREE.Matrix4().makeRotationY(yaw).setPosition(x,heightAt(x,z)+.026,z)
     if(kind!=='kiosk'){

@@ -1,3 +1,4 @@
+import {riding} from './riding.js'
 import {discovery} from './discovery.js'
 import './game.css'
 
@@ -22,18 +23,36 @@ export function createGame(context,base){
       setTimeout(()=>item.remove(),3700)
     }
   }
+  const prompt=document.querySelector('#action')
+  g.offer=(label,perform)=>{
+    g.action=perform
+    prompt.querySelector('span').textContent=label
+  }
+  prompt.onclick=()=>g.action?.()
   g.discovery=discovery(g,base)
+  g.rides=riding(g)
+  window.addEventListener('keydown',e=>{
+    if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
+    g.rides.key(e)
+  })
   g.update=elapsed=>{
     const dt=Math.max(0,elapsed-g.time)
     g.time=elapsed
     if(g.paused())return
+    g.action=null
     g.discovery.update()
+    g.rides.update()
+    prompt.hidden=!g.action
   }
   g.setWorld=(data,catalog,collision)=>{
     Object.assign(g,{data,catalog,collision})
     g.discovery.reset()
+    g.action=null
+    prompt.hidden=true
+    g.rides.refresh()
   }
   g.interact=()=>{
+    if(g.action)return g.action()
     if(g.history.active&&!g.history.active.future)g.history.interact()
     else if(g.discovery.current)g.history.show(g.discovery.current)
     else g.history.interact()

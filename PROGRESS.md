@@ -1,12 +1,18 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 1 of 10.** Next are rides and the speedometer.
+**Round A checkpoint · Step 2 of 10.** Next are eight timed missions.
 
 ## Step 1 · Discover places as you explore
 
 Walking near a footprint unlocks its era-specific entry, a hands-free eight-second card and a toast. The counter also shows all eras together. The available stops follow the historical map, with 2 in 1883, 41 in 1969 and 373 today. Missing years remain omitted. E or clicking the card opens the sidebar. [Story leads and citations](HISTORY_SOURCES.md) come from the original sourced events. The note about 1966 was checked against [UT’s Tower history](https://tower.utexas.edu/history/) and appears only in Read more.
 
 Production build and the Step 1 Chromium check passed with no console, HTTP or script errors. It exercised a Tower discovery, E, Read more, dismissal and automatic fade.
+
+## Step 2 · Ride a scooter or bike across campus
+
+Choose Walk, Scooter or Bike with 1/2/3, Tab or the mode bar. Era shortcuts moved to Shift+1/2/3 and the era buttons still work. Shift spends boost or stamina, Space hops on a bike, and approaches and steep grades cap speed. E borrows a ride near a scooter or rack. Racks act as shared pickup points and stay visible. The 1969 bikes are fictional gameplay props.
+
+Production build and Chromium passed without errors. The exercise covered acceleration, energy drain, cycling modes, borrowing a bike and both historical restrictions.
 
 # Phase 3 · Visibility, history and controls
 

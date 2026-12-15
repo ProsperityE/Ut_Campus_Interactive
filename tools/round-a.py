@@ -40,6 +40,20 @@ with sync_playwright() as pw:
         pg.wait_for_timeout(100)
         js("g.update(g.time+9)")
         assert not pg.is_visible('#discovery')
+    if step==2:
+        key('2')
+        assert js("p.update(.03,1);return p.mode===1")
+        pg.keyboard.down('w')
+        pg.keyboard.down('Shift')
+        assert js("for(let i=0;i<12;i++)p.update(.05,i*.05);return p.energy<1&&p.speed>13")
+        pg.keyboard.up('Shift')
+        pg.keyboard.up('w')
+        key('Tab')
+        assert js("return p.mode===2")
+        js("c.setEra('1969');p.setMode(0);go(-14,169)")
+        key('e')
+        assert js("return p.mode===2&&!p.setMode(1)")
+        assert js("c.setEra('1883');return !p.mode&&!p.setMode(2)")
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

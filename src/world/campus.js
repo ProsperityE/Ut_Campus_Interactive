@@ -4,7 +4,7 @@ import {createBuildings} from './buildings.js'
 import {createTower} from './tower.js'
 import {createVenues} from './venues.js'
 import {createFurniture} from './furniture.js'
-import {createStreetLife} from './streetLife.js'
+import {createStreetLife,periodBikes} from './streetLife.js'
 import {createVegetation} from './vegetation.js'
 import {createPeriodModels} from './periodModels.js'
 import {periodStreet} from './periodStreet.js'
@@ -27,6 +27,7 @@ export function buildCampus(scene,data,collision,position){
   const venues=first?idle:createVenues(changing,data)
   const models=today?idle:createPeriodModels(changing,data)
   const furniture=first?idle:createFurniture(land,data)
+  if(data.era.id==='1969')periodBikes(land,data)
   const street=today?createStreetLife(land,data):periodStreet(land,data)
   const trees=createVegetation(land,data,position,collision)
   function update(camera,night,hour,t){
