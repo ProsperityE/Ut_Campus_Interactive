@@ -58,6 +58,7 @@ Built 1930 · An early home for spectator sports grew into a place to swim and w
 - **1930** Gregory Gym opened with room for 4,000 spectators. Its namesake, Thomas Gregory, helped raise the money. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [Handbook of Texas](https://www.tshaonline.org/handbook/entries/gregory-thomas-watt)
 - **1936** The student yearbook captured “Fite Nite” inside Gregory. This was the big arena on campus. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/)
 - **2022** The new Moody Center arrived with 15,000 seats. You can still make a splash at Gregory’s indoor and outdoor pools. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/) · [utexas.edu](https://www.utexas.edu/campus-life/campus-destinations)
+- **Preview · 1930** A gym with room for 4,000 spectators will open on this spot. [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/)
 
 ## Battle Hall
 

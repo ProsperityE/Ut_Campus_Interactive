@@ -8,7 +8,19 @@
 }
 #ut-history svg { color:var(--gold); width:18px; height:18px }
 #stories { position:absolute; inset:0; z-index:-1 }
-#hud[inert] #stories, body:has(#story[open]) :is(#stories,#near-history) { visibility:hidden }
+#hud[inert] #stories, body:has(#story[open]) #hud > :not(.brand,#mini) { visibility:hidden }
+/* Keep the paused camera centered in the uncovered part of the viewport. */
+:root { --story-width:min(424px,95vw) }
+@media (max-width:1040px) {
+  body:has(#story[open]) #hud { visibility:hidden }
+}
+@media (min-width:720px) {
+  body:has(#story[open]):not(:has(#atlas[open])) #campus {
+    transform:translateX(calc(var(--story-width) / -2));
+    animation:frame-story .29s cubic-bezier(.2,.7,.2,1)
+  }
+  @keyframes frame-story { from { transform:translateX(0) } }
+}
 .story-marker { width:44px; height:44px; top:0; left:0; transition:none }
 #stories button:hover { background:transparent }
 .story-marker span, .history-badge {
@@ -39,7 +51,7 @@
 #map-layers button { flex:1; padding:7px 0; border-radius:8px }
 #map-layers button[aria-pressed=true] { background:var(--ink); color:var(--cream) }
 #story {
-  margin:0 0 0 auto; width:min(424px,95vw); max-width:none; height:100dvh; max-height:none;
+  margin:0 0 0 auto; width:var(--story-width); max-width:none; height:100dvh; max-height:none;
   inset:0; padding:0; border:0; border-radius:0; text-align:left; overflow:auto; scrollbar-width:thin;
   user-select:text; overscroll-behavior:contain; color:var(--ink); --gutter:clamp(22px,4vw,34px);
 }
@@ -99,5 +111,5 @@
   #near-history { bottom:calc(var(--edge) + 195px) }
 }
 @media (prefers-reduced-motion:reduce) {
-  .story-marker span, #story[open] { animation:none }
+  .story-marker span, #story[open], body:has(#story[open]):not(:has(#atlas[open])) #campus { animation:none }
 }

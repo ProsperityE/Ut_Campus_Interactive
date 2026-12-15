@@ -4,6 +4,7 @@ import {heightAt} from './elevation.js'
 import {closestPoint,pointInPolygon} from '../core/geo.js'
 import {quality} from '../core/quality.js'
 import {nameOf} from '../ui/places.js'
+import {HISTORY,storyKey} from '../data/history.js'
 
 const at=frame(0,0,0,1)
 const lambert=()=>new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide})
@@ -216,7 +217,10 @@ export function periodStreet(scene,data){
     nearest.sort((a,b)=>a.distance-b.distance)
     for(const s of nearest.slice(0,2)){
       if(!s.tag){
-        s.tag=label('Future site of '+nameOf(s.b)+' ('+s.b.yearBuilt+')')
+        const story=HISTORY[storyKey(s.b,s.b.name)]
+        const year=story?.built??s.b.yearBuilt
+        const date=story?.label?story.label+' '+year:year
+        s.tag=label('Future site of '+nameOf(s.b)+' ('+date+')')
         s.tag.position.set(s.x,s.y+2.7,s.z)
         scene.add(s.tag)
       }

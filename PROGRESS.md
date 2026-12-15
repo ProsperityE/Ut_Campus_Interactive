@@ -1,6 +1,6 @@
 # Phase 3 · Visibility, history and controls
 
-**Phase 3 checkpoint · Step 3 of 4.** Next is the ten-view review and a list of historical uncertainties.
+**Phase 3 checkpoint · Step 4 of 4.** The visibility, history and controls round is complete. [View the ten screenshots](screenshots/phase3) and [browse the historical sources](HISTORY_SOURCES.md).
 
 ## Step 1 · Landmark sightlines
 
@@ -25,6 +25,31 @@ The production build and Chromium checks passed with no console, script or HTTP 
 **H** or **Help** opens the keyboard controls, including era keys, fast travel and history. Press **H** again or **Esc** to return. Map search accepts a typed H.
 
 The production build passed. `python3 tools/test-controls.py` checked Help, all three sizes, camera distance, clearance when growing next to a wall, fast travel to Gregory and a change to 1969 at 2×. Chromium reported no console, script or HTTP errors.
+
+## Step 4 · Review
+
+The [gallery](screenshots/phase3) includes the Union facing the Tower, Speedway, Main Mall, the EER lawn and Gregory Gym. The five live panels show Old Main in 1883, Texas Memorial Stadium in 1969, the Main Building today, Gregory’s future site in 1883 and the top-bar UT story at night.
+
+**Before and after.** Branches used to cover the central approaches. The Main Mall now frames the clock and portico, the EER trusses and Gregory arches are visible from the lawn and walk, and Speedway has an open center with shade on the edges. In the first panel captures the era selector covered the top of the Tower and the drawer cut off the controls bar. Reading a story now hides those controls and centers the paused scene beside the panel on wide screens. The Gregory preview looks forward to opening day. Future-site signs use the same date labels as their stories.
+
+**Still visible.** From the Union, the Flawn Academic Center hides some of the Tower base. The South Mall statue can line up with the Main Building entrance. Foliage thinning can leave a hard edge when a branch is very close to Bevo. The 1969 stadium view also shows the neighboring Bellmont Hall future-site sign. The 1883 meadow is sparse and the future footprint is faint against the grass.
+
+**Evidence and open questions.** The [source index](HISTORY_SOURCES.md) lists the supporting links, including those for alternate era text. A year in UT Direct’s “UT Building Since” field does not establish when the building first welcomed students. The following distinctions affect the cards.
+
+| Site | What the sources establish and what remains uncertain |
+| --- | --- |
+| Old Main | The 1883 ceremony took place during construction. The west wing was ready in January 1884. The center followed in 1889 and the east wing in 1899. There is no single date for all three. |
+| Battle Hall and Perry-Castañeda Library | Battle opened in 1911 and completion is recorded in 1912. The Handbook gives 1974 for PCL construction. UT records and the collection move support opening in 1977. Both tags say **Opened**. |
+| Welch, Painter, Parlin and Homer Rainey | The **UT record** dates are 1930, 1933, 1955 and 1941 respectively. I could not establish exact completion years for these cards. Earlier game dates include 1931 for Welch and 1942 for Rainey. Parlin’s 1968 naming is a separate event. |
+| Physics, Math & Astronomy | UT Direct and Wikidata give 1972. The Commons category gives 1974 for the high-rise. The card uses **UT record 1972**. |
+| Sid Richardson Hall and Blanton | Richardson’s inventory and construction evidence point to 1970. The Barker collections moved in 1971. Blanton’s 2006 record applies to the gallery building. Neither directory entry establishes an exact completion date. |
+| Batts, Benedict and Mezes | UT inventory dates precede the 1953 dedications. Accounts differ on construction years, including 1952 for Benedict. The cards use **Dedicated 1953**. |
+| Main Building, Sutton, Gearing, Flawn, Calhoun, Gates Dell, the Student Activity Center and Bass | Earlier records can refer to inventory, groundbreaking or a complex. The stories use the documented campus milestones of 1937, 1918, 1933, 1963, 1968, 2013, 2011 and 1981 respectively. Exact construction finish dates are not separately established. |
+| Littlefield Home and the Texas Memorial Museum | The marker and UT directory support 1894 for the home over the earlier game’s 1893. The museum shell predates the 1939 public opening. |
+| Battle Oaks | The exact germination years are unknown. The story omits a build date and precise tree ages. |
+| [All 335 short cards](HISTORY_SOURCES.md#short-building-cards) | The linked table names every building and its date evidence. 111 have UT inventory dates. The other 224 use map facts only. Cambridge Tower (1965) and Hilton Garden Inn (2021) have OSM start years. I could not independently establish building histories or opening dates for this set. |
+
+The production build passed with Vite’s large-chunk warning. The two Chromium captures completed without console, script or HTTP errors. The panel capture also checked the pause state, story titles, three-entry timelines and the single future-site teaser.
 
 # Landmarks and eras
 

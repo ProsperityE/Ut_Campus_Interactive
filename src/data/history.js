@@ -138,7 +138,7 @@ export const HISTORY = {
       [1930,'Gregory Gym opened with room for 4,000 spectators. Its namesake, Thomas Gregory, helped raise the money.',s.thenNow,s.gregoryBio],
       [1936,'The student yearbook captured “Fite Nite” inside Gregory. This was the big arena on campus.',s.thenNow],
       [2022,'The new Moody Center arrived with 15,000 seats. You can still make a splash at Gregory’s indoor and outdoor pools.',s.thenNow,s.destinations]
-    ]),
+    ],{teaser:[1930,'A gym with room for 4,000 spectators will open on this spot.',s.thenNow]}),
   btl: card('Battle Hall',1911,'This building gave UT its first dedicated library and helped set the look of the campus.',
     [s.battle,s.battleRestoration],[
       [1911,'Cass Gilbert’s library opened. Its seven levels of shelving were already full by 1923.',s.battle,s.battleRestoration],
