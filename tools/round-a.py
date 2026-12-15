@@ -72,6 +72,15 @@ with sync_playwright() as pw:
         pg.wait_for_function("!!campusGame.hud.game.missions.current")
         assert js("go(-171,31);return g.missions.target.era==='today'")
         assert js("c.setEra('today');go(-64,47);go(-5,58);return !!g.save.records.time")
+    if step==4:
+        assert js("return g.stars.active.length===32")
+        key('w')
+        js("go(-21,199);c.render(.1)")
+        assert js("return g.save.stars.length===1")
+        js("for(const s of g.stars.active.slice(0,29)){p.teleport({...s,yaw:0});g.update(g.time+.1)}")
+        assert '30/60' in pg.inner_text('#star-score')
+        key('m')
+        assert pg.is_visible('#atlas')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

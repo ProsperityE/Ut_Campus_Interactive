@@ -46,6 +46,7 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     x = clamp(x, left, right)
     z = clamp(z, top, bottom)
     paint(ctx,width,height,x,z,zoom)
+    if(!future)openMap.game.stars.hints(ctx,screen,zoom)
     if (selected || waypoint) pin(ctx,...screen(selected??waypoint))
     const [px,py] = screen(player.position)
     marker(ctx,px,py,player.heading)

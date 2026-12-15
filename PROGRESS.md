@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 3 of 10.** Next are hidden stars.
+**Round A checkpoint · Step 4 of 10.** Next are the landmark activities.
 
 ## Step 1 · Discover places as you explore
 
@@ -19,6 +19,12 @@ Production build and Chromium passed without errors. The exercise covered accele
 Gold flags on the map and in the world start missions. Mint flags mark checkpoints. The HUD shows progress, the next objective, elapsed time and the medal still in reach. Retry restores the starting era and mode. Choosing another destination ends the run. Old Main Errand, Made in the Shade and Time Courier start in 1883. 1969 Courier, Reel Rush and Postcard from ’69 start in 1969. Late for Class and Speedway Dash start today. The two deliveries require an era change after pickup.
 
 The production build and Chromium passed without errors, including a medal, retry, timeout and a cross-era delivery. `node tools/test-routes.mjs` sampled all eight routes every 25 cm with clearance for 2× Bevo. These are automated route checks. Medal times still need human playtesting.
+
+## Step 4 · Hide sixty stars across three campuses
+
+Collect the spinning orange stars for a sparkle burst and a short synthesized chord. There are 12 exclusive to 1883, 16 to 1969 and 24 to Today. Eight shared stars count once even when revisiting another era. At 30 stars, translucent circles on the map hint at the remaining ones. Sound uses the first keyboard or pointer gesture to enable browser audio.
+
+Production build and Chromium pickup, counter and hint-unlock checks passed without errors. `node tools/test-stars.mjs` checked dry paths from spawn at 2× size, caught one enclosed location and passed after moving it.
 
 # Phase 3 · Visibility, history and controls
 

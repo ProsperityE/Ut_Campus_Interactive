@@ -1,10 +1,11 @@
+import {collectibles} from './collectibles.js'
 import {missionBoard} from './missions.js'
 import {riding} from './riding.js'
 import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{},records:{}})
+const defaults=()=>({places:{},records:{},stars:[]})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -52,6 +53,7 @@ export function createGame(context,base){
   g.discovery=discovery(g,base)
   g.rides=riding(g)
   g.missions=missionBoard(g)
+  g.stars=collectibles(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
     g.rides.key(e)
@@ -61,6 +63,7 @@ export function createGame(context,base){
     g.time=elapsed
     if(g.paused())return
     g.action=null
+    g.stars.update()
     g.discovery.update()
     g.rides.update()
     g.missions.update(wallTime??dt)
@@ -73,6 +76,7 @@ export function createGame(context,base){
     prompt.hidden=true
     g.rides.refresh()
     g.missions.sync()
+    g.stars.sync()
   }
   g.interact=()=>{
     if(g.action)return g.action()
