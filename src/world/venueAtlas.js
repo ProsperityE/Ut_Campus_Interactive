@@ -48,16 +48,19 @@ function football(ctx, width, height) {
     if (y % 5 === 0) ctx.fillRect(-27, y - .085, 54, .17)
     else for (const x of [-24.9, -6.67, 6.67, 24.9]) ctx.fillRect(x - .34, y - .055, .68, .11)
   }
-  // The game's Bevo emblem, outlined in white at midfield.
-  const head = new Path2D('M5 31c10 10 21 8 32 11 4-1 8-4 13-4s9 3 13 4c11-3 22-1 32-11-4 10-14 15-30 17 2 2 8 1 12 1-5 5-11 6-15 5l-2 11-4 7-1 5H45l-1-5-4-7-2-11c-4 1-10 0-15-5 4 0 10 1 12-1C19 46 9 41 5 31Z')
-  ctx.scale(.255, .255)
-  ctx.translate(-50, -54)
-  ctx.lineWidth = 2.4
-  ctx.lineJoin = 'round'
-  ctx.strokeStyle = paper
-  ctx.stroke(head)
-  ctx.fillStyle = orange
-  ctx.fill(head)
+  // A game-specific timepiece at midfield.
+  ctx.beginPath()
+  ctx.arc(0,0,8.7,0,Math.PI*2)
+  ctx.lineWidth=.48
+  ctx.fillStyle=orange
+  ctx.fill()
+  ctx.strokeStyle=paper
+  ctx.stroke()
+  ctx.lineCap='round'
+  ctx.lineWidth=.85
+  ctx.stroke(new Path2D('M-4 -5H4M-4 5H4M-3 -5Q-3 -2 0 0Q3 2 3 5M3 -5Q3 -2 0 0Q-3 2 -3 5'))
+  ctx.fillStyle=paper
+  ctx.fill(new Path2D('M-2 4L0 2L2 4ZM-2 -3H2L0 -1Z'))
 }
 
 function video(ctx, w, h) {
@@ -153,7 +156,7 @@ export function createVenueAtlas() {
   patch('banner', 1242, 1704, 196, 332, (ctx, w, h) => {
     ctx.fillStyle = orange
     ctx.fillRect(0, 0, w, h)
-    text(ctx, 'T', w / 2, h / 2, 'bold 186px serif', paper, w - 20)
+    text(ctx, '★', w / 2, h / 2, 'bold 165px serif', paper, w - 20)
     for (const y of [18, h - 30]) ctx.fillRect(0, y, w, 12)
   })
   patch('seats', 1452, 1704, 412, 328, (ctx, w, h) => {

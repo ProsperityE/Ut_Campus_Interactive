@@ -56,10 +56,31 @@ export function spirit(g){
     refresh()
   }
   $('hook').onclick=salute
-  function celebrate(){
-    until=g.time+15
-    lastDraw=-1
+  // Show the whole display from the mall without moving the player.
+  let show
+  function showLights(code,fireworks){
+    g.data.illumination=code
     g.sky.setHour(21)
+    if(fireworks){
+      until=g.time+15
+      lastDraw=-1
+    }
+    if(code||fireworks)show={end:g.time+8,origin:g.player.position.clone(),era:g.id}
+  }
+  function view(){
+    if(!show)return
+    const hud=document.getElementById('hud')
+    if(g.time>=show.end||g.id!==show.era||g.player.position.distanceTo(show.origin)>.45){
+      show=null
+      hud.classList.remove('sky-show')
+      return
+    }
+    if(g.paused())return
+    hud.classList.add('sky-show')
+    const early=g.id==='1883'
+    g.camera.position.set(-11,heightAtPlaza()+6,early?98:122)
+    g.camera.lookAt(1.75,heightAtPlaza()+(early?22:42),0)
+    g.camera.updateMatrixWorld()
   }
   function sparks(t,early){
     fireworks.visible=t<until
@@ -146,18 +167,14 @@ export function spirit(g){
     sparks(t,early)
     if((tier===4||(!early&&g.save.records.lights))&&!g.missions.current&&Math.hypot(x+5,z-64)<16){
       g.offer(early?'Launch fireworks':'Tower lights'+(tier===4?' & fireworks':''),()=>{
-        if(early)return celebrate()
-        const light=code=>{
-          g.data.illumination=code
-          g.sky.setHour(21)
-          if(tier===4&&code)celebrate()
-        }
+        if(early)return showLights(null,true)
+        const light=code=>showLights(code,!!code&&tier===4)
         g.popup('Light the Tower','Set all four faces for tonight.'+(tier===4?' Pick a number for fireworks.':' Reach 160 Spirit for fireworks.'),
           [['No. 1',()=>light('1')],['Class of ’'+(g.id==='1969'?'69':'29'),()=>light(g.id==='1969'?'69':'29')],['Clear',()=>light(null)]])
       })
     }
   }
   refresh()
-  return {get tier(){return tier},get value(){return value},refresh,update,salute,celebrate,
-    reset(){until=cheer=lastDraw=-2;g.data.illumination=null;refresh()}}
+  return {get tier(){return tier},get value(){return value},refresh,update,salute,showLights,view,
+    reset(){document.getElementById('hud').classList.remove('sky-show');show=null;until=cheer=lastDraw=-2;g.data.illumination=null;refresh()}}
 }

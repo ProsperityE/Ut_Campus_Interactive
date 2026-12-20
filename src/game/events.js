@@ -9,10 +9,13 @@ export function missionEvents(g){
   const typeset=document.getElementById('typeset')
   const p=g.player.position
   let now
-  function clear(){
-    now=null
+  function hide(){
     typeset.hidden=true
     cast.begin();cast.end()
+  }
+  function clear(){
+    now=null
+    hide()
   }
   function setup(run,advance){
     clear()
@@ -112,16 +115,17 @@ export function missionEvents(g){
       const {x,z}=stop
       origin(x+2,ground(g,x+2,z),z)
       part(0x785035,0,1.15,0,.13,2.3,.13)
-      part(0xffc225,0,2.45,0,.7,.78,.7)
+      part(0xffc225,0,2.45,0,.7,.78,.7,3)
       part(0x833416,0,2.91,0,.87,.2,.87)
       if(!now.lit&&distance(stop,p)<7&&g.player.speed<1){
         now.lit=true;g.notify('Candle relit!')
       }
     }
     origin(p.x,p.y,p.z,-g.player.yaw,g.player.size)
-    part(red,.79,1.8,-1,.18,1.04,.18)
-    part(cream,.79,1.4,-1,.54,.065,.54)
-    if(now.lit)part(0xffbd28,.79,2.53,-1,.24,.45+.1*Math.sin(25*g.time),.25,1,0,gust?.64:.1)
+    part(0x785035,.83,1.44,-.38,1.08,.09,.1)
+    part(red,1.31,2.04,-.38,.27,1.18,.27)
+    part(cream,1.31,1.48,-.38,.58,.076,.58)
+    if(now.lit)part(0xffbd28,1.31,2.83,-.38,.31,.59+.09*Math.sin(25*g.time),.31,3,0,gust?.64:.1)
     return !now.lit?'Stop at a lantern':gust?'Wind! Walk now':'Gust in '+Math.ceil(7-phase)+' s'
   }
   function traffic(){
@@ -152,7 +156,7 @@ export function missionEvents(g){
     }
     return ''
   }
-  function print(stop){
+  function print(){
     const {run,advance}=now
     const [title,right,...wrong]=press[run.i-1]
     typeset.hidden=false
@@ -179,7 +183,10 @@ export function missionEvents(g){
       const n=followers(Math.min(dt,.12))
       const status=rally?candle():'Walk · Q to call back'
       text=(now.recover?'Regroup with Q':stop.label)+'\n'+n+'/6'+(now.crowd.length>6?' +'+now.crowd.filter(c=>c.walker!=null&&c.follow).length:'')+' · '+status
-      ready=near&&n>=Math.min(6,run.i*2)&&now.lit
+      // A successful call counts at the students' actual response radius,
+      // even if the player never walks directly over the flag.
+      const joined=now.crowd.every(c=>c.walker!=null||c.group>run.i||c.follow)
+      ready=(near||run.i<=3)&&joined&&now.lit
       if(near&&!ready&&now.lit&&rally)g.offer('Cheer with Q or E',()=>g.spirit.salute())
       if(herd&&run.i===4&&near&&n===6&&now.crowd.some(c=>c.walker==null&&distance(c,stop)>15)){
         ready=false;text='Wait for your herd!'
@@ -190,7 +197,7 @@ export function missionEvents(g){
       if(detail)text+='\n'+detail
     }
     if(id==='opening'&&run.i<=3){
-      if(near&&typeset.hidden)print(stop)
+      if(near&&typeset.hidden)print()
       if(!near)typeset.hidden=true
       ready=false
     }
@@ -213,5 +220,5 @@ export function missionEvents(g){
     cast.end()
     return {text,ready}
   }
-  return {setup,clear,cheer,recruit,update}
+  return {setup,clear,hide,cheer,recruit,update}
 }

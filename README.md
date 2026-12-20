@@ -1,6 +1,8 @@
 # Bevo’s Campus Time Machine
 
-Explore UT Austin as Bevo in 1883, 1969 and Today. Pick a ride and press **Play**, or choose **Quick tour** to see how campus changes across three eras. [Browse the feature gallery](screenshots/round-a).
+**Independent fan project. Not affiliated with or endorsed by UT Austin.**
+
+Explore UT Austin as Bevo in 1883, 1969 and Today. Pick a ride and press **Play**, or choose **Quick tour** to see how campus changes across three eras. [Browse the Campus Spirit gallery](screenshots/round-b).
 
 The game requires a WebGL 2 browser. Use Node.js 22.12+ and npm. From the project root run
 
@@ -19,7 +21,8 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | Shift + W | Gallop on foot, boost on a scooter or sprint on a bike |
 | Space | Jump on foot or hop on a bicycle |
 | Drag, scroll | Orbit, zoom |
-| E | Follow the prompt to read, begin a challenge, enter a mission or borrow a ride. Orange **i** markers always open history. |
+| E | Follow the prompt to chat, read, begin a challenge, enter a mission or borrow a ride. Orange **i** markers always open history. |
+| Q | Hook ’em! Cheer in a new area, recruit a crowd or call back your herd. |
 | J | Open your Campus Journal, see medals and stamps, equip blankets or reset local progress. |
 | P | Pause for a photo. Drag to orbit, scroll to zoom, select a filter and save a captioned PNG. |
 | M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
@@ -28,10 +31,18 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | H or Help | Show all controls. Press H again or Esc to return. |
 | Esc or pause button | Close a story or the map, pause or resume. Adjust time, foliage density and graphics quality. |
 
+## Campus Spirit
+
+Press **J** to pick a mission from **Traditions restored**. Light the Tower works in 1969 and Today. Play Hex Rally and Gone to Texas on the mall in Today, navigate the crosswalk in Late for Class, or visit 1883 for Opening Day and Time Courier. The bike and scooter dashes are optional. The mission scripts and challenges are fictional. [Mission sources](src/data/missions.js), [game references](src/data/activities.js) and [32 story cards](src/data/facts.json) distinguish the historical details.
+
+A new mission medal gives 20 Spirit, a stamp gives 6, a new conversation gives 4, a star gives 3 and a discovery or cheer in a new area gives 2. At 10, 40, 90 and 160 Spirit the mall adds banners, a band, Game Day crowds and fireworks controls. Use the **Visit** buttons in the journal. In 1883, the celebrations are simpler. Solve the window puzzle for early access to the Tower lighting controls. Approach the plaza and press **E**.
+
+Choose **Customize Bevo** on the title or pause screen. The wardrobe shows how to earn locked items. **Wear it** saves changes locally. Look for the mint activity markers at the stadium, Gregory Gym, Bass Concert Hall and Turtle Pond for four skill games. The music is original.
+
 ## What to try
 
 - **Explore.** Ride or walk up to a building. Your first visit in each era counts toward the total. An eight-second card unlocks a fact in the journal. Select **Next goal** for guidance.
-- **Race.** Choose a gold flag or mission in the map. Follow the mint checkpoints and the arrow. Gold, silver and bronze times are on the briefing. Fast travel ends the run. Time Courier and Postcard from ’69 require you to change eras after pickup. Press **E** at the prompt or use the era buttons.
+- **Race.** Choose a gold flag or mission in the map. Follow the mint checkpoints and the arrow. Gold, silver and bronze times are on the briefing. Fast travel ends the run. Time Courier requires you to change eras after pickup. Press **E** at the prompt or use the era buttons.
 - **Collect.** Find 60 stars. Eight appear across all three eras and count once. Dotted search areas unlock at 30. A keyboard or pointer gesture enables the pickup sound.
 - **Play.** Look for mint diamonds or select **Pin activity** on a landmark. These fictional activities award journal stamps. The 25 achievements unlock three additional blanket colors. Progress saves in this browser on this site. Changing the server address or clearing site data can make that save unavailable.
 - **Compare.** After saving a photo, exit photo mode and change eras within nine meters of the same spot. A faint overlay lasts eight seconds. Move to dismiss it. Only the latest comparison is kept in memory.
@@ -54,7 +65,11 @@ Changing era keeps Bevo at the same coordinates and adjusts his height. If a bui
 
 Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
 
-Open [the offline Round A viewer](screenshots/round-a/index.html) in the extracted project and browse with the arrow keys. With Vite on port 5173 and Python Playwright plus Chromium installed, `python3 tools/round-a.py 10` captures the gallery. The other step numbers run focused checks. Use `node tools/test-routes.mjs` and `node tools/test-stars.mjs` after a build for route clearance and reachability.
+Open [the Round B gallery](screenshots/round-b/index.html) directly in a browser. With Vite running on port 5173 and Python Playwright and Chromium installed, run `python3 tools/round-b.py 7` to capture it again. Use 1 through 6 for focused checks. Run `node tools/test-contests.mjs` to exercise the four skill games from their visual cues. After a build, `node tools/test-routes.mjs` and `node tools/test-stars.mjs` check route clearance and reachability.
+
+For new dialogue, append objects to [npc-lines.json](src/data/npc-lines.json). Era strings are `1883`, `1969` and `today`. Optional conditions use place keys from history, morning, day, evening or night and a minimum tier from 0 to 4. The five voice tags are inventor, poet, snacker, navigator and optimist. The gear tag requires a customized look. A followUp is the response to “Go on…”. Keep each id stable for saved conversations. All seed lines are fictional.
+
+The [Round A viewer](screenshots/round-a/index.html) and `tools/round-a.py` document the earlier game at `43690bb`.
 
 See the [Phase 3 gallery](screenshots/phase3) for five landmark sightlines and five live history panels, including the view of the future Gregory Gym site in 1883.
 

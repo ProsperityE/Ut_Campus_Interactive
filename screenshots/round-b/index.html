@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Spirit · Bevo’s Campus Time Machine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11222d;color:#fff4dd;font:16px system-ui,sans-serif}
+main{width:min(1440px,96%);margin:auto;padding:18px 0 28px}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin:0 0 18px}
+header strong{font:700 24px Georgia,serif;margin-right:auto}
+header small{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:#f7ba74}
+figure{margin:0}
+#scene{display:block;max-height:69vh;max-width:100%;margin:auto;border-radius:10px}
+nav{justify-content:center;margin:14px 0 18px}
+button,select{font:inherit;color:inherit;border:1px solid #53616a;background:#1e3541;border-radius:10px;padding:10px 15px;cursor:pointer}
+button:hover{background:#435b67}
+button:focus-visible,select:focus-visible{outline:3px solid #ffb567}
+select{flex:1;max-width:480px;min-width:0}
+aside {display:flex;gap:9px;overflow:auto;scrollbar-width:thin;padding:4px 3px 12px}
+aside button{padding:4px;position:relative;flex-shrink:0}
+aside img{width:130px;display:block;border-radius:6px}
+aside span {position:absolute;bottom:6px;left:6px;font:bold 12px system-ui,sans-serif;padding:3px 6px;background:#142834e8;border-radius:6px}
+aside button[aria-pressed=true]{border-color:#ffae61;background:#b85414}
+p{margin:9px 0;color:#b9c9ce;font-size:13px;text-align:center;line-height:1.5}
+@media(max-width:630px){button,select{font-size:13px;padding:9px}aside img{width:88px}header strong{font-size:21px}}
+</style>
+</head>
+<body><main>
+<header><strong>Bevo’s Campus Time Machine</strong><small>Round B · Feature review</small></header>
+<figure><a id="link"><img id="scene" alt=""></a></figure>
+<nav><button id="prev" aria-label="Previous image">←</button><select id="views" aria-label="Choose image"></select><button id="next" aria-label="Next image">→</button></nav>
+<aside aria-label="All images"></aside>
+<p>Use the arrow keys to browse. Select the large image to see it at full size.</p>
+<p>Captured from the game in Chromium. Scripted visits and seeded Spirit show the late-game rewards. Counts vary across sessions.</p>
+</main>
+<script>
+const items=[["01-welcome.jpg","Start screen and sourced story"],["02-wardrobe.jpg","Rotating preview and custom gear"],["03-spirit.jpg","Spirit meter and free roaming"],["04-journal.jpg","Traditions restored in the journal"],["05-fact.jpg","An office window can be a pixel"],["06-briefing.jpg","Light the Tower briefing"],["07-windows.jpg","Window switches and a class year"],["08-number.jpg","Number one on the night skyline"],["09-controls.jpg","Lighting controls at the plaza"],["10-candle.jpg","Carry the candle through a gust"],["11-rally.jpg","Hex Rally finale at the Tower"],["12-herd.jpg","Herd the lost students"],["13-crosswalk.jpg","Late for Class at 21st Street"],["14-crowds.jpg","Dodge the rush on Speedway"],["15-band.jpg","Strike up the band on Main Mall"],["16-tailgate.jpg","Game Day tailgates"],["17-fireworks.jpg","Tier four fireworks for the class of ’29"],["18-stadium.jpg","Memorial Stadium · Four downs"],["19-gregory.jpg","Gregory Gym · Aim and power"],["20-rhythm.jpg","Bass Concert Hall · Follow the beat"],["21-rescue.jpg","Turtle Pond · Guide the sliders"],["22-students.jpg","Overheard on a campus walk"],["23-choice.jpg","Pick an answer"],["24-chat.jpg","Get a reply"],["25-overheard.jpg","Save a conversation"],["26-outfit.jpg","Pause menu wardrobe"],["27-photo.jpg","Bevo’s outfit in photo mode"],["33-cheer.jpg","Cheer with Q on Speedway"],["34-trail.jpg","Gallop with a confetti trail"],["28-1969.jpg","A walk through 1969"],["29-hill.jpg","A picnic on College Hill in 1883"],["30-typeset.jpg","Opening Day printing station"],["31-letter.jpg","Postmark the letter on the west lawn"],["35-handoff.jpg","Time Courier · Carry a letter into Today"],["32-retry.jpg","Retry a missed delivery"]]
+const $=id=>document.getElementById(id)
+const strip=document.querySelector('aside')
+let selected=0
+items.forEach(([src,title],i)=>{
+  const b=document.createElement('button'),img=new Image(),number=document.createElement('span')
+  b.title=title
+  b.setAttribute('aria-label',title)
+  img.src=src
+  img.alt=''
+  number.textContent=i+1
+  b.append(img,number)
+  b.onclick=()=>show(i)
+  strip.append(b)
+  $('views').add(new Option((i+1)+' / '+items.length+' · '+title,i))
+})
+function show(i){
+  selected=(i+items.length)%items.length
+  const [src,title]=items[selected]
+  $('scene').src=src
+  $('link').href=src
+  $('scene').alt=title
+  $('views').value=selected
+  for(const [n,b] of [...strip.children].entries())b.setAttribute('aria-pressed',String(n===selected))
+  const b=strip.children[selected]
+  strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2
+}
+$('views').onchange=e=>show(+e.target.value)
+$('prev').onclick=()=>show(selected-1)
+$('next').onclick=()=>show(selected+1)
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT')return
+  if(e.key==='ArrowRight')show(selected+1)
+  if(e.key==='ArrowLeft')show(selected-1)
+}
+show(0)
+</script>
+</body></html>

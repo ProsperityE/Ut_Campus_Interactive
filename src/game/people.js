@@ -13,7 +13,10 @@ export function actors(g,capacity){
     new T.InstancedMesh(new T.SphereGeometry(.5,8,6),material,capacity*8),
     new T.InstancedMesh(new T.CylinderGeometry(.5,.32,1,10),material,capacity*3)
   ]
-  const color=new T.Color(),frame=new T.Matrix4(),piece=new T.Object3D()
+  // Lanterns and the handheld flame stay luminous at night.
+  meshes.push(new T.InstancedMesh(new T.SphereGeometry(.5,10,8),
+    new T.MeshBasicMaterial({toneMapped:false}),capacity))
+  const color=new T.Color(),size=new T.Matrix4(),frame=new T.Matrix4(),piece=new T.Object3D()
   for(const m of meshes){
     m.count=0
     m.frustumCulled=false
@@ -21,7 +24,7 @@ export function actors(g,capacity){
     g.scene.add(m)
   }
   function origin(x,y,z,yaw=0,scale=1){
-    frame.makeRotationY(yaw).multiply(new T.Matrix4().makeScale(scale,scale,scale)).setPosition(x,y,z)
+    frame.makeRotationY(yaw).multiply(size.makeScale(scale,scale,scale)).setPosition(x,y,z)
   }
   function part(col,x,y,z,w,h,d,shape=0,rx=0,rz=0){
     const mesh=meshes[shape]

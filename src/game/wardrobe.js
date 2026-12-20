@@ -76,7 +76,7 @@ export function wardrobe(g){
         if(canvas.width!==w*2||canvas.height!==h*2){
           render.setSize(w*2,h*2,false)
           cam.aspect=w/h
-          cam.position.set(0,3.5,-Math.max(6,9.9/cam.aspect))
+          cam.position.set(0,3.5,-Math.max(6,10.63/cam.aspect))
           cam.lookAt(0,1.19,-.15);cam.updateProjectionMatrix()
         }
         if(spin)angle+=Math.min(.05,(t-(draw.last??t))/1000)*.62

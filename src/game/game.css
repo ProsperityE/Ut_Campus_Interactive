@@ -138,3 +138,4 @@
   #trivia small {font-size:12px}
   #discovery .hook {display:none}
 }
+#hud.sky-show :is(#discovery,#stories,#near-history,#action,#quip,#next-goal) {display:none}

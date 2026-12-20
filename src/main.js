@@ -48,6 +48,7 @@ async function start() {
     elapsed += dt
     player.update(dt, elapsed, sky.clock.night)
     if(hud.game.intro.active)hud.game.intro.frame(elapsed)
+    hud.game.spirit.view()
     hud.game.photo.beforeRender()
     const {hour, night} = sky.update(wallTime, camera, player.position)
     current.update(camera,night,hour,elapsed)

@@ -35,6 +35,15 @@ export function missionBoard(g){
   function place(obj,at){
     obj.position.set(at.x,heightAt(at.x,at.z)+.12,at.z)
   }
+  function orient(marker){
+    marker.rotation.y=-g.player.heading
+    // Keep the ring, lower the pole before it crosses the chase camera.
+    const range=pos=>Math.hypot(marker.position.x-pos.x,marker.position.z-pos.z)
+    const d=Math.min(range(g.camera.position),range(g.player.position))
+    const height=T.MathUtils.smoothstep(d,4.7,8)
+    marker.scale.y=Math.max(.001,height)
+    marker.children[1].visible=marker.children[2].visible=height>.05
+  }
   function sync(){
     hud.hidden=!run
     const end=target()
@@ -99,9 +108,7 @@ export function missionBoard(g){
     if(won){
       g.spirit.refresh()
       if(['gone','hex','lights'].includes(m.id)){
-        g.data.illumination=m.id==='gone'?'29':'1'
-        g.sky.setHour(21)
-        if(m.id==='hex')g.spirit.celebrate()
+        g.spirit.showLights(m.id==='gone'?'29':'1',m.id==='hex')
       }
     }
     const show=()=>g.popup(won?rank+' medal!':'Time’s up',m.name+' · '+time.toFixed(1)+' s\n'+
@@ -109,7 +116,6 @@ export function missionBoard(g){
       [['Retry',()=>start(m)]])
     if(won&&['hex','gone','lights'].includes(m.id)){
       g.notify(rank+' · '+m.name+'! '+(fresh?'+20 Spirit':''))
-      g.player.teleport({x:-10,z:117,yaw:.095})
       g.redraw(0)
       g.notify('J · Traditions restored to replay')
       return
@@ -131,20 +137,26 @@ export function missionBoard(g){
     if(!run){
       const m=list().find(m=>Math.hypot(m.x-x,m.z-z)<6)
       if(m)g.offer('Start '+m.name,()=>open(m))
-      for(const f of flags)if(f.visible)f.rotation.y=-g.player.heading
+      for(const [i,f] of flags.entries()){
+        const m=missions[i]
+        f.visible=available(m)&&Math.hypot(x-m.x,z-m.z)<112
+        if(f.visible)orient(f)
+      }
       return
     }
-    goal.rotation.y=-g.player.heading
+    orient(goal)
     const {m}=run,end=target()
     run.time+=dt
     const rank=ranks[m.medals.findIndex(t=>run.time<=t)]
     if(!rank)return finish(false)
     $('objective-time').textContent=run.time.toFixed(1)+' s · '+rank
     if(end.era!==g.id){
+      events.hide()
       g.offer('Switch to '+eraName(end.era),()=>g.changeEra(end.era))
       return
     }
     if(g.player.mode!==m.mode){
+      events.hide()
       $('objective-help').textContent='Choose '+modes[m.mode]+' to continue'
       return
     }

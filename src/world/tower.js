@@ -308,7 +308,8 @@ export function createTower(scene, data) {
   }
   const flood = new THREE.Color('#BF5700')
   const display=new THREE.InstancedMesh(new THREE.BoxGeometry(1.39,2,.08),
-    new THREE.MeshBasicMaterial({color:0xfff5ac,toneMapped:false,fog:false}),180)
+    new THREE.MeshBasicMaterial({toneMapped:false}),180)
+  const paneColor=new THREE.Color()
   display.visible=false
   display.frustumCulled=false
   root.add(display)
@@ -321,14 +322,18 @@ export function createTower(scene, data) {
     let n=0
     for(let i=0;i<4;i++){
       const a=i*quarter
-      for(let j=0;j<bits.length;j++)if(bits[j]==='1'){
-        const u=(j%3-1)*2.72,y=41.08+((bits.length/3-1)*.5-Math.floor(j/3))*2.66
+      // Switch the other offices off so random night lighting can't
+      // accidentally fill in the outline of a digit.
+      const start=(45-bits.length)/2
+      for(let j=0;j<45;j++){
+        const u=(j%3-1)*2.72,y=41.08+(7-Math.floor(j/3))*2.66
+        display.setColorAt(n,paneColor.set(bits[j-start]==='1'?0xfff9c4:0x2d2027))
         display.setMatrixAt(n++,matrix.makeRotationY(a).setPosition(
           cx+Math.cos(a)*u+Math.sin(a)*9.62,y,-Math.sin(a)*u+Math.cos(a)*9.62))
       }
     }
     display.count=n
-    display.instanceMatrix.needsUpdate=true
+    display.instanceMatrix.needsUpdate=display.instanceColor.needsUpdate=true
   }
   let minute = -1
   return (camera, night, hour) => {

@@ -1,6 +1,6 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 6 of 7.** Next is the screenshot review, disclaimer and final playtest notes.
+**Round B checkpoint · Step 7 of 7.** Campus Spirit is complete. [Browse the gallery](screenshots/round-b) or [see how to play](README.md).
 
 ## Step 1 · Make Campus Spirit change the mall
 
@@ -37,6 +37,31 @@ The [60 original seed lines](src/data/npc-lines.json) use five voices, places, t
 [32 sourced cards](src/data/facts.json) use verified accounts and the earlier Three Moments citations. Find out what happened to four tons of spinach, why a book you could fetch yourself was a big change, or how office lights became pixels. Actions offer a relevant mission, emote, photograph or landmark game. Read more opens the existing historical panel. The title screen rotates through eleven cards. Sites without a selected story keep their shorter description and reading link.
 
 The production build and Chromium passed with no console, HTTP or script errors. Exercised the title rotation, two different Tower cards on successive visits, the full reading panel and the linked mission briefing.
+
+## Step 7 · Review Campus Spirit
+
+[Browse the 35 captures](screenshots/round-b) or open [the viewer](screenshots/round-b/index.html) in the extracted project. The title screen and README identify this as an independent fan project. The game icon, midfield and promenade banners now carry the time machine’s hourglass. The artwork and music in this round are original.
+
+**What felt fun.** The Tower is the clearest payoff. A few clicks in a switchboard change the skyline, and you can come back later to run the lights yourself. Hex Rally makes walking a choice when the wind picks up. Trying to lead a group without scattering everyone makes the familiar route up the hill feel different. The fastest joke is equipping glasses, typing a name and looking back at Bevo in photo mode.
+
+**What still feels dull.** Opening Day can turn into a memory test once you know the answers. Time Courier has long stretches of travel between postmarks. Repeated wins have fewer surprises after the first reward. Several smaller activities still share the earlier timing or memory games. The walkers reverse at the ends of short paths and followers can bunch together. The crowd sounds are synthesized. Dialogue and gear filters are intentionally simple.
+
+**Changes during review.** A flag filled the chase camera by the Tower. Its pole now lowers at close range. The first candle capture showed six recruits but still asked for the first pair. A successful call now counts across the full recruitment radius. Unused offices darken during number displays. An eight-second view shows the whole Tower, with movement returning the camera to Bevo. The player stays at the plaza.
+
+**Test scope.** The production build passed with Vite’s chunk-size advisory. The full Chromium pass and the updated views completed without console, script or HTTP errors. Both gallery versions loaded all 35 images and passed the arrow key check. `node tools/test-contests.mjs` cleared all four games by reading the painted cues. The gallery uses scripted movement, selected outfits and seeded Spirit to show later tiers. Counts vary between captures. These are desktop Chromium views using software WebGL. They cannot establish frame rates on laptops, touchscreen usability, human medal times or how well the audio mix works in a crowd.
+
+### Ten next improvements
+
+1. Test mission routes with first-time players and tune medals around their runs.
+2. Add a handoff animation and an object that visibly ages in Time Courier.
+3. Give Opening Day a printing press with movable type and several invitation layouts.
+4. Let walkers choose connected paths at intersections and steer around one another.
+5. Let scattered students signal from off-screen so recovery takes less guesswork.
+6. Give each of the five student voices a short conversation that continues on a later visit.
+7. Add a second set of starting formations and a practice option to the rhythm game.
+8. Replace more of the smaller timing games with location-specific challenges.
+9. Add independent volume controls and visual cues for off-screen music and cheers.
+10. Test the wardrobe, dialogue and mission HUD on touchscreens and narrow laptops.
 
 # Round A · A campus adventure
 

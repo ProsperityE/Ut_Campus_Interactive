@@ -173,25 +173,13 @@ function banner() {
     ctx.fillStyle = '#fff4d9'
     ctx.fillRect(0, 12, 256, 7)
     ctx.fillRect(0, 493, 256, 7)
-    // Broad horns taper into upturned tips over a white blaze and muzzle.
-    ctx.translate(128, 0)
-    for (const sign of [-1, 1]) {
-      ctx.save()
-      ctx.scale(sign, 1)
-      ctx.beginPath()
-      ctx.moveTo(-1, 61)
-      ctx.lineTo(25, 64)
-      ctx.bezierCurveTo(55, 68, 100, 69, 120, 33)
-      ctx.bezierCurveTo(113, 67, 84, 80, 39, 82)
-      ctx.quadraticCurveTo(50, 82, 60, 91)
-      ctx.quadraticCurveTo(48, 99, 31, 94)
-      ctx.lineTo(16, 137)
-      ctx.lineTo(16, 146)
-      ctx.lineTo(9, 153)
-      ctx.lineTo(-1, 153)
-      ctx.fill()
-      ctx.restore()
-    }
+    // Match the timepiece on the start screen.
+    ctx.translate(128,0)
+    ctx.strokeStyle=ctx.fillStyle
+    ctx.lineWidth=9
+    ctx.lineCap='round'
+    ctx.stroke(new Path2D('M-44 42H44M-44 144H44M-31 42Q-31 73 0 93Q31 113 31 144M31 42Q31 73 0 93Q-31 113 -31 144'))
+    ctx.fill(new Path2D('M-20 134L0 113L20 134ZM-20 62H20L0 82Z'))
     ctx.textAlign = 'center'
     ctx.font = 'bold 84px Georgia, serif'
     for (const [i, letter] of [...'TEXAS'].entries()) ctx.fillText(letter, 0, 221 + 64*i)
