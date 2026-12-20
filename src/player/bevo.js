@@ -1,3 +1,4 @@
+import {fittings} from './gear.js'
 import * as THREE from 'three'
 
 // The original Bevo rig uses small lofted cross-sections. Bake its primitives into
@@ -110,10 +111,10 @@ export function makeBevo() {
     0.29-Math.hypot(x-0.51, y-0.98, z-0.64), 0.28-Math.hypot(x+0.38, y-1.43, z+0.62)
   ), 14, [0, 1, 0], [0, 0, 1])
   oval(0, 1.28, -0.94, 0.496, 0.495, 0.49, fur, 12)
-  // Only recolor blanket triangles. Keep the T, trim, markings and fur intact.
+  // Recolor only the weave. The original trim stays in place.
   const fabric=[]
   blanket((a,b,c,tint)=>{
-    if(tint===0xb23a08)fabric.push(parts.at(-1).colors.length/3)
+    if(tint===0xb23a08)fabric.push([parts.at(-1).colors.length/3,a,b,c])
     triangle(a,b,c,tint)
   })
   // Leather collar with brass hardware.
@@ -238,17 +239,27 @@ export function makeBevo() {
       leg.position.y = 0.008 + 0.838 * cos(leg.rotation.x) + Math.max(0.13 * reach, -0.183 * reach) + lift
     }
   }
+  let style=0
+  const gear=fittings(head,body)
   function setBlanket(hex){
     const attr=body.children.find(child=>child.isMesh).geometry.attributes.color
     const c=new THREE.Color(hex)
-    for(const start of fabric)for(let i=0;i<3;i++)attr.setXYZ(start+i,c.r,c.g,c.b)
+    const edge=new THREE.Color(0xffedcf)
+    for(const [start,a,b,d] of fabric){
+      const z=(a[2]+b[2]+d[2])/3,y=(a[1]+b[1]+d[1])/3
+      const stripe=style===1?Math.abs(z-.57)<.098||Math.abs(z+.35)<.105:
+        style===2?(Math.floor(y*8)+Math.floor(z*5))%2===0:
+        style===3?Math.abs(z-.55+Math.abs(a[0])*.48)<.105:false
+      const swatch=stripe?edge:c
+      for(let i=0;i<3;i++)attr.setXYZ(start+i,swatch.r,swatch.g,swatch.b)
+    }
     attr.needsUpdate=true
   }
-  return { root, animate, light, setBlanket, resetGait() { phase = motion = 0 } }
+  return { root, animate, light, dress(options,color){style=options.style;gear(options);setBlanket(color)}, setBlanket, resetGait() { phase = motion = 0 } }
 }
 
 // Drape the blanket over the back. Breaks in the grid describe woven borders
-// and block letters, all in the same mesh as the coat.
+// and the new weave, all in the same mesh as the coat.
 function blanket(triangle) {
   const angles = [0, 0.16, 0.3, 0.5, 0.66, 0.84, 1.11, 1.35, 1.55, 1.69, 1.80, 1.86, 1.96, 2.01]
   const rows = [-0.74, -0.71, -0.65, -0.61, -0.4, -0.2, -0.07, 0.015, 0.185, 0.27,
@@ -264,15 +275,6 @@ function blanket(triangle) {
     if (hem < 0.086) return 0xffeeca
     if (hem < 0.13) return 0xe99a32
 
-    // White T's on the back and flanks.
-    if (z > 0.27 && z < 1.01) {
-      const halfAngle = z < 0.65 ? 0.5 : z > 0.96 ? 0.3 : 0.16
-      if (a < halfAngle) return 0xfff6dc
-    }
-    if (a > 0.84 && a < 1.69) {
-      const halfWidth = a < 1.11 ? 0.30 : a > 1.55 ? 0.17 : 0.085
-      if (Math.abs(z - 0.10) < halfWidth) return 0xfff6dc
-    }
     return 0xb23a08
   }
 

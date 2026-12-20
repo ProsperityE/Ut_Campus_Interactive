@@ -97,6 +97,7 @@ async function start() {
   }
   requestAnimationFrame(function tick(now) {
     requestAnimationFrame(tick)
+    if (hud.game.wardrobe.active){last=undefined;return}
     if (document.hidden || (hud.paused && !hud.game.intro.active)) {
       if (!document.hidden && sky.clock.changed) render(0)
       last = undefined

@@ -89,9 +89,25 @@
         <button value="2" aria-pressed="false"><i data-icon="bike"></i>Bike<small>Sprint &amp; hop</small></button>
       </div>
       <div class="launch"><button id="play" autofocus>Play <span>→</span></button><button id="quick-tour">Quick tour</button></div>
-      <button id="intro-help"><kbd>H</kbd> Controls</button>
+      <div class="intro-tools"><button id="intro-help"><kbd>H</kbd> Controls</button><button id="intro-wardrobe">Customize Bevo</button></div>
     </div>
     <button id="trivia" title="Next fact"><strong>Did you know?</strong><span></span></button>
+  </dialog>
+  <dialog id="wardrobe" aria-labelledby="wardrobe-title">
+    <section id="fitting">
+      <small>Campus outfitter</small><h2 id="wardrobe-title">Customize Bevo</h2>
+      <canvas id="fitting-preview" width="620" height="520" aria-label="Rotating 3D preview of Bevo"></canvas>
+      <button id="turn">Pause spin</button>
+      <p id="locker"></p>
+    </section>
+    <section class="outfit">
+      <button class="close circle" data-icon="close" aria-label="Discard changes"></button>
+      <div id="swatches"></div>
+      <div id="patch"><label>Blanket text<input maxlength="8" id="patch-text" placeholder="8 letters"></label>
+        <label>Name tag<input maxlength="8" id="name-tag" placeholder="8 letters"></label></div>
+      <p id="filter-note" role="status"></p>
+      <div class="tailor"><button id="random">Randomize</button><button class="primary" id="wear">Wear it</button></div>
+    </section>
   </dialog>
   <dialog id="start-controls" aria-label="Game controls">
     <button class="close circle" data-icon="close" aria-label="Close controls"></button>
@@ -110,6 +126,7 @@
       <div id="stops"></div>
     </div>
     <div id="settings-panel">
+    <button id="pause-wardrobe">Customize Bevo</button>
     <details id="controls"><summary>Controls and help</summary>
     <dl>
       <dt>Walk / back up</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd>

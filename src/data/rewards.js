@@ -1,5 +1,6 @@
 export const blankets=[
-  ['Burnt orange',0xb23a08,0],['Bluebonnet',0x3853b5,3],['Live oak',0x146751,8],['Texas gold',0xeda423,15],['Sunset',0xbc3452,Infinity]
+  ['Burnt orange',0xb23a08,0],['Bluebonnet',0x3853b5,3],['Live oak',0x146751,8],['Texas gold',0xeda423,15],['Sunset',0xbc3452,Infinity],
+  ['Midnight',0x20344a,0],['Berry',0x923564,0],['Turquoise',0x118986,0]
 ]
 export const awards=[
   ['First steps','Discover a place','places',1],

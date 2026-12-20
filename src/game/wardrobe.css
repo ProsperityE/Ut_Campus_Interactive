@@ -1,0 +1,35 @@
+.intro-tools {display:flex;align-items:center;gap:18px}
+#intro-wardrobe {color:var(--gold);border-bottom:1px solid #ffa64966;font-size:15px}
+#pause-wardrobe {width:100%;padding:11px 14px;color:white;background:#263a45;border-radius:12px}
+#wardrobe[open] {display:grid;grid-template-columns:43% 57%;width:min(1020px,94vw);height:min(790px,92dvh);max-width:none;padding:0;overflow:hidden;text-align:left}
+#fitting {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:30px 0;color:var(--cream);background:radial-gradient(ellipse at 50% 54%,#356279,#112734 82%);text-align:center}
+#fitting h2 {font:600 clamp(23px,3vw,39px) var(--serif)}
+#fitting small {font-size:11px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+#fitting p {font-size:14px;color:var(--gold)}
+#fitting-preview {width:100%;height:min(40vh,355px);min-height:0}
+#turn {background:#ffffff1a;border-radius:20px;padding:7px 18px;font-size:14px}
+.outfit {overflow:auto;padding:20px 30px 0;scrollbar-width:thin}
+#swatches fieldset {border:none;padding:0;margin:0 0 11px}
+#swatches legend {font:650 18px var(--serif);padding:0;margin-bottom:5px}
+#swatches button {border-radius:10px;padding:7px 9px;font-size:13px;margin:0 5px 5px 0;background:#ecdfcc;vertical-align:top}
+#swatches fieldset:first-child {padding-right:30px}
+#swatches i {display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:50%;vertical-align:middle}
+#swatches small {display:block;font-size:10px;color:#8b491c}
+#swatches button[aria-pressed=true] {background:#233b4a;color:white}
+#swatches button:disabled {background:#eee7dc;color:#6d6253;cursor:default}
+#patch,.tailor {display:flex;gap:12px}
+#patch label {font-size:13px;flex:1}
+#patch input {width:100%;padding:9px;border-radius:8px;background:#f0e4d4;margin-top:6px;text-transform:uppercase}
+#filter-note {color:#93440c;font-size:13px;margin:8px 0}
+.tailor {position:sticky;bottom:0;background:var(--cream);padding:12px 0 18px}
+.tailor button {font-size:15px;border-radius:12px;background:#eaddc6;padding:12px;flex:1}
+#wear {background:var(--orange);color:white}
+#wear:disabled {opacity:.4}
+@media(max-width:740px){
+  #wardrobe[open] {grid-template-columns:1fr;grid-template-rows:32% 68%}
+  #fitting {padding:6px;position:relative}
+  #fitting small,#fitting p {display:none}
+  #turn {position:absolute;bottom:8px;right:8px;font-size:12px}
+  #wardrobe .close {background:var(--cream)}
+  .outfit {padding:12px 14px 0}
+}

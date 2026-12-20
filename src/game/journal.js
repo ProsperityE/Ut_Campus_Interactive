@@ -178,7 +178,7 @@ export function journal(g,defaults){
     g.missions.cancel()
     g.save=defaults()
     g.spirit.reset()
-    g.player.setBlanket(blankets[0][1])
+    g.wardrobe.apply()
     g.discovery.reset()
     g.stars.sync()
     g.persist()

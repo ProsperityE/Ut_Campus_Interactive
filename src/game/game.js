@@ -1,3 +1,4 @@
+import {wardrobe} from './wardrobe.js'
 import {spirit} from './spirit.js'
 import {welcome} from './welcome.js'
 import {photography} from './photo.js'
@@ -11,7 +12,7 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({archive:{},overheard:[],cheers:[],bonus:0,places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
+const defaults=()=>({outfit:{},archive:{},overheard:[],cheers:[],bonus:0,places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -63,7 +64,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['challenge','offices','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
+  const overlays=['wardrobe','challenge','offices','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
@@ -80,6 +81,7 @@ export function createGame(context,base){
   g.activities=landmarks(g)
   g.spirit=spirit(g)
   g.journal=journal(g,defaults)
+  g.wardrobe=wardrobe(g)
   g.photo=photography(g)
   g.intro=welcome(g)
   window.addEventListener('keydown',e=>{
@@ -95,6 +97,7 @@ export function createGame(context,base){
     if(g.paused())return
     g.action=null
     g.stars.update()
+    g.wardrobe.update()
     g.discovery.update()
     g.rides.update()
     g.activities.update()

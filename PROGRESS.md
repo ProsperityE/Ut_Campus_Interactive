@@ -1,6 +1,6 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 3 of 7.** Next up is Bevo’s wardrobe, including the gear won in Steps 2 and 3.
+**Round B checkpoint · Step 4 of 7.** Next are walkers, conversation choices and the original dialogue pack.
 
 ## Step 1 · Make Campus Spirit change the mall
 
@@ -19,6 +19,12 @@ Build and Chromium passed with no console, HTTP or script errors. Scripted check
 Memorial Stadium has random defensive gaps and a hurdle cooldown. Gregory requires a separate aim and release for three baskets. At the pond, steer three red-eared sliders past drifting logs. At Bass Concert Hall, conduct an original accelerating rhythm exercise. The [venue and wildlife references](src/data/activities.js) include UT reporting on Gregory basketball, DKR, pond life and the Longhorn Band. The rescue and concert are imagined activities. The first win earns Spirit and a gear entitlement. Winning at the pond also brings the 3D turtles to the surface.
 
 The production build and Chromium test passed without console, script or HTTP errors. Exercised the controls in all four games and a shootout replay. Difficulty and audio balance need human feedback.
+
+## Step 4 · Dress Bevo in earned and free gear
+
+Customize Bevo opens from the title and pause menus. A second small 3D scene shows the same animated rig, patterns, saddle lettering, horn fittings, accessories and name tag. The crest on the blanket has been replaced by original fabric patterns. Galloping on foot can leave confetti or sparks. Gear earned in the missions and skill games now appears in the locker. Randomize chooses available options. Wear it saves on this device. The eight-character filter catches common profanity and several substitutions. It is a local filter and can miss creative spellings.
+
+Build and Chromium passed with no script, console or HTTP errors. Tested both entry points, randomize, letter filtering, storage, the class cap lock and photo mode with the new outfit.
 
 # Round A · A campus adventure
 
