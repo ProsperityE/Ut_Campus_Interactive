@@ -1,3 +1,11 @@
+# Round C1 · Real building heights
+
+## Step 1 · Audit the original heights
+
+The [audit](docs/heights-audit.md) accounts for all 1,201 exported footprints. 698 have a positive height, 145 use positive levels alone and 354 use archetype defaults. Three underground footprints and one grandstand have zero levels and separate handling. Today removes the demolished Erwin Center. The 80 priority buildings include all six requested corridors, with measured distances, original inputs and links to the map features.
+
+Build, audit and Chromium passed without console, script or HTTP errors. The next step separates surveyed, published and estimated dimensions.
+
 # Student dialogue · Variety and timing
 
 ## Step 1 · Keep triggered lines out of the ambient pool
