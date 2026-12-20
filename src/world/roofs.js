@@ -158,6 +158,34 @@ function flatDetails(detail, building, spec, triangles, points) {
   }
 }
 
+// Dobie's map polygon describes the retail center. Estimate a separate
+// glass shaft over its Guadalupe side from the two cited exterior views.
+export function dobieTower(batch, building, glass) {
+  const {x,z,height,floors} = building
+  const base = height * 3/floors
+  const rise = height - base
+  const trim = '#23323d', roof = '#7d8b8b'
+  const at = frame(x-11,z+6,-Math.sin(Math.PI/36),Math.cos(Math.PI/36))
+  block(batch,at,0,base+rise/2,0,27,rise,27,trim)
+  block(batch,at,0,height,0,27,.34,27,roof)
+  for (let i = 0; i < 4; i++) {
+    const angle = i*Math.PI/2 - Math.PI/36
+    const side = frame(x-11,z+6,Math.sin(angle),Math.cos(angle))
+    // Narrow returns at each corner sit behind the main glazed bays.
+    block(batch,side,0,base+rise/2,15,21,rise,3,trim)
+    block(batch,side,0,height,15,21.22,.34,3,roof)
+    for (const [u,width,depth,bays] of [[-12,3,13.5,1],[0,21,16.5,7],[12,3,13.5,1]]) {
+      panel(batch,side,u,base+rise/2,depth+.025,width-.25,rise-.3,'#8fc0c6',glass,bays,floors-3)
+      for (let n=0; n<=bays; n++) {
+        block(batch,side,u+width*(n/bays-.5),base+rise/2,depth+.12,.23,rise,.32,trim)
+      }
+    }
+  }
+  block(batch,at,0,height+1.1,0,8.4,2.2,6.8,trim)
+  block(batch,at,0,height+2.2,0,8.9,.22,7.3,roof)
+  return base
+}
+
 // Fit a recessed upper wing inside a flat roof. Test a lattice aligned
 // with its longest edge so L-shaped wings and open courtyards stay clear.
 export function upperWing(batch, building, spec, tile, rows) {

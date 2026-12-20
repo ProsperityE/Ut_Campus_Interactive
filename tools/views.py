@@ -67,6 +67,17 @@ if study:
         ["sac",[15,76,6],[282,6,129]],
     ]
     if len(sys.argv)>2: views = [v for v in views if v[0] in sys.argv[2:]]
+if sys.argv[1]=='heights':
+    # Today, with in-game vegetation. Oblique overview uses the longer
+    # visibility range of the other campus overview captures.
+    views = [
+        ('01-south-mall',[-22,4.2,266],[1.75,27,0]),
+        ('02-speedway',[221,3,-60],[196,10,218]),
+        ('03-drag',[-216,5,-95],[-244,14,260]),
+        ('06-overview',[-226,257,617],[88,4,0]),
+    ]
+    if len(sys.argv)>2:
+        views=[v for v in views if v[0] in sys.argv[2:]]
 out=Path('screenshots')/('landmarks' if study else sys.argv[1])
 out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
@@ -93,6 +104,7 @@ with sync_playwright() as p:
         const bird=id.startsWith('06'), night=id.startsWith('07')
         sky.setHour(night || id==='fac' ? 22 : 10)
         camera.fov=({'old-main':39,sac:13,wel:46,unb:57,pcl:36,fac:47,eer:42})[id]||58
+        if (window.skylineReview) camera.fov=({'01-south-mall':42,'02-speedway':54,'03-drag':49,'06-overview':55})[id]
         const h=g.heightAt?.(pos[0],pos[2])||0
         player.position.set(pos[0],h+.08,pos[2])
         const eye=pos[1]+h
@@ -128,6 +140,7 @@ with sync_playwright() as p:
         return [jpeg,renderer.info.render.calls,renderer.info.render.triangles,times]
       }
     }""")
+    pg.evaluate("value => {window.skylineReview=value}", sys.argv[1]=='heights')
     results=[]
     shots = [(None,*view) for view in views]
     if era_review:
@@ -136,7 +149,7 @@ with sync_playwright() as p:
             shots = [s for s in shots if s[0]+'/'+s[1] in sys.argv[2:]]
     if not shots:
         raise SystemExit('No matching views')
-    samples = int(sys.argv[2]) if not (study or era_review) and len(sys.argv)>2 else 0
+    samples = int(sys.argv[2]) if not (study or era_review or sys.argv[1]=='heights') and len(sys.argv)>2 else 0
     current = 'today'
     for era,name,pos,focus in shots:
         if era and era!=current:

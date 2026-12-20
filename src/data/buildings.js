@@ -41,6 +41,8 @@ export const archetypes = {
 // Authored multi-wing roof ridges are in the campus street grid, rotated
 // about five degrees clockwise relative to true north, [left,north,right,south].
 export const landmarks = {
+  d21: { ...concrete, wall:'#dbd4c6', trim:'#c2bab1', glass:'#364247', bay:4.2,
+    opening:.46, entrance:'glass', feature:'dobie-podium' },
   mai: { ...historic, name: 'Main Building', rows: 2, columns: 2, feature: 'clock tower, lantern colonnade and observation deck' },
   gea: {
     ...historic, name: 'Mary E. Gearing Hall', wall:'#ebd1a5', arches:false,

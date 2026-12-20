@@ -6,7 +6,7 @@ import { buildingName, entrances, lettering } from './entrances.js'
 import { createReveals } from './reveals.js'
 import { createFacades } from './facades.js'
 import { block, frame, Masonry, panel, floorLevel } from './masonry.js'
-import { campus, roof, upperWing } from './roofs.js'
+import { campus, dobieTower, roof, upperWing } from './roofs.js'
 import { heightAt } from './elevation.js'
 
 const bespoke = new Set(['std','mca','lbj','bma','pac','capitol','stadiumWing'])
@@ -300,7 +300,9 @@ function shell(body, detail, building, spec, lookup, reveals, instance) {
   const tile=lookup.get(spec)
   // A few authored facades span multiple levels per opening (e.g. Gregory).
   const total = spec.rows || building.floors || Number(tags['building:levels']) || Math.max(1,Math.round(building.height/3.8))
-  const h = upperWing(body,building,spec,tile+1,total)
+  const h = spec.feature==='dobie-podium'
+    ? dobieTower(body,building,lookup.get(archetypes.curtain)+1)
+    : upperWing(body,building,spec,tile+1,total)
   const rows = Math.max(1, Math.round(total * h / building.height))
   const tint = spec.feature ? '#ffffff' : ['#f4eee7','#fafafa','#fff3ef','#eee3d4'][Math.abs(Math.round(building.x))%4]
   roof(body,h===building.height?building:{...building,height:h},spec,detail)

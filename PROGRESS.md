@@ -18,6 +18,25 @@ The converter now assigns 59 curated footprint heights plus the separate Tower, 
 
 Production build and Chromium passed. The rendered roof apex measured 93.5736 m in both eras with a Tower. The stadium stayed at 22 m in 1969 and 63 m today. No page, console or request errors. `npm run test:heights` covers source precedence, deterministic variation, movement and camera collisions on 99 exterior and courtyard rings across the eras, 174 clear fast-travel arrivals at 1× and 2×, and all eight mission routes. Next, compare the four skylines to photographs.
 
+## Step 4 · Compare the skylines
+
+The [review with four screenshots and 13 reference photographs](docs/skyline-review.md) compares the South Mall, Speedway, the Drag and a high southwest overview. Camera positions and dates differ, so the ranking is visual. The first overview revealed Dobie was extruded over the entire retail center. The revised glass shaft rises from a separate low podium. Two Commons captions also replaced proxy heights for Waterloo and Union on San Antonio. [Current evidence](docs/heights-sources.md) now includes **1 official, 17 secondary and 42 estimated heights**. The caption figures have no independent confirmation.
+
+The ten largest remaining discrepancies, ranked by their effect on the skyline, are as follows.
+
+1. PMA appears as a nearly uniform high block. The [UT photo](https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/) shows a lower wing and a pronounced tall core.
+2. The McCombs area east of the South Mall has oversized continuous tile roofs. The [CBA photos](https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/CBA/) show a flat-topped block over a lower glass front.
+3. The West Campus residential skyline repeats wide slab tops. Different setbacks, stepped crowns and separate cores are visible in the reference photos.
+4. Dobie’s stepped glass corners and rooftop crown are still too simple. Its position on the retail roof needs a survey.
+5. Neighboring MLK and Guadalupe commercial roofs form nearly uniform strips. The shops along the Drag have shorter sections and more changes in parapet height.
+6. The Tower belfry looks too wide relative to the shaft and the setback at the clocks is shallow. The published overall height holds.
+7. The broad pale wall over Main’s entrance hides much of the red roof profile seen above Littlefield.
+8. The two Gates Dell wings merge visually. The real projecting eaves and gap between wings split the roofline more clearly.
+9. Both malls expose much more wall and sky than in the photos. Narrow, short crowns make nearby halls look taller. Lowering the buildings alone would distort their scale.
+10. Distant roof silhouettes give way to open ground at the edge of the export. The aerial reference shows city blocks continuing to the horizon.
+
+Build and Chromium captures passed without page, console or request errors. The differences in upper-floor footprints and remaining estimates warrant the optional metadata-only lidar check.
+
 # Student dialogue · Variety and timing
 
 ## Step 1 · Keep triggered lines out of the ambient pool

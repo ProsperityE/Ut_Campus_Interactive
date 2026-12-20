@@ -459,17 +459,17 @@
     "id": "way/1208396284",
     "name": "Yugo Austin Waterloo",
     "floors": 30,
-    "heightMeters": 96,
-    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
-    "confidence": "estimate"
+    "heightMeters": 97.8408,
+    "source": "https://commons.wikimedia.org/wiki/File:Yugo_Austin_Waterloo.png",
+    "confidence": "secondary"
   },
   {
     "id": "way/380922462",
     "name": "Union on San Antonio",
     "floors": 29,
-    "heightMeters": 93,
-    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
-    "confidence": "estimate"
+    "heightMeters": 101.1936,
+    "source": "https://commons.wikimedia.org/wiki/File:Union_on_San_Antonio_from_the_Southeast.png",
+    "confidence": "secondary"
   },
   {
     "id": "way/1208654798",
