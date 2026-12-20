@@ -1,3 +1,4 @@
+import {journal} from './journal.js'
 import {landmarks} from './activities.js'
 import {lookout} from './lookout.js'
 import {collectibles} from './collectibles.js'
@@ -7,11 +8,17 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{},records:{},stars:[],stamps:{}})
+const defaults=()=>({places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
-  const g={...context,save:{...defaults(),...saved},time:0,
+  const save=defaults()
+  for(const key in save){
+    const value=saved?.[key]
+    if(value!=null&&typeof value===typeof save[key]&&Array.isArray(value)===Array.isArray(save[key]))save[key]=value
+  }
+  for(const era of ['1883','1969','today'])if(!Array.isArray(save.places[era]))save.places[era]=[]
+  const g={...context,save,time:0,
     get id(){return this.data.era.id},
     persist(){
       try{localStorage.setItem(storageKey,JSON.stringify(g.save))}
@@ -44,7 +51,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['challenge','arcade','lookout'].map(id=>document.getElementById(id))
+  const overlays=['challenge','arcade','lookout','journal','reset-confirm'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
@@ -59,8 +66,10 @@ export function createGame(context,base){
   g.stars=collectibles(g)
   lookout(g)
   g.activities=landmarks(g)
+  g.journal=journal(g,defaults)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
+    if(e.code==='KeyJ')return g.journal.open()
     g.rides.key(e)
   })
   g.update=(elapsed,wallTime)=>{
@@ -73,6 +82,7 @@ export function createGame(context,base){
     g.rides.update()
     g.activities.update()
     g.missions.update(wallTime??dt)
+    g.journal.update()
     prompt.hidden=!g.action
   }
   g.setWorld=(data,catalog,collision)=>{

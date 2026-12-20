@@ -110,7 +110,12 @@ export function makeBevo() {
     0.29-Math.hypot(x-0.51, y-0.98, z-0.64), 0.28-Math.hypot(x+0.38, y-1.43, z+0.62)
   ), 14, [0, 1, 0], [0, 0, 1])
   oval(0, 1.28, -0.94, 0.496, 0.495, 0.49, fur, 12)
-  blanket(triangle)
+  // Only recolor blanket triangles. Keep the T, trim, markings and fur intact.
+  const fabric=[]
+  blanket((a,b,c,tint)=>{
+    if(tint===0xb23a08)fabric.push(parts.at(-1).colors.length/3)
+    triangle(a,b,c,tint)
+  })
   // Leather collar with brass hardware.
   sweep([[0, 1.33, -1.13, 0.488, 0.486], [0, 1.30, -0.98, 0.515, 0.516]], 0x6d2c18, 16, [0, 1, 0], [0, 0, 1])
   for (const s of [-1, 1]) {
@@ -233,7 +238,13 @@ export function makeBevo() {
       leg.position.y = 0.008 + 0.838 * cos(leg.rotation.x) + Math.max(0.13 * reach, -0.183 * reach) + lift
     }
   }
-  return { root, animate, light, resetGait() { phase = motion = 0 } }
+  function setBlanket(hex){
+    const attr=body.children.find(child=>child.isMesh).geometry.attributes.color
+    const c=new THREE.Color(hex)
+    for(const start of fabric)for(let i=0;i<3;i++)attr.setXYZ(start+i,c.r,c.g,c.b)
+    attr.needsUpdate=true
+  }
+  return { root, animate, light, setBlanket, resetGait() { phase = motion = 0 } }
 }
 
 // Drape the blanket over the back. Breaks in the grid describe woven borders

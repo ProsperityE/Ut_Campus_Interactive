@@ -176,6 +176,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
       chase=createChaseCamera(camera,{x:position.x,z:position.z,yaw},collision,data.buildings)
       teleport({x:position.x,z:position.z,yaw},elapsed,night)
     },
+    setBlanket:bevo.setBlanket,
     refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
     get size() { return size },
     get radius() { return RADIUS * size },

@@ -33,6 +33,7 @@
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
     <div id="scores" class="glass"><span id="places-score"></span></div>
+    <button id="next-goal" class="glass" title="Select the suggested goal"><i data-icon="arrow"></i><small></small><span></span></button>
     <div id="notices" role="status" aria-live="polite"></div>
     <button id="discovery" hidden>
       <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
@@ -61,6 +62,7 @@
       <div><output>0 km/h</output><meter min="0" max="1" value="1" aria-label="Ride energy"></meter></div>
     </div>
     <footer class="glass">
+      <button id="open-journal"><kbd>J</kbd>Journal</button>
       <button id="help" aria-label="Help and controls (H)"><kbd>H</kbd>Help</button>
       <button id="open-map"><kbd>M</kbd><i data-icon="map"></i>Map</button>
     </footer>
@@ -93,6 +95,7 @@
       <dt>1883 / 1969 / Today</dt><dd><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Read nearby history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
+      <dt>Campus Journal</dt><dd><kbd>J</kbd></dd>
       <dt>Help</dt><dd><kbd>H</kbd></dd>
       <dt>Pause / close</dt><dd><kbd>Esc</kbd></dd>
     </dl>
@@ -183,6 +186,22 @@
         </details>
       </section>
     </article>
+  </dialog>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <header>
+      <button aria-label="Close journal" data-icon="close" class="circle close"></button>
+      <small id="percent"></small><h2 id="journal-title">Campus Journal</h2>
+      <progress id="journal-meter" max="1" aria-label="Game completion"></progress>
+      <div id="journal-tally"></div>
+    </header>
+    <nav id="journal-tabs" aria-label="Journal sections"></nav>
+    <section id="journal-body"></section>
+    <section class="journal-foot"><span>Saved on this device</span><button id="reset-progress">Reset progress</button></section>
+  </dialog>
+  <dialog id="reset-confirm" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset this journal?</h2>
+    <p>All discoveries, stars, medals, stamps, awards and blankets on this device will be cleared. Your graphics settings will stay.</p>
+    <form method="dialog"><button>Keep progress</button><button type="button" id="do-reset">Reset everything</button></form>
   </dialog>
   <dialog id="lookout" class="glass" aria-label="Tower lookout">
     <button value=".45">← Turn</button><strong>Tower lookout</strong><button value="-.45">Turn →</button><button value="exit">Back to Bevo</button>

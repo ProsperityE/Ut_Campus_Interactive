@@ -121,6 +121,25 @@ with sync_playwright() as pw:
         pg.fill('#query','Gregory Gym')
         pg.locator('#results button').first.click()
         assert not pg.is_visible('#teleport') and pg.is_visible('#read-place')
+    if step==7:
+        js("""go(-4,48);go(-21,199);go(-63,72);g.save.stamps.view=true;g.journal.check()""")
+        key('j')
+        assert pg.is_visible('#journal[open]')
+        def tab(name): pg.locator('#journal-tabs button').filter(has_text=name).click()
+        tab('Facts')
+        pg.locator('#journal-body button').first.click()
+        assert pg.is_visible('#story')
+        key('Escape')
+        for name in ['Collectibles','Missions','Eras','Rewards']:
+            tab(name)
+            assert pg.locator('#journal-body .entry').count()>0
+        pg.locator('#journal-body button').filter(has_text='Wear').last.click()
+        assert js("return !!JSON.parse(localStorage.getItem('bevo.campus.progress.v1')).blanket")
+        click('#reset-progress')
+        click('#do-reset')
+        assert js("return !g.save.stars.length&&!g.save.blanket&&!g.save.awards.length")
+        key('Escape')
+        assert pg.is_visible('#next-goal')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

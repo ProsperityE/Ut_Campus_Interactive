@@ -107,10 +107,10 @@ export function createHistory(camera,player,data,catalog,resume){
   const dialog=$('story'),layer=$('stories'),prompt=$('near-history')
   const projected=new Vector3()
   let markers=[], walls=[], smaller=[], active, lastUpdate=0
-  function show(place){
+  function show(place,era=data.era.id){
     if(dialog.open || !place)return
     player.setEnabled(false)
-    populate(place,data.era.id)
+    populate(place,era)
     dialog.showModal()
     dialog.scrollTop=0
   }

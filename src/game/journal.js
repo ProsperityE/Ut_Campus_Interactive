@@ -1,0 +1,178 @@
+import {eraName,placeId,cardFor} from './discovery.js'
+import {stars} from '../data/stars.js'
+import {missions} from '../data/missions.js'
+import {awards,blankets} from '../data/rewards.js'
+import {activities} from '../data/activities.js'
+import {nextGoal} from './goals.js'
+import './journal.css'
+
+const $=id=>document.getElementById(id)
+const tabs=['Places discovered','Facts unlocked','Collectibles','Missions','Eras explored','Rewards']
+function element(tag,text,parent){
+  const el=document.createElement(tag)
+  el.textContent=text
+  parent.append(el)
+  return el
+}
+export function journal(g,defaults){
+  const dialog=$('journal'),list=$('journal-body'),nav=$('journal-tabs')
+  const discover=g.discovery,eras=Object.keys(discover.all)
+  const goal=nextGoal(g)
+  let page=0,last=-1
+  function unlocked(era,p){return discover.visited(era).includes(placeId(p))}
+  function metrics(){
+    const s=g.save,records=Object.values(s.records)
+    const stories=new Set()
+    for(const id of eras){
+      const seen=new Set(discover.visited(id))
+      for(const p of discover.all[id])if(p.story&&seen.has(placeId(p)))stories.add(p.story)
+    }
+    const count=(...names)=>names.filter(n=>s.stamps[n]).length
+    return {
+      places:eras.reduce((n,id)=>n+discover.visited(id).length,0),
+      founding:discover.visited('1883').length,
+      stars:s.stars.length,shared:s.stars.filter(id=>id.startsWith('all-')).length,
+      eras:s.eras.length,stories:stories.size,
+      missions:records.length,gold:records.filter(r=>r.medal==='Gold').length,
+      delivery:['time','future'].filter(k=>s.records[k]).length,
+      stamps:Object.keys(s.stamps).length,sports:count('gre','std'),
+      water:count('pond','fountain'),rides:s.rides.length
+    }
+  }
+  function check(){
+    const s=g.save
+    let dirty=false
+    if(!s.eras.includes(g.id)){s.eras.push(g.id);dirty=true}
+    if(g.player.speed>1&&g.player.mode&&!s.rides.includes(g.player.mode)){
+      s.rides.push(g.player.mode)
+      dirty=true
+    }
+    const values=metrics()
+    for(const [name,,key,n] of awards){
+      if(s.awards.includes(name)||values[key]<n)continue
+      s.awards.push(name)
+      const prize=blankets.find(b=>b[2]===s.awards.length)
+      g.notify('Achievement · '+name+(prize?' · '+prize[0]+' blanket unlocked':''))
+      dirty=true
+    }
+    if(dirty)g.persist()
+    return values
+  }
+  function row(title,detail,label,fn){
+    const el=element('div','',list)
+    el.className='entry'
+    const left=element('div','',el)
+    element('strong',title,left)
+    if(detail)element('p',detail,left)
+    if(label){
+      const button=element('button',label,el)
+      button.onclick=fn
+      button.disabled=!fn
+    }
+    return el
+  }
+  function render(i){
+    page=i
+    const s=g.save,stats=check()
+    const max=discover.total+stars.length+missions.length+eras.length+Object.keys(activities).length+awards.length
+    const n=stats.places+stats.stars+stats.missions+stats.eras+stats.stamps+s.awards.length
+    $('percent').textContent=Math.floor(100*n/max)+'% complete'
+    $('journal-meter').value=n/max
+    $('journal-tally').textContent=stats.places+' places · '+stats.stars+' stars · '+stats.missions+' medals · '+stats.stamps+' stamps · '+s.awards.length+' awards'
+    for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-pressed',i===j)
+    list.replaceChildren()
+    list.scrollTop=0
+    if(i<2){
+      if(!stats.places)row('Your first stop awaits','Approach a building, visit the pond or find the Battle Oaks. A discovery unlocks a fact.')
+      for(const era of [g.id,...eras.filter(id=>id!==g.id)]){
+        const found=discover.all[era].filter(p=>unlocked(era,p))
+        element('h3',eraName(era)+' · '+found.length+' / '+discover.all[era].length,list)
+        for(const p of found){
+          const card=cardFor(p)
+          const detail=i?card.hook??card.moments.at(-1)[1]:card.desc
+          row(p.name,detail,'Read',()=>g.history.show(p,era))
+        }
+      }
+    }else if(i===2){
+      row(stats.stars+' of 60 stars',stats.stars<30?'Find '+(30-stats.stars)+' more to unlock map hints.':'Map hints are available. Look inside the dotted circles.')
+      for(const era of [...eras,'all']){
+        const items=stars.filter(t=>t.era===era)
+        const found=items.filter(t=>s.stars.includes(t.id))
+        const group=row(era==='all'?'Shared across eras':eraName(era),found.length+' / '+items.length)
+        const band=element('div','',group.firstChild)
+        band.className='constellation'
+        for(const item of items)element('span',s.stars.includes(item.id)?'★':'☆',band)
+      }
+    }else if(i===3){
+      for(const m of missions){
+        const r=s.records[m.id]
+        row(m.name,eraName(m.era)+' · '+(r?r.medal+' in '+r.seconds.toFixed(1)+' s':m.brief),
+          r?'Retry':'Details',()=>{dialog.close();g.missions.open(m)})
+      }
+    }else if(i===4){
+      for(const era of eras){
+        row(eraName(era)+(s.eras.includes(era)?' · Visited':' · Unexplored'),
+          discover.visited(era).length+' / '+discover.all[era].length+' places',era===g.id?'Here':'Visit',
+          era===g.id?null:()=>{dialog.close();g.changeEra(era)})
+      }
+      element('h3','Landmark stamps · '+stats.stamps+' / '+Object.keys(activities).length,list)
+      for(const [key,[name]] of Object.entries(activities)){
+        const site=g.activities.sites.find(a=>a.place.story===key)
+        const place=site?.place??eras.flatMap(id=>discover.all[id]).find(p=>p.story===key)
+        const pin=site&&!g.missions.current
+        row((s.stamps[key]?'✓ ':'')+name,place?.name,pin?'Pin':null,pin?()=>{
+          g.setTarget({x:site.x,z:site.z,name})
+          dialog.close()
+        }:null)
+      }
+    }else{
+      element('h3','Bevo’s blankets',list)
+      blankets.forEach(([name,color,threshold],id)=>{
+        const equipped=s.blanket===id,ready=s.awards.length>=threshold
+        const item=row(name,ready?'Unlocked':threshold+' achievements',equipped?'Wearing':ready?'Wear':'Locked',
+          ready&&!equipped?()=>{
+            s.blanket=id
+            g.player.setBlanket(color)
+            g.persist()
+            g.redraw(0)
+            render(5)
+          }:null)
+        item.style.borderLeft='7px solid #'+color.toString(16).padStart(6,'0')
+      })
+      element('h3','Achievements · '+s.awards.length+' / '+awards.length,list)
+      for(const [name,task,key,total] of awards){
+        row((s.awards.includes(name)?'✓ ':'')+name,task+' · '+Math.min(total,stats[key])+'/'+total)
+      }
+    }
+  }
+  for(const [i,name] of tabs.entries())element('button',name,nav).onclick=()=>render(i)
+  function open(tab=page){
+    g.player.setEnabled(false)
+    $('reset-progress').textContent='Reset progress'
+    render(tab)
+    dialog.showModal()
+  }
+  $('open-journal').onclick=()=>open()
+  $('reset-progress').onclick=()=>{
+    $('reset-confirm').showModal()
+  }
+  $('do-reset').onclick=()=>{
+    $('reset-confirm').close()
+    g.missions.cancel()
+    g.save=defaults()
+    g.player.setBlanket(blankets[0][1])
+    g.discovery.reset()
+    g.stars.sync()
+    g.persist()
+    last=-1
+    $('notices').replaceChildren()
+    render(0)
+  }
+  dialog.querySelector('.close').onclick=()=>dialog.close()
+  dialog.onclose=()=>g.player.setEnabled(!g.paused())
+  g.player.setBlanket(blankets[g.save.blanket]?.[1]??blankets[0][1])
+  return {open,check,update(){
+    if(g.time-last>.38){last=g.time;check()}
+    goal()
+  }}
+}

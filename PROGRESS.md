@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 6 of 10.** Next are the journal, achievements, blanket rewards and goals.
+**Round A checkpoint · Step 7 of 10.** Next is photo mode with cross-era overlays.
 
 ## Step 1 · Discover places as you explore
 
@@ -37,6 +37,12 @@ Production build and Step 5 Chromium check passed without errors. The check ente
 The map has switches for Missions, Landmarks, Place names, Future sites and Collectible hints. Future sites can appear beside current destinations in historical eras. Hints unlock at 30 stars. Search remains available even with names hidden. A selected landmark can pin its activity directly. Future previews cannot start travel.
 
 Production build and Step 6 Chromium checks passed without script, HTTP or console errors. The check exercised all five toggles, disabled and unlocked hints, the activity pin, search with labels hidden, travel availability and a future preview.
+
+## Step 7 · Record discoveries, medals and rewards in the Campus Journal
+
+J opens five progress sections plus Rewards. Discoveries unlock fact cards in their own era. Places, stars, medals, stamps, eras and awards each contribute one point per item to the overall percentage. The 25 achievements unlock Bluebonnet, Live oak and Texas gold blankets at 3, 8 and 15 awards. Players can equip them from Rewards. A suggested nearby goal shows a direction and distance until a mission takes over guidance.
+
+The journal saves locally in this browser. Reset requires confirmation and keeps graphics settings. The current era counts again immediately after reset. The production build and Chromium journal test passed without errors, including opening a sourced card from the journal, navigating all sections, equipping a reward, reading the saved choice and resetting it.
 
 # Phase 3 · Visibility, history and controls
 
