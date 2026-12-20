@@ -3,12 +3,16 @@ import {placeId} from './discovery.js'
 // Keep the suggestion separate from the waypoint the player chose.
 export function nextGoal(g){
   const goal=document.querySelector('#next-goal')
-  let last=-1
+  let last=-1,lastEra,lastX=Infinity,lastZ=Infinity
   return function update(){
     goal.hidden=!!g.missions.current
-    if(goal.hidden||g.time-last<.45)return
-    last=g.time
     const {x,z}=g.player.position
+    if(goal.hidden)return
+    if(g.id===lastEra && g.time-last<.45 && Math.hypot(x-lastX,z-lastZ)<10)return
+    last=g.time
+    lastEra=g.id
+    lastX=x
+    lastZ=z
     let best=Infinity,suggestion
     function offer(target,label,priority,action){
       const d=Math.hypot(target.x-x,target.z-z)
@@ -27,9 +31,10 @@ export function nextGoal(g){
       if(!(p.story||p.building)||visited.includes(placeId(p)))continue
       offer(p,'Discover '+p.name,p.story?4:19,()=>g.setTarget(g.catalog.destination(p)))
     }
+    const includeDistantStars=!suggestion||g.save.stars.length>=30
     for(const s of g.stars.active){
       const dx=s.x-x,dz=s.z-z
-      if(dx*dx+dz*dz<52*52||!suggestion){
+      if(dx*dx+dz*dz<52*52||includeDistantStars){
         offer(s,'Look for a star',10,()=>{
           const scale=g.save.stars.length>=30?20:45
           g.setTarget({x:Math.round(s.x/scale)*scale,z:Math.round(s.z/scale)*scale,name:'Star search area'})

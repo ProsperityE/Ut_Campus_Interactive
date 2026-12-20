@@ -87,6 +87,7 @@ export function landmarks(g){
       site.obj.visible=d<68
       if(!site.obj.visible)continue
       const gem=site.obj.children[0]
+      gem.visible=d>3.8
       gem.position.y=2.6+.2*Math.sin(g.time*3)
       gem.rotation.y=g.time
       if(d<nearest){nearest=d;nearby=site}

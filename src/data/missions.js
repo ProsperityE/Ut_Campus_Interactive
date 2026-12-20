@@ -13,7 +13,7 @@ export const missions=[
       [34,57,'East meadow'],[-80,52,'Pick up the picnic'],[-174,-138,'Reach the Battle Oaks']]),
   route('time','Time Courier','1883',0,[27,40,65],
     'Collect a letter at Old Main. Switch to Today on the open lawn and deliver it to the Tower.',[
-      [-33,36,'Old Main'],[-171,31,'Collect the letter on the west lawn'],[-64,47,'Cross the West Mall','today'],[-5,58,'Deliver to the Tower','today']]),
+      [-49,43,'Old Main'],[-171,31,'Collect the letter on the west lawn'],[-64,47,'Cross the West Mall','today'],[-5,58,'Deliver to the Tower','today']]),
   route('courier','1969 Courier','1969',2,[14,23,45],
     'Pedal a campus newspaper from the Texas Union across West Mall to the Tower.',[
       [-179,28,'Texas Union'],[-91,36,'Pass the library'],[-5,61,'Deliver to the Tower']]),

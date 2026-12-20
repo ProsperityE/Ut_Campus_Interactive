@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A campus adventure · Bevo’s Campus Time Machine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11222d;color:#fff4dd;font:16px system-ui,sans-serif}
+main{width:min(1440px,96%);margin:auto;padding:18px 0 28px}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin:0 0 18px}
+header strong{font:700 24px Georgia,serif;margin-right:auto}
+header small{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:#f7ba74}
+figure{margin:0}
+#scene{display:block;max-height:69vh;max-width:100%;margin:auto;border-radius:10px}
+nav{justify-content:center;margin:14px 0 18px}
+button,select{font:inherit;color:inherit;border:1px solid #53616a;background:#1e3541;border-radius:10px;padding:10px 15px;cursor:pointer}
+button:hover{background:#435b67}
+button:focus-visible,select:focus-visible{outline:3px solid #ffb567}
+select{flex:1;max-width:480px;min-width:0}
+aside {display:flex;gap:9px;overflow:auto;scrollbar-width:thin;padding:4px 3px 12px}
+aside button{padding:4px;position:relative;flex-shrink:0}
+aside img{width:130px;display:block;border-radius:6px}
+aside span {position:absolute;bottom:6px;left:6px;font:bold 12px system-ui,sans-serif;padding:3px 6px;background:#142834e8;border-radius:6px}
+aside button[aria-pressed=true]{border-color:#ffae61;background:#b85414}
+p{margin:9px 0;color:#b9c9ce;font-size:13px;text-align:center;line-height:1.5}
+@media(max-width:630px){button,select{font-size:13px;padding:9px}aside img{width:88px}header strong{font-size:21px}}
+</style>
+</head>
+<body><main>
+<header><strong>Bevo’s Campus Time Machine</strong><small>Round A · Feature review</small></header>
+<figure><a id="link"><img id="scene" alt=""></a></figure>
+<nav><button id="prev" aria-label="Previous image">←</button><select id="views" aria-label="Choose image"></select><button id="next" aria-label="Next image">→</button></nav>
+<aside aria-label="All images"></aside>
+<p>Use the arrow keys to browse. Select the large image to see it at full size.</p>
+<p>Captured from the game in Chromium. Scripted visits and pickups show later rewards. The South Mall PNG came from photo mode.</p>
+</main>
+<script>
+const items=[["01-welcome.jpg","Start on the South Mall"],["02-preview.jpg","Preview a scooter ride"],["03-controls.jpg","Controls before play"],["04-discovery.jpg","Discover Old Main in 1883"],["05-history.jpg","Read a landmark history"],["06-tour.jpg","Quick tour in 1969"],["07-touchdown.jpg","Breakaway touchdown"],["08-scooter.jpg","Scooter boost"],["09-bike.jpg","Bike sprint"],["10-pickup.jpg","Borrow a parked ride"],["11-map.jpg","Mission flags and layers"],["12-mission.jpg","Speedway Dash briefing"],["13-race.jpg","Timed run and navigation"],["14-medal.jpg","Gold medal and retry"],["15-star.jpg","Spot a hidden star"],["16-found.jpg","Collect a star"],["17-lookout.jpg","Look out from the Tower"],["18-fountain.jpg","Conduct the fountain"],["19-pond.jpg","Call the turtles"],["20-free-throw.jpg","Gregory Gym free throw"],["21-memory.jpg","Welch Hall memory game"],["22-aim.jpg","Texas Union timing challenge"],["23-unlocked-hints.jpg","Unlock collectible hints"],["24-places.jpg","Places discovered"],["25-facts.jpg","Facts unlocked"],["26-stars.jpg","Star progress by era"],["27-medals.jpg","Mission records"],["28-eras.jpg","Eras and landmark stamps"],["29-rewards.jpg","Blanket rewards and achievements"],["30-blanket.jpg","Wear a new blanket"],["31-photo.jpg","Orbit and film filter"],["32-south-mall.png","Captioned PNG export"],["33-then-and-now.jpg","Then and now overlay"],["34-future.jpg","Search future sites"],["35-time-courier.jpg","Time Courier era handoff"]]
+const $=id=>document.getElementById(id)
+const strip=document.querySelector('aside')
+let selected=0
+items.forEach(([src,title],i)=>{
+  const b=document.createElement('button'),img=new Image(),number=document.createElement('span')
+  b.title=title
+  b.setAttribute('aria-label',title)
+  img.src=src
+  img.alt=''
+  number.textContent=i+1
+  b.append(img,number)
+  b.onclick=()=>show(i)
+  strip.append(b)
+  $('views').add(new Option((i+1)+' / '+items.length+' · '+title,i))
+})
+function show(i){
+  selected=(i+items.length)%items.length
+  const [src,title]=items[selected]
+  $('scene').src=src
+  $('link').href=src
+  $('scene').alt=title
+  $('views').value=selected
+  for(const [n,b] of [...strip.children].entries())b.setAttribute('aria-pressed',String(n===selected))
+  const b=strip.children[selected]
+  strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2
+}
+$('views').onchange=e=>show(+e.target.value)
+$('prev').onclick=()=>show(selected-1)
+$('next').onclick=()=>show(selected+1)
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT')return
+  if(e.key==='ArrowRight')show(selected+1)
+  if(e.key==='ArrowLeft')show(selected-1)
+}
+show(0)
+</script>
+</body></html>

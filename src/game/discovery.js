@@ -8,11 +8,11 @@ export const cardFor=p=>HISTORY[p.story]??siteCard(p.building)
 export const eraName=id=>id==='today'?'Today':id
 export const eligible=p=>p.building||p.story
 
-function range(p,x,z){
+function range(p,x,z,margin=20){
   const rings=(p.building??p.area)?.rings
   if(!rings)return Math.hypot(p.x-x,p.z-z)
   const b=p.box??=bounds(rings[0])
-  if(x<b.left-20||x>b.right+20||z<b.top-20||z>b.bottom+20)return Infinity
+  if(x<b.left-margin||x>b.right+margin||z<b.top-margin||z>b.bottom+margin)return Infinity
   if(pointInPolygon(x,z,rings))return 0
   let min=Infinity
   for(const ring of rings){
@@ -40,18 +40,21 @@ export function discovery(g,base){
     const c=cardFor(p)
     current=p
     expires=g.time+8
+    card.style.opacity=1
     card.hidden=false
     card.querySelector('b').hidden=!fresh
-    const year=c.built?' · '+(p.building?.construction?'In progress':(c.label??'Built')+' '+c.built):''
+    const dateLabel=p.story==='old'?'West wing':c.label??(p.building?.construction?'Opens':'Built')
+    const year=c.built?' · '+dateLabel+' '+c.built:''
     card.querySelector('small span').textContent=(c.category??p.building?.tags.building?.replaceAll('_',' ').replace(/^yes$/,'Building')??'Campus')+year
     card.querySelector('strong').textContent=p.name
     card.querySelector('.blurb').textContent=c.desc
     card.querySelector('.hook').textContent='Did you know? '+(c.hook??c.moments.at(-1)[1])
-    card.animate([{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],250)
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],250)
   }
   card.onclick=()=>g.history.show(current)
   function update(){
     if(current){
+      if(range(current,g.player.position.x,g.player.position.z,60)>60)expires=Math.min(expires,g.time+.5)
       card.style.opacity=Math.min(1,(expires-g.time)*2)
       if(g.time>=expires){card.hidden=true;current=null}
     }

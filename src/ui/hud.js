@@ -101,6 +101,7 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
     try {
       await veil.animate([{opacity:0},{opacity:1}],duration).finished
       setTarget(null)
+      game.discovery.reset()
       player.teleport(landing,playTime,sky.clock.night)
       redraw(0)
       await veil.animate([{opacity:1},{opacity:0}],duration).finished

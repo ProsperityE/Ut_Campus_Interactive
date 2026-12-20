@@ -42,7 +42,7 @@ export function welcome(g){
     const portrait=innerWidth<720
     const a=.086+(reduced?0:.038*Math.sin(t*.29))
     p.preview(t)
-    const distance=portrait?9:6.7
+    const distance=portrait?9:8.6
     cam.position.set(p.position.x-Math.sin(a)*distance,p.position.y+2.52,p.position.z+distance*Math.cos(a))
     cam.rotation.set(.062,-a,0,'YXZ')
     cam.setViewOffset(innerWidth,innerHeight,portrait?0:-innerWidth*.206,portrait?innerHeight*.07:0,innerWidth,innerHeight)

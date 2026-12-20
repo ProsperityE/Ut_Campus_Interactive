@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 9 of 10.** Next is the feature review, screenshots and top ten improvements.
+**Round A checkpoint · Step 10 of 10.** Round A is complete. [Open the gallery](screenshots/round-a) or see [how to play](README.md).
 
 ## Step 1 · Discover places as you explore
 
@@ -55,6 +55,29 @@ Production build passed. Chromium checked orbit, filters, a real PNG download an
 The landing screen uses the real South Mall and a live Bevo model. Choose a starting ride, preview the controls, read rotating sourced facts and press Play. Quick tour visits Old Main, the 1969 stadium and modern Speedway. It offers three short tips and can be left at any stop. A separate one-time map hint appears on an ordinary first start. Development captures using ?debug can opt in to the intro with &welcome.
 
 Production build and Chromium passed with no console, script or HTTP errors. The test selected a ride, opened controls, cycled facts, started the game with the chosen ride and toggled photo mode from the keyboard.
+
+## Step 10 · Review the adventure and fix playtest issues
+
+[Browse all 35 captures](screenshots/round-a) or open [the viewer](screenshots/round-a/index.html) in the extracted project. The set includes the live introduction, quick tour, passive discovery, reading, ride controls, a complete race, collectible hints, six types of activity, journal sections, cosmetics, a saved PNG and the comparison overlay.
+
+**What changed in review.** The Old Main tour stop was so close to the courier flag that pressing E started the wrong activity. The start flag now sits farther west. The introduction gives Bevo more room, the handlebars clear his eyes and stars keep their face visible. A nearby activity diamond moves out of the way when the player stands on its ring. The journal records even short visits, the next goal responds to a warp or teleport immediately and distant discovery cards clear. Hints now have an outlined question mark.
+
+**What I exercised.** The final production build passed with Vite’s large-chunk warning. Chromium completed the gallery run and targeted corrections without console, HTTP or script errors. The two gallery versions loaded all images and passed keyboard navigation checks. The managed browser blocks local file navigation, so the project viewer ran on localhost and the single-file copy loaded directly as HTML in Chromium. Step 10 used scripted movement for Speedway Dash, which earned gold. The capture script also moved directly to sites and stars to illustrate later rewards. Counts vary between sessions. The other missions have route checks, with human difficulty testing still outstanding.
+
+**What still looks off.** Future-site labels can overlap the current landmark or Bevo. Turn the camera at the stadium to see this with Bellmont Hall. Nearby pickups can crowd the screen with simultaneous notices. Most of the smaller activities share two game mechanics. The campus and all ride speeds are game interpretations. The review used desktop Chromium with software WebGL and does not establish performance on player hardware.
+
+### Top ten next improvements
+
+1. Playtest every bronze, silver and gold threshold with first-time players on different laptops.
+2. Add route cues around corners and a recovery option when a rider overshoots a gate.
+3. Make the historical transition clearer with a handoff animation for the letter or postcard.
+4. Let players switch to a quieter HUD, with grouped toasts and fewer competing labels.
+5. Refine Bevo’s leg positions, pedals, riding posture and wheel contact on stairs.
+6. Give more landmarks bespoke interactions beyond the timing and pattern games.
+7. Expand touchscreen controls for jumps, sprinting, photo zoom and small landscape screens.
+8. Add more verified short building stories where the current cards only have directory or map facts.
+9. Offer save export and import, with independent slots for a shared computer.
+10. Measure initial loading time, memory and frame pacing on integrated GPUs, then split or defer the most expensive assets.
 
 # Phase 3 · Visibility, history and controls
 

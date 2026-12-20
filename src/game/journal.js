@@ -78,7 +78,10 @@ export function journal(g,defaults){
     const n=stats.places+stats.stars+stats.missions+stats.eras+stats.stamps+s.awards.length
     $('percent').textContent=Math.floor(100*n/max)+'% complete'
     $('journal-meter').value=n/max
-    $('journal-tally').textContent=stats.places+' places · '+stats.stars+' stars · '+stats.missions+' medals · '+stats.stamps+' stamps · '+s.awards.length+' awards'
+    const tally=(count,label)=>count+' '+label+(count===1?'':'s')
+    $('journal-tally').textContent=[tally(stats.places,'place'),tally(stats.stars,'star'),tally(stats.missions,'medal'),
+      tally(stats.stamps,'stamp'),tally(s.awards.length,'award')].join(' · ')
+    dialog.querySelector('.journal-foot span').textContent=g.volatile?'Saved for this visit only':'Saved on this device'
     for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-pressed',i===j)
     list.replaceChildren()
     list.scrollTop=0
@@ -172,7 +175,7 @@ export function journal(g,defaults){
   dialog.onclose=()=>g.player.setEnabled(!g.paused())
   g.player.setBlanket(blankets[g.save.blanket]?.[1]??blankets[0][1])
   return {open,check,update(){
-    if(g.time-last>.38){last=g.time;check()}
+    if(!g.save.eras.includes(g.id)||g.time-last>.38){last=g.time;check()}
     goal()
   }}
 }

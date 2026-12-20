@@ -64,12 +64,24 @@ export function collectibles(g){
   function hints(ctx,screen,zoom){
     if(g.save.stars.length<30)return
     ctx.save()
-    ctx.fillStyle='#f98b2138';ctx.strokeStyle='#b5470d'
-    ctx.setLineDash([4,3])
+    ctx.fillStyle='#f98b215c'
+    ctx.textAlign='center'
+    ctx.textBaseline='middle'
+    ctx.font='bold 13px "DM Sans", sans-serif'
     for(const s of active){
       const [u,v]=screen({x:Math.round(s.x/24)*24,z:Math.round(s.z/24)*24})
-      ctx.beginPath();ctx.arc(u,v,Math.max(9,19*zoom),0,7)
-      ctx.fill();ctx.stroke()
+      ctx.beginPath();ctx.arc(u,v,Math.max(11,19*zoom),0,7)
+      ctx.fill()
+      ctx.strokeStyle='#fff6d9';ctx.lineWidth=4;ctx.stroke()
+      ctx.save()
+      ctx.setLineDash([4,3])
+      ctx.strokeStyle='#a34107';ctx.lineWidth=2;ctx.stroke()
+      ctx.restore()
+      ctx.strokeText('?',u,v,20)
+      ctx.save()
+      ctx.fillStyle='#853406'
+      ctx.fillText('?',u,v,20)
+      ctx.restore()
     }
     ctx.restore()
   }
@@ -83,7 +95,9 @@ export function collectibles(g){
       if(!s.item.visible)continue
       const y=s.base+1.65+.22*Math.sin(t*3+s.x)
       s.item.position.set(s.x,y,s.z)
-      s.item.rotation.y=t*2
+      // Turn toward the chase camera so a star never vanishes edge-on.
+      s.item.rotation.y=Math.atan2(g.camera.position.x-s.x,g.camera.position.z-s.z)+.46*Math.sin(t*2)
+      s.item.rotation.z=.15*Math.sin(t*2.5)
       if(d<3.6){
         g.save.stars.push(s.id)
         burst={x:s.x,y,z:s.z,t}

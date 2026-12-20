@@ -1,6 +1,8 @@
 # Bevo’s Campus Time Machine
 
-Explore UT Austin as Bevo in 1883, 1969 and Today in a WebGL 2 browser. Use Node.js 22.12+ and npm. From the project root run
+Explore UT Austin as Bevo in 1883, 1969 and Today. Pick a ride and press **Play**, or choose **Quick tour** to see how campus changes across three eras. [Browse the feature gallery](screenshots/round-a).
+
+The game requires a WebGL 2 browser. Use Node.js 22.12+ and npm. From the project root run
 
 ```sh
 npm ci
@@ -14,15 +16,25 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | 1 / 2 / 3 or Tab | Walk, scooter or bicycle. Hold Shift to gallop, boost or sprint. Space hops on the bike. E borrows a parked ride. |
 | Shift + 1 / 2 / 3 or the era buttons | Visit **1883 — The Founding**, **1969 — Mid-Century** or **Today** |
 | W / S, A / D or arrow keys | Walk forward or backward, turn |
-| Shift + W | Gallop |
-| Space | Jump |
+| Shift + W | Gallop on foot, boost on a scooter or sprint on a bike |
+| Space | Jump on foot or hop on a bicycle |
 | Drag, scroll | Orbit, zoom |
-| E or an orange **i** | Read a nearby history. The top bar opens **Three Moments in UT History**. |
+| E | Follow the prompt to read, begin a challenge, enter a mission or borrow a ride. Orange **i** markers always open history. |
+| J | Open your Campus Journal, see medals and stamps, equip blankets or reset local progress. |
+| P | Pause for a photo. Drag to orbit, scroll to zoom, select a filter and save a captioned PNG. |
 | M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
 | T or Esc → Fast travel | Choose a major landmark for immediate travel. Arriving clears the previous waypoint. |
 | N or clock | Jump instantly to 10 am or 10 pm |
 | H or Help | Show all controls. Press H again or Esc to return. |
 | Esc or pause button | Close a story or the map, pause or resume. Adjust time, foliage density and graphics quality. |
+
+## What to try
+
+- **Explore.** Ride or walk up to a building. Your first visit in each era counts toward the total. An eight-second card unlocks a fact in the journal. Select **Next goal** for guidance.
+- **Race.** Choose a gold flag or mission in the map. Follow the mint checkpoints and the arrow. Gold, silver and bronze times are on the briefing. Fast travel ends the run. Time Courier and Postcard from ’69 require you to change eras after pickup. Press **E** at the prompt or use the era buttons.
+- **Collect.** Find 60 stars. Eight appear across all three eras and count once. Dotted search areas unlock at 30. A keyboard or pointer gesture enables the pickup sound.
+- **Play.** Look for mint diamonds or select **Pin activity** on a landmark. These fictional activities award journal stamps. The 25 achievements unlock three additional blanket colors. Progress saves in this browser on this site. Changing the server address or clearing site data can make that save unavailable.
+- **Compare.** After saving a photo, exit photo mode and change eras within nine meters of the same spot. A faint overlay lasts eight seconds. Move to dismiss it. Only the latest comparison is kept in memory.
 
 On the map, select **View history** for a landmark or **About this building** for a short card. In 1883 and 1969, switch to **Future sites** to preview places still to come. Travel stays in the current era. Click outside a story or press **Esc** to return.
 
@@ -41,6 +53,8 @@ Changing era keeps Bevo at the same coordinates and adjusts his height. If a bui
 ## Graphics and comparisons
 
 Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enabled. On the first run the game measures frame rate, picks a graphics preset and saves it in this browser. Press **Esc** to change it. The presets adjust shadow resolution, refresh rate, plant and building detail, and draw distance. Resolution also adapts during play.
+
+Open [the offline Round A viewer](screenshots/round-a/index.html) in the extracted project and browse with the arrow keys. With Vite on port 5173 and Python Playwright plus Chromium installed, `python3 tools/round-a.py 10` captures the gallery. The other step numbers run focused checks. Use `node tools/test-routes.mjs` and `node tools/test-stars.mjs` after a build for route clearance and reachability.
 
 See the [Phase 3 gallery](screenshots/phase3) for five landmark sightlines and five live history panels, including the view of the future Gregory Gym site in 1883.
 

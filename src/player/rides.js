@@ -50,10 +50,11 @@ function vehicle(bike){
     box(0,.4,0,.96,.055,2.31,black)
     for(const side of [1,-1])box(.38*side,.36,1.29,.22,.09,.04,0xfa4627)
   }
-  rod(front,[0,1.96,-1.86],.074,accent)
-  box(0,1.93,-1.86,1.84,.09,.1,chrome)
-  for(const s of [-1,1])box(s*.81,1.93,-1.86,.36,.13,.13,black)
-  box(0,1.73,-1.9,.26,.17,.15,0xfff3bc)
+  const bars=bike?1.68:1.48
+  rod(front,[0,bars,-2.19],.074,accent)
+  box(0,bars,-2.19,1.72,.09,.1,chrome)
+  for(const s of [-1,1])box(s*.78,bars,-2.19,.36,.13,.13,black)
+  box(0,bars-.15,-2.18,.26,.17,.15,0xfff3bc)
   bake()
   return {group,spin(distance){for(const w of wheels)w.rotation.x-=distance/radius}}
 }
