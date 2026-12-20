@@ -90,3 +90,19 @@
   #results {min-height:42px}
   #place-actions {max-height:85%;overflow:auto}
 }
+
+#spirit {display:grid;position:relative;grid-template-columns:1fr auto;font-size:11px;text-align:left;color:var(--gold);margin-top:3px;gap:4px 12px;width:100%}
+#spirit-bar {grid-column:1/-1;width:100%}
+#spirit-gain {position:absolute;opacity:0;right:-18px;top:-8px;font-size:18px;color:#ffdb70;text-shadow:0 1px 4px black}
+#hook {position:absolute;left:var(--edge);top:calc(var(--edge) + 146px);padding:9px 14px;border-radius:12px;font-size:14px}
+#salute {position:absolute;bottom:42%;left:50%;translate:-50%;opacity:0;color:#fff4c0;background:#a63f08;padding:9px 16px;border-radius:24px;font:700 22px var(--serif)}
+#journal-body>p {font-size:14px;line-height:1.4;color:#765943}
+@media(max-width:990px){
+  #hook {top:calc(var(--edge) + 130px);font-size:12px;padding:7px}
+  #spirit {font-size:10px}
+}
+@media(max-width:670px){
+  #hud .brand {display:flex;top:calc(var(--edge) + 102px);padding:7px}
+  #hud .brand h1,#hud .brand img {display:none}
+  #hook {top:calc(var(--edge) + 150px)}
+}

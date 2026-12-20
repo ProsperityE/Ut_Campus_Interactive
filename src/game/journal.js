@@ -1,3 +1,4 @@
+import {tiers} from './spirit.js'
 import {eraName,placeId,cardFor} from './discovery.js'
 import {stars} from '../data/stars.js'
 import {missions} from '../data/missions.js'
@@ -7,7 +8,7 @@ import {nextGoal} from './goals.js'
 import './journal.css'
 
 const $=id=>document.getElementById(id)
-const tabs=['Places discovered','Facts unlocked','Collectibles','Missions','Eras explored','Rewards']
+const tabs=['Traditions restored','Field notes','Stars','Overheard','Activities','Rewards']
 function element(tag,text,parent){
   const el=document.createElement(tag)
   el.textContent=text
@@ -74,10 +75,10 @@ export function journal(g,defaults){
   function render(i){
     page=i
     const s=g.save,stats=check()
-    const max=discover.total+stars.length+missions.length+eras.length+Object.keys(activities).length+awards.length
-    const n=stats.places+stats.stars+stats.missions+stats.eras+stats.stamps+s.awards.length
-    $('percent').textContent=Math.floor(100*n/max)+'% complete'
-    $('journal-meter').value=n/max
+    g.spirit.refresh()
+    const {tier,value}=g.spirit
+    $('percent').textContent='Campus Spirit · Tier '+tier+' · '+value+(tiers[tier]?' / '+tiers[tier][0]:' ★')
+    $('journal-meter').value=tiers[tier]?value/tiers[tier][0]:1
     const tally=(count,label)=>count+' '+label+(count===1?'':'s')
     $('journal-tally').textContent=[tally(stats.places,'place'),tally(stats.stars,'star'),tally(stats.missions,'medal'),
       tally(stats.stamps,'stamp'),tally(s.awards.length,'award')].join(' · ')
@@ -85,18 +86,34 @@ export function journal(g,defaults){
     for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-pressed',i===j)
     list.replaceChildren()
     list.scrollTop=0
-    if(i<2){
+    if(i===0){
+      element('h3','Restore campus spirit',list)
+      row('Every first counts','+20 per mission · +6 per landmark stamp · +4 per conversation · +3 per star · +2 per discovery or cheer in a new area.')
+      for(const [min,name,detail] of tiers)row((value>=min?'✓ ':min+' · ')+name,detail,
+        value>=min?'Visit':null,value>=min?()=>{
+          dialog.close()
+          g.travel(min===160?{x:-5,z:68,yaw:.09}:{x:-12,z:127,yaw:.09})
+        }:null)
+      element('p','In 1883, look for bunting, a gathering on the hill, picnic tables and fireworks.',list)
+      element('h3','Missions · '+stats.missions+' / '+missions.length,list)
+      for(const m of missions){
+        const r=s.records[m.id]
+        row(m.name,eraName(m.era)+' · '+(r?r.medal+' in '+r.seconds.toFixed(1)+' s':m.brief),
+          r?'Retry':'Details',()=>{dialog.close();g.missions.open(m)})
+      }
+    }else if(i===1){
       if(!stats.places)row('Your first stop awaits','Approach a building, visit the pond or find the Battle Oaks. A discovery unlocks a fact.')
       for(const era of [g.id,...eras.filter(id=>id!==g.id)]){
         const found=discover.all[era].filter(p=>unlocked(era,p))
         element('h3',eraName(era)+' · '+found.length+' / '+discover.all[era].length,list)
         for(const p of found){
           const card=cardFor(p)
-          const detail=i?card.hook??card.moments.at(-1)[1]:card.desc
+          const detail=card.hook??card.moments.at(-1)[1]
           row(p.name,detail,'Read',()=>g.history.show(p,era))
         }
       }
     }else if(i===2){
+      row('Star gear','Five stars unlock a sunset blanket. Every star gives 3 Spirit.')
       row(stats.stars+' of 60 stars',stats.stars<30?'Find '+(30-stats.stars)+' more to unlock map hints.':'Map hints are available. Look inside the dotted circles.')
       for(const era of [...eras,'all']){
         const items=stars.filter(t=>t.era===era)
@@ -107,11 +124,8 @@ export function journal(g,defaults){
         for(const item of items)element('span',s.stars.includes(item.id)?'★':'☆',band)
       }
     }else if(i===3){
-      for(const m of missions){
-        const r=s.records[m.id]
-        row(m.name,eraName(m.era)+' · '+(r?r.medal+' in '+r.seconds.toFixed(1)+' s':m.brief),
-          r?'Retry':'Details',()=>{dialog.close();g.missions.open(m)})
-      }
+      row('Things you hear on campus','Talk with students to save their best lines and gain 4 Spirit per new story.')
+      for(const line of s.overheard)row(line.text,eraName(line.era)+' · '+line.voice)
     }else if(i===4){
       for(const era of eras){
         row(eraName(era)+(s.eras.includes(era)?' · Visited':' · Unexplored'),
@@ -131,8 +145,8 @@ export function journal(g,defaults){
     }else{
       element('h3','Bevo’s blankets',list)
       blankets.forEach(([name,color,threshold],id)=>{
-        const equipped=s.blanket===id,ready=s.awards.length>=threshold
-        const item=row(name,ready?'Unlocked':threshold+' achievements',equipped?'Wearing':ready?'Wear':'Locked',
+        const equipped=s.blanket===id,ready=id===4?s.stars.length>=5:s.awards.length>=threshold
+        const item=row(name,ready?'Unlocked':id===4?'5 stars':threshold+' achievements',equipped?'Wearing':ready?'Wear':'Locked',
           ready&&!equipped?()=>{
             s.blanket=id
             g.player.setBlanket(color)
@@ -163,6 +177,7 @@ export function journal(g,defaults){
     $('reset-confirm').close()
     g.missions.cancel()
     g.save=defaults()
+    g.spirit.reset()
     g.player.setBlanket(blankets[0][1])
     g.discovery.reset()
     g.stars.sync()

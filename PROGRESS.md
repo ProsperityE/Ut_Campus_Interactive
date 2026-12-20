@@ -1,3 +1,13 @@
+# Round B · Campus Spirit
+
+**Round B checkpoint · Step 1 of 7.** Next up are the flagship missions and programmable Tower windows.
+
+## Step 1 · Make Campus Spirit change the mall
+
+Spirit counts existing saves. Each new discovery or 50 m cheer zone adds 2, a star adds 3, a new conversation adds 4, a first stamp adds 6 and a medal at a new mission adds 20. The journal opens to Traditions restored and links to the mall. Five stars unlock Sunset. The crowd, pennants, improvised picnic in 1883, band, synthetic chant and fireworks are game celebrations. The band plays an original sequence. [UT’s account of the band on the mall](https://news.utexas.edu/2026/11/22/texas-hexes/) informed the scene. Q uses the [hand sign](https://news.utexas.edu/2014/10/09/district-judge-harley-clark-man-behind-hook-em-horns-sign-dies-at-78/) as a player emote across time.
+
+Build and Chromium passed without console, script or HTTP errors. Tested Q, a discovery, journal tabs, reset and the four tier transitions with seeded balances. Student conversations follow in Step 5.
+
 # Round A · A campus adventure
 
 **Round A checkpoint · Step 10 of 10.** Round A is complete. [Open the gallery](screenshots/round-a) or see [how to play](README.md).

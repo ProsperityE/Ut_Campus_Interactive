@@ -313,7 +313,7 @@ export function createTower(scene, data) {
     if (!root.visible) return
     fine.visible = range < 150*quality.detail
     for(const mesh of [tower,wings,fine,lit])mesh.castShadow=range<168
-    tower.material.emissive.copy(flood).multiplyScalar(night * 1.2)
+    tower.material.emissive.copy(flood).multiplyScalar(night * (data.illumination?2.9:1.2))
     darkness.value=night
     for (const clock of clocks) {
       clock.material.emissiveMap = dial

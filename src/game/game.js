@@ -1,3 +1,4 @@
+import {spirit} from './spirit.js'
 import {welcome} from './welcome.js'
 import {photography} from './photo.js'
 import {journal} from './journal.js'
@@ -10,7 +11,7 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
+const defaults=()=>({overheard:[],cheers:[],bonus:0,places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -68,11 +69,13 @@ export function createGame(context,base){
   g.stars=collectibles(g)
   lookout(g)
   g.activities=landmarks(g)
+  g.spirit=spirit(g)
   g.journal=journal(g,defaults)
   g.photo=photography(g)
   g.intro=welcome(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
+    if(e.code==='KeyQ')return g.spirit.salute()
     if(e.code==='KeyJ')return g.journal.open()
     if(e.code==='KeyP')return g.photo.open()
     g.rides.key(e)
@@ -86,6 +89,7 @@ export function createGame(context,base){
     g.discovery.update()
     g.rides.update()
     g.activities.update()
+    g.spirit.update()
     g.missions.update(wallTime??dt)
     g.journal.update()
     if(g.missions.current)document.getElementById('tour-tip').hidden=true

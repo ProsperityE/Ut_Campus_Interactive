@@ -16,7 +16,8 @@
   <main id="hud" hidden>
     <header class="brand glass">
       <img src="/bevo.svg" alt="">
-      <div><h1>Bevo’s Campus</h1><div class="subtitle">Time Machine</div></div>
+      <div><h1>Bevo’s Campus</h1><button id="spirit" title="Open Campus Spirit rewards"><span id="spirit-label"></span><span id="spirit-score"></span>
+        <progress id="spirit-bar" aria-label="Campus Spirit"></progress><b id="spirit-gain"></b></button></div>
     </header>
     <button id="ut-history" class="glass" aria-label="Three Moments in UT History">
       <i data-icon="book"></i><span>Three Moments in UT History</span>
@@ -33,6 +34,8 @@
       <button value="today" title="Today (Shift+3)" aria-pressed="true">Today</button>
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
+    <button id="hook" class="glass"><kbd>Q</kbd> Hook ’em!</button>
+    <div id="salute">🤘 Hook ’em!</div>
     <div id="scores" class="glass"><span id="places-score"></span></div>
     <button id="next-goal" class="glass" title="Select the suggested goal"><i data-icon="arrow"></i><small></small><span></span></button>
     <button id="compare" class="glass" hidden></button>
@@ -119,6 +122,7 @@
       <dt>Walk / scooter / bike</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or <kbd>Tab</kbd></dd>
       <dt>Boost / sprint</dt><dd><kbd>Shift</kbd></dd>
       <dt>1883 / 1969 / Today</dt><dd><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+      <dt>Hook ’em</dt><dd><kbd>Q</kbd></dd>
       <dt>Read nearby history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
       <dt>Photo mode</dt><dd><kbd>P</kbd></dd>
@@ -227,7 +231,7 @@
     <header>
       <button aria-label="Close journal" data-icon="close" class="circle close"></button>
       <small id="percent"></small><h2 id="journal-title">Campus Journal</h2>
-      <progress id="journal-meter" max="1" aria-label="Game completion"></progress>
+      <progress id="journal-meter" max="1" aria-label="Campus Spirit"></progress>
       <div id="journal-tally"></div>
     </header>
     <nav id="journal-tabs" aria-label="Journal sections"></nav>
