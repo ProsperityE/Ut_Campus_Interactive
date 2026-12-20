@@ -99,6 +99,28 @@ with sync_playwright() as pw:
                 click('#arcade-input button:first-child')
                 key('Escape')
                 pg.wait_for_timeout(80)
+    if step==6:
+        key('m')
+        assert pg.locator('#map-layers button').count()==5
+        def layer(name):
+            return pg.locator(f'#map-layers button[value="{name}"]')
+        assert layer('hints').is_disabled()
+        for name in ['landmarks','names','missions']:
+            layer(name).click()
+            assert layer(name).get_attribute('aria-pressed')=='false'
+        pg.fill('#query','Gregory Gym')
+        pg.locator('#results button').first.click()
+        assert pg.is_enabled('#teleport') and pg.is_visible('#mark-activity')
+        click('#mark-activity')
+        assert pg.is_visible('#navigation')
+        js("g.save.stars=Array(30).fill('fixture');c.setEra('1883');c.render(.2)")
+        key('m')
+        assert layer('hints').is_enabled()
+        layer('hints').click()
+        layer('future').click()
+        pg.fill('#query','Gregory Gym')
+        pg.locator('#results button').first.click()
+        assert not pg.is_visible('#teleport') and pg.is_visible('#read-place')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

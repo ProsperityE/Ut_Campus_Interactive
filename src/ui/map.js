@@ -13,7 +13,7 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
   const labels = [], missionPins=[]
   function markMissions(){
     missionPins.length=0
-    if(future)return
+    if(!filters.missions)return
     const spots=openMap.game.missions.list()
     ctx.save()
     for(const m of spots){
@@ -33,8 +33,9 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
   }
   const actions=$('place-actions')
   const layers=$('map-layers'), read=$('read-place')
-  let selected, landing, future=false
-  const placesInView=()=>future?catalog.future:catalog.places
+  const filters={missions:true,landmarks:true,names:true,future:false,hints:true}
+  let selected,landing
+  const placesInView=()=>filters.future?[...catalog.future,...catalog.places]:catalog.places
   let x, z, width, height, zoom, minimum, waypoint, hover, matches, drag
 
   function screen(pos) {
@@ -46,9 +47,10 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     x = clamp(x, left, right)
     z = clamp(z, top, bottom)
     paint(ctx,width,height,x,z,zoom)
-    if(!future)openMap.game.stars.hints(ctx,screen,zoom)
+    if(filters.hints)openMap.game.stars.hints(ctx,screen,zoom)
     if (selected || waypoint) pin(ctx,...screen(selected??waypoint))
     const [px,py] = screen(player.position)
+    markMissions()
     marker(ctx,px,py,player.heading)
     labels.length = 0
     ctx.font = 'bold 12px "DM Sans", sans-serif'
@@ -58,23 +60,27 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     ctx.lineWidth = 3.8
     const active = selected ?? hover ?? (input.value ? matches[0] : undefined)
     const visible=placesInView()
-    const places = active ? [active, ...visible] : visible
+    const places = active ? [active, ...visible.filter(p=>p!==active)] : visible
     for (const place of places) {
       const focused = place === active
+      const landmark=!!(place.landmark||place.story)
+      if(!focused && !place.future && landmark && !filters.landmarks)continue
+      if(!focused && !filters.names && !landmark)continue
       if (!focused && zoom < 0.7 && !place.landmark && !place.area && !place.story) continue
       if (!focused && zoom < 1.65 && !place.ref && !place.landmark && !place.area && !place.story) continue
       const [u,v] = screen(place)
-      const text = zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
+      const text = !filters.names && !focused ? '':zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
       if (u < 0 || v < 0 || u > width || v > height) continue
-      const badge=place.story || (place.building && (focused || zoom>=1.65))
-      const half = Math.min(115,ctx.measureText(text).width/2) + (badge ? 14 : 5)
+      const badge=place.story || place.future || (place.building && (focused || zoom>=1.65))
+      const half = text?Math.min(115,ctx.measureText(text).width/2) + (badge ? 14 : 5):9
+      if(!focused&&missionPins.some(p=>Math.abs(p.u-u)<half+14&&Math.abs(p.v-v)<24))continue
       if (!focused && (u < half || u > width-half || v < 15 || v > height-12)) continue
       if (Math.abs(px-u) < 15+half && Math.abs(py-v) < 24) continue
       if (labels.some(l => Math.abs(u-l.u) < half+l.half && Math.abs(v-l.v) < 22)) continue
       labels.push({u,v,half,place,badge})
       if(badge){
         ctx.save()
-        ctx.fillStyle=future?'#724f3f':'#b84502'
+        ctx.fillStyle=place.future?'#705686':'#b84502'
         ctx.beginPath()
         ctx.arc(u-half+9,v,9,0,Math.PI*2)
         ctx.lineWidth=2
@@ -83,7 +89,7 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
         ctx.stroke()
         ctx.font='bold 14px Georgia, serif'
         ctx.fillStyle='white'
-        ctx.fillText('i',u-half+9,v+.5)
+        ctx.fillText(place.future?'◷':'i',u-half+9,v+.5)
         ctx.restore()
       }
       ctx.strokeStyle = '#fff9ed'
@@ -91,7 +97,6 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
       ctx.strokeText(text,u+(badge?10:0),v,230)
       ctx.fillText(text,u+(badge?10:0),v,230)
     }
-    markMissions()
     const metres = [500,200,100,50,20,10].find(n => zoom*n <= 105) ?? 10
     $('scale').style.width = (metres*zoom) + 'px'
     $('scale').textContent = metres + ' m'
@@ -122,6 +127,14 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     $('tip').hidden=false
   }
   function choose(place) {
+    if(place.mission)return openMap.game.missions.open(place.mission)
+    const site=openMap.game.activities.sites.find(s=>s.place===place)
+    const action=$('mark-activity')
+    action.hidden=!site
+    if(site){
+      action.textContent='◆  Pin activity · '+site.spec[0]
+      action.onclick=()=>{select({x:site.x,z:site.z,name:site.spec[0]});dialog.close()}
+    }
     selected=place
     landing=place.future?null:catalog.arrival(place)
     read.hidden=!(place.story||place.building)
@@ -139,17 +152,23 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     focus.focus({preventScroll:true})
   }
   read.onclick=()=>showStory(selected)
-  function setLayer(next){
-    future=next
-    layers.hidden=!catalog.future.length
-    for(const b of layers.children)b.setAttribute('aria-pressed',String(future===(b.value==='future')))
-    input.placeholder=future?'Search future sites':'Search campus'
-    input.value=''
-    list()
+  function refreshLayers(){
+    const count=openMap.game.save.stars.length
+    if(!catalog.future.length)filters.future=false
+    for(const b of layers.children){
+      const hints=b.value==='hints'
+      b.disabled=(hints&&count<30)||(b.value==='future'&&!catalog.future.length)
+      if(hints)b.querySelector('small').textContent=count<30?count+' / 30 ★':''
+      b.setAttribute('aria-pressed',String(!b.disabled&&filters[b.value]))
+    }
+    input.placeholder=filters.future?'Search campus and future sites':'Search campus'
   }
   layers.onclick=e=>{
-    if(!e.target.value)return
-    setLayer(e.target.value==='future')
+    const b=e.target.closest('button')
+    if(!b||b.disabled)return
+    filters[b.value]=!filters[b.value]
+    refreshLayers()
+    if(['future','missions'].includes(b.value))list()
     draw()
   }
   $('dismiss-place').onclick=()=>{clear();draw()}
@@ -163,7 +182,10 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     hover = null
     const query = normalize(input.value)
     const tokens = query.split(' ')
-    matches = placesInView().filter(p => tokens.every(t => p.search.includes(t)))
+    const starts=filters.missions?openMap.game.missions.list().map(m=>({
+      ...m,search:normalize(m.name+' mission '+m.label),mission:m
+    })):[]
+    matches = [...starts,...placesInView()].filter(p => tokens.every(t => p.search.includes(t)))
     if (query) {
       const score = p => {
         if (p.ref?.toLowerCase() === query || normalize(p.name) === query) return 0
@@ -182,13 +204,13 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     if (!matches.length) results.textContent = 'No places found'
     for (const place of matches) {
       const button = document.createElement('button')
-      button.innerHTML = place.story?'<i class="history-badge" aria-hidden="true">i</i>':icon('pin')
+      button.innerHTML = place.mission?'<i class="history-badge flag">⚑</i>':place.story?'<i class="history-badge" aria-hidden="true">i</i>':icon('pin')
       const name = document.createElement('span')
       name.textContent = place.name
       button.append(name)
-      if (place.ref) {
+      if (place.ref || place.mission || place.future) {
         const ref = document.createElement('small')
-        ref.textContent = place.ref
+        ref.textContent = place.future?'Future':place.mission?'Mission':place.ref
         button.append(ref)
       }
       button.addEventListener('click',() => choose(place))
@@ -243,7 +265,6 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
       if(label.badge && u<label.u-label.half+19)return showStory(label.place)
       return choose(label.place)
     }
-    if(future)return
     const tx = clamp(x+(u-width/2)/zoom,left,right)
     const tz = clamp(z+(v-height/2)/zoom,top,bottom)
     const building = data.buildings.find(b => pointInPolygon(tx,tz,b.rings))
@@ -277,13 +298,15 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     z = 95
     dialog.showModal()
     zoom = Math.min(canvas.clientWidth/1480,canvas.clientHeight/1450)
-    setLayer(false)
+    refreshLayers()
+    list()
     resize()
     input.blur()
   }
   openMap.setWorld=(next,places,painter)=>{
     data=next
     catalog=places
+    filters.future=false
     paint=painter
     hover=waypoint=undefined
     clear()

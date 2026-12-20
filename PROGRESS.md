@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 5 of 10.** Next are the five map layers.
+**Round A checkpoint · Step 6 of 10.** Next are the journal, achievements, blanket rewards and goals.
 
 ## Step 1 · Discover places as you explore
 
@@ -31,6 +31,12 @@ Production build and Chromium pickup, counter and hint-unlock checks passed with
 Mint diamonds mark activities. Press E at one to visit the Tower lookout, bring turtles to the surface, conduct fountain jets, dodge a defensive line or shoot a free throw. Other sites have themed timing and memory challenges. These are invented games, with no claims about campus traditions. Playing a scene or winning a challenge earns a stamp. Active missions take priority over activities.
 
 Production build and Step 5 Chromium check passed without errors. The check entered the lookout, turned and left, triggered both water scenes and exercised the sports, timing and memory controls.
+
+## Step 6 · Choose campus map layers
+
+The map has switches for Missions, Landmarks, Place names, Future sites and Collectible hints. Future sites can appear beside current destinations in historical eras. Hints unlock at 30 stars. Search remains available even with names hidden. A selected landmark can pin its activity directly. Future previews cannot start travel.
+
+Production build and Step 6 Chromium checks passed without script, HTTP or console errors. The check exercised all five toggles, disabled and unlocked hints, the activity pin, search with labels hidden, travel availability and a future preview.
 
 # Phase 3 · Visibility, history and controls
 
