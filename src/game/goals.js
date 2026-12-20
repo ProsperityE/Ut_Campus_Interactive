@@ -24,7 +24,7 @@ export function nextGoal(g){
       if(!g.save.stamps[site.place.story])offer(site,site.spec[0],0)
     }
     for(const m of g.missions.list()){
-      if(!g.save.records[m.id])offer(m,'Race · '+m.name,12,()=>g.missions.open(m))
+      if(!g.save.records[m.id])offer(m,'Mission · '+m.name,12,()=>g.missions.open(m))
     }
     const visited=g.discovery.visited(g.id)
     for(const p of g.catalog.places){

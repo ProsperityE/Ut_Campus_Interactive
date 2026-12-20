@@ -44,6 +44,42 @@ with sync_playwright() as pw:
         click('#reset-progress')
         click('#do-reset')
         assert js("return g.spirit.value===0")
+    if step==2:
+        def start(id):
+            js("return g.missions.start(g.missions.list().find(m=>m.id==='"+id+"'))")
+        start('lights')
+        js("""for(let n=0;n<3;n++){
+            const plan=document.querySelector('#blueprint'),switches=document.querySelector('#switches')
+            const first=plan.firstChild
+            for(let i=plan.children.length-1;i>=0 && plan.firstChild===first;i--){
+                if(switches.children[i].getAttribute('aria-pressed')!==plan.children[i].getAttribute('aria-pressed'))switches.children[i].click()
+            }
+        }""")
+        assert js("return !!g.save.records.lights&&c.data.illumination==='1'")
+        for mission in ['hex','gone','bell']:
+            start(mission)
+            js("""for(let j=0;j<16&&g.missions.current;j++){
+              const {x,z}=g.missions.target
+              p.teleport({x,z,yaw:0})
+              g.time+=2
+              g.spirit.salute()
+              for(let k=0;k<100&&g.missions.target?.x===x;k++)g.missions.update(.1)
+            }""")
+            assert js("return !!g.save.records."+mission),mission
+        js("document.querySelector('#challenge').close();c.setEra('1883')")
+        start('opening')
+        js("""for(const label of ['September 15','West wing','221 students']){
+           const {x,z}=g.missions.target;p.teleport({x,z,yaw:0});g.missions.update(.1)
+           Array.from(document.querySelectorAll('#typeset button')).find(b=>b.textContent===label).click()
+        }""")
+        assert js("g.missions.update(130);return !g.missions.current&&document.querySelector('#challenge').open")
+        js("document.querySelector('#challenge').close()")
+        start('parcel')
+        assert js("""for(let j=0;j<16&&g.missions.current;j++){
+          const {x,z,era}=g.missions.target
+          if(g.id!==era)c.setEra(era)
+          p.teleport({x,z,yaw:0});g.missions.update(.05);g.action?.()
+        }return !!g.save.records.parcel""")
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

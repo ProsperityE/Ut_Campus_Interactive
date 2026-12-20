@@ -11,7 +11,7 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({overheard:[],cheers:[],bonus:0,places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
+const defaults=()=>({archive:{},overheard:[],cheers:[],bonus:0,places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -21,6 +21,15 @@ export function createGame(context,base){
     if(value!=null&&typeof value===typeof save[key]&&Array.isArray(value)===Array.isArray(save[key]))save[key]=value
   }
   for(const era of ['1883','1969','today'])if(!Array.isArray(save.places[era]))save.places[era]=[]
+  // Retired race times still count toward Spirit, without pre-awarding the new stories.
+  for(const id of ['class','time','shade','reel','errand','future']){
+    if(save.records[id]){
+      save.archive??={}
+      save.archive[id]=save.records[id]
+      delete save.records[id]
+      save.bonus+=20
+    }
+  }
   const g={...context,save,time:0,
     get id(){return this.data.era.id},
     persist(){
@@ -54,7 +63,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['challenge','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
+  const overlays=['challenge','offices','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')

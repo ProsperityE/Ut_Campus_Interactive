@@ -65,6 +65,7 @@ export function spirit(g){
     fireworks.visible=t<until
     if(!fireworks.visible)return
     let count=0
+    const plazaY=heightAtPlaza()
     for(let j=0;j<5;j++){
       const age=(t+j*.41)%2,r=age*(26-7*age)
       const center=(j%2?-1:1)*(17+8*j)
@@ -72,7 +73,7 @@ export function spirit(g){
         const a=k*2.4,u=Math.sin(k*8.82),v=Math.sqrt(1-u*u)
         const size=(1-age*.46)*(1+.25*Math.sin(t*21+k))
         mat.makeScale(size,size,size).setPosition(center+Math.cos(a)*v*r,
-          heightAtPlaza()+(early?22:56)+j*6.4+u*r-age*age*5,Math.sin(a)*v*r)
+          plazaY+(early?22:56)+j*6.4+u*r-age*age*5,Math.sin(a)*v*r)
         fireworks.setMatrixAt(count,mat)
         fireworks.setColorAt(count++,col.set([0xff8137,0xffefb3,0xffbe33,0x82ffeb,0xff692d][j]))
       }
@@ -143,10 +144,16 @@ export function spirit(g){
       measure(beat,1-distance/70,level>=3)
     }
     sparks(t,early)
-    if(tier===4&&!g.missions.current&&Math.hypot(x+5,z-64)<16){
-      g.offer(early?'Launch fireworks':'Light the Tower & launch fireworks',()=>{
-        g.data.illumination='1'
-        celebrate()
+    if((tier===4||(!early&&g.save.records.lights))&&!g.missions.current&&Math.hypot(x+5,z-64)<16){
+      g.offer(early?'Launch fireworks':'Tower lights'+(tier===4?' & fireworks':''),()=>{
+        if(early)return celebrate()
+        const light=code=>{
+          g.data.illumination=code
+          g.sky.setHour(21)
+          if(tier===4&&code)celebrate()
+        }
+        g.popup('Light the Tower','Set all four faces for tonight.'+(tier===4?' Pick a number for fireworks.':' Reach 160 Spirit for fireworks.'),
+          [['No. 1',()=>light('1')],['Class of ’'+(g.id==='1969'?'69':'29'),()=>light(g.id==='1969'?'69':'29')],['Clear',()=>light(null)]])
       })
     }
   }

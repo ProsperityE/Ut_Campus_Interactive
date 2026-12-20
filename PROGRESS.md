@@ -1,12 +1,18 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 1 of 7.** Next up are the flagship missions and programmable Tower windows.
+**Round B checkpoint · Step 2 of 7.** Next are the four skill games. Gear for the new missions becomes wearable in Step 4.
 
 ## Step 1 · Make Campus Spirit change the mall
 
 Spirit counts existing saves. Each new discovery or 50 m cheer zone adds 2, a star adds 3, a new conversation adds 4, a first stamp adds 6 and a medal at a new mission adds 20. The journal opens to Traditions restored and links to the mall. Five stars unlock Sunset. The crowd, pennants, improvised picnic in 1883, band, synthetic chant and fireworks are game celebrations. The band plays an original sequence. [UT’s account of the band on the mall](https://news.utexas.edu/2026/11/22/texas-hexes/) informed the scene. Q uses the [hand sign](https://news.utexas.edu/2014/10/09/district-judge-harley-clark-man-behind-hook-em-horns-sign-dies-at-78/) as a player emote across time.
 
 Build and Chromium passed without console, script or HTTP errors. Tested Q, a discovery, journal tabs, reset and the four tier transitions with seeded balances. Student conversations follow in Step 5.
+
+## Step 2 · Restore six traditions and keep two ride dashes
+
+The [mission data](src/data/missions.js) links to UT’s historical sketch, Tower history and lighting policy, red candle rally, hand sign, Gone to Texas and Gates Dell reporting. Research used UT News search and the allowed first-party sites. The puzzles, dangers and rewards are fictional. Today and 1969 share the Tower puzzle. Finishing it or attaining tier four unlocks the plaza controls. A simulated class of ’29 display follows the 2025 event. Q recruits a candle procession and recalls scattered orientation groups. Opening Day uses three type-setting choices. Late for Class adds a signal, jump and crowd penalties. Time Courier carries a letter across eras with timed postmarks. New mission limits range from 90 to 120 seconds. Existing ride medals remain valid. Retired race times are archived locally with their Spirit credit.
+
+Build and Chromium passed with no console, HTTP or script errors. Scripted checks solved the puzzle, cleared both crowd missions, Late for Class and the time delivery, and exercised the printing choices and timeout. The route tool checked full-size clearance on the new routes. Timing, following and shortcuts still need human playtesting.
 
 # Round A · A campus adventure
 

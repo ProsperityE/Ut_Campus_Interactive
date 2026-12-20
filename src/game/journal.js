@@ -35,7 +35,7 @@ export function journal(g,defaults){
       stars:s.stars.length,shared:s.stars.filter(id=>id.startsWith('all-')).length,
       eras:s.eras.length,stories:stories.size,
       missions:records.length,gold:records.filter(r=>r.medal==='Gold').length,
-      delivery:['time','future'].filter(k=>s.records[k]).length,
+      delivery:Number(!!s.records.parcel),
       stamps:Object.keys(s.stamps).length,sports:count('gre','std'),
       water:count('pond','fountain'),rides:s.rides.length
     }
@@ -89,18 +89,18 @@ export function journal(g,defaults){
     if(i===0){
       element('h3','Restore campus spirit',list)
       row('Every first counts','+20 per mission · +6 per landmark stamp · +4 per conversation · +3 per star · +2 per discovery or cheer in a new area.')
+      for(const m of missions){
+        const r=s.records[m.id]
+        row((r?'✓ ':'')+m.name,(m.id==='lights'?'1969 / Today':eraName(m.era))+' · '+(r?r.medal+' in '+r.seconds.toFixed(1)+' s · '+m.reward:m.reward+' · +20 Spirit'),
+          r?'Retry':'Details',()=>{dialog.close();g.missions.open(m)})
+      }
+      element('h3','Campus changes',list)
       for(const [min,name,detail] of tiers)row((value>=min?'✓ ':min+' · ')+name,detail,
         value>=min?'Visit':null,value>=min?()=>{
           dialog.close()
           g.travel(min===160?{x:-5,z:68,yaw:.09}:{x:-12,z:127,yaw:.09})
         }:null)
       element('p','In 1883, look for bunting, a gathering on the hill, picnic tables and fireworks.',list)
-      element('h3','Missions · '+stats.missions+' / '+missions.length,list)
-      for(const m of missions){
-        const r=s.records[m.id]
-        row(m.name,eraName(m.era)+' · '+(r?r.medal+' in '+r.seconds.toFixed(1)+' s':m.brief),
-          r?'Retry':'Details',()=>{dialog.close();g.missions.open(m)})
-      }
     }else if(i===1){
       if(!stats.places)row('Your first stop awaits','Approach a building, visit the pond or find the Battle Oaks. A discovery unlocks a fact.')
       for(const era of [g.id,...eras.filter(id=>id!==g.id)]){

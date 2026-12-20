@@ -19,7 +19,7 @@ export const awards=[
   ['Full schedule','Finish every mission','missions',8],
   ['Gold rush','Earn a gold medal','gold',1],
   ['Hat trick','Earn three gold medals','gold',3],
-  ['Special delivery','Complete both time deliveries','delivery',2],
+  ['Special delivery','Deliver the time capsule','delivery',1],
   ['Try something new','Earn a landmark stamp','stamps',1],
   ['Campus sampler','Earn five different stamps','stamps',5],
   ['Local expert','Earn 20 different stamps','stamps',20],

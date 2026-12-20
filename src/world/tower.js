@@ -1,3 +1,4 @@
+import {pattern} from '../data/lights.js'
 import {quality} from '../core/quality.js'
 import * as THREE from 'three'
 import { dressMain } from './limestone.js'
@@ -306,10 +307,34 @@ export function createTower(scene, data) {
     `)
   }
   const flood = new THREE.Color('#BF5700')
+  const display=new THREE.InstancedMesh(new THREE.BoxGeometry(1.39,2,.08),
+    new THREE.MeshBasicMaterial({color:0xfff5ac,toneMapped:false,fog:false}),180)
+  display.visible=false
+  display.frustumCulled=false
+  root.add(display)
+  let last
+  function illuminate(code){
+    last=code
+    display.visible=!!code
+    if(!code)return
+    const matrix=new THREE.Matrix4(),bits=pattern(code)
+    let n=0
+    for(let i=0;i<4;i++){
+      const a=i*quarter
+      for(let j=0;j<bits.length;j++)if(bits[j]==='1'){
+        const u=(j%3-1)*2.72,y=41.08+((bits.length/3-1)*.5-Math.floor(j/3))*2.66
+        display.setMatrixAt(n++,matrix.makeRotationY(a).setPosition(
+          cx+Math.cos(a)*u+Math.sin(a)*9.62,y,-Math.sin(a)*u+Math.cos(a)*9.62))
+      }
+    }
+    display.count=n
+    display.instanceMatrix.needsUpdate=true
+  }
   let minute = -1
   return (camera, night, hour) => {
     const range = camera.position.length()
-    root.visible = range < 850
+    root.visible = range < (data.illumination?1850:850)
+    if(last!==data.illumination)illuminate(data.illumination)
     if (!root.visible) return
     fine.visible = range < 150*quality.detail
     for(const mesh of [tower,wings,fine,lit])mesh.castShadow=range<168

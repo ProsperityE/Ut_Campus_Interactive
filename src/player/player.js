@@ -183,7 +183,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
       shadow.rotation.y=-2.38
     },
     setBlanket:bevo.setBlanket,
-    refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
+    refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get jumping(){return lift>.08}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
     get size() { return size },
     get radius() { return RADIUS * size },
     get yaw() { return yaw },

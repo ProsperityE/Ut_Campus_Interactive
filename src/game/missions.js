@@ -1,3 +1,5 @@
+import {missionEvents} from './events.js'
+import {officePuzzle} from './office.js'
 import * as T from 'three'
 import {missions} from '../data/missions.js'
 import {heightAt} from '../world/elevation.js'
@@ -24,7 +26,9 @@ function flag(color){
 export function missionBoard(g){
   const hud=$('objective'),flags=missions.map(()=>flag(0xffb037)),goal=flag(0x36f5ca)
   g.scene.add(...flags,goal)
-  const list=()=>missions.filter(m=>m.era===g.id)
+  const events=missionEvents(g)
+  const available=m=>m.era===g.id||m.id==='lights'&&g.id==='1969'
+  const list=()=>missions.filter(available)
   let run,starting=false
   const target=()=>run?.m.stops[run.i]
   const score=m=>g.save.records[m.id]
@@ -35,7 +39,7 @@ export function missionBoard(g){
     hud.hidden=!run
     const end=target()
     flags.forEach((f,i)=>{
-      f.visible=!run&&missions[i].era===g.id
+      f.visible=!run&&available(missions[i])
       if(f.visible)place(f,missions[i])
     })
     goal.visible=!!end&&end.era===g.id
@@ -49,12 +53,15 @@ export function missionBoard(g){
   }
   function cancel(){
     run=null
+    g.action=null
+    events.clear()
     g.setTarget(null)
     sync()
   }
   async function start(m){
     if(starting)return
     starting=true
+    if(m.id==='lights')m={...m,era:g.id==='1969'?'1969':'today'}
     try{
       cancel()
       if(g.id!==m.era)await g.changeEra(m.era)
@@ -65,32 +72,61 @@ export function missionBoard(g){
       g.rides.refresh()
       await g.travel({...m,yaw:Math.atan2(next.x-m.x,m.z-next.z)})
       run={m,i:1,time:0}
+      events.setup(run,advance)
       sync()
+      if(m.id==='lights'){
+        g.redraw(0)
+        officePuzzle(g,run,finish,cancel)
+      }
     }finally{starting=false}
   }
   function open(m){
     const best=score(m)
-    g.popup(m.name,m.brief+'\n\n'+eraName(m.era)+'  ·  '+modes[m.mode]+'  ·  '+m.medals.map((v,i)=>ranks[i]+' '+v+'s').join('  /  ')+
+    g.popup(m.name,(m.story?m.story+'\n\n':'')+m.brief+'\n\n'+(m.id==='lights'?'1969 / Today':eraName(m.era))+'  ·  '+modes[m.mode]+'  ·  '+m.medals.map((v,i)=>ranks[i]+' '+v+'s').join('  /  ')+
       (best?'\nPersonal best · '+best.medal+' in '+best.seconds.toFixed(1)+' s':'')+
-      '\nStarts at '+m.label+'. Follow the mint flags. Fast travel ends a run.',
+      '\nReward · '+m.reward+' + 20 Spirit on first clear.'+(m.id==='lights'?'':'\nStarts at '+m.label+'. Fast travel ends a run.'),
       [[run?'Replace run':'Start mission',()=>start(m)]])
   }
   function finish(won){
     const {m,time}=run
+    const fresh=!score(m)
     cancel()
     const rank=ranks[m.medals.findIndex(t=>time<=t)]
     if(won&&(!score(m)||score(m).seconds>time)){
       g.save.records[m.id]={medal:rank,seconds:time}
       g.persist()
     }
-    g.popup(won?rank+' medal!':'Time’s up',m.name+' · '+time.toFixed(1)+' s\n'+
-      (won?'Personal best · '+score(m).seconds.toFixed(1)+' s':'Aim for the mint flag before '+m.medals[2]+' seconds.'),
+    if(won){
+      g.spirit.refresh()
+      if(['gone','hex','lights'].includes(m.id)){
+        g.data.illumination=m.id==='gone'?'29':'1'
+        g.sky.setHour(21)
+        if(m.id==='hex')g.spirit.celebrate()
+      }
+    }
+    const show=()=>g.popup(won?rank+' medal!':'Time’s up',m.name+' · '+time.toFixed(1)+' s\n'+
+      (won?(fresh?'+20 Spirit · '+m.reward+' unlocked':'Personal best · '+score(m).seconds.toFixed(1)+' s'):'Beat '+m.medals[2]+' seconds. Try again with the route in mind.'),
       [['Retry',()=>start(m)]])
+    if(won&&['hex','gone','lights'].includes(m.id)){
+      g.notify(rank+' · '+m.name+'! '+(fresh?'+20 Spirit':''))
+      g.player.teleport({x:-10,z:117,yaw:.095})
+      g.redraw(0)
+      g.notify('J · Traditions restored to replay')
+      return
+    }
+    show()
+  }
+  function advance(){
+    if(!run)return
+    g.action=null
+    if(++run.i===run.m.stops.length)return finish(true)
+    g.notify(run.m.id==='parcel'&&run.i===2?'Letter picked up!':'Checkpoint · '+(run.i-1)+'/'+(run.m.stops.length-1))
+    sync()
   }
   $('quest-retry').onclick=()=>run&&start(run.m)
   $('quest-cancel').onclick=cancel
   function update(dt){
-    if(starting)return
+    if(starting||run?.m.id==='lights')return
     const {x,z}=g.player.position
     if(!run){
       const m=list().find(m=>Math.hypot(m.x-x,m.z-z)<6)
@@ -112,12 +148,12 @@ export function missionBoard(g){
       $('objective-help').textContent='Choose '+modes[m.mode]+' to continue'
       return
     }
-    $('objective-help').textContent=end.label
-    if(Math.hypot(x-end.x,z-end.z)>7)return
-    if(++run.i===m.stops.length)return finish(true)
-    g.notify('Checkpoint · '+(run.i-1)+'/'+(m.stops.length-1))
-    sync()
+    const i=run.i
+    const {text,ready}=events.update(dt,end,Math.hypot(x-end.x,z-end.z)<=7)
+    if(!run||i!==run.i)return
+    $('objective-help').textContent=text
+    if(ready)advance()
   }
   sync()
-  return {sync,update,list,open,start,cancel,get current(){return run},get target(){return target()}}
+  return {cheer:events.cheer,sync,update,list,open,start,cancel,get current(){return run},get target(){return target()}}
 }
