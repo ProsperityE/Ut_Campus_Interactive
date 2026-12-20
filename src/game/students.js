@@ -1,6 +1,7 @@
 import {Vector3} from 'three'
-import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
-import {choose,cues,speaker,talk} from './dialogue.js'
+import {dialogue,formatLine,missionSlugs,outfitTriggers,slugFor} from '../data/content.js'
+import {speaker,talk} from './dialogue.js'
+import {chooseAmbient,contextFor,movement,reaction} from './chatter.js'
 import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
@@ -44,7 +45,15 @@ export function students(g){
   const cast=actors(g,40),pos=new Vector3()
   const bubble=$('quip'),chat=$('chat')
   let routes=[],active=[],near,last=-1,anchor,revision
-  let sites=[],mission,signature,refreshAt=0
+  let sites=[],mission,ride,tower,refreshAt=0
+  const events=[]
+  function lights(){
+    return g.id!=='1883'&&g.sky.clock.night>.5?(g.data.illumination||'orange'):null
+  }
+  function outfitChanged(){
+    const triggers=outfitTriggers(g.save.outfit,g.save.blanket,g.id)
+    events.push(...triggers)
+  }
   const recent=[]
   function sync(){
     const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
@@ -52,6 +61,9 @@ export function students(g){
     routes=paths(g,sites)
     recent.length=0
     mission=null
+    events.length=0
+    ride=movement(g.player)
+    tower=lights()
     const early=g.id==='1883'
     $('hook').querySelector('span').textContent=early?'Wave':'Hook ’em!'
     $('salute').textContent=early?'Wave!':'🤘 Hook ’em!'
@@ -65,6 +77,7 @@ export function students(g){
   }
   chat.querySelector('.close').onclick=()=>chat.close()
   function cheer(){
+    events.unshift('hookem')
     for(const c of active){
       if(distance(c,g.player.position)>14)continue
       c.wave=g.time+3
@@ -113,20 +126,37 @@ export function students(g){
     }
     cast.end()
     bubble.hidden=true
-    if(!closest||g.missions.current){near=null;return}
-    const c=closest
+    const next=movement(g.player),lit=lights()
+    if(next&&next!==ride&&!(next==='ride:scooter'&&ride==='ride:scooter-boost'))events.push(next)
+    if(lit&&lit!==tower)events.push('tower-lit')
+    ride=next
+    tower=lit
     if(mission&&t>mission.until)mission=null
-    const context=cues(g,t<c.wave,mission?.trigger)
-    const key=[context.tier,context.period,...context.triggers].join('|')
-    if(c!==near||signature!==key||t>=refreshAt){
-      near=c
-      signature=key
-      refreshAt=t+9
-      context.places=new Set(['campus-wide'])
+    if(!closest||g.missions.current||$('hud').classList.contains('sky-show')){
+      events.length=0
+      near=null
+      return
+    }
+    const c=closest
+    if(mission)events.push(mission.trigger)
+    if(c!==near||events.length||t>=refreshAt){
+      const places=new Set(['campus-wide'])
       for(const site of sites){
-        if(distanceToSite(site,c.x,c.z,50)<=50)context.places.add(slugFor(site.story??site.name))
+        if(distanceToSite(site,c.x,c.z,50)<=50)places.add(slugFor(site.story??site.name))
       }
-      c.line=choose(context,g.save.overheard,recent)
+      const context=contextFor(g,places)
+      let reply
+      for(const trigger of events){
+        reply=reaction(trigger,context,recent)
+        if(reply)break
+      }
+      events.length=0
+      if(reply&&reply.trigger===mission?.trigger)mission=null
+      if(reply||c!==near||t>=refreshAt){
+        c.line=reply??chooseAmbient(context,recent)
+        refreshAt=t+9
+      }
+      near=c
     }
     if(!c.line)return
     if(!g.action)g.offer('Chat · '+speaker(c.line),()=>talk(g,c))
@@ -136,11 +166,6 @@ export function students(g){
       recent.push(c.line.id)
       if(recent.length>4)recent.shift()
     }
-    if(mission&&c.line.trigger===mission.trigger&&!$('hud').classList.contains('sky-show')){
-      mission=null
-      context.triggers.delete(c.line.trigger)
-      signature=[context.tier,context.period,...context.triggers].join('|')
-    }
     bubble.textContent=formatLine(c.line.text,g.save.outfit.tag)
     bubble.hidden=false
     bubble.style.left=(pos.x+1)*innerWidth/2+'px'
@@ -148,5 +173,5 @@ export function students(g){
     bubble.onclick=()=>talk(g,c)
   }
   sync()
-  return {update,cheer,sync,completed,get active(){return active},get near(){return near}}
+  return {update,cheer,sync,completed,outfitChanged,get active(){return active},get near(){return near}}
 }

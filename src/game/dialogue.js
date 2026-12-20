@@ -1,4 +1,4 @@
-import {dialogue, factById, formatLine, matches, outfitTriggers, timeOfDay} from '../data/content.js'
+import {factById,formatLine} from '../data/content.js'
 import {note} from './music.js'
 
 const $=id=>document.getElementById(id)
@@ -10,41 +10,6 @@ const names={
 }
 export function speaker(line){
   return names[line.archetype.replace(/-(1969|1883)$/,'')]??'Student'
-}
-
-export function cues(g,wave,mission){
-  const {mode,boosting,speed}=g.player
-  const triggers=new Set()
-  if(wave)triggers.add('hookem')
-  if(mission)triggers.add(mission)
-  if(mode===1)triggers.add(boosting?'ride:scooter-boost':'ride:scooter')
-  if(mode===2)triggers.add('ride:bike')
-  if(!mode&&speed>7)triggers.add('gallop-near')
-  if(g.id!=='1883'&&g.sky.clock.night>.5)triggers.add('tower-lit')
-  for(const item of outfitTriggers(g.save.outfit,g.save.blanket,g.id))triggers.add(item)
-  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),triggers}
-}
-
-// One-off events take priority. Ongoing conditions (clothing, riding, etc.)
-// get a first reaction but leave room for new local and ambient dialogue.
-export function choose(context,overheard,recent){
-  const heard=new Set(overheard.map(s=>s.id))
-  let pick,best=-Infinity
-  for(const line of dialogue){
-    if(!matches(line,context))continue
-    const trigger=line.trigger
-    let score=Math.random()*3+line.spiritMin*.85
-    if(line.places.length)score+=5
-    if(line.timeOfDay.length)score+=2
-    if(trigger==='hookem')score+=120
-    else if(trigger?.startsWith('mission-complete:'))score+=75
-    else if(trigger==='gallop-near'||trigger==='ride:scooter-boost')score+=45
-    else if(trigger)score+=trigger==='bevo-outfit:any'?1:12
-    if(recent.includes(line.id))score-=13
-    if(heard.has(line.id))score-=20
-    if(score>best){pick=line;best=score}
-  }
-  return pick
 }
 
 export function talk(g,student){

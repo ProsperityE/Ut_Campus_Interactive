@@ -161,6 +161,7 @@ export function journal(g,defaults){
           ready&&!equipped?()=>{
             s.blanket=id
             g.player.setBlanket(color)
+            g.students.outfitChanged()
             g.persist()
             g.redraw(0)
             render(5)

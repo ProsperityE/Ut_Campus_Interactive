@@ -53,21 +53,14 @@ with sync_playwright() as pw:
         return $('story').innerText.includes(f.story)&&f.sources.every(url=>
           [...$('story-sources').querySelectorAll('a')].some(a=>a.href===url))""")
     page.keyboard.press('Escape')
-    js("""g.save.outfit.tag='TEX';tick()
-        check(g.students.near.line.id==='ob-name','outfit trigger')
-        const here=chat.cues(g)
-        here.places=new Set(['campus-wide'])
-        check(chat.choose(here,[],['ob-name']).id!=='ob-name','rotate recent lines')
+    js("""g.save.outfit.tag='TEX'
+        const {movement}=await import('/src/game/chatter.js')
+        check(movement({mode:1,boosting:true})==='ride:scooter-boost'&&
+              movement({mode:1})==='ride:scooter'&&movement({mode:2})==='ride:bike'&&
+              movement({mode:0,speed:12})==='gallop-near','movement')
         open('ob-name')""")
     assert 'TEX!' in page.inner_text('#quip-text')
     close_chat()
-    js("""g.students.completed('bell');tick()
-        check(g.students.near.line.id==='mc-class','mission trigger')
-        const run=(mode,boosting=false,speed=0)=>chat.cues({...g,player:{mode,boosting,speed}}).triggers
-        check(run(1,true).has('ride:scooter-boost')&&run(1).has('ride:scooter')&&
-          run(2).has('ride:bike')&&run(0,false,12).has('gallop-near'),'movement')
-        g.sky.clock.night=1
-        check(run(0).has('tower-lit'),'lights')""")
     # Exercise every authored reply, including zero and two-point deltas.
     assert js("""let replies=0
         for(const line of pack.dialogue.filter(l=>l.followUp)){

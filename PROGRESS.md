@@ -1,3 +1,11 @@
+# Student dialogue · Variety and timing
+
+## Step 1 · Keep triggered lines out of the ambient pool
+
+Wearing an item, remaining on a ride or walking past another student at night used to re-enter triggered lines in every draw. The new [selector](src/game/chatter.js) keeps separate pools. It handles Q, movement transitions, Tower lighting transitions, equipment changes and completed missions as events. The saved wardrobe is silent on load.
+
+The build passed. Chromium entered with both the confetti trail and horn wraps equipped, got an ambient line and exercised bike pickup, sustained riding, mission completion and Q without console, page or HTTP errors. Next are per-change odds and cooldowns.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

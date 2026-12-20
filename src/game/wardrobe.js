@@ -146,6 +146,7 @@ export function wardrobe(g){
     g.save.outfit=options
     g.save.blanket=options.blanket
     apply();g.persist()
+    g.students.outfitChanged()
     dialog.close()
     g.redraw(0)
   }
