@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 7 of 10.** Next is photo mode with cross-era overlays.
+**Round A checkpoint · Step 8 of 10.** Next is the live start screen.
 
 ## Step 1 · Discover places as you explore
 
@@ -43,6 +43,12 @@ Production build and Step 6 Chromium checks passed without script, HTTP or conso
 J opens five progress sections plus Rewards. Discoveries unlock fact cards in their own era. Places, stars, medals, stamps, eras and awards each contribute one point per item to the overall percentage. The 25 achievements unlock Bluebonnet, Live oak and Texas gold blankets at 3, 8 and 15 awards. Players can equip them from Rewards. A suggested nearby goal shows a direction and distance until a mission takes over guidance.
 
 The journal saves locally in this browser. Reset requires confirmation and keeps graphics settings. The current era counts again immediately after reset. The production build and Chromium journal test passed without errors, including opening a sourced card from the journal, navigating all sections, equipping a reward, reading the saved choice and resetting it.
+
+## Step 8 · Frame, save and compare campus photographs
+
+P opens an orbit camera with a paused clock and hidden gameplay HUD. Drag, scroll, or use the arrows. The starting filter follows the era. Save PNG renders the scene and adds a small era and place caption. The latest shot is held in memory. Change eras within nine metres to see an eight-second overlay. Movement or the dismiss button clears it. If the old camera position is inside a building, the chase view remains in use and alignment may differ.
+
+Production build passed. Chromium checked orbit, filters, a real PNG download and a same-location overlay in 1883 without console, script or HTTP errors.
 
 # Phase 3 · Visibility, history and controls
 

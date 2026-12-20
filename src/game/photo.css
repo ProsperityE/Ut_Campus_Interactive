@@ -1,0 +1,18 @@
+#ghost {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.26}
+#compare {position:absolute;left:50%;top:32%;transform:translateX(-50%);padding:9px 16px;border-radius:16px;font-size:13px}
+#photo {position:fixed;inset:0;max-height:none;max-width:none;margin:0;width:100vw;height:100dvh;background:transparent;border:none;padding:0;box-shadow:none;color:white;overflow:hidden}
+#photo::backdrop,#lookout::backdrop {background:transparent;backdrop-filter:none}
+#photo-view {position:absolute;inset:0;cursor:grab;touch-action:none}
+#photo-view:active {cursor:grabbing}
+#photo-controls {position:absolute;left:50%;bottom:var(--edge);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:18px;width:max-content;max-width:95vw}
+#photo-controls button,#leave-photo {padding:11px 14px;border-radius:12px;font-size:14px}
+#filters button[aria-pressed=true] {background:#fff3db;color:#182731}
+#leave-photo {position:absolute;top:var(--edge);right:var(--edge)}
+#take-photo {background:var(--orange)}
+#photo-message {position:absolute;bottom:calc(var(--edge) + 85px);left:50%;transform:translateX(-50%);font-size:14px;text-shadow:0 2px 5px black;max-width:94vw;width:max-content}
+#open-photo {color:var(--cream);padding:6px}
+#open-photo svg {width:21px}
+@media(max-width:610px){
+  #photo-controls {padding:6px;gap:4px}
+  #photo-controls button {padding:10px 8px;font-size:12px}
+}

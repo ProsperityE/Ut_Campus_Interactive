@@ -140,6 +140,22 @@ with sync_playwright() as pw:
         assert js("return !g.save.stars.length&&!g.save.blanket&&!g.save.awards.length")
         key('Escape')
         assert pg.is_visible('#next-goal')
+    if step==8:
+        key('p')
+        assert pg.is_visible('#photo') and pg.is_hidden('#hud') and js('return g.paused()')
+        before=js('return c.camera.position.x')
+        key('ArrowRight')
+        assert js('return c.camera.position.x')!=before
+        click('#filters button[value="1969"]')
+        with pg.expect_download(timeout=30000) as event:
+            click('#take-photo')
+        assert event.value.path().read_bytes().startswith(b'\x89PNG')
+        key('Escape')
+        pg.wait_for_timeout(100)
+        js("c.setEra('1883');c.render(.02)")
+        assert pg.is_visible('#ghost') and pg.is_visible('#compare')
+        click('#compare')
+        assert pg.is_hidden('#ghost')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

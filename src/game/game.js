@@ -1,3 +1,4 @@
+import {photography} from './photo.js'
 import {journal} from './journal.js'
 import {landmarks} from './activities.js'
 import {lookout} from './lookout.js'
@@ -51,7 +52,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['challenge','arcade','lookout','journal','reset-confirm'].map(id=>document.getElementById(id))
+  const overlays=['challenge','arcade','lookout','journal','reset-confirm','photo'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
@@ -67,9 +68,11 @@ export function createGame(context,base){
   lookout(g)
   g.activities=landmarks(g)
   g.journal=journal(g,defaults)
+  g.photo=photography(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
     if(e.code==='KeyJ')return g.journal.open()
+    if(e.code==='KeyP')return g.photo.open()
     g.rides.key(e)
   })
   g.update=(elapsed,wallTime)=>{
@@ -94,6 +97,7 @@ export function createGame(context,base){
     g.missions.sync()
     g.stars.sync()
     g.activities.sync()
+    g.photo.changed()
   }
   g.interact=()=>{
     if(g.action)return g.action()

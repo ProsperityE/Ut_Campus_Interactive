@@ -12,6 +12,7 @@
   <div id="loading"><img src="/bevo.svg" alt=""><h1>Bevo’s Campus Time Machine</h1>
     <span id="load-message" role="status">Loading campus…</span><progress max="100" value="5"></progress>
   </div>
+  <img id="ghost" hidden alt="">
   <main id="hud" hidden>
     <header class="brand glass">
       <img src="/bevo.svg" alt="">
@@ -34,6 +35,7 @@
     <output id="year-roll" hidden aria-live="off"></output>
     <div id="scores" class="glass"><span id="places-score"></span></div>
     <button id="next-goal" class="glass" title="Select the suggested goal"><i data-icon="arrow"></i><small></small><span></span></button>
+    <button id="compare" class="glass" hidden></button>
     <div id="notices" role="status" aria-live="polite"></div>
     <button id="discovery" hidden>
       <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
@@ -62,6 +64,7 @@
       <div><output>0 km/h</output><meter min="0" max="1" value="1" aria-label="Ride energy"></meter></div>
     </div>
     <footer class="glass">
+      <button id="open-photo" aria-label="Photo mode (P)" title="Photo mode (P)" data-icon="camera"></button>
       <button id="open-journal"><kbd>J</kbd>Journal</button>
       <button id="help" aria-label="Help and controls (H)"><kbd>H</kbd>Help</button>
       <button id="open-map"><kbd>M</kbd><i data-icon="map"></i>Map</button>
@@ -95,6 +98,7 @@
       <dt>1883 / 1969 / Today</dt><dd><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
       <dt>Read nearby history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
+      <dt>Photo mode</dt><dd><kbd>P</kbd></dd>
       <dt>Campus Journal</dt><dd><kbd>J</kbd></dd>
       <dt>Help</dt><dd><kbd>H</kbd></dd>
       <dt>Pause / close</dt><dd><kbd>Esc</kbd></dd>
@@ -186,6 +190,15 @@
         </details>
       </section>
     </article>
+  </dialog>
+  <dialog id="photo" aria-label="Photo mode">
+    <div id="photo-view"></div>
+    <button class="glass" id="leave-photo">Exit photo mode</button>
+    <div id="photo-message" role="status"></div>
+    <div id="photo-controls" class="glass">
+      <div id="filters" role="group" aria-label="Photo filter"><button value="1883">Sepia</button><button value="1969">Film</button><button value="today">Clean</button></div>
+      <button id="take-photo">Save PNG</button>
+    </div>
   </dialog>
   <dialog id="journal" aria-labelledby="journal-title">
     <header>
