@@ -20,6 +20,12 @@ The supplied 1969 professor had one ambient line. [Two new original lines](src/d
 
 Build, content and weighted selection checks passed. Chromium tested the assigned lines, idle time and a trip away and back with no console, script or HTTP errors. Next is global repetition control.
 
+## Step 4 · Remember recent speech and limit nearby speakers
+
+The shared history records the last 40 utterances across student routes and era switches. Students prefer unused lines in their current rotation. If every option has appeared, the least recent eligible one wins. That fallback matters because 1883 has 13 ambient lines and 1969 has 15. Each utterance occupies an eight-second slot. Two within 30 meters block further starts in that area until a slot expires.
+
+The build and selection checks passed, including the 40-entry limit, exact radius and time boundaries, and small-pool fallback. Chromium approached a cluster of walkers and checked that the history survived reloading the student routes. No console, page or HTTP errors appeared. Next is strict archetype matching for reactions.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

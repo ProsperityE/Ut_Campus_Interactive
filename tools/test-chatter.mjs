@@ -1,6 +1,6 @@
 // Focused checks for the same dialogue rules used by the walking students.
 import assert from 'node:assert/strict'
-import {canSpeak,changedItems,outfitComments,spawnVoice,speak,weight} from '../src/game/chatter.js'
+import {canSpeak,changedItems,outfitComments,spawnVoice,speak,speechMemory,weight} from '../src/game/chatter.js'
 
 const look={trail:1,wrap:1}
 const context=()=>({era:'today',tier:0,period:'morning',places:new Set()})
@@ -55,3 +55,22 @@ for(const era of ['1883','1969','today']){
   }
 }
 console.log('Ambient draws passed · weights, uniqueness, rotation and speaker cooldown')
+
+const memory=speechMemory()
+const actor=x=>({x,z:0,voice:spawnVoice(here,()=>0)})
+const a=actor(0),b=actor(2)
+const lineA=memory.start(a,0,'today')
+const lineB=memory.start(b,1,'today')
+assert.notEqual(lineA.id,lineB.id)
+assert(!memory.start(actor(5),2,'today'))
+assert(!memory.start(actor(30),2,'today'))
+assert(memory.start(actor(36),2,'today'))
+assert(memory.start(actor(5),8,'today'))
+assert(!memory.start(a,89,'today'))
+for(let i=0;i<45;i++)memory.start(actor(0),90+i*10,'today')
+assert.equal(memory.entries.length,40)
+assert.equal(memory.recent.length,40)
+assert.equal(memory.entries[0].time,140)
+assert.deepEqual(memory.entries.map(e=>e.id),memory.recent)
+for(let i=3;i<memory.recent.length;i++)assert.equal(memory.recent[i],memory.recent[i-3])
+console.log('Variety checks passed · recent 40, oldest first fallback, 30 m and 8 s boundaries')

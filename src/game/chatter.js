@@ -22,8 +22,8 @@ export function movement({mode,boosting,speed}){
 export function reaction(trigger,context,recent,random=Math.random){
   const triggers=new Set([trigger])
   const eligible=(reactions.get(trigger)??[]).filter(l=>matches(l,{...context,triggers}))
-  const fresh=eligible.filter(l=>!recent.includes(l.id))
-  const pool=fresh.length?fresh:eligible
+  const oldest=Math.min(...eligible.map(l=>recent.lastIndexOf(l.id)))
+  const pool=eligible.filter(l=>recent.lastIndexOf(l.id)===oldest)
   return pool[Math.floor(random()*pool.length)]
 }
 
@@ -92,11 +92,62 @@ export function spawnVoice(context,random=Math.random){
 }
 
 export const canSpeak=(voice,time)=>time-voice.last>=90
-export function speak(voice,time,eventLine){
+// Preserve a three-line rotation. Within its remaining slots, prefer a line
+// outside the last 40, then the one heard longest ago (small historical pools).
+function nextIndex(voice,recent){
+  let index=voice.turn
+  for(let i=index+1;i<voice.lines.length;i++){
+    if(recent.lastIndexOf(voice.lines[i].id)<recent.lastIndexOf(voice.lines[index].id))index=i
+  }
+  return index
+}
+
+export function speak(voice,time,eventLine,recent=[]){
   if(!canSpeak(voice,time))return
   voice.last=time
   if(eventLine)return eventLine
-  const line=voice.lines[voice.turn]
+  const index=nextIndex(voice,recent)
+  const line=voice.lines[index]
+  voice.lines[index]=voice.lines[voice.turn]
+  voice.lines[voice.turn]=line
   voice.turn=(voice.turn+1)%voice.lines.length
   return line
+}
+
+export const bubbleSeconds=8
+export function speechMemory(){
+  const recent=[],entries=[]
+  function available(c,time,era){
+    if(!canSpeak(c.voice,time))return false
+    let count=0
+    for(let i=entries.length-1;i>=0;i--){
+      const e=entries[i]
+      if(time-e.time>=bubbleSeconds)break
+      if(e.era===era&&Math.hypot(c.x-e.x,c.z-e.z)<=30&&++count>=2)return false
+    }
+    return true
+  }
+  function start(c,time,era,reply){
+    if(!available(c,time,era))return
+    const line=speak(c.voice,time,reply,recent)
+    recent.push(line.id)
+    entries.push({id:line.id,archetype:c.voice.archetype,time,era,x:c.x,z:c.z})
+    if(recent.length>40){
+      recent.shift()
+      entries.shift()
+    }
+    return line
+  }
+  function newcomer(available){
+    let pick,best=Infinity
+    for(const c of available){
+      if(c.greeted)continue
+      const next=c.voice.lines[nextIndex(c.voice,recent)]
+      const index=recent.lastIndexOf(next.id)
+      if(index<best){pick=c;best=index}
+      if(index===-1)break
+    }
+    return pick
+  }
+  return {recent,entries,available,start,newcomer,clear(){recent.length=entries.length=0}}
 }

@@ -1,7 +1,7 @@
 import {Vector3} from 'three'
 import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
-import {canSpeak,changedItems,contextFor,movement,outfitComments,reaction,spawnVoice,speak} from './chatter.js'
+import {bubbleSeconds,changedItems,contextFor,movement,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
 import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
@@ -59,13 +59,15 @@ export function students(g){
     changes=changedItems(worn,next)
     worn=next
   }
-  const recent=[]
+  const memory=speechMemory()
   function sync(reset=false){
-    if(reset)voices.clear()
+    if(reset){
+      voices.clear()
+      memory.clear()
+    }
     const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
     sites=g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
     routes=paths(g,sites)
-    recent.length=0
     mission=null
     worn=outfit()
     changes=[]
@@ -130,29 +132,27 @@ export function students(g){
     return contextFor(g,places)
   }
   function say(c,line){
-    c.line=speak(c.voice,g.time,line)
+    c.line=memory.start(c,g.time,g.id,line)
     c.greeted=true
-    c.until=g.time+8
+    c.until=g.time+bubbleSeconds
     near=c
-    recent.push(c.line.id)
-    if(recent.length>4)recent.shift()
   }
   function respond(available,items){
     if(mission)events.push(mission.trigger)
     for(const trigger of events){
       for(const c of available){
-        const reply=reaction(trigger,contextAt(c),recent)
+        const reply=reaction(trigger,contextAt(c),memory.recent)
         if(!reply)continue
         if(trigger===mission?.trigger)mission=null
         return say(c,reply)
       }
     }
     if(items.length){
-      const reply=comment(items,available,g.time,contextAt,recent)
+      const reply=comment(items,available,g.time,contextAt,memory.recent)
       if(reply)return say(reply.student,reply.line)
     }
     if(!near||near.until<=g.time){
-      const newcomer=available.find(c=>!c.greeted)
+      const newcomer=memory.newcomer(available)
       if(newcomer)say(newcomer)
     }
   }
@@ -195,7 +195,7 @@ export function students(g){
     }
     nearby.sort((a,b)=>a.distance-b.distance)
     if(!nearby.includes(near)||!near.line)near=null
-    const available=nearby.filter(c=>canSpeak(c.voice,t))
+    const available=nearby.filter(c=>memory.available(c,t,g.id))
     if(available.length)respond(available,items)
     events.length=0
     const c=near
@@ -209,5 +209,5 @@ export function students(g){
     bubble.onclick=()=>talk(g,c)
   }
   sync()
-  return {update,cheer,sync,completed,outfitChanged,get active(){return active},get near(){return near}}
+  return {update,cheer,sync,completed,outfitChanged,get log(){return memory.entries},get active(){return active},get near(){return near}}
 }
