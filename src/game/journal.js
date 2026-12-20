@@ -191,7 +191,7 @@ export function journal(g,defaults){
     g.save=defaults()
     g.spirit.reset()
     g.wardrobe.apply()
-    g.students.sync()
+    g.students.sync(true)
     g.discovery.reset()
     g.stars.sync()
     g.persist()

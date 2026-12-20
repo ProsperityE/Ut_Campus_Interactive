@@ -1,7 +1,7 @@
 import {Vector3} from 'three'
 import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
-import {changedItems,chooseAmbient,contextFor,movement,outfitComments,reaction} from './chatter.js'
+import {canSpeak,changedItems,contextFor,movement,outfitComments,reaction,spawnVoice,speak} from './chatter.js'
 import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
@@ -45,7 +45,8 @@ export function students(g){
   const cast=actors(g,40),pos=new Vector3()
   const bubble=$('quip'),chat=$('chat')
   let routes=[],active=[],near,last=-1,anchor,revision
-  let sites=[],mission,ride,tower,refreshAt=0
+  let sites=[],mission,ride,tower
+  const voices=new Map()
   const events=[]
   const comment=outfitComments()
   const outfit=()=>({...g.save.outfit,blanket:g.save.blanket})
@@ -59,7 +60,8 @@ export function students(g){
     worn=next
   }
   const recent=[]
-  function sync(){
+  function sync(reset=false){
+    if(reset)voices.clear()
     const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
     sites=g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
     routes=paths(g,sites)
@@ -87,7 +89,6 @@ export function students(g){
     for(const c of active){
       if(distance(c,g.player.position)>14)continue
       c.wave=g.time+3
-      c.silent=0
       if(g.missions.recruit(c))c.joined=g.missions.current
     }
   }
@@ -100,6 +101,7 @@ export function students(g){
       c.range=dx*dx+dz*dz
       possible.push(c)
     }
+    const previous=active
     active=[]
     for(const c of possible.sort((a,b)=>a.range-b.range)){
       if(c.ok==null){
@@ -110,9 +112,15 @@ export function students(g){
         }
       }
       if(!c.ok)continue
+      if(!c.voice){
+        const key=g.id+'/'+c.id
+        if(!voices.has(key))voices.set(key,spawnVoice(contextAt(c)))
+        c.voice=voices.get(key)
+      }
       active.push(c)
       if(active.length>=limits[quality.name])break
     }
+    for(const c of previous)if(!active.includes(c))c.greeted=false
   }
   function contextAt(c){
     const places=new Set(['campus-wide'])
@@ -121,21 +129,54 @@ export function students(g){
     }
     return contextFor(g,places)
   }
+  function say(c,line){
+    c.line=speak(c.voice,g.time,line)
+    c.greeted=true
+    c.until=g.time+8
+    near=c
+    recent.push(c.line.id)
+    if(recent.length>4)recent.shift()
+  }
+  function respond(available,items){
+    if(mission)events.push(mission.trigger)
+    for(const trigger of events){
+      for(const c of available){
+        const reply=reaction(trigger,contextAt(c),recent)
+        if(!reply)continue
+        if(trigger===mission?.trigger)mission=null
+        return say(c,reply)
+      }
+    }
+    if(items.length){
+      const reply=comment(items,available,g.time,contextAt,recent)
+      if(reply)return say(reply.student,reply.line)
+    }
+    if(!near||near.until<=g.time){
+      const newcomer=available.find(c=>!c.greeted)
+      if(newcomer)say(newcomer)
+    }
+  }
   function update(){
     const p=g.player.position,t=g.time
     if(last<0||revision!==quality.revision||distance(anchor,p)>22||t-last>.85)select(p)
-    let closest,range=8
+    const nearby=[]
     cast.begin()
     for(const c of active){
       if(c.joined&&c.joined===g.missions.current)continue
       const phase=(.35+c.id*.771+t*(1.06+c.id%6*.092)/c.length)%2
       const u=.04+.92*(1-Math.abs(1-phase))
       c.x=c.a+u*c.dx;c.z=c.b+u*c.dz
-      const d=distance(p,c)
-      if(d<range&&!(c.silent>t)){closest=c;range=d}
       const wave=c.wave>t
       cast.person(c.id,c.x,c.z,wave?Math.atan2(p.x-c.x,p.z-c.z):c.heading+(phase>=1?Math.PI:0),
         {wave,walk:Math.sin(c.id+t*7.6)})
+      c.distance=distance(p,c)
+      if(c.distance>10)c.greeted=false
+      if(c.distance>=8)continue
+      pos.set(c.x,ground(g,c.x,c.z)+2.3,c.z).project(g.camera)
+      if(Math.abs(pos.x)>.91||pos.y>.82||pos.y<-.68||Math.abs(pos.z)>1)continue
+      c.left=(pos.x+1)*innerWidth/2
+      c.top=(1-pos.y)*innerHeight/2
+      nearby.push(c)
     }
     cast.end()
     bubble.hidden=true
@@ -147,46 +188,24 @@ export function students(g){
     if(mission&&t>mission.until)mission=null
     const items=changes
     changes=[]
-    if(!closest||g.missions.current||$('hud').classList.contains('sky-show')){
+    if(!nearby.length||g.missions.current||$('hud').classList.contains('sky-show')){
       events.length=0
       near=null
       return
     }
-    if(mission)events.push(mission.trigger)
-    let outfitReply
-    if(items.length&&!events.length){
-      const nearby=active.filter(c=>!(c.silent>t)&&distance(p,c)<8)
-      outfitReply=comment(items,nearby,t,contextAt,recent)
-    }
-    const speaking=near?.line?.trigger&&t<refreshAt&&active.includes(near)&&distance(p,near)<8
-    const c=outfitReply?.student??(speaking?near:closest)
-    if(c!==near||events.length||outfitReply||t>=refreshAt){
-      const context=contextAt(c)
-      let reply=outfitReply?.line
-      for(const trigger of events){
-        reply=reaction(trigger,context,recent)
-        if(reply)break
-      }
-      events.length=0
-      if(reply&&reply.trigger===mission?.trigger)mission=null
-      if(reply||c!==near||t>=refreshAt){
-        c.line=reply??chooseAmbient(context,recent)
-        refreshAt=t+9
-      }
-      near=c
-    }
-    if(!c.line)return
+    nearby.sort((a,b)=>a.distance-b.distance)
+    if(!nearby.includes(near)||!near.line)near=null
+    const available=nearby.filter(c=>canSpeak(c.voice,t))
+    if(available.length)respond(available,items)
+    events.length=0
+    const c=near
+    if(!c)return
     if(!g.action)g.offer('Chat · '+speaker(c.line),()=>talk(g,c))
-    pos.set(c.x,ground(g,c.x,c.z)+2.3,c.z).project(g.camera)
-    if(Math.abs(pos.x)>.91||pos.y>.82||pos.y<-.68||Math.abs(pos.z)>1)return
-    if(!recent.includes(c.line.id)){
-      recent.push(c.line.id)
-      if(recent.length>4)recent.shift()
-    }
+    if(t>=c.until)return
     bubble.textContent=formatLine(c.line.text,g.save.outfit.tag)
     bubble.hidden=false
-    bubble.style.left=(pos.x+1)*innerWidth/2+'px'
-    bubble.style.top=(1-pos.y)*innerHeight/2+'px'
+    bubble.style.left=c.left+'px'
+    bubble.style.top=c.top+'px'
     bubble.onclick=()=>talk(g,c)
   }
   sync()

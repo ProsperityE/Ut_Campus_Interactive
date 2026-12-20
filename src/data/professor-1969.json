@@ -1,0 +1,25 @@
+[
+  {
+    "id": "s69-prof-tubes",
+    "archetype": "professor-1969",
+    "text": "A slip of paper goes up a tube and a book comes down in a little elevator. I wish grading worked that way.",
+    "era": ["1969"],
+    "topics": ["library"],
+    "places": ["main-building-tower"],
+    "spiritMin": 0,
+    "factId": "tower-library",
+    "verified": true,
+    "source": ["https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/"]
+  },
+  {
+    "id": "s69-prof-shelves",
+    "archetype": "professor-1969",
+    "text": "At the Undergraduate Library you can pick a book right off the shelf. Picking just one is the hard part.",
+    "era": ["1969"],
+    "topics": ["library"],
+    "places": ["flawn"],
+    "spiritMin": 0,
+    "verified": true,
+    "source": ["https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/"]
+  }
+]

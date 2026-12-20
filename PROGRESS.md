@@ -12,6 +12,14 @@ A committed change in the wardrobe or journal gives nearby students one 10% draw
 
 The build passed. [Selector tests](tools/test-chatter.mjs) accepted 100 of 1,000 evenly spaced draws and checked both cooldown boundaries. Chromium tested unchanged gear, adding sunglasses and immediately changing accessories without console, page or HTTP errors. Next are per-student ambient lines.
 
+## Step 3 · Give each student a rotation
+
+Students draw three different eligible lines on first spawn. Place, time and exact Spirit tier matches multiply the odds by 3, 2 and 1.5. Other matches use weight 1. Ambient lines rotate on return. All speech shares a 90-second per-student cooldown, stored with the voice across distance culling and era visits. Idling nearby no longer rotates the bubble every nine seconds.
+
+The supplied 1969 professor had one ambient line. [Two new original lines](src/data/professor-1969.json) draw on [UT News’ history of the Main and Undergraduate Libraries](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/), which describes request tubes, the book elevator and open stacks. The supplied JSON files are unchanged. There are now 166 default lines and one additional review-only line.
+
+Build, content and weighted selection checks passed. Chromium tested the assigned lines, idle time and a trip away and back with no console, script or HTTP errors. Next is global repetition control.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

@@ -70,7 +70,6 @@ export function talk(g,student){
   leave.onclick=()=>chat.close()
   chat.onclose=()=>{
     student.line=null
-    student.silent=g.time+5
     $('quip').hidden=true
     g.action=null
     if(fact&&era===g.id)g.discovery.showFact(fact)

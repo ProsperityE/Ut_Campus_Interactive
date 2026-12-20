@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(60)
 
     load('&welcome')
-    assert js("return [pack.featured.length,pack.dialogue.length]") == [48,164]
+    assert js("return [pack.featured.length,pack.dialogue.length]") == [48,166]
     page.click('#trivia')
     assert page.locator('#trivia small').inner_text()
     page.click('#play')

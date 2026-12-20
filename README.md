@@ -70,10 +70,10 @@ Open [the Round B gallery](screenshots/round-b/index.html) directly in a browser
 
 ## Content pack
 
-[The loader](src/data/content.js) reads [50 facts](src/data/facts.json) and [165 student lines](src/data/npc-lines.json). The default game includes 48 facts and 164 lines before era and context checks. Append `?unverified=1` to the site URL to review the other two cards and one line. Reload without the flag to hide them, including in Overheard. The filter controls display. Both JSON files ship in the client bundle.
+[The loader](src/data/content.js) reads [50 facts](src/data/facts.json) and [165 supplied student lines](src/data/npc-lines.json), plus [two 1969 professor lines](src/data/professor-1969.json) based on [UT’s library history](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/). The default game includes 48 facts and 166 lines before era and context checks. Append `?unverified=1` to the site URL to review the other two cards and one line. Reload without the flag to hide them, including in Overheard. The filter controls display. The JSON files ship in the client bundle.
 
 - Keep IDs stable. A fact has a place slug, `eras`, a type, a hook, a story, optional `tryIt`, source URLs and a verification flag. The earlier history timelines still supply dates, milestones and coverage for places outside the pack.
-- A student line uses `era`, `archetype`, `places`, `timeOfDay`, `spiritMin` and an optional `trigger`. Empty place or time lists match anywhere or anytime. The five periods begin at 06:00, 11:00, 14:00, 18:00 and 21:00. The game has no seasons.
+- A student line uses `era`, `archetype`, `places`, `timeOfDay`, `spiritMin` and an optional `trigger`. A student receives three distinct ambient lines at spawn. Place, time and matching Spirit tier multiply their draw weights by 3, 2 and 1.5 respectively. Triggered lines have separate event, time and place requirements. The five periods begin at 06:00, 11:00, 14:00, 18:00 and 21:00. The game has no seasons.
 - `{playerName}` uses the wardrobe name tag. Each `followUp` contains an NPC prompt and choices with labels, replies and Spirit deltas. A `factId` links to an eligible card in the conversation’s era. Editorial notes stay out of the interface.
 - Run `node tools/test-content.mjs` after conversion to check the data against all three campuses. With Vite running on port 5173, `python3 tools/test-content.py` exercises the cards, choices, journal and review flag in Chromium.
 

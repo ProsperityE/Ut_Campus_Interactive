@@ -64,13 +64,39 @@ export function outfitComments(random=Math.random){
   }
 }
 
-export function chooseAmbient(context,recent){
-  let pick,best=-Infinity
-  for(const line of ambient){
-    if(!matches(line,context))continue
-    const score=Math.random()*3+(line.places.length?5:0)+(line.timeOfDay.length?2:0)
-      +line.spiritMin*.85-(recent.includes(line.id)?13:0)
-    if(score>best){pick=line;best=score}
+// Place and clock are preferences for ambient speech. Era and tier are gates.
+export function weight(line,{places,period,tier}){
+  return (line.places.some(p=>places.has(p))?3:1)*
+    (line.timeOfDay.includes(period)?2:1)*(line.spiritMin===tier?1.5:1)
+}
+
+function draw(pool,context,random){
+  let position=random()*pool.reduce((total,l)=>total+weight(l,context),0)
+  for(const line of pool){
+    position-=weight(line,context)
+    if(position<0)return line
   }
-  return pick
+  return pool.at(-1)
+}
+
+// The first weighted draw establishes a voice. Draw the other two without
+// replacement from that same role. Keep the hand across render-distance culls.
+export function spawnVoice(context,random=Math.random){
+  const pool=ambient.filter(l=>l.era.includes(context.era)&&l.spiritMin<=context.tier)
+  const first=draw(pool,context,random)
+  const peers=pool.filter(l=>l.archetype===first.archetype&&l!==first)
+  const second=draw(peers,context,random)
+  const third=draw(peers.filter(l=>l!==second),context,random)
+  if(!third)throw Error('Need three ambient lines for '+first.archetype)
+  return {archetype:first.archetype,lines:[first,second,third],turn:0,last:-Infinity}
+}
+
+export const canSpeak=(voice,time)=>time-voice.last>=90
+export function speak(voice,time,eventLine){
+  if(!canSpeak(voice,time))return
+  voice.last=time
+  if(eventLine)return eventLine
+  const line=voice.lines[voice.turn]
+  voice.turn=(voice.turn+1)%voice.lines.length
+  return line
 }

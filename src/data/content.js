@@ -2,11 +2,12 @@
 // Only publish player-facing fields. Editorial notes stay out of the UI.
 import facts from './facts.json' with {type:'json'}
 import lines from './npc-lines.json' with {type:'json'}
+import professor from './professor-1969.json' with {type:'json'}
 
 const review=new URLSearchParams(globalThis.location?.search).get('unverified')==='1'
 const visible=item=>item.verified!==false||review
 export const featured=facts.filter(visible).map(({note,...fact})=>fact)
-export const dialogue=lines.filter(visible).map(({note,places=[],timeOfDay=[],...line})=>({...line,places,timeOfDay}))
+export const dialogue=[...lines,...professor].filter(visible).map(({note,places=[],timeOfDay=[],...line})=>({...line,places,timeOfDay}))
 const factIndex=new Map(featured.map(f=>[f.id,f]))
 const lineIndex=new Map(dialogue.map(l=>[l.id,l]))
 export function factById(id,era){
