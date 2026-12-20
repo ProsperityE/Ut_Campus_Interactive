@@ -1,6 +1,6 @@
 // Focused checks for the same dialogue rules used by the walking students.
 import assert from 'node:assert/strict'
-import {canSpeak,changedItems,outfitComments,spawnVoice,speak,speechMemory,weight} from '../src/game/chatter.js'
+import {canSpeak,changedItems,outfitComments,reaction,spawnVoice,speak,speechMemory,weight} from '../src/game/chatter.js'
 
 const look={trail:1,wrap:1}
 const context=()=>({era:'today',tier:0,period:'morning',places:new Set()})
@@ -74,3 +74,16 @@ assert.equal(memory.entries[0].time,140)
 assert.deepEqual(memory.entries.map(e=>e.id),memory.recent)
 for(let i=3;i<memory.recent.length;i++)assert.equal(memory.recent[i],memory.recent[i-3])
 console.log('Variety checks passed · recent 40, oldest first fallback, 30 m and 8 s boundaries')
+
+const stem={...here,archetype:'stressed-stem'}
+const fan={...here,archetype:'superfan'}
+assert.equal(reaction('mission-complete:late-for-class',stem,[]).id,'mc-class')
+assert.equal(reaction('mission-complete:late-for-class',fan,[]),undefined)
+assert.equal(reaction('hookem',fan,[],()=>0).archetype,'any')
+assert.equal(reaction('hookem',{...fan,era:'1883',archetype:'townsperson-1883'},[]),undefined)
+assert.equal(reaction('hookem',{...fan,era:'1883',archetype:'professor-1883'},[]).id,'s83-hookem-2')
+const professor=spawnVoice({...here,era:'1883'},()=>.99)
+const wrong=reaction('mission-complete:late-for-class',stem,[])
+assert.equal(speak(professor,1,wrong),undefined)
+assert(canSpeak(professor,1))
+console.log('Archetypes passed · specific reactions, wildcard events and mismatched speaker rejection')

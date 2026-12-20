@@ -9,8 +9,8 @@ for(const line of dialogue){
   reactions.get(line.trigger).push(line)
 }
 
-export function contextFor(g,places){
-  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places}
+export function contextFor(g,places,archetype){
+  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places,archetype}
 }
 
 export function movement({mode,boosting,speed}){
@@ -19,9 +19,13 @@ export function movement({mode,boosting,speed}){
   return speed>7?'gallop-near':null
 }
 
+function hasVoice(line,archetype){
+  return line.archetype==='any'?!!line.trigger:line.archetype===archetype
+}
+
 export function reaction(trigger,context,recent,random=Math.random){
   const triggers=new Set([trigger])
-  const eligible=(reactions.get(trigger)??[]).filter(l=>matches(l,{...context,triggers}))
+  const eligible=(reactions.get(trigger)??[]).filter(l=>hasVoice(l,context.archetype)&&matches(l,{...context,triggers}))
   const oldest=Math.min(...eligible.map(l=>recent.lastIndexOf(l.id)))
   const pool=eligible.filter(l=>recent.lastIndexOf(l.id)===oldest)
   return pool[Math.floor(random()*pool.length)]
@@ -104,6 +108,7 @@ function nextIndex(voice,recent){
 
 export function speak(voice,time,eventLine,recent=[]){
   if(!canSpeak(voice,time))return
+  if(eventLine&&(!eventLine.trigger||!hasVoice(eventLine,voice.archetype)))return
   voice.last=time
   if(eventLine)return eventLine
   const index=nextIndex(voice,recent)
@@ -130,6 +135,7 @@ export function speechMemory(){
   function start(c,time,era,reply){
     if(!available(c,time,era))return
     const line=speak(c.voice,time,reply,recent)
+    if(!line)return
     recent.push(line.id)
     entries.push({id:line.id,archetype:c.voice.archetype,time,era,x:c.x,z:c.z})
     if(recent.length>40){

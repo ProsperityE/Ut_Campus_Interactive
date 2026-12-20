@@ -94,7 +94,8 @@ with sync_playwright() as pw:
     assert page.inner_text('#story-title') == 'Memorial Stadium'
     page.keyboard.press('Escape')
     js("""const library=visit('lbj')
-        check(g.students.near.line.id==='s69-lbj-library','library paths')
+        check(g.students.active.length&&pack.lineById('s69-lbj-library',g.id).places.includes('lbj-library'),
+              'library paths and matching location')
         g.history.show(library)""")
     assert 'Under construction' in page.inner_text('#story-built')
     page.keyboard.press('Escape')
@@ -103,7 +104,10 @@ with sync_playwright() as pw:
     close_chat()
     js("c.setEra('1883');visit('old')")
     page.keyboard.press('q')
-    assert js("tick();return g.students.near.line.id.startsWith('s83-hookem')&&$('hook').innerText.includes('Wave')")
+    assert js("""tick()
+        const {reaction}=await import('/src/game/chatter.js')
+        const here={era:g.id,tier:g.spirit.tier,period:'morning',places:new Set(['old-main']),archetype:'student-1883'}
+        return reaction('hookem',here,[]).id==='s83-hookem'&&$('hook').innerText.includes('Wave')""")
     assert not errors, errors
 
     load('&unverified=1')

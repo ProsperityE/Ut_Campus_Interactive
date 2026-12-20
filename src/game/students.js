@@ -129,10 +129,11 @@ export function students(g){
     for(const site of sites){
       if(distanceToSite(site,c.x,c.z,50)<=50)places.add(slugFor(site.story??site.name))
     }
-    return contextFor(g,places)
+    return contextFor(g,places,c.voice?.archetype)
   }
   function say(c,line){
     c.line=memory.start(c,g.time,g.id,line)
+    if(!c.line)return
     c.greeted=true
     c.until=g.time+bubbleSeconds
     near=c
@@ -200,7 +201,7 @@ export function students(g){
     events.length=0
     const c=near
     if(!c)return
-    if(!g.action)g.offer('Chat · '+speaker(c.line),()=>talk(g,c))
+    if(!g.action)g.offer('Chat · '+speaker(c.line,c.voice.archetype),()=>talk(g,c))
     if(t>=c.until)return
     bubble.textContent=formatLine(c.line.text,g.save.outfit.tag)
     bubble.hidden=false

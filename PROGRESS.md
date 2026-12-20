@@ -26,6 +26,12 @@ The shared history records the last 40 utterances across student routes and era 
 
 The build and selection checks passed, including the 40-entry limit, exact radius and time boundaries, and small-pool fallback. Chromium approached a cluster of walkers and checked that the history survived reloading the student routes. No console, page or HTTP errors appeared. Next is strict archetype matching for reactions.
 
+## Step 5 · Keep the speaker’s archetype
+
+The first ambient draw establishes the student’s role. The two remaining lines and role-specific event replies must match it. Only triggered lines may use the wildcard `any`, and the student retains the same title in the prompt, conversation and journal. If a specific reaction has no compatible speaker, students keep their own roles.
+
+The build and selector tests passed. Chromium checked the speaker title and chat text, then exercised Q and journal entries in Today, 1969 and 1883 with no console, page or HTTP errors. Next is an opt-in dialogue overlay.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

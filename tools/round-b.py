@@ -133,15 +133,13 @@ with sync_playwright() as pw:
         for era in ['today','1969','1883']:
             assert js("""if(g.id!=='"""+era+"""')c.setEra('"""+era+"""')
                 c.render(1.3)
-                for(const npc of g.students.active){
-                    p.teleport({x:npc.x,z:npc.z+3,yaw:0})
-                    g.update(g.time+.2,0)
-                    if(!g.action||!document.querySelector('#action span').textContent.includes('Chat'))continue
-                    return true
-                }"""),era
+                const npc=g.students.active.find(a=>g.time-a.voice.last>=90&&a.voice.archetype!=='townsperson-1883')
+                if(!npc)return false
+                p.teleport({x:npc.x,z:npc.z+4,yaw:0})
+                return true"""),era
             key('q')
-            assert js("g.update(g.time+.05,0);return g.students.near.line.trigger==='hookem'")
-            key('e')
+            assert js("c.render(.05,0);return g.students.near?.line?.trigger==='hookem'"),era
+            click('#quip')
             assert pg.is_visible('#chat')
             assert js("return document.querySelector('#quip-text').textContent===g.students.near.line.text")
             click('#leave')

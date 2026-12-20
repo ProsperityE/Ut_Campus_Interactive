@@ -8,13 +8,13 @@ const names={
   'lost-freshman':'Lost freshman',superfan:'Superfan','tour-guide':'Tour guide',
   student:'Student','football-fan':'Football fan',townsperson:'Townsperson'
 }
-export function speaker(line){
-  return names[line.archetype.replace(/-(1969|1883)$/,'')]??'Student'
+export function speaker(line,archetype=line.archetype){
+  return names[archetype.replace(/-(1969|1883)$/,'')]??'Student'
 }
 
 export function talk(g,student){
   const chat=$('chat'),line=student.line,era=g.id
-  const voice=speaker(line),playerName=g.save.outfit.tag
+  const voice=speaker(line,student.voice?.archetype),playerName=g.save.outfit.tag
   const text=value=>formatLine(value,playerName)
   const fact=factById(line.factId,era)
   $('speaker').textContent=voice+' · '+(era==='today'?'Today':era)+(line.verified?'':' · Unverified')
