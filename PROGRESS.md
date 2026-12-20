@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 8 of 10.** Next is the live start screen.
+**Round A checkpoint · Step 9 of 10.** Next is the feature review, screenshots and top ten improvements.
 
 ## Step 1 · Discover places as you explore
 
@@ -49,6 +49,12 @@ The journal saves locally in this browser. Reset requires confirmation and keeps
 P opens an orbit camera with a paused clock and hidden gameplay HUD. Drag, scroll, or use the arrows. The starting filter follows the era. Save PNG renders the scene and adds a small era and place caption. The latest shot is held in memory. Change eras within nine metres to see an eight-second overlay. Movement or the dismiss button clears it. If the old camera position is inside a building, the chase view remains in use and alignment may differ.
 
 Production build passed. Chromium checked orbit, filters, a real PNG download and a same-location overlay in 1883 without console, script or HTTP errors.
+
+## Step 9 · Welcome explorers with live rides and a quick tour
+
+The landing screen uses the real South Mall and a live Bevo model. Choose a starting ride, preview the controls, read rotating sourced facts and press Play. Quick tour visits Old Main, the 1969 stadium and modern Speedway. It offers three short tips and can be left at any stop. A separate one-time map hint appears on an ordinary first start. Development captures using ?debug can opt in to the intro with &welcome.
+
+Production build and Chromium passed with no console, script or HTTP errors. The test selected a ride, opened controls, cycled facts, started the game with the chosen ride and toggled photo mode from the keyboard.
 
 # Phase 3 · Visibility, history and controls
 

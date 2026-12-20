@@ -10,6 +10,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def run(page):
     page.goto('http://127.0.0.1:'+str(server.server_port))
+    page.click('#play')
     page.wait_for_selector('#hud:not([hidden])')
     press=page.keyboard.press
     click=page.click
@@ -43,7 +44,7 @@ def run(page):
     press('Escape')
     assert page.locator('#atlas').is_visible()
     press('Escape')
-    press('1')
+    press('Shift+1')
     page.wait_for_function("document.querySelector('#eras button[aria-pressed=true]').value==='1883' && !document.querySelector('#hud').inert")
     press('m')
     assert page.locator('#map-layers').is_visible()
@@ -62,7 +63,7 @@ def run(page):
     press('e')
     opened('Old Main')
     press('Escape')
-    press('2')
+    press('Shift+2')
     page.wait_for_function("document.querySelector('#eras button[aria-pressed=true]').value==='1969' && !document.querySelector('#hud').inert")
     press('t')
     page.locator('#stops button').filter(has_text='Texas Memorial Stadium').click()

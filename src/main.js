@@ -47,6 +47,7 @@ async function start() {
   function render(dt,wallTime=dt) {
     elapsed += dt
     player.update(dt, elapsed, sky.clock.night)
+    if(hud.game.intro.active)hud.game.intro.frame(elapsed)
     hud.game.photo.beforeRender()
     const {hour, night} = sky.update(wallTime, camera, player.position)
     current.update(camera,night,hour,elapsed)
@@ -79,7 +80,7 @@ async function start() {
   hud.game.changeEra=machine.travel
   render(0)
   loading.remove()
-  document.querySelector('#hud').hidden = false
+  document.querySelector('#hud').hidden = hud.game.intro.active
 
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('debug')) {
     window.campusGame = {
@@ -96,7 +97,7 @@ async function start() {
   }
   requestAnimationFrame(function tick(now) {
     requestAnimationFrame(tick)
-    if (document.hidden || hud.paused) {
+    if (document.hidden || (hud.paused && !hud.game.intro.active)) {
       if (!document.hidden && sky.clock.changed) render(0)
       last = undefined
       return
@@ -104,7 +105,7 @@ async function start() {
     const delta = last === undefined ? 0 : (now-last)/1000
     last = now
     quality(delta)
-    render(Math.min(delta, 0.1),delta)
+    render(Math.min(delta, 0.1),hud.game.intro.active?0:delta)
   })
 }
 

@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     pg.on('response',lambda r:err.append((r.url,r.status)) if r.status>=400 else None)
     pg.add_init_script("""const raf=requestAnimationFrame
         window.requestAnimationFrame=fn=>raf(t=>{if(fn.name!=='tick')fn(t)})""")
-    pg.goto('http://localhost:5173/?debug')
+    pg.goto('http://localhost:5173/?debug'+('&welcome' if step>=9 else ''))
     pg.wait_for_function('!!window.campusGame',timeout=100000)
     pg.set_default_timeout(12000)
     def js(code):
@@ -156,6 +156,21 @@ with sync_playwright() as pw:
         assert pg.is_visible('#ghost') and pg.is_visible('#compare')
         click('#compare')
         assert pg.is_hidden('#ghost')
+    if step==9:
+        assert pg.is_visible('#welcome') and pg.is_hidden('#hud')
+        click('#intro-rides button[value="1"]')
+        assert js("return p.mode===1")
+        key('h')
+        assert pg.is_visible('#start-controls')
+        key('Escape')
+        fact=pg.inner_text('#trivia span')
+        click('#trivia')
+        assert pg.inner_text('#trivia span')!=fact
+        click('#play')
+        assert pg.is_visible('#hud') and js("return !g.paused() && p.mode===1")
+        key('p')
+        key('p')
+        assert pg.is_hidden('#photo')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

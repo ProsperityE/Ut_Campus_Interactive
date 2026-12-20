@@ -176,6 +176,12 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
       chase=createChaseCamera(camera,{x:position.x,z:position.z,yaw},collision,data.buildings)
       teleport({x:position.x,z:position.z,yaw},elapsed,night)
     },
+    preview(t){
+      ride(mode,0,0,t)
+      bevo.animate(t,0,0,0)
+      bevo.root.rotation.y=-2.38
+      shadow.rotation.y=-2.38
+    },
     setBlanket:bevo.setBlanket,
     refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
     get size() { return size },

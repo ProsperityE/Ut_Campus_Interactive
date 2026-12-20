@@ -24,9 +24,10 @@ def switch(page, key, era):
 
 def test(page):
     page.goto('http://127.0.0.1:'+str(server.server_port)+'/')
+    page.click('#play')
     page.wait_for_function("!document.querySelector('#hud').hidden || document.querySelector('#loading progress')?.hidden")
     assert not errors,errors
-    switch(page,'1','1883')
+    switch(page,'Shift+1','1883')
     page.keyboard.press('t')
     stops=page.locator('#stops').inner_text()
     assert 'Old Main' in stops and 'Battle Oaks' in stops and 'Tower' not in stops,stops
@@ -51,12 +52,12 @@ def test(page):
     assert 'Texas Memorial Stadium' in stops and 'Jester' in stops and 'under construction' in stops,stops
     assert 'PCL' not in stops and 'Moody' not in stops and 'EER' not in stops
     page.keyboard.press('Escape')
-    switch(page,'3','today')
+    switch(page,'Shift+3','today')
     page.keyboard.press('t')
     stops=page.locator('#stops').inner_text()
     assert 'DKR' in stops and 'PCL' in stops and 'EER' in stops and 'Old Main' not in stops
     page.keyboard.press('Escape')
-    switch(page,'2','1969')
+    switch(page,'Shift+2','1969')
 
 with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory='dist')) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()

@@ -1,0 +1,74 @@
+#welcome {
+  background:linear-gradient(90deg,rgba(12,29,40,.98) 0%,rgba(15,34,45,.91) 27%,rgba(18,34,41,.56) 43%,transparent 64%),
+    linear-gradient(0deg,rgba(12,29,40,.57),transparent 24%);
+  position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100dvh;padding:0;
+  border:0;border-radius:0;box-shadow:none;color:#fff9ec;text-align:left;overflow:auto;
+}
+#welcome::backdrop {background:transparent;backdrop-filter:none}
+.intro-content {
+  margin-left:clamp(26px,6.2vw,112px);width:min(43vw,660px);min-height:100%;padding:34px 0;display:flex;
+  flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,2.8vh,32px)
+}
+.intro-city,.timeline,.launch,#intro-rides,#intro-help {display:flex;align-items:center}
+.intro-city {font-weight:700;color:#ffdaa4;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,.92vw,14px);gap:11px}
+.intro-city img {width:42px}
+.intro-city span {width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+#welcome-title {font:650 clamp(42px,5.45vw,92px)/1 var(--serif);letter-spacing:-.048em;text-shadow:0 3px 22px #0b1b2133}
+#welcome-title em {font-style:normal;color:#ffc17e}
+.timeline {gap:12px;font:600 clamp(16px,1.5vw,23px) var(--serif);letter-spacing:.04em}
+.timeline i {width:clamp(30px,5.2vw,85px);height:1px;background:#f5c58b8c;position:relative}
+.timeline i:after {content:'';position:absolute;left:50%;top:-2px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.intro-content>p {font:450 clamp(16px,1.34vw,20px)/1.55 'DM Sans',sans-serif;margin:0;max-width:445px;text-wrap:pretty}
+#intro-rides,.launch {width:min(100%,460px);gap:11px}
+#intro-rides button {border-radius:15px;flex:1;display:grid;justify-items:start;text-align:left;padding:14px;gap:3px;
+  background:#1b313f9c;border:1px solid #fce6be5c;font-size:17px}
+#intro-rides button[aria-pressed=true]{background:#663c24d9;border-color:#ffc67d;box-shadow:inset 0 0 0 1px #ffc67d}
+#intro-rides button:hover {background:#865031}
+#intro-rides svg {width:27px;height:27px;color:#ffcb8c;margin-bottom:5px}
+#intro-rides small {font-size:12px;font-weight:500}
+.launch button {font-size:17px;border-radius:14px;color:white;padding:15px;flex:1;border:1px solid #ffffff70}
+.launch #play {display:flex;justify-content:space-between;align-items:center;flex:1.4;background:#c9500b;border-color:#ef863c;padding:14px 22px;font-size:19px;font-weight:740}
+.launch #play:hover {background:#e56319}
+#play span {font-size:24px;line-height:1}
+#intro-help {gap:9px;font-size:14px;border-radius:8px}
+#trivia {position:absolute;bottom:4vh;right:4vw;width:min(36vw,474px);display:grid;gap:5px;text-align:left;
+  border-left:3px solid #ffb66b;padding:8px 16px;background:linear-gradient(90deg,#122632de,#1226328a);border-radius:0 9px 9px 0}
+#trivia strong {color:var(--gold);text-transform:uppercase;font-size:11px;letter-spacing:.135em}
+#trivia span {font-size:15px;font-weight:500;line-height:1.4}
+#start-controls {width:min(480px,96vw);font-size:14px}
+#start-controls dl {margin-bottom:0}
+#tour-tip {position:absolute;top:calc(var(--edge) + 116px);right:var(--edge);width:min(280px,45vw);border-radius:17px;padding:16px;font-size:14px}
+#tour-tip strong {display:block;font:640 21px var(--serif);margin:7px 0}
+#tour-tip p {margin:8px 0 14px}
+#tour-tip small {color:var(--gold)}
+#tour-tip button {font-size:13px;padding:8px;border-radius:9px}
+#tour-next {background:var(--orange)}
+#hud:has(#tour-tip:not([hidden])) #next-goal {display:none}
+@media(max-height:735px),(max-width:970px){
+  .intro-content {gap:14px;padding:18px 0}
+  #intro-rides button {font-size:15px;padding:10px}
+  #intro-rides small {font-size:11px}
+  .intro-city img {width:34px}
+  .intro-content>p {font-size:15px}
+  #trivia span {font-size:13px}
+}
+@media(max-width:719px){
+  #welcome {background:linear-gradient(0deg,#0e222ffa 0%,#0e222fee 40%,#0e222f11 78%)}
+  .intro-content {width:auto;margin:0 auto;justify-content:end;padding:28vh 20px 10px;align-items:center;text-align:center;min-height:calc(100dvh - 110px)}
+  .intro-city {font-size:10px}
+  .intro-content>p {font-size:14px}
+  #welcome-title {font-size:clamp(34px,10vw,54px)}
+  #trivia {position:static;margin:8px auto;width:90%;background:none}
+  .launch button {font-size:15px;padding:12px}
+  #intro-rides button {min-width:0;font-size:14px;padding:9px;justify-items:center}
+  #intro-rides small {display:none}
+  #tour-tip {top:calc(var(--edge) + 148px)}
+}
+@media(max-height:535px) and (min-width:720px){
+  #welcome-title {font-size:36px}
+  .intro-content {gap:10px}
+  .intro-content>p {font-size:13px}
+  #intro-rides button {display:flex;align-items:center}
+  #intro-rides small {display:none}
+  #intro-rides svg {width:18px;height:18px;margin:0}
+}

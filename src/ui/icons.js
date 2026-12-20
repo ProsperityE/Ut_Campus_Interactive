@@ -1,4 +1,7 @@
 const icons = {
+  hoof:'<path d="M10 3C6 5 3 11 3 17q0 4 6 3l2-8Z M14 3c4 2 7 8 7 14q0 4-6 3l-2-8Z"/>',
+  scooter:'<circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M5 18h10l3-5-2-10h-4M15 8h3"/>',
+  bike:'<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8h7l-5 8H5m6 0L8 5H6m13 11-4-13h3"/>',
   camera:'<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>',
   book: '<path d="M12 6C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v14"/>',
   pause: '<path stroke-width="4" d="M8 6v12M16 6v12"/>',

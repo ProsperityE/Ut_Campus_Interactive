@@ -1,3 +1,4 @@
+import {welcome} from './welcome.js'
 import {photography} from './photo.js'
 import {journal} from './journal.js'
 import {landmarks} from './activities.js'
@@ -9,7 +10,7 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0})
+const defaults=()=>({places:{},records:{},stars:[],stamps:{},eras:[],awards:[],rides:[],blanket:0,welcomed:false})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -52,7 +53,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['challenge','arcade','lookout','journal','reset-confirm','photo'].map(id=>document.getElementById(id))
+  const overlays=['challenge','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
@@ -69,6 +70,7 @@ export function createGame(context,base){
   g.activities=landmarks(g)
   g.journal=journal(g,defaults)
   g.photo=photography(g)
+  g.intro=welcome(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
     if(e.code==='KeyJ')return g.journal.open()
@@ -86,6 +88,7 @@ export function createGame(context,base){
     g.activities.update()
     g.missions.update(wallTime??dt)
     g.journal.update()
+    if(g.missions.current)document.getElementById('tour-tip').hidden=true
     prompt.hidden=!g.action
   }
   g.setWorld=(data,catalog,collision)=>{
