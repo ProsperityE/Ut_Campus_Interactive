@@ -59,15 +59,14 @@ export function formatLine(text,playerName){
 }
 
 const accessories=['','sunglasses','headphones','grad-cap','bandana','party-hat','sunglasses','headphones','bandana']
-export function outfitTriggers(outfit,blanket,era){
+export function outfitTriggers(outfit,blanket){
   const items=[]
   if(accessories[outfit.hat])items.push(accessories[outfit.hat])
   if(blanket||outfit.style||outfit.text)items.push('blanket-custom')
   if(outfit.trail)items.push(outfit.trail===1?'trail-confetti':'trail-sparks')
   if(outfit.tag)items.push('name-tag')
   if(outfit.wrap)items.push('horn-wrap')
-  // The time traveller's default saddle blanket is already odd in 1883.
-  if(items.length||outfit.tips||era==='1883')items.push('any')
+  if(items.length||outfit.tips)items.push('any')
   return items.map(item=>'bevo-outfit:'+item)
 }
 function inPeriod(line,era){

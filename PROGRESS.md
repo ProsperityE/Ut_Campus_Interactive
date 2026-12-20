@@ -38,6 +38,19 @@ Open `?debugdialogue=1` for a collapsible speech log, also available in a produc
 
 The build passed. A Chromium walk through a group of students produced more than ten lines, including Q responses. The latest ten UI rows matched the selection log in order, with IDs, archetypes and reasons. No console, page or HTTP errors appeared. Next is the multi-era encounter simulation.
 
+## Step 7 · Simulate encounters at nine sites
+
+**All seven dialogue steps are complete.** Run `npm run test:dialogue` from the repo root. The [seeded simulation](tools/test-dialogue.mjs) uses the game’s site distances, line weights, student voices, cooldowns and shared history. It revisits groups of 12 students and varies the hour and Spirit tier at spawn.
+
+| Encounters | Distinct ambient IDs | Most frequent line | Share | Event lines chosen as ambient |
+| --- | ---: | --- | ---: | ---: |
+| 300 total, 100 per era | 92 | `s83-tuition` · 11 | 3.67% | 0 |
+| 900 total, 300 per era | 93 | `s83-equal` · 33 | 3.67% | 0 |
+
+Both runs passed the requirements of at least 40 distinct lines, at most 5% for any single ID and zero triggered lines in ambient speech. The 300-encounter run used 13 distinct IDs in 1883, 15 in 1969 and 64 in Today. The thresholds apply to each combined run. An individual historical era has fewer than 40 available ambient lines. Timing and placement are simulated, so a particular playthrough can differ.
+
+The final build passed with Vite’s existing bundle-size warning. A separate Chromium check started with horn wraps and confetti equipped, then observed ambient speech near Old Main, the Battle Oaks and the College Hill approach in 1883, the Tower, Memorial Stadium and LBJ construction site in 1969, and PCL, Main Mall and Gregory Gym today. No outfit reactions leaked into the walk. No console, script or HTTP errors appeared.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

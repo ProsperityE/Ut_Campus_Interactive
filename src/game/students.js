@@ -1,9 +1,8 @@
 import {Vector3} from 'three'
-import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
+import {formatLine,missionSlugs} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
 import {dialogueDebug} from './dialogueDebug.js'
-import {bubbleSeconds,changedItems,contextFor,movement,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
-import {range as distanceToSite} from './discovery.js'
+import {bubbleSeconds,changedItems,contextFor,dialogueSites,movement,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
 import './students.css'
@@ -46,7 +45,7 @@ export function students(g){
   const cast=actors(g,40),pos=new Vector3()
   const bubble=$('quip'),chat=$('chat')
   let routes=[],active=[],near,last=-1,anchor,revision
-  let sites=[],mission,ride,tower
+  let sites=[],mission,ride,tower,lightEvent
   const voices=new Map()
   const events=[]
   const comment=outfitComments()
@@ -68,8 +67,7 @@ export function students(g){
       memory.clear()
       debug?.clear()
     }
-    const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
-    sites=g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
+    sites=dialogueSites(g)
     routes=paths(g,sites)
     mission=null
     worn=outfit()
@@ -77,6 +75,7 @@ export function students(g){
     events.length=0
     ride=movement(g.player)
     tower=lights()
+    lightEvent=false
     const early=g.id==='1883'
     $('hook').querySelector('span').textContent=early?'Wave':'Hook ’em!'
     $('salute').textContent=early?'Wave!':'🤘 Hook ’em!'
@@ -132,13 +131,7 @@ export function students(g){
     }
     for(const c of previous)if(!active.includes(c))c.greeted=false
   }
-  function contextAt(c){
-    const places=new Set(['campus-wide'])
-    for(const site of sites){
-      if(distanceToSite(site,c.x,c.z,50)<=50)places.add(slugFor(site.story??site.name))
-    }
-    return contextFor(g,places,c.voice?.archetype)
-  }
+  const contextAt=c=>contextFor(g,sites,c)
   function say(c,line,item){
     c.line=memory.start(c,g.time,g.id,line)
     if(!c.line)return
@@ -192,19 +185,28 @@ export function students(g){
     bubble.hidden=true
     const next=movement(g.player),lit=lights()
     if(next&&next!==ride&&!(next==='ride:scooter'&&ride==='ride:scooter-boost'))events.push(next)
-    if(lit&&lit!==tower)events.push('tower-lit')
+    // The lights cutaway hides dialogue. Deliver its single transition
+    // on return to play, without polling the entire night as an event.
+    if(lit!==tower)lightEvent=!!lit
     ride=next
     tower=lit
     if(mission&&t>mission.until)mission=null
     const items=changes
     changes=[]
-    if(!nearby.length||g.missions.current||$('hud').classList.contains('sky-show')){
+    const cutaway=$('hud').classList.contains('sky-show')
+    if(lightEvent&&!cutaway){
+      events.push('tower-lit')
+      lightEvent=false
+    }
+    if(!nearby.length||g.missions.current||cutaway){
       events.length=0
       near=null
       return
     }
     nearby.sort((a,b)=>a.distance-b.distance)
-    if(!nearby.includes(near)||!near.line)near=null
+    if(!nearby.includes(near)||!near.line){
+      near=nearby.find(c=>c.greeted&&c.line&&t<c.until)??null
+    }
     const available=nearby.filter(c=>memory.available(c,t,g.id))
     if(available.length)respond(available,items)
     events.length=0

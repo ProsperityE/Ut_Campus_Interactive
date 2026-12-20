@@ -1,4 +1,5 @@
-import {dialogue,matches,outfitTriggers,timeOfDay} from '../data/content.js'
+import {distanceToSite} from '../core/geo.js'
+import {dialogue,matches,outfitTriggers,slugFor,timeOfDay} from '../data/content.js'
 
 // Never mix the two pools. A failed event is not a reason to try other events.
 const ambient=dialogue.filter(l=>!Object.hasOwn(l,'trigger')&&l.archetype!=='any')
@@ -9,8 +10,17 @@ for(const line of dialogue){
   reactions.get(line.trigger).push(line)
 }
 
-export function contextFor(g,places,archetype){
-  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places,archetype}
+export function dialogueSites(g){
+  const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
+  return g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
+}
+
+export function contextFor(g,sites,student){
+  const places=new Set(['campus-wide'])
+  for(const site of sites){
+    if(distanceToSite(site,student.x,student.z,50)<=50)places.add(slugFor(site.story??site.name))
+  }
+  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places,archetype:student.voice?.archetype}
 }
 
 export function movement({mode,boosting,speed}){
@@ -26,6 +36,7 @@ function hasVoice(line,archetype){
 export function reaction(trigger,context,recent,random=Math.random){
   const triggers=new Set([trigger])
   const eligible=(reactions.get(trigger)??[]).filter(l=>hasVoice(l,context.archetype)&&matches(l,{...context,triggers}))
+  if(!eligible.length)return
   const oldest=Math.min(...eligible.map(l=>recent.lastIndexOf(l.id)))
   const pool=eligible.filter(l=>recent.lastIndexOf(l.id)===oldest)
   return pool[Math.floor(random()*pool.length)]
@@ -84,7 +95,7 @@ function draw(pool,context,random){
 }
 
 // The first weighted draw establishes a voice. Draw the other two without
-// replacement from that same role. Keep the hand across render-distance culls.
+// replacement from that same role. Keep the same voice when the player returns.
 export function spawnVoice(context,random=Math.random){
   const pool=ambient.filter(l=>l.era.includes(context.era)&&l.spiritMin<=context.tier)
   const first=draw(pool,context,random)

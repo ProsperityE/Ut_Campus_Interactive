@@ -53,3 +53,22 @@ export function bounds(points) {
   }
   return {left, right, top, bottom}
 }
+
+// Distance to a campus site, with a fast rejection outside the query margin.
+export function distanceToSite(p,x,z,margin=20){
+  const rings=(p.building??p.area)?.rings
+  if(!rings)return Math.hypot(p.x-x,p.z-z)
+  const b=p.box??=bounds(rings[0])
+  if(x<b.left-margin||x>b.right+margin||z<b.top-margin||z>b.bottom+margin)return Infinity
+  if(pointInPolygon(x,z,rings))return 0
+  let min=Infinity
+  for(const ring of rings){
+    let a=ring.at(-1)
+    for(const b of ring){
+      const [u,v]=closestPoint(x,z,a,b)
+      min=Math.min(min,Math.hypot(x-u,z-v))
+      a=b
+    }
+  }
+  return min
+}
