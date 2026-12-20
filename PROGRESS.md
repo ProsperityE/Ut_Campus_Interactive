@@ -1,6 +1,6 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 2 of 7.** Next are the four skill games. Gear for the new missions becomes wearable in Step 4.
+**Round B checkpoint · Step 3 of 7.** Next up is Bevo’s wardrobe, including the gear won in Steps 2 and 3.
 
 ## Step 1 · Make Campus Spirit change the mall
 
@@ -13,6 +13,12 @@ Build and Chromium passed without console, script or HTTP errors. Tested Q, a di
 The [mission data](src/data/missions.js) links to UT’s historical sketch, Tower history and lighting policy, red candle rally, hand sign, Gone to Texas and Gates Dell reporting. Research used UT News search and the allowed first-party sites. The puzzles, dangers and rewards are fictional. Today and 1969 share the Tower puzzle. Finishing it or attaining tier four unlocks the plaza controls. A simulated class of ’29 display follows the 2025 event. Q recruits a candle procession and recalls scattered orientation groups. Opening Day uses three type-setting choices. Late for Class adds a signal, jump and crowd penalties. Time Courier carries a letter across eras with timed postmarks. New mission limits range from 90 to 120 seconds. Existing ride medals remain valid. Retired race times are archived locally with their Spirit credit.
 
 Build and Chromium passed with no console, HTTP or script errors. Scripted checks solved the puzzle, cleared both crowd missions, Late for Class and the time delivery, and exercised the printing choices and timeout. The route tool checked full-size clearance on the new routes. Timing, following and shortcuts still need human playtesting.
+
+## Step 3 · Add four games with escalating difficulty
+
+Memorial Stadium has random defensive gaps and a hurdle cooldown. Gregory requires a separate aim and release for three baskets. At the pond, steer three red-eared sliders past drifting logs. At Bass Concert Hall, conduct an original accelerating rhythm exercise. The [venue and wildlife references](src/data/activities.js) include UT reporting on Gregory basketball, DKR, pond life and the Longhorn Band. The rescue and concert are imagined activities. The first win earns Spirit and a gear entitlement. Winning at the pond also brings the 3D turtles to the surface.
+
+The production build and Chromium test passed without console, script or HTTP errors. Exercised the controls in all four games and a shootout replay. Difficulty and audio balance need human feedback.
 
 # Round A · A campus adventure
 

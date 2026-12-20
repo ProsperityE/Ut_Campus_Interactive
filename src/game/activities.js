@@ -65,17 +65,18 @@ export function landmarks(g){
     }
   }
   function win(site){
+    if(site.place.story==='pond')end=g.time+10
     g.save.stamps[site.place.story]=true
+    g.spirit.refresh()
     g.persist()
   }
   function play(site){
     const [,kind]=site.spec
     if(kind==='view'){
       g.lookout()
-    }else if(kind==='pond'||kind==='fountain'){
-      if(kind==='pond')end=g.time+10
-      else g.data.fountainBeat=g.time+9
-      g.notify(kind==='pond'?'Three turtles surfaced!':'The jets are dancing!')
+    }else if(kind==='fountain'){
+      g.data.fountainBeat=g.time+9
+      g.notify('The jets are dancing!')
     }else return arcade(g,site,win)
     win(site)
   }

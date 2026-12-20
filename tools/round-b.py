@@ -80,6 +80,23 @@ with sync_playwright() as pw:
           if(g.id!==era)c.setEra(era)
           p.teleport({x,z,yaw:0});g.missions.update(.05);g.action?.()
         }return !!g.save.records.parcel""")
+    if step==3:
+        for site,needle in [('std','downs'),('gre','aim'),('pond','sliders'),('pac','gold line')]:
+            js("g.activities.play(g.activities.sites.find(s=>s.place.story==='"+site+"'))")
+            assert needle.lower() in pg.inner_text('#arcade-status').lower()
+            pg.wait_for_timeout(250)
+            if site=='gre':
+                for i in range(3):
+                    key('Space')
+                    key('Space')
+                    pg.wait_for_timeout(1030)
+                assert 'Try again' in pg.inner_text('#arcade-input')
+                click('#arcade-input button:first-child')
+            else:
+                key('ArrowRight')
+                key('ArrowUp')
+            key('Escape')
+            pg.wait_for_timeout(100)
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

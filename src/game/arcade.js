@@ -1,3 +1,5 @@
+import {contest} from './contest.js'
+import {prizes} from '../data/activities.js'
 // A single animation loop lives only while the arcade is open.
 const $=id=>document.getElementById(id)
 export function arcade(g,site,win){
@@ -6,8 +8,8 @@ export function arcade(g,site,win){
   $('arcade-name').textContent=name
   $('arcade-site').textContent=place.name
   const status=$('arcade-status'),controls=$('arcade-input')
-  const football=kind==='football',hoops=kind==='hoop',memory=kind==='memory'
-  let frame,over=false,time=0,shot=null,lane=1,step=0,last,position=.5
+  const game=contest(kind,ctx,finish),memory=kind==='memory'
+  let frame,over=false,time=0,step=0,last,position=.5
   const sequence=Array.from({length:5},()=>Math.floor(Math.random()*3))
   const speed=1.8+site.place.name.length%5*.22
   function buttons(labels){
@@ -21,8 +23,10 @@ export function arcade(g,site,win){
   }
   function finish(ok){
     over=true
+    const fresh=!g.save.stamps[place.story]
     if(ok)win(site)
-    status.textContent=ok?(football?'Touchdown!':hoops?'Swish!':'You did it!')+' · Journal stamp earned':'So close! Give it another try.'
+    const bonus=prizes[place.story]
+    status.textContent=ok?'You did it! '+(fresh?'+6 Spirit · Stamp earned':'Stamp collected')+(bonus?' · '+bonus+' unlocked':''):'So close! Give it another try.'
     buttons(['Try again','Done'])
   }
   function press(i){
@@ -31,20 +35,17 @@ export function arcade(g,site,win){
       cancelAnimationFrame(frame)
       return arcade(g,site,win)
     }
+    if(game)return game.press(i,time)
     if(memory){
       if(time<4)return
       if(i!==sequence[step])return finish(false)
       if(++step===5)return finish(true)
       status.textContent=step+' / 5 correct'
-    }else if(football)lane=i
-    else if(!shot) {
-      shot={t:time,x:position}
-      if(!hoops)finish(Math.abs(position-.5)<.105)
-    }
+    }else finish(Math.abs(position-.5)<.105)
   }
   dialog.onkeydown=e=>{
     if(over||e.repeat)return
-    const action=football||memory?['ArrowLeft','ArrowUp','ArrowRight'].indexOf(e.code):e.code==='Space'?0:-1
+    const action=game?.labels.length===3||memory?['ArrowLeft','ArrowUp','ArrowRight'].indexOf(e.code):e.code==='Space'?0:-1
     if(action>=0){e.preventDefault();press(action)}
   }
   function text(value,x,y,size=20,color='#fff4d9'){
@@ -54,30 +55,13 @@ export function arcade(g,site,win){
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill()
   }
   function draw(now){
-    time+=Math.min(.06,(now-(last??now))/1000)
+    const dt=Math.min(.1,(now-(last??now))/1000)
+    time+=dt
     last=now
-    ctx.fillStyle=football?'#215945':'#203342'
+    ctx.fillStyle='#203342'
     ctx.fillRect(0,0,520,280)
-    if(football){
-      for(let y=-30;y<280;y+=52){
-        ctx.fillStyle='#ffffff4d'
-        ctx.fillRect(0,y+time*90%52,520,2)
-      }
-      text('END ZONE',260,36,22,'#ffd999')
-      const x=i=>106+154*i
-      for(let i=0;i<6;i++){
-        const y=time*105-i*149-80
-        const gap=[1,0,1,2,1,0][i]
-        for(let j=0;j<3;j++)if(j!==gap){
-          dot(x(j),y,22,'#142539')
-          text('×',x(j),y+8,26)
-        }
-        if(Math.abs(y-218)<30&&lane!==gap)return finish(false)
-      }
-      dot(x(lane),218,27,'#cc540b')
-      text('❮  T  ❯',x(lane),226)
-      if(time>10.35)return finish(true)
-    }else if(memory){
+    if(game)game.draw(time,dt)
+    else if(memory){
       const k=Math.floor(time/.72)
       text(time<4?'Watch the sequence':'Repeat the sequence',260,62,24)
       spec.slice(2).forEach((word,i)=>{
@@ -87,31 +71,17 @@ export function arcade(g,site,win){
       })
       for(let i=0;i<5;i++)dot(204+28*i,249,6,i<step?'#ffaf4d':'#68868c')
     }else{
-      position=shot?.x??.5+.46*Math.sin(time*speed-1.57)
+      position=.5+.46*Math.sin(time*speed-1.57)
       ctx.fillStyle='#b8c9cb';ctx.fillRect(60,235,400,6)
       ctx.fillStyle='#60dabb';ctx.fillRect(218,228,84,20)
       ctx.fillStyle='#fff1c8';ctx.fillRect(56+position*400,218,8,40)
-      if(hoops){
-        ctx.strokeStyle='white';ctx.lineWidth=4;ctx.strokeRect(178,25,164,86)
-        ctx.strokeRect(225,52,70,54)
-        for(let i=0;i<6;i++){
-          ctx.beginPath();ctx.moveTo(217+i*17,110);ctx.lineTo(233+i*11,158);ctx.stroke()
-        }
-        ctx.fillStyle='#e56324';ctx.fillRect(214,103,92,9)
-        const t=shot?Math.min(1,(time-shot.t)/.87):0
-        const x=260+(position-.5)*345*t,y=184-80*t-396*t*(1-t)
-        dot(x,y,20,'#ff813a')
-        text('⊕',x,y+11,33,'#69331d')
-        if(t>=1)return finish(Math.abs(shot.x-.5)<.105)
-      }else{
-        text(verb.toUpperCase(),260,93,32,'#ffb857')
-        text('Stop inside the green band',260,149)
-      }
+      text(verb.toUpperCase(),260,93,32,'#ffb857')
+      text('Stop inside the green band',260,149)
     }
     if(!over)frame=requestAnimationFrame(draw)
   }
-  status.textContent=football?'Dodge all six lines. Use ← ↑ → to pick a lane.':memory?'Watch, then tap the five notes in order.':hoops?'Press Space or shoot when the bar reaches green.':hint+'. Use Space or tap.'
-  buttons(football?['← Left','↑ Center','Right →']:memory?spec.slice(2):[hoops?'Shoot':verb])
+  status.textContent=game?.hint??(memory?'Watch, then tap the five notes in order.':hint+'. Use Space or tap.')
+  buttons(game?.labels??(memory?spec.slice(2):[verb]))
   canvas.hidden=false
   dialog.onclose=()=>{cancelAnimationFrame(frame);g.player.setEnabled(!g.paused())}
   dialog.querySelector('.close').onclick=()=>dialog.close()
