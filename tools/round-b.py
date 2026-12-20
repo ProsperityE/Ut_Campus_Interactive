@@ -142,6 +142,23 @@ with sync_playwright() as pw:
         key('j')
         click('#journal-tabs button:nth-child(4)')
         assert pg.locator('#journal-body .entry').count()==4
+    if step==6:
+        trivia=pg.inner_text('#trivia')
+        assert 'spinach' in trivia
+        click('#trivia')
+        assert pg.inner_text('#trivia')!=trivia
+        click('#play')
+        js('go(-4,48)')
+        assert 'pixel' in pg.inner_text('#discovery')
+        click('#read-fact')
+        assert pg.is_visible('#story[open]')
+        key('Escape')
+        pg.wait_for_timeout(160)
+        click('#try-fact')
+        assert 'Tower' in pg.inner_text('#challenge')
+        key('Escape')
+        js("go(-15,176);go(-4,48)")
+        assert 'blinds' in pg.inner_text('#discovery')
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

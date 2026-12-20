@@ -1,3 +1,4 @@
+import {factFor,tryIt} from './facts.js'
 import {campusAt,eras} from '../data/eras.js'
 import {createPlaces} from '../ui/places.js'
 import {bounds,pointInPolygon,closestPoint} from '../core/geo.js'
@@ -36,6 +37,7 @@ export function discovery(g,base){
     const combined=eras.reduce((sum,e)=>sum+visited(e.id).length,0)
     document.querySelector('#places-score').textContent=eraName(g.id)+'  '+count+'/'+all[g.id].length+'  ·  All '+combined+'/'+total
   }
+  const visits=new Map(),tryButton=card.querySelector('#try-fact')
   function reveal(p,fresh){
     const c=cardFor(p)
     current=p
@@ -46,12 +48,19 @@ export function discovery(g,base){
     const dateLabel=p.story==='old'?'West wing':c.label??(p.building?.construction?'Opens':'Built')
     const year=c.built?' · '+dateLabel+' '+c.built:''
     card.querySelector('small span').textContent=(c.category??p.building?.tags.building?.replaceAll('_',' ').replace(/^yes$/,'Building')??'Campus')+year
-    card.querySelector('strong').textContent=p.name
-    card.querySelector('.blurb').textContent=c.desc
-    card.querySelector('.hook').textContent='Did you know? '+(c.hook??c.moments.at(-1)[1])
+    const key=g.id+p.story,n=visits.get(key)??0,fact=factFor(p.story,g.id,n)
+    visits.set(key,n+1)
+    if(fact)card.querySelector('small span').textContent=p.name
+    card.querySelector('strong').textContent=fact?.hook??p.name
+    card.querySelector('.blurb').textContent=fact?.story??c.desc
+    card.querySelector('.hook').textContent=fact?fact.type.replaceAll('-',' '):''
+    const [label,fn]=tryIt(g,p,fact?.tryIt)
+    tryButton.hidden=!fn
+    tryButton.textContent=label??''
+    tryButton.onclick=fn?()=>{fn();expires=g.time}:null
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],250)
   }
-  card.onclick=()=>g.history.show(current)
+  card.onclick=e=>{if(current&&!e.target.closest('#try-fact'))g.history.show(current)}
   function update(){
     if(current){
       if(range(current,g.player.position.x,g.player.position.z,60)>60)expires=Math.min(expires,g.time+.5)

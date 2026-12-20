@@ -1,3 +1,4 @@
+import {factFor} from './facts.js'
 import {tiers} from './spirit.js'
 import {eraName,placeId,cardFor} from './discovery.js'
 import {stars} from '../data/stars.js'
@@ -108,7 +109,8 @@ export function journal(g,defaults){
         element('h3',eraName(era)+' · '+found.length+' / '+discover.all[era].length,list)
         for(const p of found){
           const card=cardFor(p)
-          const detail=card.hook??card.moments.at(-1)[1]
+          const fact=factFor(p.story,era)
+          const detail=fact?fact.hook+' '+fact.story:card.desc
           row(p.name,detail,'Read',()=>g.history.show(p,era))
         }
       }

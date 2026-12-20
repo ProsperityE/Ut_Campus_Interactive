@@ -1,6 +1,6 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 5 of 7.** Next are sourced hooks, actions and the start-screen fact rotation.
+**Round B checkpoint · Step 6 of 7.** Next is the screenshot review, disclaimer and final playtest notes.
 
 ## Step 1 · Make Campus Spirit change the mall
 
@@ -31,6 +31,12 @@ Build and Chromium passed with no script, console or HTTP errors. Tested both en
 Walkers follow segments of the current campus path data, including the reconstructed 1883 tracks. Low, Medium and High admit 12, 24 and 38 nearby walkers respectively, with one speaking bubble at a time. Press E or click a bubble, choose a reply and keep the exchange in Overheard. Q gets waves and attracts extra walkers to both crowd missions. The six mission students remain available on every quality level.
 
 The [60 original seed lines](src/data/npc-lines.json) use five voices, places, time, era, outfit and Spirit conditions. They are fictional, so verified is false. The first matching voice topic selects a speaker. Place keys match history IDs or displayed names. A string followUp supplies the second line. The production build and Chromium passed without console, HTTP or script errors. Exercised chats and waves in each era, both choices and three saved entries. Walkers patrol local stretches and can turn around abruptly.
+
+## Step 6 · Turn campus stories into playable fact cards
+
+[32 sourced cards](src/data/facts.json) use verified accounts and the earlier Three Moments citations. Find out what happened to four tons of spinach, why a book you could fetch yourself was a big change, or how office lights became pixels. Actions offer a relevant mission, emote, photograph or landmark game. Read more opens the existing historical panel. The title screen rotates through eleven cards. Sites without a selected story keep their shorter description and reading link.
+
+The production build and Chromium passed with no console, HTTP or script errors. Exercised the title rotation, two different Tower cards on successive visits, the full reading panel and the linked mission briefing.
 
 # Round A · A campus adventure
 

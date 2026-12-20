@@ -1,4 +1,4 @@
-import {HISTORY} from '../data/history.js'
+import {featured} from './facts.js'
 import './welcome.css'
 const $=id=>document.getElementById(id)
 
@@ -29,10 +29,12 @@ export function welcome(g){
   $('tour-end').onclick=()=>{tour.hidden=true;stop=-1}
   const query=new URLSearchParams(location.search)
   if(import.meta.env.DEV&&query.has('debug')&&!query.has('welcome'))return {active:false}
-  const facts=['wel','mai','hrh','pac','old','unb','pma','oaks','gre','lbj']
+  const facts=['wel','gre','hrh','pma','old','btl','pac','jes','mai','oaks','ut'].map(id=>featured.find(f=>f.place===id))
   let fact=0
   function trivia(){
-    $('trivia').querySelector('span').textContent=HISTORY[facts[fact++%facts.length]].hook
+    const f=facts[fact++%facts.length]
+    $('trivia').querySelector('span').textContent=f.hook
+    $('trivia').querySelector('small').textContent=f.story
   }
   $('trivia').onclick=trivia
   trivia()
@@ -74,7 +76,7 @@ export function welcome(g){
     g.rides.refresh()
     g.redraw(0)
     if(guide)visit(0)
-    else if(!g.save.welcomed)g.notify('M opens the map · Choose a gold flag to race')
+    else if(!g.save.welcomed)g.notify('M opens the map · Choose a gold flag for a mission')
     g.save.welcomed=true
     g.persist()
   }

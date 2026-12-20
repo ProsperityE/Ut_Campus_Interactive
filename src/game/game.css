@@ -124,3 +124,17 @@
 #objective-time {font-weight:700}
 #hud:has(#objective:not([hidden])) #notices {top:calc(var(--edge) + 147px)}
 #hud:has(#objective:not([hidden])) #discovery {display:none}
+
+#discovery {cursor:pointer}
+#discovery .hook {font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#discovery .hook:empty {display:none}
+.fact-buttons {display:flex;gap:8px;margin-top:3px;flex-wrap:wrap;align-items:center;font-size:13px}
+#read-fact,#try-fact {border-radius:9px;padding:7px 9px;background:#efe2cd}
+#try-fact {background:#a54306;color:white}
+#hud:has(#action:not([hidden])) #discovery kbd {display:none}
+#trivia small {font-size:14px;line-height:1.4;color:#f9efe2;font-weight:450}
+#trivia span {font-family:var(--serif);font-size:19px;font-weight:650}
+@media (max-height:670px),(max-width:720px){
+  #trivia small {font-size:12px}
+  #discovery .hook {display:none}
+}

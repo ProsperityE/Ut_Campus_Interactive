@@ -41,10 +41,10 @@
     <button id="compare" class="glass" hidden></button>
     <button id="quip" hidden></button>
     <div id="notices" role="status" aria-live="polite"></div>
-    <button id="discovery" hidden>
+    <article id="discovery" hidden>
       <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
-      <span class="hook"></span><em><kbd>E</kbd> Read more</em>
-    </button>
+      <span class="hook"></span><div class="fact-buttons"><button id="read-fact"><kbd>E</kbd> Read more</button><button id="try-fact" hidden></button></div>
+    </article>
     <div id="stories" aria-label="Nearby history"></div>
     <button id="near-history" class="glass" hidden><kbd>E</kbd> <span></span></button>
     <button id="mini" aria-label="Open campus map" title="Campus map (M)">
@@ -92,7 +92,7 @@
       <div class="launch"><button id="play" autofocus>Play <span>→</span></button><button id="quick-tour">Quick tour</button></div>
       <div class="intro-tools"><button id="intro-help"><kbd>H</kbd> Controls</button><button id="intro-wardrobe">Customize Bevo</button></div>
     </div>
-    <button id="trivia" title="Next fact"><strong>Did you know?</strong><span></span></button>
+    <button id="trivia" title="Next fact"><strong>Did you know?</strong><span></span><small></small></button>
   </dialog>
   <dialog id="wardrobe" aria-labelledby="wardrobe-title">
     <section id="fitting">

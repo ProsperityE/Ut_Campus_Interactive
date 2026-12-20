@@ -1,0 +1,508 @@
+[
+  {
+    "id": "mai-1969-tradition",
+    "place": "mai",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "tradition",
+    "hook": "An office window can be a pixel.",
+    "story": "After an unbeaten season in 1962, a crew spelled UT by switching individual Tower offices on and off.",
+    "tryIt": "lights",
+    "sources": [
+      "https://tower.utexas.edu/history/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "mai-today-human-story",
+    "place": "mai",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "Who opens the blinds for a whole class?",
+    "story": "At Gone to Texas in 2025, orientation advisors moved window shades by hand to make a giant 29.",
+    "tryIt": "gone",
+    "sources": [
+      "https://news.utexas.edu/2025/09/05/what-goes-into-gone-to-texas/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "old-1883-human-story",
+    "place": "old",
+    "era": [
+      "1883"
+    ],
+    "type": "human-story",
+    "hook": "Would you open a university before the building was finished?",
+    "story": "UT did. Guests gathered in the unfinished west wing on September 15, 1883. The first 221 students had eight professors.",
+    "tryIt": "opening",
+    "sources": [
+      "https://catalog.utexas.edu/general-information/the-university/historical-sketch/",
+      "https://tower.utexas.edu/history/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "oaks-1883-then-vs-now",
+    "place": "oaks",
+    "era": [
+      "1883",
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "Three witnesses to opening day are still standing.",
+    "story": "These live oaks were already growing here when UT opened. Try keeping the same tree in frame across three eras of campus history.",
+    "tryIt": "photo",
+    "sources": [
+      "https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/",
+      "https://catalog.utexas.edu/general-information/the-university/historical-sketch/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "gre-1969-tradition",
+    "place": "gre",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "tradition",
+    "hook": "The Hook ’em sign started with a shadow.",
+    "story": "A student saw a longhorn in the shape of a hand shadow. His friend introduced the sign here at a pep rally in 1955.",
+    "tryIt": "cheer",
+    "sources": [
+      "https://news.utexas.edu/2014/10/09/district-judge-harley-clark-man-behind-hook-em-horns-sign-dies-at-78/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "wel-1969-surprising-number",
+    "place": "wel",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "What could you make with four tons of spinach?",
+    "story": "In 1941, researchers working in the chemistry building’s attic used that mountain of greens to isolate folic acid.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "std-1969-then-vs-now",
+    "place": "std",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "In 1969 the field went synthetic.",
+    "story": "That was the first year Memorial Stadium had artificial turf. Imagine trying out a brand-new surface in front of the home crowd.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2014/08/28/video-day-in-the-life-of-dkr-stadium/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pond-today-human-story",
+    "place": "pond",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "Some students take attendance for turtles.",
+    "story": "Volunteers began keeping records on the pond’s turtles in 2022. Researchers compared red-eared sliders across urban habitats.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pond-1969-then-vs-now",
+    "place": "pond",
+    "era": [
+      "1969"
+    ],
+    "type": "then-vs-now",
+    "hook": "A biology lab with no roof?",
+    "story": "The botanical ponds were built for research in 1939. Switch to Today to see what students study here now.",
+    "tryIt": "photo",
+    "sources": [
+      "https://biodiversity.utexas.edu/community-engagement/turtle-pond",
+      "https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "jes-today-tradition",
+    "place": "jes",
+    "era": [
+      "today"
+    ],
+    "type": "tradition",
+    "hook": "Imagine a marching band as your doorbell.",
+    "story": "In 1986 the Longhorn Band passed Jester on the way to the first official Hex Rally. Students poured out to join the procession.",
+    "tryIt": "hex",
+    "sources": [
+      "https://news.utexas.edu/2026/11/22/texas-hexes/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "jcd-today-human-story",
+    "place": "jcd",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "A museum visit in your slippers?",
+    "story": "Jester housed a Gallery of Texas Cultures. In 2013 it was part of a program that brought museums inside residence halls.",
+    "tryIt": "photo",
+    "sources": [
+      "https://news.utexas.edu/2013/01/18/living-and-learning/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "btl-1969-surprising-number",
+    "place": "btl",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "Seven levels of shelves. Twelve years to fill them.",
+    "story": "The library opened in 1911. By 1923 its book stacks were already full.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/",
+      "https://news.utexas.edu/2026/11/04/battle-hall-reborn/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "fac-1969-then-vs-now",
+    "place": "fac",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "Picking your own book was a campus upgrade.",
+    "story": "When the Undergraduate Library opened in 1963, you could browse the shelves. Over at the Tower you had to ask someone to fetch your book.",
+    "tryIt": "photo",
+    "sources": [
+      "https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/",
+      "https://tower.utexas.edu/history/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unb-1969-then-vs-now",
+    "place": "unb",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "This hangout grew underground.",
+    "story": "A 1960 expansion nearly doubled the Union. Part of the new space became a recreation room below street level.",
+    "tryIt": "activity",
+    "sources": [
+      "https://universityunions.utexas.edu/texas-union/virtual-tour"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pcl-today-then-vs-now",
+    "place": "pcl",
+    "era": [
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "The Tower used to hold the books.",
+    "story": "In 1977 UT moved its library collection south. Imagine figuring out how to pack an entire tower of books in order.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "hrh-today-surprising-number",
+    "place": "hrh",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "How do you clean an organ with 1,604 pipes?",
+    "story": "One pipe at a time. Restorers took them all out to clean this instrument, rescued from a church in Houston.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pma-today-surprising-number",
+    "place": "pma",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "Travel three floors underground to study outer space.",
+    "story": "The Texas Petawatt laser let researchers recreate extreme conditions found in space right here in the basement.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2011/08/29/the-worlds-most-powerful-laser/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pac-today-surprising-number",
+    "place": "pac",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "Eleven bells outlived the building they hung in.",
+    "story": "Bronze bells from Old Main spent time in storage before returning to campus beside Bass Concert Hall.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2026/02/05/with-bells-on/",
+      "https://news.utexas.edu/2023/10/19/hogg-heaven/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "lbj-today-then-vs-now",
+    "place": "lbj",
+    "era": [
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "There’s an Oval Office in Austin.",
+    "story": "The museum has a replica of Lyndon Johnson’s office. Two presidents, Johnson and Nixon, stood outside on dedication day in 1971.",
+    "tryIt": "photo",
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/lyndon-baines-johnson-library-and-museum",
+      "https://commons.wikimedia.org/?curid=4808009",
+      "https://commons.wikimedia.org/?curid=60613497"
+    ],
+    "verified": true
+  },
+  {
+    "id": "mca-today-surprising-number",
+    "place": "mca",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "How much can one gift change a skyline?",
+    "story": "The Moody Foundation gave $130 million toward this arena. Its opening lineup included two nights of John Mayer.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2019/11/09/moody-foundation-donates-130m-to-ut-new-arena-to-be-named-moody-center/",
+      "https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "wcp-today-surprising-number",
+    "place": "wcp",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "Would you vote to pay for a new hangout?",
+    "story": "Students got that question in 2006. The proposal won 68% support, and the doors opened in February 2011.",
+    "tryIt": "activity",
+    "sources": [
+      "https://universityunions.utexas.edu/visit/wcp/virtual-tour"
+    ],
+    "verified": true
+  },
+  {
+    "id": "gdc-today-human-story",
+    "place": "gdc",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "How do computer scientists celebrate digging a hole?",
+    "story": "With a street fair named DigCS. The groundbreaking party came three years before the complex opened in 2013.",
+    "tryIt": "parcel",
+    "sources": [
+      "https://news.utexas.edu/2010/10/29/university-of-texas-at-austin-breaks-ground-on-new-gates-computer-science-complex-and-dell-hall/",
+      "https://news.utexas.edu/2013/03/06/gates-computer-science-complex-and-dell-hall-begin-new-era-of-computing-education-and-research/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "eer-today-surprising-number",
+    "place": "eer",
+    "era": [
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "How big is an engineer’s sandbox?",
+    "story": "The groundbreaking invitation described a building with 430,000 square feet. That’s room for a lot of experiments.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2015/02/24/media-advisory-cockrell-school-to-hold-groundbreaking-ceremony-for-engineering-education-and-research-center/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "bma-today-human-story",
+    "place": "bma",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "Can you visit an art gallery with your ears?",
+    "story": "The Blanton’s outdoor spaces include a sound gallery east of Ellsworth Kelly’s Austin. What would your campus soundtrack include?",
+    "tryIt": "photo",
+    "sources": [
+      "https://news.utexas.edu/2023/05/15/blanton-museums-redesigned-grounds-open-to-the-public/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "hma-today-then-vs-now",
+    "place": "hma",
+    "era": [
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "A whole orchestra pit disappeared.",
+    "story": "When Hogg reopened in 2023, the renovation team had taken out the pit where musicians once played.",
+    "tryIt": "activity",
+    "sources": [
+      "https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "gea-1969-then-vs-now",
+    "place": "gea",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "Stand in this courtyard and imagine a line through the Tower.",
+    "story": "The architect lined up Home Economics, the Tower and Littlefield Fountain along the same axis.",
+    "tryIt": "photo",
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/cret-paul-philippe",
+      "https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "capitol-today-then-vs-now",
+    "place": "capitol",
+    "era": [
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "A helicopter once lifted a goddess off the dome.",
+    "story": "The original Goddess of Liberty was zinc. Its aluminum replacement went up in 1986.",
+    "tryIt": "photo",
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/capitol"
+    ],
+    "verified": true
+  },
+  {
+    "id": "tmm-1969-human-story",
+    "place": "tmm",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "This museum once had a whole herd out front.",
+    "story": "In 1948 the museum dedicated a sculpture of mustangs by Alexander Phimister Proctor. Picture those horses at full speed.",
+    "tryIt": "photo",
+    "sources": [
+      "https://www.tshaonline.org/handbook/entries/texas-memorial-museum"
+    ],
+    "verified": true
+  },
+  {
+    "id": "hrc-today-human-story",
+    "place": "hrc",
+    "era": [
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "A novelist made of bronze came to campus.",
+    "story": "A 1938 portrait of James Joyce was among the works a visitor could find here in 2015.",
+    "tryIt": "photo",
+    "sources": [
+      "https://commons.wikimedia.org/?curid=52968863"
+    ],
+    "verified": true
+  },
+  {
+    "id": "pai-1969-human-story",
+    "place": "pai",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "human-story",
+    "hook": "A student took his fight for admission to the Supreme Court.",
+    "story": "Heman Sweatt challenged segregation in legal education. He won his case and began law classes at UT in September 1950.",
+    "sources": [
+      "https://utincontext.la.utexas.edu/sweatt-v-painter-gallery-and-entry/",
+      "https://law.utexas.edu/news/2020/09/17/history-made-70-years-ago-this-week-heman-sweatt-enrolls/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "gar-1969-then-vs-now",
+    "place": "gar",
+    "era": [
+      "1969",
+      "today"
+    ],
+    "type": "then-vs-now",
+    "hook": "The same year brought a history building and a history first.",
+    "story": "Garrison Hall opened in 1926, the year UT awarded its first doctorate in history.",
+    "tryIt": "photo",
+    "sources": [
+      "https://news.utexas.edu/2026/09/17/video-garrison-halls-centennial/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "ut-1883-surprising-number",
+    "place": "ut",
+    "era": [
+      "1883",
+      "1969",
+      "today"
+    ],
+    "type": "surprising-number",
+    "hook": "Eight professors. Two hundred and twenty-one students.",
+    "story": "In 1883 UT’s first classes met in the temporary Capitol while the first building on the hill took shape.",
+    "tryIt": "opening",
+    "sources": [
+      "https://tower.utexas.edu/history/"
+    ],
+    "verified": true
+  }
+]
