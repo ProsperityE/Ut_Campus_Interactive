@@ -20,3 +20,20 @@
   #chat h2 {font-size:23px;margin:8px 0}
   #chat blockquote,#chat #response {font-size:17px;padding:14px;margin:10px 0}
 }
+
+#dialogue-debug {
+  position:absolute;right:var(--edge);top:calc(165px + var(--edge));z-index:4;
+  color:#fff9ea;background:#142329f5;border:1px solid #607278;border-radius:12px;
+  font:500 12px/1.35 'DM Sans',sans-serif;width:min(365px,90vw);
+  pointer-events:auto;box-shadow:0 6px 18px #1115;
+}
+#dialogue-debug summary {padding:10px 14px;cursor:pointer;font-size:14px;font-weight:700;color:var(--gold)}
+#dialogue-debug ol {max-height:calc(100dvh - 325px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0 13px;list-style:none}
+#dialogue-debug li {border-top:1px solid #ffffff27;padding:7px 0;display:flex;flex-wrap:wrap;gap:3px 9px}
+#dialogue-debug strong {font:600 12px/1.4 monospace;color:#ffcd91;overflow-wrap:anywhere}
+#dialogue-debug span {margin-left:auto;color:#c3dfdd}
+#dialogue-debug small {width:100%;font-size:12px}
+@media(max-height:560px){
+  #dialogue-debug {top:var(--edge);right:auto;left:var(--edge)}
+  #dialogue-debug ol {max-height:48dvh}
+}

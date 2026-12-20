@@ -134,10 +134,12 @@ export function speechMemory(){
   }
   function start(c,time,era,reply){
     if(!available(c,time,era))return
+    const slot=c.voice.turn+1
     const line=speak(c.voice,time,reply,recent)
     if(!line)return
+    entries.push({id:line.id,archetype:c.voice.archetype,time,era,x:c.x,z:c.z,
+      trigger:line.trigger,slot,recent:recent.includes(line.id)})
     recent.push(line.id)
-    entries.push({id:line.id,archetype:c.voice.archetype,time,era,x:c.x,z:c.z})
     if(recent.length>40){
       recent.shift()
       entries.shift()

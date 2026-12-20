@@ -32,6 +32,12 @@ The first ambient draw establishes the student’s role. The two remaining lines
 
 The build and selector tests passed. Chromium checked the speaker title and chat text, then exercised Q and journal entries in Today, 1969 and 1883 with no console, page or HTTP errors. Next is an opt-in dialogue overlay.
 
+## Step 6 · Inspect the last ten lines
+
+Open `?debugdialogue=1` for a collapsible speech log, also available in a production build. Newest is first. Each row shows ID, speaker archetype, era and either the event or the ambient rotation slot, weight, matching conditions and recent-history fallback. There is no extra panel without the flag.
+
+The build passed. A Chromium walk through a group of students produced more than ten lines, including Q responses. The latest ten UI rows matched the selection log in order, with IDs, archetypes and reasons. No console, page or HTTP errors appeared. Next is the multi-era encounter simulation.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

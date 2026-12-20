@@ -1,6 +1,7 @@
 import {Vector3} from 'three'
 import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
+import {dialogueDebug} from './dialogueDebug.js'
 import {bubbleSeconds,changedItems,contextFor,movement,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
 import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
@@ -60,10 +61,12 @@ export function students(g){
     worn=next
   }
   const memory=speechMemory()
+  const debug=dialogueDebug()
   function sync(reset=false){
     if(reset){
       voices.clear()
       memory.clear()
+      debug?.clear()
     }
     const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
     sites=g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
@@ -116,7 +119,12 @@ export function students(g){
       if(!c.ok)continue
       if(!c.voice){
         const key=g.id+'/'+c.id
-        if(!voices.has(key))voices.set(key,spawnVoice(contextAt(c)))
+        if(!voices.has(key)){
+          const here=contextAt(c)
+          const voice=spawnVoice(here)
+          if(debug)voice.context=here
+          voices.set(key,voice)
+        }
         c.voice=voices.get(key)
       }
       active.push(c)
@@ -131,9 +139,10 @@ export function students(g){
     }
     return contextFor(g,places,c.voice?.archetype)
   }
-  function say(c,line){
+  function say(c,line,item){
     c.line=memory.start(c,g.time,g.id,line)
     if(!c.line)return
+    debug?.add(memory.entries.at(-1),c.line,c.voice.context,item)
     c.greeted=true
     c.until=g.time+bubbleSeconds
     near=c
@@ -150,7 +159,7 @@ export function students(g){
     }
     if(items.length){
       const reply=comment(items,available,g.time,contextAt,memory.recent)
-      if(reply)return say(reply.student,reply.line)
+      if(reply)return say(reply.student,reply.line,reply.item)
     }
     if(!near||near.until<=g.time){
       const newcomer=memory.newcomer(available)

@@ -75,6 +75,7 @@ Open [the Round B gallery](screenshots/round-b/index.html) directly in a browser
 - Keep IDs stable. A fact has a place slug, `eras`, a type, a hook, a story, optional `tryIt`, source URLs and a verification flag. The earlier history timelines still supply dates, milestones and coverage for places outside the pack.
 - A student line uses `era`, `archetype`, `places`, `timeOfDay`, `spiritMin` and an optional `trigger`. A student receives three distinct ambient lines at spawn. Place, time and matching Spirit tier multiply their draw weights by 3, 2 and 1.5 respectively. Triggered lines have separate event, time and place requirements. The five periods begin at 06:00, 11:00, 14:00, 18:00 and 21:00. The game has no seasons.
 - `{playerName}` uses the wardrobe name tag. Each `followUp` contains an NPC prompt and choices with labels, replies and Spirit deltas. A `factId` links to an eligible card in the conversation’s era. Editorial notes stay out of the interface.
+- Add `?debugdialogue=1` to show a collapsible list of the last ten spoken lines. Each entry includes the line ID, speaker role, era and either the triggering event or the rotation slot and spawn weight. “Fresh” means the line was outside the last 40. Use `&debugdialogue=1` if the URL already has a query.
 - Run `node tools/test-content.mjs` after conversion to check the data against all three campuses. With Vite running on port 5173, `python3 tools/test-content.py` exercises the cards, choices, journal and review flag in Chromium.
 
 ## Earlier galleries
