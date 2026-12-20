@@ -129,13 +129,14 @@ export function elevation(b,body,at,w,h,instance){
       if(w<3)return false
       fill(0xe6c99a)
       row(Math.round(w/4.3),(u,step)=>{
-        for(let j=0;j<3;j++){
+        const stepY=h/b.floors
+        for(let j=0;j<b.floors;j++){
           if(!j&&Math.abs(u)<2.7&&nz>.9&&w>18)continue
-          pane(u,j*3.65+2.1,step*.48,2.23)
+          pane(u,(j+.5)*stepY,step*.48,stepY*.57)
         }
         if(Math.abs(nx)>.9&&w<20)balcony(u,4.51,2.5,.75)
       })
-      solid(0,7.82,.12,w,.24,.37,cream)
+      solid(0,h/2,.12,w,.24,.37,cream)
       for(let u=-w/2+.4;u<w/2;u+=.85)bar(u,h-.29,.35,.17,.46,1.45,wood)
       return true
     case 'UNB':
@@ -143,9 +144,9 @@ export function elevation(b,body,at,w,h,instance){
       fill(cream)
       row(8,(u,step)=>{
         pane(u,2.1,1.5,2.55)
-        arch(u,4.6,2.26,4.55,.16)
-        for(let j=-1;j<=1;j++)bar(u+.56*j,6.3,.24,.055,3.3,.06,cream)
-        pane(u,10.33,1.35,1.04,.04,2,1)
+        arch(u,4.6,2.26,h-7.7,.16)
+        for(let j=-1;j<=1;j++)bar(u+.56*j,(h+.6)/2,.24,.055,h-8.6,.06,cream)
+        pane(u,h-1.52,1.35,1.28,.04,2,1)
       })
       solid(0,4.2,.15,w,.33,.55,0xd8c19f)
       return true
@@ -160,15 +161,16 @@ export function elevation(b,body,at,w,h,instance){
       for(let i=0;i<n;i++){
         const step=(w-5)/n, u=step*(i-(n-1)/2)
         if(i%6===5)continue
-        for(let j=0;j<5;j++){
-          const y=2.32+j*4.04
-          face(u,y,.03,step-.47,3.51,0x433f3b)
-          face(u+.23,y-.37,.048,step-1.16,2.6,0x605f58)
-          solid(u-step*.5,y,.42,.64,4.08,.94,0xe4d6bf)
-          solid(u,y+1.82,.37,step,.46,.85,0xe0ceb4)
+        const pitch=(h-2.1)/b.floors
+        for(let j=0;j<b.floors;j++){
+          const y=.3+(j+.5)*pitch
+          face(u,y,.03,step-.47,pitch-.53,0x433f3b)
+          face(u+.23,y-.37,.048,step-1.16,pitch-.94,0x605f58)
+          solid(u-step*.5,y,.42,.64,pitch+.04,.94,0xe4d6bf)
+          solid(u,y+pitch/2-.2,.37,step,.46,.85,0xe0ceb4)
         }
       }
-      for(let i=0;i<2;i++)solid(0,21.6+i*.78,.14,w,.15,.38,pale)
+      for(let i=0;i<2;i++)solid(0,h-1.2+i*.78,.14,w,.15,.38,pale)
       return true
     }
     case 'BTL':
@@ -176,12 +178,13 @@ export function elevation(b,body,at,w,h,instance){
       fill(0xedd7b4)
       row(7,(u,step,i)=>{
         if(i!==3)pane(u,1.93,1.7,2.36,.075,2,4)
-        arch(u,4.25,3.06,5.67,.08,cream,0x43565b,.39)
-        for(let j=-2;j<=2;j++)bar(u+j*.51,6.52,.21,.06,4.46,.07,cream)
-        for(let j=1;j<6;j++)bar(u,4.25+j*.69,.21,3.06,.062,.08,cream)
+        const rise=h-5.73
+        arch(u,4.25,3.06,rise,.08,cream,0x43565b,.39)
+        for(let j=-2;j<=2;j++)bar(u+j*.51,4.25+(rise-1.2)/2,.21,.06,rise-1.2,.07,cream)
+        for(let j=1;j<9;j++)bar(u,4.25+j*(rise-1.2)/9,.21,3.06,.062,.08,cream)
         balcony(u,4.22,3.35,.64)
         for(const [size,color] of [[.84,cream],[.58,0x31677b],[.31,ochre]])
-          bar(u+step/2,9.5,.3-size*.14,size,size,.09,color,Math.PI/4)
+          bar(u+step/2,h-1.9,.3-size*.14,size,size,.09,color,Math.PI/4)
       })
       for(let u=-w/2;u<w/2;u+=1.3){
         bar(u,h-.33,.77,.2,.48,2.12,wood)
@@ -277,8 +280,8 @@ export function landmarks(b,data,body,detail,instance){
       for(let j=-1;j<=1;j++)instance(campus,x+j*.84,h+3.27,-179.84,.46,.87,.09,wood)
     }
     for(const x of [-20,24]){
-      block(body,campus,x,15.1,-169,1.15,5.58,1.24,cream)
-      block(body,campus,x,17.93,-169,1.46,.3,1.51,rust)
+      block(body,campus,x,h-.1,-169,1.15,5.58,1.24,cream)
+      block(body,campus,x,h+2.73,-169,1.46,.3,1.51,rust)
     }
   }
   if(b.ref==='UNB'){
@@ -313,7 +316,7 @@ export function landmarks(b,data,body,detail,instance){
       bar(11.1*s,h+3.99,.47,23.86,.43,.88,0x74503f,-s*.353)
     }
     for(let j=-7;j<=7;j++){
-      arch(j*2.31,15.42-Math.abs(j)*.85,1.15,1.74,.23,0xdfb784,0x443529,.13)
+      arch(j*2.31,h+4.02-Math.abs(j)*.85,1.15,1.74,.23,0xdfb784,0x443529,.13)
     }
     for(let j=-1;j<=1;j++){
       arch(j*5.4,floor,4.47,8.14,.25,cream,0x322722,.38)

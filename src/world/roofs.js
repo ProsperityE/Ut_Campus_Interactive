@@ -160,9 +160,9 @@ function flatDetails(detail, building, spec, triangles, points) {
 
 // Fit a recessed upper wing inside a flat roof. Test a lattice aligned
 // with its longest edge so L-shaped wings and open courtyards stay clear.
-export function upperWing(batch, building, spec, tile) {
+export function upperWing(batch, building, spec, tile, rows) {
   const {rings,height:h}=building
-  if(spec.roof!=='flat'||spec.feature||h<11||spec.material==='parking')return h
+  if(spec.roof!=='flat'||spec.feature||rows<3||h<11||spec.material==='parking')return h
   const seed=styleSeed(building)
   if(!spec.tower && seed%4===0)return h
   const {at,box:[l,n,r,s]}=rectangle(rings[0])
@@ -187,8 +187,9 @@ export function upperWing(batch, building, spec, tile) {
   }
   if(!rect)return h
   const [cx,cz,width,depth]=rect
-  const floors=spec.tower?1+seed%3:1
-  const rise=Math.min(h*.26,3.45*floors),base=h-rise
+  // The upper volume consumes whole floors from the same envelope.
+  const floors=Math.min(spec.tower ? 1+seed%3 : 1, Math.max(1,Math.floor(rows/4)))
+  const rise=h*floors/rows, base=h-rise
   const w=width*(spec.tower?.88:.74),d=depth*(seed%2?.85:.68)
   const x=cx+(seed%2?1:-1)*(width-w)/2
   block(batch,at,x,base+rise/2,cz,w,rise,d,spec.wall)

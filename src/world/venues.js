@@ -138,17 +138,20 @@ function library(uv, building) {
 function concertHall(uv, building) {
   const mesh = new VenueMesh(uv, 780.7, 35.05, .085)
   const ring = mesh.ring(building)
-  mesh.slab(ring, 0, building.height, 0xc7a789, 0xb69b83)
+  // The overall measurement belongs to the fly tower. Keep the wide
+  // podium just above the back windows and the foyer roof at its sill.
+  const top = building.height
+  mesh.slab(ring, 0, 15.2, 0xc7a789, 0xb69b83)
   mesh.box(0, -50, 14, 49, 9.5, 65, 0xb38b70)
-  mesh.box(0, -76, 22, 41, 13, 27, 0xb98f72)
-  mesh.box(0, -76, 34.6, 42, .79, 28, 0xeadbc5)
+  mesh.box(0, -76, 22, 41, top - 22, 27, 0xb98f72)
+  mesh.box(0, -76, top - .79, 42, .79, 28, 0xeadbc5)
   for (const side of [-1, 1]) {
     for (let z = -80; z < -19; z += 5.95) {
       mesh.box(24.8 * side, z, .2, .62, 23.4, .86, 0xd8c0a3)
       mesh.panel(24.95 * side, z + 2.9, 3.5, 4.6, 6.8, -side * PI / 2, white, 'slits')
     }
     for (let z = -87; z <= -64; z += 3.1) {
-      mesh.box(20.6 * side, z, 23, .5, 11.4, 1.4, 0xdab697)
+      mesh.box(20.6 * side, z, 23, .5, top - 23.6, 1.4, 0xdab697)
     }
     mesh.box(24.8 * side, -51, 22.95, 1.3, 1.1, 65, cream)
     mesh.box(24.6 * side, -9, .1, .8, 23.2, 15.6, 0x533c33)
@@ -247,21 +250,21 @@ function blanton(uv, building, data) {
         mesh.box(ax, az, 12.45, 1.52, .8, 2.58, 0xe0c69d, angle)
       } else {
         const [wx, wz] = offset(px, pz, angle, 0, .09)
-        for (const y of [2.1, 9.65]) {
+        for (const y of [2.1, top - 7.22]) {
           mesh.panel(px, pz, y - .21, 2.48, 5.11, angle, cream)
           mesh.panel(wx, wz, y, 2.02, 4.59, angle, white, 'slits')
           mesh.box(wx, wz, y - .22, 2.56, .21, .55, stone, angle)
         }
       }
       const [rx, rz] = offset(px, pz, angle, 0, .16)
-      mesh.panel(rx, rz, 15.8, width - .36, .52, angle, 0xd3b991)
+      mesh.panel(rx, rz, top - 2.14, width - .36, .52, angle, 0xd3b991)
     }
     if (arcade) {
       const [wx, wz] = offset(cx, cz, angle, 0, 1)
       mesh.box(wx, wz, 13, length, 1.02, 2.94, cream, angle)
       mesh.box(wx, wz, 14, length, .26, 3.15, 0xc7aa86, angle)
       const [sx, sz] = offset(wx, wz, angle, 0, 1.61)
-      mesh.panel(sx, sz, 13.99, 28, 1.75, angle, white, 'gallery')
+      mesh.panel(sx, sz, top - 2, 28, 1.75, angle, white, 'gallery')
     }
   })
   mesh.closeUp(() => {

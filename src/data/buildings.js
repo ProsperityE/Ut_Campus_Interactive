@@ -44,7 +44,7 @@ export const landmarks = {
   mai: { ...historic, name: 'Main Building', rows: 2, columns: 2, feature: 'clock tower, lantern colonnade and observation deck' },
   gea: {
     ...historic, name: 'Mary E. Gearing Hall', wall:'#ebd1a5', arches:false,
-    columns:2, rows:3, bay:4.4, feature:'gearing-court',
+    columns:2, rows:4, bay:4.4, feature:'gearing-court',
     hips:[[-24,-196,28,-180],[-24,-182,-10,-163],[14,-182,28,-164]]
   },
   unb: {
@@ -107,7 +107,7 @@ export const landmarks = {
     bay: 3, opening: 0.58, columns: 1, entrance: 'portico', feature: 'service-core'
   },
   jes: {
-    ...dorm, name: 'Jester Center', wall: '#bc8463', columns: 2, rows: 4,
+    ...dorm, name: 'Jester Center', wall: '#bc8463', columns: 2, rows: 3,
     opening: 0.74, bay: 4.6, feature: 'jester-arcade'
   },
   jcd: {

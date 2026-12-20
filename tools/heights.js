@@ -1,3 +1,18 @@
+import table from '../src/data/building-heights.json' with {type:'json'}
+
+const curated = new Map(table.map(row => [row.id, row]))
+
+// A stable draw per OSM object keeps adjacent buildings varied without
+// changing the skyline on reload, between eras or after an export reorder.
+export function variedHeight(id, nominal) {
+  let hash = 2166136261
+  for (const char of id) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619)
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b)
+  const fraction = ((hash ^ (hash >>> 13)) >>> 0) / 0x100000000
+  const cm = Math.round(nominal * (85 + 30 * fraction))
+  return Math.max(Math.ceil(85 * nominal), Math.min(Math.floor(115 * nominal), cm)) / 100
+}
+
 // Estimates for footprints lacking both a height and an above-ground level
 // count. Use net floor plate area so inner courts and angled wings don't
 // inflate the size class. The returned audit is build-time data only.
@@ -20,7 +35,7 @@ function footprint(rings) {
 const tallHousing = new Set(['Rise at West Campus', 'Union on San Antonio', 'Yugo Austin Waterloo'])
 const midHousing = new Set(['The Standard', 'Villas on Rio', 'Torre Student Living', 'Signature 1909'])
 
-function estimate({id, landmark, tags, x, z, name, ref}, area) {
+function estimate({landmark, tags, x, z, name, ref}, area) {
   const type = tags.building
   // Preserve reference dimensions used by custom geometry.
   if (landmark === 'petal') return [7.6, 'Blanton shade structure']
@@ -28,16 +43,13 @@ function estimate({id, landmark, tags, x, z, name, ref}, area) {
   if (landmark === 'mca') return [28, 'Moody arena envelope']
   if (landmark === 'pac' || landmark === 'jes') return [15.2, 'Authored podium']
 
-  // Deterministic because the OSM identifier is independent of export order.
-  const key = Number(id.split('/')[1])
-  const seed = Math.imul(key ^ (key >>> 16), 0x9e3779b1) >>> 0
+  // Use the midpoint of the type's story range as the baseline. Apply
+  // the single ±15% allowance to that baseline after classification.
   function floors(label, min, max, pitch) {
-    const count = min + seed % (max - min + 1)
-    const spacing = pitch + ((seed >>> 9) % 5 - 2) * .1
-    return [Math.round(count * spacing * 10) / 10, `${label} (${count} × ${spacing.toFixed(1)} m)`]
+    const count = Math.round((min + max) / 2)
+    return [count * pitch, `${label} (${count} × ${pitch} m)`]
   }
 
-  if (tags.underground === 'yes') return [.35, 'Below-grade structure']
   if (type === 'roof' || tags.amenity === 'shelter') return floors('Shelter', 1, 1, area > 60 ? 4.3 : 3.3)
   if (tags['tower:type'] === 'observation') return floors('Observation platform', 2, 3, 3.6)
   if (type === 'bridge') return [6, 'Elevated crossing']
@@ -93,25 +105,36 @@ function csvField(value) {
 }
 
 export function assignHeights(buildings) {
-  const audit = ['osm_id,ref,name,building,x_east_m,z_south_m,area_m2,height_m,estimate_basis']
+  const audit = ['osm_id,ref,name,building,x_east_m,z_south_m,area_m2,height_m,estimate_basis,nominal_m']
   for (const b of buildings) {
     const height = parseFloat(b.tags.height)
     const levels = parseFloat(b.tags['building:levels'])
-    if (height > 0) {
+    const row = curated.get(b.id)
+    if (row) {
+      b.height = row.heightMeters
+      b.floors = row.floors
+      b.heightSource = 'curated'
+      const tower = curated.get(b.id + '#tower')
+      if (tower) b.towerHeight = tower.heightMeters
+    } else if (height > 0) {
+      b.heightSource = 'height'
       const metres = height * (/'|ft|feet/i.test(b.tags.height) ? .3048 : 1)
-      b.height = Math.round(metres * 100) / 100
+      b.height = metres
     } else if (levels > 0) {
-      b.height = Math.round(levels * 380) / 100
-    } else if (levels === 0 && b.tags['building:levels:underground']) {
+      b.heightSource = 'levels'
+      b.height = levels * 38 / 10
+    } else if (b.tags.underground === 'yes' || (levels === 0 && b.tags['building:levels:underground'])) {
+      // Only the lip projects above the ground.
+      b.heightSource = 'underground'
       b.height = .35
-    } else if (levels === 0 && b.tags.building === 'grandstand') {
-      b.height = 7
     } else {
       const area = footprint(b.rings)
-      const [metres, basis] = estimate(b, area)
-      b.height = metres
-      const row = [b.id, b.ref, b.name, b.tags.building, b.x, b.z, Math.round(area), metres, basis]
-      audit.push(row.map(csvField).join(','))
+      const [nominal, basis] = levels === 0 && b.tags.building === 'grandstand'
+        ? [7, 'Open bleachers'] : estimate(b, area)
+      b.heightSource = 'default'
+      b.height = variedHeight(b.id, nominal)
+      const fields = [b.id, b.ref, b.name, b.tags.building, b.x, b.z, Math.round(area), b.height, basis, +nominal.toFixed(2)]
+      audit.push(fields.map(csvField).join(','))
     }
   }
   return audit.join('\n') + '\n'

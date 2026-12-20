@@ -50,7 +50,12 @@ export function batch() {
     return object
   }
 
-  return {orient, add, box, pillar, mesh}
+  // Adjust only geometry already in the batch, before adding the shaft.
+  function scaleHeight(factor) {
+    for (let i = 1; i < geometry.positions.length; i += 3) geometry.positions[i] *= factor
+  }
+
+  return {orient, add, box, pillar, mesh, scaleHeight}
 }
 
 export function canvasTexture(width, height, draw) {

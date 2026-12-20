@@ -1,355 +1,341 @@
-osm_id,ref,name,building,x_east_m,z_south_m,area_m2,height_m,estimate_basis
-"relation/1711785","GOL","Goldsmith Hall","university",-168.02,76.32,2182,16.4,"Academic block (4 × 4.1 m)"
-"relation/10521767","","Christ Science Church","church",-359.16,1057.94,1041,13.7,"Worship hall (1 × 13.7 m)"
-"relation/12890290","","","hospital",643.44,1357.13,8968,30.1,"Medical facility (7 × 4.3 m)"
-"relation/14008629","","Pointe on Rio","apartments",-524.62,339.14,2642,17,"Courtyard housing (5 × 3.4 m)"
-"relation/16369412","","Villas on Nueces","apartments",-401.53,60.43,2261,21,"Courtyard housing (6 × 3.5 m)"
-"relation/16369586","","The Nine at Rio","apartments",-576.55,192.7,2346,25.6,"Courtyard housing (8 × 3.2 m)"
-"relation/18078979","","Rambler","apartments",-373.5,-444.06,4199,17,"Courtyard housing (5 × 3.4 m)"
-"way/27397879","JES","Jester Center","university",249.34,354.99,5244,15.2,"Authored podium"
-"way/27397931","DCP","Denton A. Cooley Pavillion","university",613.55,1100.07,2257,12.1,"Indoor sports hall (1 × 12.1 m)"
-"way/30548773","DFA","E. William Doty Fine Arts Building","university",734.09,27.62,2061,16,"Academic block (4 × 4.0 m)"
-"way/30880226","IPF","Indoor Practice Facility","university",1235.21,-21.34,7038,16.9,"Indoor sports hall (1 × 16.9 m)"
-"way/30905872","CDL","Collections Deposit Library","university",611.4,812.81,1185,12,"Low hall (3 × 4.0 m)"
-"way/31962538","MBE","Music Building East","university",775.32,-138.23,2367,11.7,"Academic block (3 × 3.9 m)"
-"way/31962674","MRH","Music Recital Hall","university",842.33,-128.01,3856,19.2,"Large public rooms (4 × 4.8 m)"
-"way/31962952","TCC","Joe C. Thompson Conference Center","university",991.5,-100.44,2326,11.7,"Low hall (3 × 3.9 m)"
-"way/31963393","UPB","University Police Building","university",862.28,224.7,2277,8.4,"Low hall (2 × 4.2 m)"
-"way/38607785","HMA","Hogg Memorial Auditorium","university",-118.04,-86.46,1239,13.5,"Large public rooms (3 × 4.5 m)"
-"way/38624859","BWY","Bridgeway Building","university",113.36,-520.15,411,3.9,"Academic annex (1 × 3.9 m)"
-"way/38624861","UA9","2609 University Avenue","university",65.37,-467.25,1056,8.4,"Low hall (2 × 4.2 m)"
-"way/38625301","ECJ","Ernest Cockrell, Jr. Hall","university",373.69,-320.49,2936,35.2,"Engineering tower (8 × 4.4 m)"
-"way/42806754","","Capitol Visitor's Parking Garage","yes",190.73,1378.8,7085,19.2,"Parking decks (6 × 3.2 m)"
-"way/42807259","","Lyndon B. Johnson Building","public",163.4,902.78,3356,36.9,"Office or civic block (9 × 4.1 m)"
-"way/79457844","CRH","Creekside Residence Hall","dormitory",585.73,-270.74,1712,10.5,"Residence hall (3 × 3.5 m)"
-"way/79457845","CPE","Chemical and Petroleum Engineering Building","university",313.69,-458.29,3915,36.9,"Engineering tower (9 × 4.1 m)"
-"way/79457849","GEA","Mary E. Gearing Hall","university",17.62,-179.12,1291,12,"Academic block (3 × 4.0 m)"
-"way/92460208","ANB","Arno Nowotny Building","university",806.42,870.68,376,4,"Academic annex (1 × 4.0 m)"
-"way/92460267","JHH","John W. Hargis Hall","university",709.57,857.54,955,12,"Low hall (3 × 4.0 m)"
-"way/92945530","","Genevieve Tarlton Hearon Respite Recovery Building","yes",362.99,1177.42,483,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/93079495","","State Parking Garage P","yes",182.42,996.08,3838,21.7,"Parking decks (7 × 3.1 m)"
-"way/93079503","","","parking",350.42,949.46,1611,16,"Parking decks (5 × 3.2 m)"
-"way/93079507","","Scholz Garten","yes",295.07,933.44,1042,8.2,"Street frontage (2 × 4.1 m)"
-"way/93079510","","Megabus","yes",202.3,1052.74,104,4.4,"Street frontage (1 × 4.4 m)"
-"way/93079513","","","yes",316.36,957.93,402,7.6,"Low-rise footprint (2 × 3.8 m)"
-"way/93079533","","","yes",148.27,1131.83,4469,15.5,"Parking decks (5 × 3.1 m)"
-"way/93079541","","Central Services Annex","yes",249.94,1241.67,679,7.8,"Medium footprint (2 × 3.9 m)"
-"way/93079547","","","yes",307.13,1078.46,114,8,"Low-rise footprint (2 × 4.0 m)"
-"way/93079562","","","yes",184.5,1051.72,289,3.8,"Low-rise footprint (1 × 3.8 m)"
-"way/93135618","","","yes",-15.95,1173.47,232,0.35,"Below-grade structure"
-"way/93135675","","","yes",-6.52,1143.62,306,0.35,"Below-grade structure"
-"way/93135761","","","yes",3.74,1116.81,235,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/112834460","","","yes",-347.6,1178.76,1291,12,"Parking decks (4 × 3.0 m)"
-"way/112834471","","","yes",-373.34,1189.42,87,3.8,"Low-rise footprint (1 × 3.8 m)"
-"way/112834476","","","office",-414.38,1212.49,605,17.2,"Office or civic block (4 × 4.3 m)"
-"way/112834481","","Goodman Building","yes",-266.27,1144.12,323,3.6,"Low-rise footprint (1 × 3.6 m)"
-"way/112834484","","","church",-326.16,1113.76,1120,13.4,"Worship hall (1 × 13.4 m)"
-"way/112834492","","","yes",-261.09,1125.54,233,7.4,"Low-rise footprint (2 × 3.7 m)"
-"way/112834498","","","yes",-345.83,1107.77,422,8,"Low-rise footprint (2 × 4.0 m)"
-"way/126017770","ADH","Almetris Duren Hall","dormitory",-120.02,-602.44,2694,14,"Residence hall (4 × 3.5 m)"
-"way/126017777","LFH","Littlefield House","detached",-132.59,-223.62,546,7.2,"House (2 × 3.6 m)"
-"way/126017781","SEA","Sarah M. and Charles E. Seay Building","university",197.73,-440.04,5203,18.5,"Academic block (5 × 3.7 m)"
-"way/126017782","HSM","William Randolph Hearst Building","university",-131.89,-311.85,657,7.8,"Low hall (2 × 3.9 m)"
-"way/126027975","CRB","Computational Resource Building","university",1242.9,440.29,2254,11.7,"Academic block (3 × 3.9 m)"
-"way/126027990","FC7","Facilities Complex Building 7","university",1246.68,306.48,206,8.4,"Academic annex (2 × 4.2 m)"
-"way/126028004","","","university",1226.91,743.73,4807,14.8,"Academic block (4 × 3.7 m)"
-"way/126029360","RSC","Recreational Sports Center","university",674.68,506.22,5570,17.2,"Indoor sports hall (1 × 17.2 m)"
-"way/126030913","RMRZ;NEZ","Red McCombs Red Zone","university",670.81,135.12,2097,15.2,"DKR adjoining wing"
-"way/126033672","ART","Art Building and Museum","university",619.73,-6.69,5902,18.4,"Large public rooms (4 × 4.6 m)"
-"way/126033680","JON","Jesse H. Jones Hall","university",737.59,-276.81,3074,14.8,"Academic block (4 × 3.7 m)"
-"way/126033681","CCJ","John B. Connally Center for Justice","university",860.45,-216.28,915,8.2,"Low hall (2 × 4.1 m)"
-"way/126033682","TMM","Texas Memorial Museum","university",676.82,-97.71,729,18.4,"Large public rooms (4 × 4.6 m)"
-"way/126033684","TNH","Townes Hall","university",827.8,-270.41,6960,12,"Academic block (3 × 4.0 m)"
-"way/126134747","BHD","Brackenridge Hall Dormitory","dormitory",329.77,330.42,899,14.8,"Residence hall (4 × 3.7 m)"
-"way/126149672","UTX","Etter-Harbin Alumni Center","university",473.79,195.64,4038,8.4,"Low hall (2 × 4.2 m)"
-"way/129347402","","","yes",324.94,272.29,41,3.5,"Small structure (1 × 3.5 m)"
-"way/129376744","","","roof",368.92,329.53,72,4.2,"Shelter (1 × 4.2 m)"
-"way/172204434","PAC","College of Fine Arts Performing Arts Center","university",805.44,-21.74,7234,15.2,"Authored podium"
-"way/172662518","SRH","Sid Richardson Hall","university",1013.6,122.55,8075,20,"Academic block (5 × 4.0 m)"
-"way/172665673","TSC","Lee and Joe Jamail Texas Swimming Center","yes",568.01,695.91,4983,17.1,"Indoor sports hall (1 × 17.1 m)"
-"way/181382827","","University Co-op","yes",-257.52,-8.32,1279,4.3,"Street frontage (1 × 4.3 m)"
-"way/187012550","ECG","East Campus Garage","yes",1102.78,709.74,11804,12.8,"Parking decks (4 × 3.2 m)"
-"way/187012940","","","stadium",960.97,400.15,6559,16.4,"Sports stand (4 × 4.1 m)"
-"way/187381178","","","apartments",-403.59,-545.26,3740,18.6,"Courtyard housing (6 × 3.1 m)"
-"way/187381182","","","garage",-379.7,-624.33,4601,23.1,"Parking decks (7 × 3.3 m)"
-"way/187381193","","","apartments",-403.5,-597.22,3874,23.8,"Courtyard housing (7 × 3.4 m)"
-"way/206424537","","University Catholic Center","church",-63.46,300.36,1616,13.4,"Worship hall (1 × 13.4 m)"
-"way/206673559","","Capitol Checkpoint North","yes",-24.74,1060.62,10,3.3,"Security booth (1 × 3.3 m)"
-"way/236328109","","Spectrum News","yes",-89.93,739.93,754,9,"Street frontage (2 × 4.5 m)"
-"way/236328110","","Turner Hall","yes",-121.93,681.95,1100,14.4,"Medium footprint (4 × 3.6 m)"
-"way/236328112","","","yes",-133.5,540.31,168,3.7,"Low-rise footprint (1 × 3.7 m)"
-"way/236328114","","","yes",-182.33,540.68,336,4,"Low-rise footprint (1 × 4.0 m)"
-"way/236328115","","","yes",-171.85,555.43,134,8,"Low-rise footprint (2 × 4.0 m)"
-"way/236328116","","Peach Tree Apartments","apartments",-152.69,573.76,246,6.4,"Small apartment block (2 × 3.2 m)"
-"way/236328117","","","yes",-199.64,538.92,353,7.6,"Low-rise footprint (2 × 3.8 m)"
-"way/236328120","","","yes",-170.82,367.97,796,10.8,"Medium footprint (3 × 3.6 m)"
-"way/236328124","","","yes",348.48,858.33,3666,16.4,"Large footprint (4 × 4.1 m)"
-"way/236594055","","Diocese of Austin Chancery","church",-4.68,873.91,437,9.1,"Worship hall (1 × 9.1 m)"
-"way/236594056","","","yes",-70.62,862.59,484,3.7,"Low-rise footprint (1 × 3.7 m)"
-"way/236594058","","Gethsemane Church","church",-11.38,918.56,217,9.2,"Worship hall (1 × 9.2 m)"
-"way/236594063","","","yes",-30.68,858.62,247,7.8,"Low-rise footprint (2 × 3.9 m)"
-"way/269078411","","","yes",-88.72,1119.18,291,4,"Low-rise footprint (1 × 4.0 m)"
-"way/269078413","","","yes",-99.46,1146.25,246,3.7,"Low-rise footprint (1 × 3.7 m)"
-"way/269078415","","","yes",-81.65,1089.38,246,3.8,"Low-rise footprint (1 × 3.8 m)"
-"way/311566921","","","roof",-254.66,308.99,6,3.5,"Shelter (1 × 3.5 m)"
-"way/311605160","","","roof",-455.66,1216.47,9,3.2,"Shelter (1 × 3.2 m)"
-"way/312339943","","Kerbey Lane Cafe","yes",-204.94,-565.98,466,4.4,"Street frontage (1 × 4.4 m)"
-"way/313176032","","","yes",-229.75,-439.41,568,4.4,"Street frontage (1 × 4.4 m)"
-"way/313176033","","iVape ATX Austin","commercial",-220.93,-372.05,136,4.5,"Street frontage (1 × 4.5 m)"
-"way/324138332","","Texas Chili Parlor","yes",-246.85,1013.93,223,8.8,"Street frontage (2 × 4.4 m)"
-"way/342005786","","","yes",-520.76,1179.26,793,11.1,"Medium footprint (3 × 3.7 m)"
-"way/342005787","","","yes",-574.2,1180.23,212,7.8,"Low-rise footprint (2 × 3.9 m)"
-"way/342005788","","","yes",-571.36,1169.14,182,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/343262782","16692","Starbucks","yes",-307.63,-205.66,257,8.8,"Street frontage (2 × 4.4 m)"
-"way/343262783","","Nueces House","apartments",-443.11,-125.11,3517,22.4,"Courtyard housing (7 × 3.2 m)"
-"way/343262784","","","commercial",-306.66,-230.84,393,8.8,"Street frontage (2 × 4.4 m)"
-"way/343262785","","Seneca Falls Cooperative","yes",-393.57,-116.36,268,6.8,"West Campus house (2 × 3.4 m)"
-"way/343262786","","The Diner at Victory Lap","yes",-336.05,-234.01,102,4.1,"Street frontage (1 × 4.1 m)"
-"way/343262787","","Kappa Delta","yes",-381.72,-164.19,952,6.2,"West Campus house (2 × 3.1 m)"
-"way/343272013","","Pi Beta Phi","yes",-350.16,-89.05,1053,6.8,"West Campus house (2 × 3.4 m)"
-"way/343320964","","Alpha Chi Omega","detached",-379.74,-320.48,954,7,"House (2 × 3.5 m)"
-"way/343320965","","Delta Gamma","yes",-464.3,-314.93,1174,9.3,"West Campus house (3 × 3.1 m)"
-"way/363525956","","Capitol Complex North Central Utility Plant","yes",-60.59,810.62,728,14.4,"Medium footprint (4 × 3.6 m)"
-"way/366244290","","Roppolo's Pizzeria","retail",-206.62,-543.11,120,4.1,"Street frontage (1 × 4.1 m)"
-"way/366244291","","","yes",-232.83,-243.14,213,8.6,"Street frontage (2 × 4.3 m)"
-"way/366244292","","","church",-271.6,152.32,1093,13.7,"Worship hall (1 × 13.7 m)"
-"way/366244294","","Potbelly","yes",-246.09,-80.09,218,4.3,"Street frontage (1 × 4.3 m)"
-"way/366244295","","7-Eleven","roof",-204.53,-510.43,53,3.3,"Shelter (1 × 3.3 m)"
-"way/366244296","","University Federal Credit Union","yes",-259.7,23.49,669,4.3,"Street frontage (1 × 4.3 m)"
-"way/366244297","","","yes",-232.09,-211.23,281,8.6,"Street frontage (2 × 4.3 m)"
-"way/366244298","","","yes",-255.72,-273.48,145,4.5,"Street frontage (1 × 4.5 m)"
-"way/366244300","","","yes",-232.57,-236.45,128,4.3,"Street frontage (1 × 4.3 m)"
-"way/366244302","","Rally House","yes",-262.99,61.36,529,4.1,"Street frontage (1 × 4.1 m)"
-"way/366244304","","","yes",-231.87,-256.88,296,4.2,"Street frontage (1 × 4.2 m)"
-"way/366244306","","","yes",-246.54,-197.5,760,4.4,"Street frontage (1 × 4.4 m)"
-"way/366244307","","No. 19 Venture","yes",-242.94,-137.4,184,9,"Street frontage (2 × 4.5 m)"
-"way/366244308","","Chipotle","yes",-258.07,49.21,276,4.2,"Street frontage (1 × 4.2 m)"
-"way/366244309","","Church of Scientology of Austin","yes",-267.18,92.81,1233,13.6,"Worship hall (1 × 13.6 m)"
-"way/366244310","","Miss Behavin","yes",-249.42,-94.93,225,4.5,"Street frontage (1 × 4.5 m)"
-"way/366244311","","","yes",-241.17,-550.61,330,9,"Street frontage (2 × 4.5 m)"
-"way/366244313","","","yes",-258.11,-23.46,129,4.5,"Street frontage (1 × 4.5 m)"
-"way/366244314","","","yes",-250.31,-53.69,276,4.2,"Street frontage (1 × 4.2 m)"
-"way/366244315","","Medici Roasting","yes",-263.94,71.82,227,8.8,"Street frontage (2 × 4.4 m)"
-"way/366244316","","","yes",-237.51,-226.5,537,4.5,"Street frontage (1 × 4.5 m)"
-"way/366244319","","Happy Cloud Smokes Shop","yes",-249.59,-73.33,160,4.4,"Street frontage (1 × 4.4 m)"
-"way/366244320","","Sweetgreen","yes",-260.77,37.99,383,4.4,"Street frontage (1 × 4.4 m)"
-"way/366244321","","Barefoot","commercial",-245.83,-124.11,734,8.8,"Street frontage (2 × 4.4 m)"
-"way/380916746","","","commercial",-539.66,-84.24,1446,4.1,"Street frontage (1 × 4.1 m)"
-"way/380916747","","The Standard","apartments",-614.12,-98.8,3993,49.5,"West Campus student tower (15 × 3.3 m)"
-"way/380917603","","","yes",-557.77,-408.01,30,3.4,"Small structure (1 × 3.4 m)"
-"way/380922421","","Rise at West Campus","apartments",-456.18,26.02,2141,83.2,"West Campus tall housing (26 × 3.2 m)"
-"way/380922462","","Union on San Antonio","apartments",-328.18,309.95,3737,75,"West Campus tall housing (25 × 3.0 m)"
-"way/380922487","","","yes",-375.62,-90.72,34,3.7,"Small structure (1 × 3.7 m)"
-"way/381808315","","","yes",943.86,-367.76,205,4,"Low-rise footprint (1 × 4.0 m)"
-"way/381808688","","","yes",1079.56,-656.6,7,3.5,"Small structure (1 × 3.5 m)"
-"way/381808696","","","roof",694.12,-151.55,49,3.1,"Shelter (1 × 3.1 m)"
-"way/381808698","","","yes",911.82,-377.63,10,3.6,"Small structure (1 × 3.6 m)"
-"way/381808706","","","yes",674.95,-386.49,34,3.6,"Small structure (1 × 3.6 m)"
-"way/381808708","","","yes",668.21,-52.05,19,3.8,"Small structure (1 × 3.8 m)"
-"way/381808730","","","yes",1102.74,-660.37,11,3.8,"Small structure (1 × 3.8 m)"
-"way/381808734","","","yes",977.1,-422.42,5,3.8,"Small structure (1 × 3.8 m)"
-"way/381808737","","","yes",1092.45,-650.9,23,3.8,"Small structure (1 × 3.8 m)"
-"way/381808738","","","yes",993.45,-585.44,17,3.6,"Small structure (1 × 3.6 m)"
-"way/381808749","","","yes",676.64,629.28,6,3.7,"Small structure (1 × 3.7 m)"
-"way/381808752","","","yes",682.07,-55.26,18,3.7,"Small structure (1 × 3.7 m)"
-"way/381808755","","","yes",660.2,89.3,9,3.4,"Shelter (1 × 3.4 m)"
-"way/381808757","","","yes",682.79,-60.69,12,3.6,"Small structure (1 × 3.6 m)"
-"way/381808799","","","yes",939.23,-384.17,37,3.6,"Small structure (1 × 3.6 m)"
-"way/381808800","","","yes",875.79,-190.03,16,3.5,"Small structure (1 × 3.5 m)"
-"way/381808837","","","yes",749.04,-377.13,79,3.5,"Small structure (1 × 3.5 m)"
-"way/381834169","","","yes",-512.88,928.27,61,3.7,"Small structure (1 × 3.7 m)"
-"way/381834346","","","yes",-494.36,708.21,14,3.5,"Small structure (1 × 3.5 m)"
-"way/381834420","","","yes",-130.8,1011.8,58,3.5,"Small structure (1 × 3.5 m)"
-"way/381834446","","","yes",-129.88,697.08,11,3.7,"Small structure (1 × 3.7 m)"
-"way/381834458","","","yes",-394.94,494.81,14,3.4,"Small structure (1 × 3.4 m)"
-"way/381834473","","","yes",-550.26,999.55,23,3.5,"Small structure (1 × 3.5 m)"
-"way/381834487","","","yes",564.12,830.15,9,3.5,"Small structure (1 × 3.5 m)"
-"way/381834489","","","yes",-466.42,682.49,10,3.7,"Small structure (1 × 3.7 m)"
-"way/382053323","","","yes",914.03,-641.36,35,3.6,"Small structure (1 × 3.6 m)"
-"way/382053427","","","yes",907.68,-636.33,8,3.7,"Small structure (1 × 3.7 m)"
-"way/382053469","","","yes",889.45,-645.69,49,3.5,"Small structure (1 × 3.5 m)"
-"way/382053476","","","yes",809.07,-683.88,25,3.4,"Small structure (1 × 3.4 m)"
-"way/382053523","","","yes",891.18,-547.19,21,3.8,"Small structure (1 × 3.8 m)"
-"way/382053548","","","yes",816.71,-693.13,15,3.4,"Small structure (1 × 3.4 m)"
-"way/382053558","","","yes",668.26,-608.77,7,3.5,"Small structure (1 × 3.5 m)"
-"way/382053585","","","yes",643.63,-629.78,12,3.6,"Small structure (1 × 3.6 m)"
-"way/382053648","","","yes",819.7,-699.95,19,3.8,"Small structure (1 × 3.8 m)"
-"way/382053765","","","yes",928.12,-636.98,47,3.5,"Small structure (1 × 3.5 m)"
-"way/382053812","","","yes",679.95,-600.9,4,3.5,"Small structure (1 × 3.5 m)"
-"way/382053821","","","yes",819.02,-665.58,48,3.6,"Small structure (1 × 3.6 m)"
-"way/382053835","","","yes",753.75,-617.47,34,3.8,"Small structure (1 × 3.8 m)"
-"way/382053848","","","yes",650.9,-520.7,4,3.4,"Small structure (1 × 3.4 m)"
-"way/382053865","","","yes",663.4,-622.58,56,3.4,"Small structure (1 × 3.4 m)"
-"way/382075757","","","yes",378.92,517.53,24,3.6,"Small structure (1 × 3.6 m)"
-"way/382075768","","","yes",27.9,-562.15,32,3.7,"Small structure (1 × 3.7 m)"
-"way/382075772","","LS1","yes",300.7,-498.41,22,3.6,"Small structure (1 × 3.6 m)"
-"way/382075776","","","yes",-35.18,419.23,28,3.7,"Small structure (1 × 3.7 m)"
-"way/382075787","","","yes",-83.76,-239.38,15,3.4,"Small structure (1 × 3.4 m)"
-"way/382123092","","","yes",-215.5,-316.83,8,3.7,"Small structure (1 × 3.7 m)"
-"way/382130463","","","yes",1175.23,1283.45,61,3.6,"Small structure (1 × 3.6 m)"
-"way/382130475","","","yes",870.4,1342.04,350,7.6,"Low-rise footprint (2 × 3.8 m)"
-"way/382130740","","","yes",1011.68,1321.64,13,3.7,"Small structure (1 × 3.7 m)"
-"way/382130755","","","yes",1009.42,1230.35,10,3.8,"Small structure (1 × 3.8 m)"
-"way/382130806","","","yes",1039,1239.44,26,3.5,"Small structure (1 × 3.5 m)"
-"way/382130813","","","yes",993.73,1123.26,14,3.8,"Small structure (1 × 3.8 m)"
-"way/382130859","","","yes",922.88,1258.28,13,3.7,"Small structure (1 × 3.7 m)"
-"way/382130861","","","yes",1013.12,1336.55,8,3.5,"Small structure (1 × 3.5 m)"
-"way/382130872","","","yes",880.89,1252.63,26,3.6,"Small structure (1 × 3.6 m)"
-"way/382130878","","","yes",1003.6,1230.74,37,3.4,"Small structure (1 × 3.4 m)"
-"way/382130892","","","yes",994.65,1229.69,5,3.5,"Small structure (1 × 3.5 m)"
-"way/382130911","","","yes",1105.53,1300.36,8,3.6,"Small structure (1 × 3.6 m)"
-"way/382130915","","","yes",1002.11,1252.36,8,3.5,"Small structure (1 × 3.5 m)"
-"way/382130917","","","yes",1002.68,1249.37,12,3.8,"Small structure (1 × 3.8 m)"
-"way/382131006","","","yes",960.4,1250.36,21,3.6,"Small structure (1 × 3.6 m)"
-"way/382131932","","","yes",-287.42,-577.17,342,4.1,"Street frontage (1 × 4.1 m)"
-"way/382131937","","","yes",-253.84,-566.7,13,3.8,"Small structure (1 × 3.8 m)"
-"way/382154025","","","yes",-526.16,-658.21,33,3.5,"Small structure (1 × 3.5 m)"
-"way/382154047","","","yes",-541.03,-607.56,9,3.6,"Small structure (1 × 3.6 m)"
-"way/508542008","","","yes",652.77,-222.09,245,7.6,"Low-rise footprint (2 × 3.8 m)"
-"way/516187646","","","yes",-338.02,955.91,429,3.7,"Low-rise footprint (1 × 3.7 m)"
-"way/516267262","","","yes",-574.11,1151.28,609,11.1,"Medium footprint (3 × 3.7 m)"
-"way/516282874","HTB","Health Transformation Building","hospital",411.91,987.88,5319,30.8,"Medical facility (7 × 4.4 m)"
-"way/516285446","SMC","Dell Seton Medical Center at the University of Texas","hospital",505.61,1076.15,10080,28.7,"Medical facility (7 × 4.1 m)"
-"way/575579280","","Austin","yes",152.04,490.24,261,7.6,"Blanton art pavilion"
-"way/620651954","","","stadium",834.17,372.44,2203,21.5,"Sports stand (5 × 4.3 m)"
-"way/871644943","","Rancho Rio Eatery","yes",-515.85,-492.03,766,8.6,"Street frontage (2 × 4.3 m)"
-"way/871754986","","Yugo Austin Rio","apartments",-482.88,-239.56,1555,27.2,"Courtyard housing (8 × 3.4 m)"
-"way/893962422","","The Otis Hotel, Autograph Collection","yes",-332.8,403.34,2656,33,"Hotel (10 × 3.3 m)"
-"way/894065289","","Moxy Austin - University","yes",-226.88,-461.09,1093,38.5,"Hotel (11 × 3.5 m)"
-"way/904435242","","","yes",-321.2,-371.38,782,7,"West Campus house (2 × 3.5 m)"
-"way/953200132","MCA","Moody Center","stadium",841.59,568.12,15359,28,"Moody arena envelope"
-"way/958516771","","","roof",298.62,1285.55,1840,4.3,"Shelter (1 × 4.3 m)"
-"way/960180822","","","yes",-225.14,790.62,348,7.4,"Low-rise footprint (2 × 3.7 m)"
-"way/960180823","","","yes",-215.7,773.38,308,4,"Low-rise footprint (1 × 4.0 m)"
-"way/960180824","","","yes",-216.08,784.03,148,7.4,"Low-rise footprint (2 × 3.7 m)"
-"way/968961472","","","roof",846.37,570.92,18526,4.1,"Shelter (1 × 4.1 m)"
-"way/989017852","","Villas on Rio","apartments",-508.29,144.61,2095,66.5,"West Campus student tower (19 × 3.5 m)"
-"way/1020958932","","","yes",43.48,728.24,26,3.4,"Shelter (1 × 3.4 m)"
-"way/1020958933","","","yes",35.21,725.5,26,3.4,"Shelter (1 × 3.4 m)"
-"way/1020958934","","","yes",27.02,722.93,26,3.3,"Shelter (1 × 3.3 m)"
-"way/1020958935","","","yes",10.89,717.65,26,3.2,"Shelter (1 × 3.2 m)"
-"way/1020958936","","","yes",2.78,715.08,26,3.5,"Shelter (1 × 3.5 m)"
-"way/1020958937","","","yes",-5.39,712.38,26,3.2,"Shelter (1 × 3.2 m)"
-"way/1020958938","","","yes",-14.11,709.09,26,3.4,"Shelter (1 × 3.4 m)"
-"way/1020963731","","Travis County Civil and Family Courts Facility","yes",-317.01,639.88,6222,32,"Office or civic block (8 × 4.0 m)"
-"way/1037886390","","","yes",527.58,975.92,114,3.8,"Low-rise footprint (1 × 3.8 m)"
-"way/1038349026","","","roof",649.57,119.07,5,3.5,"Shelter (1 × 3.5 m)"
-"way/1049463501","","Torre Student Living","apartments",-476.59,276.08,2295,59.4,"West Campus student tower (18 × 3.3 m)"
-"way/1049463502","","Signature 1909","apartments",-517.99,267.41,1707,58.9,"West Campus student tower (19 × 3.1 m)"
-"way/1049699172","","","yes",132.67,649.9,87,4.1,"Shelter (1 × 4.1 m)"
-"way/1052351566","","","roof",842.71,568.44,16425,4.3,"Shelter (1 × 4.3 m)"
-"way/1054507728","HDB","Health Discovery Building","hospital",453.68,884.5,5333,28.7,"Medical facility (7 × 4.1 m)"
-"way/1058218052","","","yes",181.06,815.42,6,3.4,"Shelter (1 × 3.4 m)"
-"way/1063324792","","","roof",132.14,689.36,46,3.1,"Shelter (1 × 3.1 m)"
-"way/1123753441","","","roof",-112.49,592.06,178,4.1,"Shelter (1 × 4.1 m)"
-"way/1124832419","","","roof",118.13,837.76,23,3.5,"Shelter (1 × 3.5 m)"
-"way/1134313606","","","yes",1039.33,-192.75,7,3.1,"Shelter (1 × 3.1 m)"
-"way/1164542489","","","garage",897.57,1194.23,50,3.6,"Private garage (1 × 3.6 m)"
-"way/1164542490","","","detached",900.45,1171.55,299,6.6,"House (2 × 3.3 m)"
-"way/1164542506","","","garage",888.82,1127.1,21,3.4,"Private garage (1 × 3.4 m)"
-"way/1164542507","","","detached",894.82,1140.41,195,7.2,"House (2 × 3.6 m)"
-"way/1196865906","","Robert E. Johnson Conference Center","yes",121.29,978.44,739,12,"Medium footprint (3 × 4.0 m)"
-"way/1208396284","","Yugo Austin Waterloo","apartments",-454.18,-237.72,1582,85,"West Campus tall housing (25 × 3.4 m)"
-"way/1208518206","","2nd STREET","commercial",-249.33,-64.12,367,4.2,"Street frontage (1 × 4.2 m)"
-"way/1208518207","","Wingstop","yes",-245.42,-87.82,198,8.8,"Street frontage (2 × 4.4 m)"
-"way/1208518208","","iClips","commercial",-219.24,-382.53,92,4.1,"Street frontage (1 × 4.1 m)"
-"way/1208518209","","Eclectic Eyewear","commercial",-220.86,-377.73,136,4.3,"Street frontage (1 × 4.3 m)"
-"way/1208518210","","Chase","yes",-216.8,-391.84,264,4.3,"Street frontage (1 × 4.3 m)"
-"way/1208518211","","1972 Pub","yes",-214.11,-421.29,259,9,"Street frontage (2 × 4.5 m)"
-"way/1208518212","","Jenn's Copy & Binding","yes",-218.01,-402.55,148,4.2,"Street frontage (1 × 4.2 m)"
-"way/1208518213","","Snag","retail",-217.37,-410.08,183,8.4,"Street frontage (2 × 4.2 m)"
-"way/1208518214","","","commercial",-244.83,-99.55,116,4.3,"Street frontage (1 × 4.3 m)"
-"way/1208518215","","7-Eleven","commercial",-244.23,-107.28,280,9,"Street frontage (2 × 4.5 m)"
-"way/1208518216","","Centro Coffe","commercial",-242.4,-143.22,181,4.3,"Street frontage (1 × 4.3 m)"
-"way/1208518217","","Mo Bamba Cards & Collectables","commercial",-241.87,-149.04,183,8.8,"Street frontage (2 × 4.4 m)"
-"way/1208522902","","Phở Tháisơn","yes",-283.94,399.4,218,4.4,"Street frontage (1 × 4.4 m)"
-"way/1208522903","","Neko Yubu","retail",-283.36,391.6,136,4.4,"Street frontage (1 × 4.4 m)"
-"way/1208522904","","1914 Poke Bowl","yes",-292.87,383.77,65,4.3,"Street frontage (1 × 4.3 m)"
-"way/1208522906","","","roof",-274.02,385.67,25,3.5,"Shelter (1 × 3.5 m)"
-"way/1208522907","","China Family","yes",-302.7,383.04,98,4.2,"Street frontage (1 × 4.2 m)"
-"way/1208522908","","","commercial",-282.86,358.91,55,4.4,"Street frontage (1 × 4.4 m)"
-"way/1208522909","","K-Bop","yes",-282.64,355.18,127,4.4,"Street frontage (1 × 4.4 m)"
-"way/1208522910","","1Up Repairs","yes",-279.29,349.38,73,4.5,"Street frontage (1 × 4.5 m)"
-"way/1209893111","","","yes",-183.48,677.12,345,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/1209893112","","Capitol Credit Union","yes",-176.5,657.72,198,8.8,"Street frontage (2 × 4.4 m)"
-"way/1210341350","","","apartments",-551.78,-31.13,564,6.8,"Small apartment block (2 × 3.4 m)"
-"way/1210341351","","","apartments",-625.39,-26.45,669,6.2,"Small apartment block (2 × 3.1 m)"
-"way/1213424620","","","yes",-178.96,666.3,204,7.4,"Low-rise footprint (2 × 3.7 m)"
-"way/1216157680","","Diablo Rojo Tattoos & Piercing","yes",-201.82,-552.37,112,4.5,"Street frontage (1 × 4.5 m)"
-"way/1222363038","","Materials Transfer Center","yes",1150.08,290.21,748,14.4,"Medium footprint (4 × 3.6 m)"
-"way/1223619911","","","yes",449.12,-631.19,884,7.6,"Medium footprint (2 × 3.8 m)"
-"way/1226724866","","","yes",914.31,1150.09,288,3.7,"Low-rise footprint (1 × 3.7 m)"
-"way/1240500037","","Yugo Austin Nueces","apartments",-378.62,-387.8,1138,19.2,"Courtyard housing (6 × 3.2 m)"
-"way/1317014438","","","yes",-532.82,1336.25,326,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/1317014439","","","yes",-558.35,1314.15,1733,24,"Large footprint (6 × 4.0 m)"
-"way/1317145931","","","yes",346.53,775.19,621,10.8,"Medium footprint (3 × 3.6 m)"
-"way/1317145959","","","yes",-216.95,589.95,1055,11.6,"Parking decks (4 × 2.9 m)"
-"way/1317270056","","","yes",549.36,-423.48,312,7.4,"Low-rise footprint (2 × 3.7 m)"
-"way/1317394718","","","yes",-260.01,-693.56,961,8.6,"Street frontage (2 × 4.3 m)"
-"way/1317399158","","","yes",-471.27,204.88,1513,15.6,"Large footprint (4 × 3.9 m)"
-"way/1317399187","","","yes",-515.6,-415.01,309,7,"West Campus house (2 × 3.5 m)"
-"way/1335980711","","","roof",-190.85,-556.73,8,3.5,"Shelter (1 × 3.5 m)"
-"way/1335980712","","","roof",-187.06,-679.53,6,3.2,"Shelter (1 × 3.2 m)"
-"way/1340668340","","","roof",-296.75,726.55,9,3.3,"Shelter (1 × 3.3 m)"
-"way/1340668341","","","yes",-175.88,765.37,9,3.3,"Shelter (1 × 3.3 m)"
-"way/1341073411","","Victory Lap","yes",-317.02,-206.27,242,4.1,"Street frontage (1 × 4.1 m)"
-"way/1341073412","","Villas on 24th","residential",-482.44,-173.59,1344,27.2,"Courtyard housing (8 × 3.4 m)"
-"way/1350746562","","","construction",-471.79,837.18,934,15.6,"Medium footprint (4 × 3.9 m)"
-"way/1350746563","","","commercial",-486.69,895.69,107,4.4,"Street frontage (1 × 4.4 m)"
-"way/1350746564","","uBreakiFix","yes",-488.58,901.62,108,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/1350746565","","","commercial",-490.84,908.62,147,4.1,"Street frontage (1 × 4.1 m)"
-"way/1350746566","","","roof",-479.61,899.14,88,4.3,"Shelter (1 × 4.3 m)"
-"way/1350764219","","William Paul Floral Design","yes",-250.98,1027.15,156,4.5,"Street frontage (1 × 4.5 m)"
-"way/1350764220","","PostNet","yes",-254.33,1037.84,151,4.4,"Street frontage (1 × 4.4 m)"
-"way/1350764221","","Wahrenberger House","yes",-237.54,1029.04,489,6.6,"House (2 × 3.3 m)"
-"way/1356926060","","","roof",597.95,488.52,8,3.5,"Shelter (1 × 3.5 m)"
-"way/1356926082","","","roof",622.15,119.29,13,3.4,"Shelter (1 × 3.4 m)"
-"way/1356995794","","","roof",-242.54,965.1,6,3.2,"Shelter (1 × 3.2 m)"
-"way/1358127171","","","roof",-134.89,253.23,9,3.5,"Shelter (1 × 3.5 m)"
-"way/1358127172","","","roof",-13.67,292.49,6,3.4,"Shelter (1 × 3.4 m)"
-"way/1358127173","","","roof",479.7,-301.77,9,3.2,"Shelter (1 × 3.2 m)"
-"way/1358127177","","","roof",277.51,873.66,5,3.3,"Shelter (1 × 3.3 m)"
-"way/1358127178","","","roof",551.25,-79.48,9,3.1,"Shelter (1 × 3.1 m)"
-"way/1358127182","","","roof",219.48,-383.39,5,3.1,"Shelter (1 × 3.1 m)"
-"way/1358331298","","","roof",179.44,1176.67,6,3.5,"Shelter (1 × 3.5 m)"
-"way/1419042795","","","yes",993.25,309.87,34,3.7,"Small structure (1 × 3.7 m)"
-"way/1419042796","","","yes",857.85,276.08,34,3.8,"Small structure (1 × 3.8 m)"
-"way/1419042797","","","roof",972.41,301.98,8,3.2,"Shelter (1 × 3.2 m)"
-"way/1419042798","","","roof",975.43,307.73,8,3.2,"Shelter (1 × 3.2 m)"
-"way/1419042799","","","roof",873.43,281.12,8,3.4,"Shelter (1 × 3.4 m)"
-"way/1419042800","","","roof",875.85,279.53,8,3.5,"Shelter (1 × 3.5 m)"
-"way/1419045023","SEZ","South End Zone","university",648.94,372.81,2583,15.2,"DKR adjoining wing"
-"way/1419045024","","","roof",701.21,435.93,1246,4.2,"Shelter (1 × 4.2 m)"
-"way/1419045025","","","yes",761.23,274.34,2061,19,"DKR adjoining wing"
-"way/1419317996","","","yes",1183.69,188.14,15,11.1,"Observation platform (3 × 3.7 m)"
-"way/1419317998","","","yes",1219.53,55.91,20,10.2,"Observation platform (3 × 3.4 m)"
-"way/1419319762","","","yes",881.51,459.33,19,10.2,"Observation platform (3 × 3.4 m)"
-"way/1419321225","","","grandstand",1213.36,661.05,807,7.4,"Bleachers (2 × 3.7 m)"
-"way/1419367789","","","university",642.38,420.43,5928,16.4,"Academic block (4 × 4.1 m)"
-"way/1419901606","","","university",589.43,351.17,469,15.2,"DKR adjoining wing"
-"way/1419901607","","","university",716.92,362.82,581,15.2,"DKR adjoining wing"
-"way/1433853619","","","yes",515.94,-290.85,42,3.6,"Small structure (1 × 3.6 m)"
-"way/1433853620","","","yes",511.02,-280.14,86,3.9,"Low-rise footprint (1 × 3.9 m)"
-"way/1433853621","","","yes",510.09,-309.72,763,14.4,"Medium footprint (4 × 3.6 m)"
-"way/1457661807","","Austin-Travis County EMS Station 3","fire_station",484.31,1283.33,79,6.4,"Vehicle bay (1 × 6.4 m)"
-"way/1512154084","","","bridge",408.57,-151.28,60,6,"Elevated crossing"
-"way/1512199813","","","guardhouse",-89.25,-164.15,16,3.4,"Security booth (1 × 3.4 m)"
-"way/1512521134","","","roof",61.54,-400.83,9,3.4,"Shelter (1 × 3.4 m)"
-"way/1528925710","","","yes",136.57,565.92,64,7.6,"Blanton shade structure"
-"way/1528925711","","","yes",129.64,572.77,64,7.6,"Blanton shade structure"
-"way/1528925712","","","yes",139,575.21,64,7.6,"Blanton shade structure"
-"way/1528925713","","","yes",145.7,568.55,64,7.6,"Blanton shade structure"
-"way/1528925714","","","yes",148.25,577.75,64,7.6,"Blanton shade structure"
-"way/1528925715","","","yes",141.42,584.69,64,7.6,"Blanton shade structure"
-"way/1528925716","","","yes",132.12,581.92,64,7.6,"Blanton shade structure"
-"way/1528925717","","","yes",125.42,588.58,64,7.6,"Blanton shade structure"
-"way/1528925718","","","yes",134.54,591.24,64,7.6,"Blanton shade structure"
-"way/1528925719","","","yes",143.76,593.74,64,7.6,"Blanton shade structure"
-"way/1562669029","","","roof",61.09,-93.46,86,4.5,"Shelter (1 × 4.5 m)"
-"way/1569579210","","","yes",216.59,603.05,64,7.6,"Blanton shade structure"
-"way/1569579211","","","yes",226.19,602.18,64,7.6,"Blanton shade structure"
-"way/1574353584","","","roof",461.81,429.6,32,3.3,"Shelter (1 × 3.3 m)"
-"way/1576303233","","","shed",352.91,344.57,6,3.2,"Light outbuilding (1 × 3.2 m)"
-"way/1576303234","","","greenhouse",336.54,343.26,78,3.2,"Light outbuilding (1 × 3.2 m)"
-"way/1583289341","","","roof",1126.51,306.09,44,3.2,"Shelter (1 × 3.2 m)"
-"way/1583289342","","","roof",1146.63,281.48,63,4.2,"Shelter (1 × 4.2 m)"
+osm_id,ref,name,building,x_east_m,z_south_m,area_m2,height_m,estimate_basis,nominal_m
+"relation/10521767","","Christ Science Church","church",-359.16,1057.94,1041,11.65,"Worship hall (1 × 13.6 m)",13.6
+"relation/12890290","","","hospital",643.44,1357.13,8968,35.71,"Medical facility (8 × 4.3 m)",34.4
+"relation/14008629","","Pointe on Rio","apartments",-524.62,339.14,2642,20.36,"Courtyard housing (7 × 3.3 m)",23.1
+"relation/16369412","","Villas on Nueces","apartments",-401.53,60.43,2261,23.68,"Courtyard housing (7 × 3.3 m)",23.1
+"relation/16369586","","The Nine at Rio","apartments",-576.55,192.7,2346,21.78,"Courtyard housing (7 × 3.3 m)",23.1
+"relation/18078979","","Rambler","apartments",-373.5,-444.06,4199,25.06,"Courtyard housing (7 × 3.3 m)",23.1
+"way/27397931","DCP","Denton A. Cooley Pavillion","university",613.55,1100.07,2257,12.96,"Indoor sports hall (1 × 12 m)",12
+"way/30548773","DFA","E. William Doty Fine Arts Building","university",734.09,27.62,2061,14.52,"Academic block (4 × 3.9 m)",15.6
+"way/30880226","IPF","Indoor Practice Facility","university",1235.21,-21.34,7038,18.17,"Indoor sports hall (1 × 17 m)",17
+"way/30905872","CDL","Collections Deposit Library","university",611.4,812.81,1185,10.68,"Low hall (3 × 4 m)",12
+"way/31962538","MBE","Music Building East","university",775.32,-138.23,2367,16.94,"Academic block (4 × 3.9 m)",15.6
+"way/31962674","MRH","Music Recital Hall","university",842.33,-128.01,3856,16.81,"Large public rooms (4 × 4.7 m)",18.8
+"way/31962952","TCC","Joe C. Thompson Conference Center","university",991.5,-100.44,2326,10.58,"Low hall (3 × 4 m)",12
+"way/31963393","UPB","University Police Building","university",862.28,224.7,2277,13.39,"Low hall (3 × 4 m)",12
+"way/38624859","BWY","Bridgeway Building","university",113.36,-520.15,411,8.18,"Academic annex (2 × 4 m)",8
+"way/38624861","UA9","2609 University Avenue","university",65.37,-467.25,1056,12.83,"Low hall (3 × 4 m)",12
+"way/42806754","","Capitol Visitor's Parking Garage","yes",190.73,1378.8,7085,20.9,"Parking decks (6 × 3.1 m)",18.6
+"way/42807259","","Lyndon B. Johnson Building","public",163.4,902.78,3356,32.4,"Office or civic block (7 × 4.1 m)",28.7
+"way/79457844","CRH","Creekside Residence Hall","dormitory",585.73,-270.74,1712,13.76,"Residence hall (4 × 3.5 m)",14
+"way/92460208","ANB","Arno Nowotny Building","university",806.42,870.68,376,7.12,"Academic annex (2 × 4 m)",8
+"way/92460267","JHH","John W. Hargis Hall","university",709.57,857.54,955,12.79,"Low hall (3 × 4 m)",12
+"way/92945530","","Genevieve Tarlton Hearon Respite Recovery Building","yes",362.99,1177.42,483,7.43,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/93079495","","State Parking Garage P","yes",182.42,996.08,3838,16.74,"Parking decks (6 × 3.1 m)",18.6
+"way/93079503","","","parking",350.42,949.46,1611,17.05,"Parking decks (5 × 3.1 m)",15.5
+"way/93079507","","Scholz Garten","yes",295.07,933.44,1042,7.55,"Street frontage (2 × 4.3 m)",8.6
+"way/93079510","","Megabus","yes",202.3,1052.74,104,4.56,"Street frontage (1 × 4.3 m)",4.3
+"way/93079513","","","yes",316.36,957.93,402,7.68,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/93079533","","","yes",148.27,1131.83,4469,17.59,"Parking decks (6 × 3.1 m)",18.6
+"way/93079541","","Central Services Annex","yes",249.94,1241.67,679,12.47,"Medium footprint (3 × 3.8 m)",11.4
+"way/93079547","","","yes",307.13,1078.46,114,8.73,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/93079562","","","yes",184.5,1051.72,289,6.94,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/93135761","","","yes",3.74,1116.81,235,6.71,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/112834460","","","yes",-347.6,1178.76,1291,15.26,"Parking decks (5 × 3.1 m)",15.5
+"way/112834471","","","yes",-373.34,1189.42,87,6.63,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/112834476","","","office",-414.38,1212.49,605,21.2,"Office or civic block (5 × 4.1 m)",20.5
+"way/112834481","","Goodman Building","yes",-266.27,1144.12,323,7.8,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/112834484","","","church",-326.16,1113.76,1120,13.77,"Worship hall (1 × 13.6 m)",13.6
+"way/112834492","","","yes",-261.09,1125.54,233,7.69,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/112834498","","","yes",-345.83,1107.77,422,6.68,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/126017777","LFH","Littlefield House","detached",-132.59,-223.62,546,7.38,"House (2 × 3.4 m)",6.8
+"way/126017781","SEA","Sarah M. and Charles E. Seay Building","university",197.73,-440.04,5203,15.12,"Academic block (4 × 3.9 m)",15.6
+"way/126017782","HSM","William Randolph Hearst Building","university",-131.89,-311.85,657,10.59,"Low hall (3 × 4 m)",12
+"way/126027975","CRB","Computational Resource Building","university",1242.9,440.29,2254,17.33,"Academic block (4 × 3.9 m)",15.6
+"way/126027990","FC7","Facilities Complex Building 7","university",1246.68,306.48,206,8.45,"Academic annex (2 × 4 m)",8
+"way/126028004","","","university",1226.91,743.73,4807,14.9,"Academic block (4 × 3.9 m)",15.6
+"way/126029360","RSC","Recreational Sports Center","university",674.68,506.22,5570,19.5,"Indoor sports hall (1 × 17 m)",17
+"way/126030913","RMRZ;NEZ","Red McCombs Red Zone","university",670.81,135.12,2097,15.16,"DKR adjoining wing",15.2
+"way/126033672","ART","Art Building and Museum","university",619.73,-6.69,5902,16.84,"Large public rooms (4 × 4.7 m)",18.8
+"way/126033680","JON","Jesse H. Jones Hall","university",737.59,-276.81,3074,16.75,"Academic block (4 × 3.9 m)",15.6
+"way/126033681","CCJ","John B. Connally Center for Justice","university",860.45,-216.28,915,13.05,"Low hall (3 × 4 m)",12
+"way/126033684","TNH","Townes Hall","university",827.8,-270.41,6960,13.96,"Academic block (4 × 3.9 m)",15.6
+"way/126134747","BHD","Brackenridge Hall Dormitory","dormitory",329.77,330.42,899,11.98,"Residence hall (4 × 3.5 m)",14
+"way/126149672","UTX","Etter-Harbin Alumni Center","university",473.79,195.64,4038,10.63,"Low hall (3 × 4 m)",12
+"way/129347402","","","yes",324.94,272.29,41,3.71,"Small structure (1 × 3.6 m)",3.6
+"way/129376744","","","roof",368.92,329.53,72,4.76,"Shelter (1 × 4.3 m)",4.3
+"way/172662518","SRH","Sid Richardson Hall","university",1013.6,122.55,8075,16.31,"Academic block (4 × 3.9 m)",15.6
+"way/172665673","TSC","Lee and Joe Jamail Texas Swimming Center","yes",568.01,695.91,4983,17.29,"Indoor sports hall (1 × 17 m)",17
+"way/181382827","","University Co-op","yes",-257.52,-8.32,1279,9.87,"Street frontage (2 × 4.3 m)",8.6
+"way/187012550","ECG","East Campus Garage","yes",1102.78,709.74,11804,16.77,"Parking decks (6 × 3.1 m)",18.6
+"way/187012940","","","stadium",960.97,400.15,6559,18.05,"Sports stand (4 × 4.1 m)",16.4
+"way/187381178","","","apartments",-403.59,-545.26,3740,21.56,"Courtyard housing (7 × 3.3 m)",23.1
+"way/187381182","","","garage",-379.7,-624.33,4601,16.09,"Parking decks (6 × 3.1 m)",18.6
+"way/187381193","","","apartments",-403.5,-597.22,3874,22.46,"Courtyard housing (7 × 3.3 m)",23.1
+"way/206424537","","University Catholic Center","church",-63.46,300.36,1616,13.82,"Worship hall (1 × 13.6 m)",13.6
+"way/206673559","","Capitol Checkpoint North","yes",-24.74,1060.62,10,3.17,"Security booth (1 × 3.5 m)",3.5
+"way/236328109","","Spectrum News","yes",-89.93,739.93,754,7.78,"Street frontage (2 × 4.3 m)",8.6
+"way/236328110","","Turner Hall","yes",-121.93,681.95,1100,12.13,"Medium footprint (3 × 3.8 m)",11.4
+"way/236328112","","","yes",-133.5,540.31,168,7.09,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/236328114","","","yes",-182.33,540.68,336,7.56,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/236328115","","","yes",-171.85,555.43,134,7.53,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/236328116","","Peach Tree Apartments","apartments",-152.69,573.76,246,10.58,"Small apartment block (3 × 3.3 m)",9.9
+"way/236328117","","","yes",-199.64,538.92,353,8.52,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/236328120","","","yes",-170.82,367.97,796,11.86,"Medium footprint (3 × 3.8 m)",11.4
+"way/236328124","","","yes",348.48,858.33,3666,16.64,"Large footprint (5 × 3.9 m)",19.5
+"way/236594055","","Diocese of Austin Chancery","church",-4.68,873.91,437,8.97,"Worship hall (1 × 9.1 m)",9.1
+"way/236594056","","","yes",-70.62,862.59,484,6.67,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/236594058","","Gethsemane Church","church",-11.38,918.56,217,8.93,"Worship hall (1 × 9.1 m)",9.1
+"way/236594063","","","yes",-30.68,858.62,247,6.9,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/269078411","","","yes",-88.72,1119.18,291,8.25,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/269078413","","","yes",-99.46,1146.25,246,6.78,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/269078415","","","yes",-81.65,1089.38,246,7.63,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/311566921","","","roof",-254.66,308.99,6,3.45,"Shelter (1 × 3.3 m)",3.3
+"way/311605160","","","roof",-455.66,1216.47,9,3.02,"Shelter (1 × 3.3 m)",3.3
+"way/312339943","","Kerbey Lane Cafe","yes",-204.94,-565.98,466,7.77,"Street frontage (2 × 4.3 m)",8.6
+"way/313176032","","","yes",-229.75,-439.41,568,9.73,"Street frontage (2 × 4.3 m)",8.6
+"way/313176033","","iVape ATX Austin","commercial",-220.93,-372.05,136,4.44,"Street frontage (1 × 4.3 m)",4.3
+"way/324138332","","Texas Chili Parlor","yes",-246.85,1013.93,223,8.23,"Street frontage (2 × 4.3 m)",8.6
+"way/342005786","","","yes",-520.76,1179.26,793,12.23,"Medium footprint (3 × 3.8 m)",11.4
+"way/342005787","","","yes",-574.2,1180.23,212,8.32,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/342005788","","","yes",-571.36,1169.14,182,8.32,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/343262782","16692","Starbucks","yes",-307.63,-205.66,257,9.41,"Street frontage (2 × 4.3 m)",8.6
+"way/343262783","","Nueces House","apartments",-443.11,-125.11,3517,20.06,"Courtyard housing (7 × 3.3 m)",23.1
+"way/343262784","","","commercial",-306.66,-230.84,393,8.73,"Street frontage (2 × 4.3 m)",8.6
+"way/343262785","","Seneca Falls Cooperative","yes",-393.57,-116.36,268,10.45,"West Campus house (3 × 3.3 m)",9.9
+"way/343262786","","The Diner at Victory Lap","yes",-336.05,-234.01,102,4.33,"Street frontage (1 × 4.3 m)",4.3
+"way/343262787","","Kappa Delta","yes",-381.72,-164.19,952,10.01,"West Campus house (3 × 3.3 m)",9.9
+"way/343272013","","Pi Beta Phi","yes",-350.16,-89.05,1053,8.76,"West Campus house (3 × 3.3 m)",9.9
+"way/343320964","","Alpha Chi Omega","detached",-379.74,-320.48,954,6.89,"House (2 × 3.4 m)",6.8
+"way/343320965","","Delta Gamma","yes",-464.3,-314.93,1174,8.59,"West Campus house (3 × 3.3 m)",9.9
+"way/363525956","","Capitol Complex North Central Utility Plant","yes",-60.59,810.62,728,11.52,"Medium footprint (3 × 3.8 m)",11.4
+"way/366244290","","Roppolo's Pizzeria","retail",-206.62,-543.11,120,4.2,"Street frontage (1 × 4.3 m)",4.3
+"way/366244291","","","yes",-232.83,-243.14,213,8.37,"Street frontage (2 × 4.3 m)",8.6
+"way/366244292","","","church",-271.6,152.32,1093,15.2,"Worship hall (1 × 13.6 m)",13.6
+"way/366244294","","Potbelly","yes",-246.09,-80.09,218,9.46,"Street frontage (2 × 4.3 m)",8.6
+"way/366244295","","7-Eleven","roof",-204.53,-510.43,53,2.84,"Shelter (1 × 3.3 m)",3.3
+"way/366244296","","University Federal Credit Union","yes",-259.7,23.49,669,7.55,"Street frontage (2 × 4.3 m)",8.6
+"way/366244297","","","yes",-232.09,-211.23,281,8.11,"Street frontage (2 × 4.3 m)",8.6
+"way/366244298","","","yes",-255.72,-273.48,145,4.28,"Street frontage (1 × 4.3 m)",4.3
+"way/366244300","","","yes",-232.57,-236.45,128,3.75,"Street frontage (1 × 4.3 m)",4.3
+"way/366244302","","Rally House","yes",-262.99,61.36,529,8.86,"Street frontage (2 × 4.3 m)",8.6
+"way/366244304","","","yes",-231.87,-256.88,296,9.58,"Street frontage (2 × 4.3 m)",8.6
+"way/366244306","","","yes",-246.54,-197.5,760,7.76,"Street frontage (2 × 4.3 m)",8.6
+"way/366244307","","No. 19 Venture","yes",-242.94,-137.4,184,9.51,"Street frontage (2 × 4.3 m)",8.6
+"way/366244308","","Chipotle","yes",-258.07,49.21,276,9.16,"Street frontage (2 × 4.3 m)",8.6
+"way/366244309","","Church of Scientology of Austin","yes",-267.18,92.81,1233,14.46,"Worship hall (1 × 13.6 m)",13.6
+"way/366244310","","Miss Behavin","yes",-249.42,-94.93,225,9.11,"Street frontage (2 × 4.3 m)",8.6
+"way/366244311","","","yes",-241.17,-550.61,330,9.83,"Street frontage (2 × 4.3 m)",8.6
+"way/366244313","","","yes",-258.11,-23.46,129,3.71,"Street frontage (1 × 4.3 m)",4.3
+"way/366244314","","","yes",-250.31,-53.69,276,7.33,"Street frontage (2 × 4.3 m)",8.6
+"way/366244315","","Medici Roasting","yes",-263.94,71.82,227,8.46,"Street frontage (2 × 4.3 m)",8.6
+"way/366244316","","","yes",-237.51,-226.5,537,8.64,"Street frontage (2 × 4.3 m)",8.6
+"way/366244319","","Happy Cloud Smokes Shop","yes",-249.59,-73.33,160,4.73,"Street frontage (1 × 4.3 m)",4.3
+"way/366244320","","Sweetgreen","yes",-260.77,37.99,383,7.51,"Street frontage (2 × 4.3 m)",8.6
+"way/366244321","","Barefoot","commercial",-245.83,-124.11,734,8.02,"Street frontage (2 × 4.3 m)",8.6
+"way/380916746","","","commercial",-539.66,-84.24,1446,7.77,"Street frontage (2 × 4.3 m)",8.6
+"way/380916747","","The Standard","apartments",-614.12,-98.8,3993,60.82,"West Campus student tower (17 × 3.3 m)",56.1
+"way/380917603","","","yes",-557.77,-408.01,30,4.07,"Small structure (1 × 3.6 m)",3.6
+"way/380922487","","","yes",-375.62,-90.72,34,3.56,"Small structure (1 × 3.6 m)",3.6
+"way/381808315","","","yes",943.86,-367.76,205,6.9,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/381808688","","","yes",1079.56,-656.6,7,3.78,"Small structure (1 × 3.6 m)",3.6
+"way/381808696","","","roof",694.12,-151.55,49,3.46,"Shelter (1 × 3.3 m)",3.3
+"way/381808698","","","yes",911.82,-377.63,10,3.42,"Small structure (1 × 3.6 m)",3.6
+"way/381808706","","","yes",674.95,-386.49,34,3.7,"Small structure (1 × 3.6 m)",3.6
+"way/381808708","","","yes",668.21,-52.05,19,3.93,"Small structure (1 × 3.6 m)",3.6
+"way/381808730","","","yes",1102.74,-660.37,11,3.97,"Small structure (1 × 3.6 m)",3.6
+"way/381808734","","","yes",977.1,-422.42,5,3.35,"Small structure (1 × 3.6 m)",3.6
+"way/381808737","","","yes",1092.45,-650.9,23,3.14,"Small structure (1 × 3.6 m)",3.6
+"way/381808738","","","yes",993.45,-585.44,17,3.72,"Small structure (1 × 3.6 m)",3.6
+"way/381808749","","","yes",676.64,629.28,6,4.06,"Small structure (1 × 3.6 m)",3.6
+"way/381808752","","","yes",682.07,-55.26,18,3.26,"Small structure (1 × 3.6 m)",3.6
+"way/381808755","","","yes",660.2,89.3,9,3.05,"Shelter (1 × 3.3 m)",3.3
+"way/381808757","","","yes",682.79,-60.69,12,3.37,"Small structure (1 × 3.6 m)",3.6
+"way/381808799","","","yes",939.23,-384.17,37,3.77,"Small structure (1 × 3.6 m)",3.6
+"way/381808800","","","yes",875.79,-190.03,16,4.05,"Small structure (1 × 3.6 m)",3.6
+"way/381808837","","","yes",749.04,-377.13,79,4.09,"Small structure (1 × 3.6 m)",3.6
+"way/381834169","","","yes",-512.88,928.27,61,3.48,"Small structure (1 × 3.6 m)",3.6
+"way/381834346","","","yes",-494.36,708.21,14,4.03,"Small structure (1 × 3.6 m)",3.6
+"way/381834420","","","yes",-130.8,1011.8,58,3.9,"Small structure (1 × 3.6 m)",3.6
+"way/381834446","","","yes",-129.88,697.08,11,4.1,"Small structure (1 × 3.6 m)",3.6
+"way/381834458","","","yes",-394.94,494.81,14,4.04,"Small structure (1 × 3.6 m)",3.6
+"way/381834473","","","yes",-550.26,999.55,23,3.86,"Small structure (1 × 3.6 m)",3.6
+"way/381834487","","","yes",564.12,830.15,9,4.13,"Small structure (1 × 3.6 m)",3.6
+"way/381834489","","","yes",-466.42,682.49,10,3.28,"Small structure (1 × 3.6 m)",3.6
+"way/382053323","","","yes",914.03,-641.36,35,3.48,"Small structure (1 × 3.6 m)",3.6
+"way/382053427","","","yes",907.68,-636.33,8,3.71,"Small structure (1 × 3.6 m)",3.6
+"way/382053469","","","yes",889.45,-645.69,49,3.93,"Small structure (1 × 3.6 m)",3.6
+"way/382053476","","","yes",809.07,-683.88,25,4.12,"Small structure (1 × 3.6 m)",3.6
+"way/382053523","","","yes",891.18,-547.19,21,3.56,"Small structure (1 × 3.6 m)",3.6
+"way/382053548","","","yes",816.71,-693.13,15,3.92,"Small structure (1 × 3.6 m)",3.6
+"way/382053558","","","yes",668.26,-608.77,7,3.95,"Small structure (1 × 3.6 m)",3.6
+"way/382053585","","","yes",643.63,-629.78,12,3.98,"Small structure (1 × 3.6 m)",3.6
+"way/382053648","","","yes",819.7,-699.95,19,3.58,"Small structure (1 × 3.6 m)",3.6
+"way/382053765","","","yes",928.12,-636.98,47,3.83,"Small structure (1 × 3.6 m)",3.6
+"way/382053812","","","yes",679.95,-600.9,4,3.65,"Small structure (1 × 3.6 m)",3.6
+"way/382053821","","","yes",819.02,-665.58,48,3.08,"Small structure (1 × 3.6 m)",3.6
+"way/382053835","","","yes",753.75,-617.47,34,3.63,"Small structure (1 × 3.6 m)",3.6
+"way/382053848","","","yes",650.9,-520.7,4,3.22,"Small structure (1 × 3.6 m)",3.6
+"way/382053865","","","yes",663.4,-622.58,56,3.91,"Small structure (1 × 3.6 m)",3.6
+"way/382075757","","","yes",378.92,517.53,24,4.08,"Small structure (1 × 3.6 m)",3.6
+"way/382075768","","","yes",27.9,-562.15,32,4.09,"Small structure (1 × 3.6 m)",3.6
+"way/382075772","","LS1","yes",300.7,-498.41,22,3.36,"Small structure (1 × 3.6 m)",3.6
+"way/382075776","","","yes",-35.18,419.23,28,3.4,"Small structure (1 × 3.6 m)",3.6
+"way/382075787","","","yes",-83.76,-239.38,15,3.8,"Small structure (1 × 3.6 m)",3.6
+"way/382123092","","","yes",-215.5,-316.83,8,3.7,"Small structure (1 × 3.6 m)",3.6
+"way/382130463","","","yes",1175.23,1283.45,61,3.23,"Small structure (1 × 3.6 m)",3.6
+"way/382130475","","","yes",870.4,1342.04,350,7.73,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/382130740","","","yes",1011.68,1321.64,13,3.49,"Small structure (1 × 3.6 m)",3.6
+"way/382130755","","","yes",1009.42,1230.35,10,3.9,"Small structure (1 × 3.6 m)",3.6
+"way/382130806","","","yes",1039,1239.44,26,4.08,"Small structure (1 × 3.6 m)",3.6
+"way/382130813","","","yes",993.73,1123.26,14,3.5,"Small structure (1 × 3.6 m)",3.6
+"way/382130859","","","yes",922.88,1258.28,13,4.12,"Small structure (1 × 3.6 m)",3.6
+"way/382130861","","","yes",1013.12,1336.55,8,4.11,"Small structure (1 × 3.6 m)",3.6
+"way/382130872","","","yes",880.89,1252.63,26,3.9,"Small structure (1 × 3.6 m)",3.6
+"way/382130878","","","yes",1003.6,1230.74,37,3.43,"Small structure (1 × 3.6 m)",3.6
+"way/382130892","","","yes",994.65,1229.69,5,3.89,"Small structure (1 × 3.6 m)",3.6
+"way/382130911","","","yes",1105.53,1300.36,8,4.02,"Small structure (1 × 3.6 m)",3.6
+"way/382130915","","","yes",1002.11,1252.36,8,3.74,"Small structure (1 × 3.6 m)",3.6
+"way/382130917","","","yes",1002.68,1249.37,12,3.12,"Small structure (1 × 3.6 m)",3.6
+"way/382131006","","","yes",960.4,1250.36,21,3.07,"Small structure (1 × 3.6 m)",3.6
+"way/382131932","","","yes",-287.42,-577.17,342,9.66,"Street frontage (2 × 4.3 m)",8.6
+"way/382131937","","","yes",-253.84,-566.7,13,3.64,"Small structure (1 × 3.6 m)",3.6
+"way/382154025","","","yes",-526.16,-658.21,33,3.61,"Small structure (1 × 3.6 m)",3.6
+"way/382154047","","","yes",-541.03,-607.56,9,3.1,"Small structure (1 × 3.6 m)",3.6
+"way/508542008","","","yes",652.77,-222.09,245,7.32,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/516187646","","","yes",-338.02,955.91,429,6.96,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/516267262","","","yes",-574.11,1151.28,609,11.21,"Medium footprint (3 × 3.8 m)",11.4
+"way/516282874","HTB","Health Transformation Building","hospital",411.91,987.88,5319,32.08,"Medical facility (8 × 4.3 m)",34.4
+"way/516285446","SMC","Dell Seton Medical Center at the University of Texas","hospital",505.61,1076.15,10080,30.13,"Medical facility (8 × 4.3 m)",34.4
+"way/575579280","","Austin","yes",152.04,490.24,261,7.76,"Blanton art pavilion",7.6
+"way/620651954","","","stadium",834.17,372.44,2203,17.73,"Sports stand (4 × 4.1 m)",16.4
+"way/871644943","","Rancho Rio Eatery","yes",-515.85,-492.03,766,8.28,"Street frontage (2 × 4.3 m)",8.6
+"way/871754986","","Yugo Austin Rio","apartments",-482.88,-239.56,1555,21.92,"Courtyard housing (7 × 3.3 m)",23.1
+"way/893962422","","The Otis Hotel, Autograph Collection","yes",-332.8,403.34,2656,33.32,"Hotel (9 × 3.5 m)",31.5
+"way/894065289","","Moxy Austin - University","yes",-226.88,-461.09,1093,33.73,"Hotel (9 × 3.5 m)",31.5
+"way/904435242","","","yes",-321.2,-371.38,782,10.85,"West Campus house (3 × 3.3 m)",9.9
+"way/958516771","","","roof",298.62,1285.55,1840,3.78,"Shelter (1 × 4.3 m)",4.3
+"way/960180822","","","yes",-225.14,790.62,348,8.22,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/960180823","","","yes",-215.7,773.38,308,7.24,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/960180824","","","yes",-216.08,784.03,148,6.77,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/968961472","","","roof",846.37,570.92,18526,4.23,"Shelter (1 × 4.3 m)",4.3
+"way/989017852","","Villas on Rio","apartments",-508.29,144.61,2095,53.43,"West Campus student tower (17 × 3.3 m)",56.1
+"way/1020958932","","","yes",43.48,728.24,26,3.27,"Shelter (1 × 3.3 m)",3.3
+"way/1020958933","","","yes",35.21,725.5,26,3.53,"Shelter (1 × 3.3 m)",3.3
+"way/1020958934","","","yes",27.02,722.93,26,3.14,"Shelter (1 × 3.3 m)",3.3
+"way/1020958935","","","yes",10.89,717.65,26,3.06,"Shelter (1 × 3.3 m)",3.3
+"way/1020958936","","","yes",2.78,715.08,26,3.16,"Shelter (1 × 3.3 m)",3.3
+"way/1020958937","","","yes",-5.39,712.38,26,2.84,"Shelter (1 × 3.3 m)",3.3
+"way/1020958938","","","yes",-14.11,709.09,26,3.43,"Shelter (1 × 3.3 m)",3.3
+"way/1020963731","","Travis County Civil and Family Courts Facility","yes",-317.01,639.88,6222,26.6,"Office or civic block (7 × 4.1 m)",28.7
+"way/1037886390","","","yes",527.58,975.92,114,8.3,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1038349026","","","roof",649.57,119.07,5,3.21,"Shelter (1 × 3.3 m)",3.3
+"way/1049463501","","Torre Student Living","apartments",-476.59,276.08,2295,63.63,"West Campus student tower (17 × 3.3 m)",56.1
+"way/1049463502","","Signature 1909","apartments",-517.99,267.41,1707,58.73,"West Campus student tower (17 × 3.3 m)",56.1
+"way/1049699172","","","yes",132.67,649.9,87,4.13,"Shelter (1 × 4.3 m)",4.3
+"way/1052351566","","","roof",842.71,568.44,16425,4.04,"Shelter (1 × 4.3 m)",4.3
+"way/1054507728","HDB","Health Discovery Building","hospital",453.68,884.5,5333,39.38,"Medical facility (8 × 4.3 m)",34.4
+"way/1058218052","","","yes",181.06,815.42,6,2.9,"Shelter (1 × 3.3 m)",3.3
+"way/1063324792","","","roof",132.14,689.36,46,3.22,"Shelter (1 × 3.3 m)",3.3
+"way/1123753441","","","roof",-112.49,592.06,178,4.22,"Shelter (1 × 4.3 m)",4.3
+"way/1124832419","","","roof",118.13,837.76,23,3.32,"Shelter (1 × 3.3 m)",3.3
+"way/1134313606","","","yes",1039.33,-192.75,7,2.93,"Shelter (1 × 3.3 m)",3.3
+"way/1164542489","","","garage",897.57,1194.23,50,3.09,"Private garage (1 × 3.5 m)",3.5
+"way/1164542490","","","detached",900.45,1171.55,299,5.89,"House (2 × 3.4 m)",6.8
+"way/1164542506","","","garage",888.82,1127.1,21,3.92,"Private garage (1 × 3.5 m)",3.5
+"way/1164542507","","","detached",894.82,1140.41,195,6.77,"House (2 × 3.4 m)",6.8
+"way/1196865906","","Robert E. Johnson Conference Center","yes",121.29,978.44,739,12.38,"Medium footprint (3 × 3.8 m)",11.4
+"way/1208518206","","2nd STREET","commercial",-249.33,-64.12,367,7.95,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518207","","Wingstop","yes",-245.42,-87.82,198,9.38,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518208","","iClips","commercial",-219.24,-382.53,92,4.14,"Street frontage (1 × 4.3 m)",4.3
+"way/1208518209","","Eclectic Eyewear","commercial",-220.86,-377.73,136,4.58,"Street frontage (1 × 4.3 m)",4.3
+"way/1208518210","","Chase","yes",-216.8,-391.84,264,9.72,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518211","","1972 Pub","yes",-214.11,-421.29,259,8.55,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518212","","Jenn's Copy & Binding","yes",-218.01,-402.55,148,4.78,"Street frontage (1 × 4.3 m)",4.3
+"way/1208518213","","Snag","retail",-217.37,-410.08,183,8.42,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518214","","","commercial",-244.83,-99.55,116,4.75,"Street frontage (1 × 4.3 m)",4.3
+"way/1208518215","","7-Eleven","commercial",-244.23,-107.28,280,8.83,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518216","","Centro Coffe","commercial",-242.4,-143.22,181,7.81,"Street frontage (2 × 4.3 m)",8.6
+"way/1208518217","","Mo Bamba Cards & Collectables","commercial",-241.87,-149.04,183,9.25,"Street frontage (2 × 4.3 m)",8.6
+"way/1208522902","","Phở Tháisơn","yes",-283.94,399.4,218,8.79,"Street frontage (2 × 4.3 m)",8.6
+"way/1208522903","","Neko Yubu","retail",-283.36,391.6,136,4.55,"Street frontage (1 × 4.3 m)",4.3
+"way/1208522904","","1914 Poke Bowl","yes",-292.87,383.77,65,4.8,"Street frontage (1 × 4.3 m)",4.3
+"way/1208522906","","","roof",-274.02,385.67,25,3.05,"Shelter (1 × 3.3 m)",3.3
+"way/1208522907","","China Family","yes",-302.7,383.04,98,4.8,"Street frontage (1 × 4.3 m)",4.3
+"way/1208522908","","","commercial",-282.86,358.91,55,3.92,"Street frontage (1 × 4.3 m)",4.3
+"way/1208522909","","K-Bop","yes",-282.64,355.18,127,4.68,"Street frontage (1 × 4.3 m)",4.3
+"way/1208522910","","1Up Repairs","yes",-279.29,349.38,73,4.28,"Street frontage (1 × 4.3 m)",4.3
+"way/1209893111","","","yes",-183.48,677.12,345,8.09,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1209893112","","Capitol Credit Union","yes",-176.5,657.72,198,9.76,"Street frontage (2 × 4.3 m)",8.6
+"way/1210341350","","","apartments",-551.78,-31.13,564,9.54,"Small apartment block (3 × 3.3 m)",9.9
+"way/1210341351","","","apartments",-625.39,-26.45,669,11.22,"Small apartment block (3 × 3.3 m)",9.9
+"way/1213424620","","","yes",-178.96,666.3,204,7.01,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1216157680","","Diablo Rojo Tattoos & Piercing","yes",-201.82,-552.37,112,4.51,"Street frontage (1 × 4.3 m)",4.3
+"way/1222363038","","Materials Transfer Center","yes",1150.08,290.21,748,12.15,"Medium footprint (3 × 3.8 m)",11.4
+"way/1223619911","","","yes",449.12,-631.19,884,12.73,"Medium footprint (3 × 3.8 m)",11.4
+"way/1226724866","","","yes",914.31,1150.09,288,7.88,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1240500037","","Yugo Austin Nueces","apartments",-378.62,-387.8,1138,23.11,"Courtyard housing (7 × 3.3 m)",23.1
+"way/1317014438","","","yes",-532.82,1336.25,326,8.14,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1317014439","","","yes",-558.35,1314.15,1733,17.13,"Large footprint (5 × 3.9 m)",19.5
+"way/1317145931","","","yes",346.53,775.19,621,10.07,"Medium footprint (3 × 3.8 m)",11.4
+"way/1317145959","","","yes",-216.95,589.95,1055,16.96,"Parking decks (5 × 3.1 m)",15.5
+"way/1317270056","","","yes",549.36,-423.48,312,7.45,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1317394718","","","yes",-260.01,-693.56,961,9.85,"Street frontage (2 × 4.3 m)",8.6
+"way/1317399158","","","yes",-471.27,204.88,1513,17.63,"Large footprint (5 × 3.9 m)",19.5
+"way/1317399187","","","yes",-515.6,-415.01,309,9.67,"West Campus house (3 × 3.3 m)",9.9
+"way/1335980711","","","roof",-190.85,-556.73,8,3.43,"Shelter (1 × 3.3 m)",3.3
+"way/1335980712","","","roof",-187.06,-679.53,6,3.04,"Shelter (1 × 3.3 m)",3.3
+"way/1340668340","","","roof",-296.75,726.55,9,3.59,"Shelter (1 × 3.3 m)",3.3
+"way/1340668341","","","yes",-175.88,765.37,9,3.26,"Shelter (1 × 3.3 m)",3.3
+"way/1341073411","","Victory Lap","yes",-317.02,-206.27,242,9.17,"Street frontage (2 × 4.3 m)",8.6
+"way/1341073412","","Villas on 24th","residential",-482.44,-173.59,1344,21.92,"Courtyard housing (7 × 3.3 m)",23.1
+"way/1350746562","","","construction",-471.79,837.18,934,11.98,"Medium footprint (3 × 3.8 m)",11.4
+"way/1350746563","","","commercial",-486.69,895.69,107,3.86,"Street frontage (1 × 4.3 m)",4.3
+"way/1350746564","","uBreakiFix","yes",-488.58,901.62,108,7.03,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1350746565","","","commercial",-490.84,908.62,147,4.78,"Street frontage (1 × 4.3 m)",4.3
+"way/1350746566","","","roof",-479.61,899.14,88,4,"Shelter (1 × 4.3 m)",4.3
+"way/1350764219","","William Paul Floral Design","yes",-250.98,1027.15,156,4.52,"Street frontage (1 × 4.3 m)",4.3
+"way/1350764220","","PostNet","yes",-254.33,1037.84,151,3.72,"Street frontage (1 × 4.3 m)",4.3
+"way/1350764221","","Wahrenberger House","yes",-237.54,1029.04,489,5.79,"House (2 × 3.4 m)",6.8
+"way/1356926060","","","roof",597.95,488.52,8,3.06,"Shelter (1 × 3.3 m)",3.3
+"way/1356926082","","","roof",622.15,119.29,13,3.64,"Shelter (1 × 3.3 m)",3.3
+"way/1356995794","","","roof",-242.54,965.1,6,3.63,"Shelter (1 × 3.3 m)",3.3
+"way/1358127171","","","roof",-134.89,253.23,9,3.24,"Shelter (1 × 3.3 m)",3.3
+"way/1358127172","","","roof",-13.67,292.49,6,2.84,"Shelter (1 × 3.3 m)",3.3
+"way/1358127173","","","roof",479.7,-301.77,9,3.16,"Shelter (1 × 3.3 m)",3.3
+"way/1358127177","","","roof",277.51,873.66,5,3.4,"Shelter (1 × 3.3 m)",3.3
+"way/1358127178","","","roof",551.25,-79.48,9,3.45,"Shelter (1 × 3.3 m)",3.3
+"way/1358127182","","","roof",219.48,-383.39,5,3.14,"Shelter (1 × 3.3 m)",3.3
+"way/1358331298","","","roof",179.44,1176.67,6,2.9,"Shelter (1 × 3.3 m)",3.3
+"way/1419042795","","","yes",993.25,309.87,34,3.7,"Small structure (1 × 3.6 m)",3.6
+"way/1419042796","","","yes",857.85,276.08,34,3.75,"Small structure (1 × 3.6 m)",3.6
+"way/1419042797","","","roof",972.41,301.98,8,3.04,"Shelter (1 × 3.3 m)",3.3
+"way/1419042798","","","roof",975.43,307.73,8,3.33,"Shelter (1 × 3.3 m)",3.3
+"way/1419042799","","","roof",873.43,281.12,8,3.58,"Shelter (1 × 3.3 m)",3.3
+"way/1419042800","","","roof",875.85,279.53,8,3.12,"Shelter (1 × 3.3 m)",3.3
+"way/1419045023","SEZ","South End Zone","university",648.94,372.81,2583,14.99,"DKR adjoining wing",15.2
+"way/1419045024","","","roof",701.21,435.93,1246,3.72,"Shelter (1 × 4.3 m)",4.3
+"way/1419045025","","","yes",761.23,274.34,2061,17.4,"DKR adjoining wing",19
+"way/1419317996","","","yes",1183.69,188.14,15,11.45,"Observation platform (3 × 3.6 m)",10.8
+"way/1419317998","","","yes",1219.53,55.91,20,11.93,"Observation platform (3 × 3.6 m)",10.8
+"way/1419319762","","","yes",881.51,459.33,19,10.74,"Observation platform (3 × 3.6 m)",10.8
+"way/1419321225","","","grandstand",1213.36,661.05,807,10.41,"Bleachers (3 × 3.6 m)",10.8
+"way/1419321226","","","grandstand",1232.24,735.21,2922,7.5,"Open bleachers",7
+"way/1419367789","","","university",642.38,420.43,5928,15.79,"Academic block (4 × 3.9 m)",15.6
+"way/1419901606","","","university",589.43,351.17,469,16.74,"DKR adjoining wing",15.2
+"way/1419901607","","","university",716.92,362.82,581,14.84,"DKR adjoining wing",15.2
+"way/1433853619","","","yes",515.94,-290.85,42,3.71,"Small structure (1 × 3.6 m)",3.6
+"way/1433853620","","","yes",511.02,-280.14,86,8.39,"Low-rise footprint (2 × 3.8 m)",7.6
+"way/1433853621","","","yes",510.09,-309.72,763,10.6,"Medium footprint (3 × 3.8 m)",11.4
+"way/1457661807","","Austin-Travis County EMS Station 3","fire_station",484.31,1283.33,79,5.43,"Vehicle bay (1 × 6.3 m)",6.3
+"way/1512154084","","","bridge",408.57,-151.28,60,5.28,"Elevated crossing",6
+"way/1512199813","","","guardhouse",-89.25,-164.15,16,3.18,"Security booth (1 × 3.5 m)",3.5
+"way/1512521134","","","roof",61.54,-400.83,9,3.74,"Shelter (1 × 3.3 m)",3.3
+"way/1528925710","","","yes",136.57,565.92,64,8.34,"Blanton shade structure",7.6
+"way/1528925711","","","yes",129.64,572.77,64,7.89,"Blanton shade structure",7.6
+"way/1528925712","","","yes",139,575.21,64,7.95,"Blanton shade structure",7.6
+"way/1528925713","","","yes",145.7,568.55,64,8.32,"Blanton shade structure",7.6
+"way/1528925714","","","yes",148.25,577.75,64,8.43,"Blanton shade structure",7.6
+"way/1528925715","","","yes",141.42,584.69,64,8.57,"Blanton shade structure",7.6
+"way/1528925716","","","yes",132.12,581.92,64,7.07,"Blanton shade structure",7.6
+"way/1528925717","","","yes",125.42,588.58,64,7.79,"Blanton shade structure",7.6
+"way/1528925718","","","yes",134.54,591.24,64,7.66,"Blanton shade structure",7.6
+"way/1528925719","","","yes",143.76,593.74,64,7.31,"Blanton shade structure",7.6
+"way/1562669029","","","roof",61.09,-93.46,86,4.88,"Shelter (1 × 4.3 m)",4.3
+"way/1569579210","","","yes",216.59,603.05,64,8.36,"Blanton shade structure",7.6
+"way/1569579211","","","yes",226.19,602.18,64,7.69,"Blanton shade structure",7.6
+"way/1574353584","","","roof",461.81,429.6,32,2.9,"Shelter (1 × 3.3 m)",3.3
+"way/1576303233","","","shed",352.91,344.57,6,3.17,"Light outbuilding (1 × 3.3 m)",3.3
+"way/1576303234","","","greenhouse",336.54,343.26,78,3.47,"Light outbuilding (1 × 3.3 m)",3.3
+"way/1583289341","","","roof",1126.51,306.09,44,3.5,"Shelter (1 × 3.3 m)",3.3
+"way/1583289342","","","roof",1146.63,281.48,63,4.77,"Shelter (1 × 4.3 m)",4.3

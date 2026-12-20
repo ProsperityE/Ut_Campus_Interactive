@@ -298,8 +298,10 @@ function shell(body, detail, building, spec, lookup, reveals, instance) {
   const { rings, tags } = building
   const open=spec===archetypes.canopy
   const tile=lookup.get(spec)
-  const h=upperWing(body,building,spec,tile+1)
-  const rows = spec.rows || Number(tags['building:levels']) || Math.max(1,Math.round(h/3.8))
+  // A few authored facades span multiple levels per opening (e.g. Gregory).
+  const total = spec.rows || building.floors || Number(tags['building:levels']) || Math.max(1,Math.round(building.height/3.8))
+  const h = upperWing(body,building,spec,tile+1,total)
+  const rows = Math.max(1, Math.round(total * h / building.height))
   const tint = spec.feature ? '#ffffff' : ['#f4eee7','#fafafa','#fff3ef','#eee3d4'][Math.abs(Math.round(building.x))%4]
   roof(body,h===building.height?building:{...building,height:h},spec,detail)
   if (!spec.feature) {

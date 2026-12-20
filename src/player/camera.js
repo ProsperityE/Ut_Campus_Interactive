@@ -24,7 +24,7 @@ function landmarkPitch(position, heading, landmarks) {
 
 export function createChaseCamera(camera, spawn, collision, buildings) {
   const landmarks = buildings.filter(b => b.landmark === 'mai' || b.height >= 48)
-    .map(b => b.landmark === 'mai' ? { x: 0, z: 0, height: 94 } : b)
+    .map(b => b.landmark === 'mai' ? { x: 0, z: 0, height: b.towerHeight } : b)
   let heading = spawn.yaw
   let chaseYaw = spawn.yaw
   let pitch = landmarkPitch(spawn, heading, landmarks)

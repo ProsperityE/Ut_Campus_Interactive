@@ -83,19 +83,19 @@ function seats(mesh, front, back, base, rise, sections) {
   })
 }
 
-function westPressBox(mesh) {
-  mesh.box(-115, 0, 49.9, 12.5, 11.9, 105, bone)
+function westPressBox(mesh, top) {
+  mesh.box(-115, 0, 49.9, 12.5, top - 51.1, 105, bone)
   for (const direction of [-1, 1]) {
     for (let z = -45; z <= 45; z += 15) {
-      mesh.panel(-115 + direction * 6.29, z, 50.2, 14.4, 11, -direction * PI / 2, white, 'slits')
+      mesh.panel(-115 + direction * 6.29, z, 50.2, 14.4, top - 52, -direction * PI / 2, white, 'slits')
     }
     mesh.box(-115 + direction * 6.3, 0, 52.7, .75, .95, 105, cream)
   }
-  mesh.box(-115, 0, 61.8, 14, 1.2, 108, cream)
+  mesh.box(-115, 0, top - 1.2, 14, 1.2, 108, cream)
   mesh.panel(-121.4, 0, 55, 71, 4.5, PI / 2, white, 'texas')
   for (const z of [-45, -22.5, 0, 22.5, 45]) {
-    mesh.box(-115, z, 63, .17, 6, .17, cream)
-    mesh.box(-113.4, z, 67, 3.2, 1.85, .07, orange)
+    mesh.box(-115, z, top, .17, 6, .17, cream)
+    mesh.box(-113.4, z, top + 4, 3.2, 1.85, .07, orange)
   }
 }
 
@@ -146,7 +146,7 @@ function concourse(mesh, top) {
 
 // Bellmont Hall follows the surveyed west arc. Set the enclosed service
 // core behind the open concourse so the stand is carried by visible rakers.
-function bellmont(mesh, ring) {
+function bellmont(mesh, ring, height) {
   const west = westArc(ring)
   mesh.slab(ring, 0, 8.4, bone, 0x948774)
   mesh.box(-88, 0, 8.4, 17, 18, 127, 0x846f59)
@@ -202,9 +202,9 @@ function bellmont(mesh, ring) {
   }
   // Paired stair towers and a deep entrance canopy frame a pedestrian gate.
   for (const z of [-24,24]) {
-    mesh.box(-122.9,z,0,5.4,36,6.4,bone)
-    mesh.box(-122.9,z,35.7,6.5,1.12,7.4,cream)
-    mesh.box(-122.9,z,36.82,5.55,.51,6.45,orange)
+    mesh.box(-122.9,z,0,5.4,height - 1.33,6.4,bone)
+    mesh.box(-122.9,z,height - 1.63,6.5,1.12,7.4,cream)
+    mesh.box(-122.9,z,height - .51,5.55,.51,6.45,orange)
     mesh.panel(-125.67,z,23,5.1,10,PI/2,white,'banner')
     for (let j=0;j<4;j++) mesh.panel(-125.67,z,3+j*4.9,3.8,2.6,PI/2,white,'slits')
   }
@@ -223,7 +223,7 @@ function westArc(ring) {
 
 function wings(mesh, building) {
   const ring = mesh.ring(building)
-  if (building.ref === 'BEL') return bellmont(mesh, ring)
+  if (building.ref === 'BEL') return bellmont(mesh, ring, building.height)
   const height = building.height
   mesh.slab(ring, 0, height, bone, 0xbeb8ab)
   mesh.closeUp(() => edges(ring, (x, z, angle, length) => {
@@ -306,7 +306,7 @@ export function stadium(uv, building, data) {
     }
     for (let row = 1; row <= levels; row++) mesh.box(wx, wz, row * 8, length, 1.1, 1.3, bone, a)
   }))
-  westPressBox(mesh)
+  westPressBox(mesh, building.height)
   stadiumLights(mesh)
 
   // South end zone, screen facing north with its steel frame and reverse sign.

@@ -12,6 +12,12 @@ Build, audit and Chromium passed without console, script or HTTP errors. The nex
 
 The 60 unique IDs, dimensions and URL formats passed validation. Production build and Chromium passed with no console, script or HTTP errors. Next, connect the table to the converter, adjust the meshes and check collisions.
 
+## Step 3 · Apply the heights and check collisions
+
+The converter now assigns 59 curated footprint heights plus the separate Tower, 683 remaining positive OSM heights, 114 positive level counts × 3.8 m, 340 [varied defaults](data/default-heights.csv) and five below-grade lips. The latter include two explicit underground features previously in the estimate list. Fallback variation is seeded by OSM ID within ±15% of one nominal value per type and size class. No runtime requests. Setbacks take floors from the overall count. Custom roofs, clock tower, facade bands, stage house and the west stand follow their own datums. The ground and collision polygons stay in place.
+
+Production build and Chromium passed. The rendered roof apex measured 93.5736 m in both eras with a Tower. The stadium stayed at 22 m in 1969 and 63 m today. No page, console or request errors. `npm run test:heights` covers source precedence, deterministic variation, movement and camera collisions on 99 exterior and courtyard rings across the eras, 174 clear fast-travel arrivals at 1× and 2×, and all eight mission routes. Next, compare the four skylines to photographs.
+
 # Student dialogue · Variety and timing
 
 ## Step 1 · Keep triggered lines out of the ambient pool

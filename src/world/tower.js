@@ -211,6 +211,14 @@ export function createTower(scene, data) {
   const stonework = batch(), shaft = batch(), windows = batch(), detail = batch()
   const building = data.buildings.find(b => b.landmark === 'mai')
   readingRooms(building, root, stonework, windows, detail)
+  // The original reading-room roof deck ends at 16.84 m. Fit the whole
+  // assembly, including plaques, without stretching the Tower above it.
+  const wingScale = building.height / 16.84
+  for (const part of [stonework, windows, detail]) part.scaleHeight(wingScale)
+  for (const plaque of root.children) {
+    plaque.position.y *= wingScale
+    plaque.scale.y *= wingScale
+  }
   const {box, pillar} = shaft
   function tier(color, y, height, width) {
     box(color, cx, y, 0, width, height, width)
@@ -233,9 +241,10 @@ export function createTower(scene, data) {
   tier(shade, 89.51, 0.45, 15.48)
   tier(stone, 90.21, 1.07, 14.5)
   tier(trim, 90.87, 0.48, 14)
-  const roof = new THREE.CylinderGeometry(2.68, 9.61, 2.92, 4, Math.PI/4)
-  stonework.add(roof, tile, cx, 92.52, 0)
-  stonework.pillar(gold, cx, 95.27, 0, 0.105, 3.2, 0.52)
+  const eaves = 91.06, apex = building.towerHeight
+  const roof = new THREE.CylinderGeometry(2.68, 9.61, apex - eaves, 4, Math.PI/4)
+  stonework.add(roof, tile, cx, (eaves + apex)/2, 0)
+  stonework.pillar(gold, cx, apex + 1.29, 0, 0.105, 3.2, 0.52)
   const dial = canvasTexture(512, 512, ctx => drawClock(ctx, 10.1))
   const clocks = []
   for (let i=0; i<4; i++) {
