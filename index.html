@@ -39,6 +39,7 @@
     <div id="scores" class="glass"><span id="places-score"></span></div>
     <button id="next-goal" class="glass" title="Select the suggested goal"><i data-icon="arrow"></i><small></small><span></span></button>
     <button id="compare" class="glass" hidden></button>
+    <button id="quip" hidden></button>
     <div id="notices" role="status" aria-live="polite"></div>
     <button id="discovery" hidden>
       <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
@@ -270,6 +271,15 @@
     <p id="arcade-status" aria-live="polite"></p><div id="arcade-input"></div>
   </dialog>
   <section id="typeset" hidden></section>
+  <dialog id="chat" aria-labelledby="speaker">
+    <button class="close circle" data-icon="close" aria-label="Leave chat"></button>
+    <small>Overheard on campus</small>
+    <h2 id="speaker"></h2>
+    <blockquote id="quip-text"></blockquote>
+    <div id="answers"><button id="ask">Go on…</button><button id="joke"></button></div>
+    <p id="response"></p>
+    <button id="leave"></button>
+  </dialog>
   <dialog id="offices" aria-label="Light the Tower">
     <button class="close circle" data-icon="close" aria-label="End puzzle"></button>
     <small></small><h2>Light the Tower</h2><p></p>

@@ -120,6 +120,28 @@ with sync_playwright() as pw:
         js("c.render(.1)")
         key('p')
         assert js("return g.save.outfit.hat===3&&document.querySelector('#photo').open")
+    if step==5:
+        for era in ['today','1969','1883']:
+            assert js("""if(g.id!=='"""+era+"""')c.setEra('"""+era+"""')
+                c.render(1.3)
+                for(const npc of g.students.active){
+                    p.teleport({x:npc.x,z:npc.z+3,yaw:0})
+                    g.update(g.time+.2,0)
+                    if(!g.action||!document.querySelector('#action span').textContent.includes('Chat'))continue
+                    return true
+                }"""),era
+            key('q')
+            assert js("return g.students.near.wave>g.time")
+            key('e')
+            assert pg.is_visible('#chat')
+            click('#joke' if era=='today' else '#ask')
+            assert pg.is_visible('#response')
+            click('#leave')
+            pg.wait_for_timeout(120)
+        assert js("return g.save.overheard.length===3&&g.students.active.length<=24")
+        key('j')
+        click('#journal-tabs button:nth-child(4)')
+        assert pg.locator('#journal-body .entry').count()==4
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

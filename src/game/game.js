@@ -1,3 +1,4 @@
+import {students} from './students.js'
 import {wardrobe} from './wardrobe.js'
 import {spirit} from './spirit.js'
 import {welcome} from './welcome.js'
@@ -64,7 +65,7 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  const overlays=['wardrobe','challenge','offices','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
+  const overlays=['chat','wardrobe','challenge','offices','arcade','lookout','journal','reset-confirm','photo','welcome'].map(id=>document.getElementById(id))
   Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
@@ -82,6 +83,7 @@ export function createGame(context,base){
   g.spirit=spirit(g)
   g.journal=journal(g,defaults)
   g.wardrobe=wardrobe(g)
+  g.students=students(g)
   g.photo=photography(g)
   g.intro=welcome(g)
   window.addEventListener('keydown',e=>{
@@ -103,6 +105,7 @@ export function createGame(context,base){
     g.activities.update()
     g.spirit.update()
     g.missions.update(wallTime??dt)
+    g.students.update()
     g.journal.update()
     if(g.missions.current)document.getElementById('tour-tip').hidden=true
     prompt.hidden=!g.action
@@ -116,6 +119,7 @@ export function createGame(context,base){
     g.missions.sync()
     g.stars.sync()
     g.activities.sync()
+    g.students.sync()
     g.photo.changed()
   }
   g.interact=()=>{

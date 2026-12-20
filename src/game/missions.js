@@ -155,5 +155,5 @@ export function missionBoard(g){
     if(ready)advance()
   }
   sync()
-  return {cheer:events.cheer,sync,update,list,open,start,cancel,get current(){return run},get target(){return target()}}
+  return {recruit:events.recruit,cheer:events.cheer,sync,update,list,open,start,cancel,get current(){return run},get target(){return target()}}
 }

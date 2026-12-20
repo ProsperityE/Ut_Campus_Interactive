@@ -125,7 +125,7 @@ export function journal(g,defaults){
       }
     }else if(i===3){
       row('Things you hear on campus','Talk with students to save their best lines and gain 4 Spirit per new story.')
-      for(const line of s.overheard)row(line.text,eraName(line.era)+' · '+line.voice)
+      for(const line of s.overheard)row(line.text,eraName(line.era)+' · '+line.voice+(line.reply?' — '+line.reply:''))
     }else if(i===4){
       for(const era of eras){
         row(eraName(era)+(s.eras.includes(era)?' · Visited':' · Unexplored'),

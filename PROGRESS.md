@@ -1,6 +1,6 @@
 # Round B · Campus Spirit
 
-**Round B checkpoint · Step 4 of 7.** Next are walkers, conversation choices and the original dialogue pack.
+**Round B checkpoint · Step 5 of 7.** Next are sourced hooks, actions and the start-screen fact rotation.
 
 ## Step 1 · Make Campus Spirit change the mall
 
@@ -25,6 +25,12 @@ The production build and Chromium test passed without console, script or HTTP er
 Customize Bevo opens from the title and pause menus. A second small 3D scene shows the same animated rig, patterns, saddle lettering, horn fittings, accessories and name tag. The crest on the blanket has been replaced by original fabric patterns. Galloping on foot can leave confetti or sparks. Gear earned in the missions and skill games now appears in the locker. Randomize chooses available options. Wear it saves on this device. The eight-character filter catches common profanity and several substitutions. It is a local filter and can miss creative spellings.
 
 Build and Chromium passed with no script, console or HTTP errors. Tested both entry points, randomize, letter filtering, storage, the class cap lock and photo mode with the new outfit.
+
+## Step 5 · Meet students on the paths in each era
+
+Walkers follow segments of the current campus path data, including the reconstructed 1883 tracks. Low, Medium and High admit 12, 24 and 38 nearby walkers respectively, with one speaking bubble at a time. Press E or click a bubble, choose a reply and keep the exchange in Overheard. Q gets waves and attracts extra walkers to both crowd missions. The six mission students remain available on every quality level.
+
+The [60 original seed lines](src/data/npc-lines.json) use five voices, places, time, era, outfit and Spirit conditions. They are fictional, so verified is false. The first matching voice topic selects a speaker. Place keys match history IDs or displayed names. A string followUp supplies the second line. The production build and Chromium passed without console, HTTP or script errors. Exercised chats and waves in each era, both choices and three saved entries. Walkers patrol local stretches and can turn around abruptly.
 
 # Round A · A campus adventure
 

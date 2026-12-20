@@ -47,6 +47,15 @@ export function missionEvents(g){
       if(joined)g.notify('+'+joined+' voices · Keep that candle lit!')
     }
   }
+  // Ambient walkers can join the procession in addition to the six
+  // waiting students. They never raise the minimum needed to finish.
+  function recruit(c){
+    if(!now||(!now.rally&&!now.herd)||!now.lit||g.id!=='today')return false
+    const {crowd}=now
+    if(crowd.length>=14||crowd.some(a=>a.walker===c.id))return false
+    crowd.push({x:c.x,z:c.z,group:1+(crowd.length%3),follow:true,walker:c.id})
+    return true
+  }
   function followers(dt){
     const {run,herd,crowd,called}=now
     const gallop=g.player.speed>6.5,t=g.time
@@ -73,7 +82,7 @@ export function missionEvents(g){
         c.x+=dt*side*5;c.z+=dt*2
         walking=true
       }
-      person(j+6,c.x,c.z,c.follow?a:Math.atan2(p.x-c.x,p.z-c.z),{
+      person(c.walker??j+6,c.x,c.z,c.follow?a:Math.atan2(p.x-c.x,p.z-c.z),{
         wave:!walking||t<called,fan:!herd,load:true,walk:walking?Math.sin(t*11+j):0
       })
       if(!c.follow){
@@ -81,7 +90,7 @@ export function missionEvents(g){
         part(herd?0xffcd28:0xff6521,0,2.5+.1*Math.sin(t*5+j),0,.37,.37,.37,0,t,.8)
       }
     }
-    const missing=crowd.find(c=>!c.follow&&c.group<run.i)
+    const missing=crowd.find(c=>c.walker==null&&!c.follow&&c.group<run.i)
     if(missing&&!now.recover){
       now.recover=missing
       g.setTarget({...missing,name:'Call the straggler with Q',mission:true})
@@ -90,7 +99,7 @@ export function missionEvents(g){
       now.recover=null
       g.setTarget({...run.m.stops[run.i],name:run.m.stops[run.i].label,mission:true})
     }
-    return crowd.filter(c=>c.follow).length
+    return crowd.filter(c=>c.follow&&c.walker==null).length
   }
   function candle(){
     const {run}=now
@@ -169,10 +178,10 @@ export function missionEvents(g){
     if(herd||rally){
       const n=followers(Math.min(dt,.12))
       const status=rally?candle():'Walk · Q to call back'
-      text=(now.recover?'Regroup with Q':stop.label)+'\n'+n+'/6 · '+status
+      text=(now.recover?'Regroup with Q':stop.label)+'\n'+n+'/6'+(now.crowd.length>6?' +'+now.crowd.filter(c=>c.walker!=null&&c.follow).length:'')+' · '+status
       ready=near&&n>=Math.min(6,run.i*2)&&now.lit
       if(near&&!ready&&now.lit&&rally)g.offer('Cheer with Q or E',()=>g.spirit.salute())
-      if(herd&&run.i===4&&near&&n===6&&now.crowd.some(c=>distance(c,stop)>15)){
+      if(herd&&run.i===4&&near&&n===6&&now.crowd.some(c=>c.walker==null&&distance(c,stop)>15)){
         ready=false;text='Wait for your herd!'
       }
     }
@@ -204,5 +213,5 @@ export function missionEvents(g){
     cast.end()
     return {text,ready}
   }
-  return {setup,clear,cheer,update}
+  return {setup,clear,cheer,recruit,update}
 }
