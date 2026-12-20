@@ -75,7 +75,7 @@ export function createHUD(data, player, collision, sky, redraw, camera, scene, b
     $('range').textContent = ''
     lastMap = -1
   }
-  const history=createHistory(camera,player,data,catalog,()=>player.setEnabled(!paused()))
+  const history=createHistory(camera,player,data,catalog,()=>player.setEnabled(!paused()),()=>game)
   const openMap = createMap(data, player, catalog, paint, target=>{
     if(game.missions.current)game.missions.cancel()
     setTarget(target)

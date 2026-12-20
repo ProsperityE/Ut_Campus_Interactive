@@ -13,8 +13,8 @@ const quarter = Math.PI / 2
 const gridAngle = -5 * Math.PI / 180
 const cx = 1.75
 
-function inscription(text, ink, size = 74) {
-  return canvasTexture(2048, 128, (ctx, w, h) => {
+function inscription(text, ink, size = 74, width = 2048) {
+  return canvasTexture(width, 128, (ctx, w, h) => {
     ctx.font = 'bold ' + size + 'px Georgia, serif'
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'center'
@@ -148,6 +148,10 @@ function readingRooms(building, root, masonry, windows, detail) {
     box(trim,x,1.2,42.04,1.32,.16,4.66)
     for(let j=0;j<4;j++) detail.box(shade,x,1.4+j*.16,42.12-j*.39,1.02,.16,3.82-j*.75)
   }
+  // Stylized cornerstone by the west side of the stairs for the 1882 card.
+  box(shade,cx-15.8,.66,44.31,1.07,.71,.13)
+  box(trim,cx-15.8,.66,44.39,.96,.61,.08)
+  plaque(root, inscription('1882','#634729',105,320), cx-15.8,.66,44.44,.88,.36)
   box(trim, cx, 13.27, 39.68, 29.4, 0.52, 3.48)
   box(stone, cx, 14.48, 39.68, 29.12, 1.9, 3.3)
   box(shade, cx, 15.55, 39.68, 29.5, 0.26, 3.54)

@@ -5,6 +5,7 @@ import data from '../public/campus.json' with {type:'json'}
 import {HISTORY,siteCard,storyKey} from '../src/data/history.js'
 import {landmarks} from '../src/data/buildings.js'
 import {campusAt} from '../src/data/eras.js'
+import {featured} from '../src/data/content.js'
 
 for(const key of Object.keys(landmarks))assert(HISTORY[key],key)
 const sourceLabel = url => {
@@ -25,6 +26,9 @@ const text = ['# Three Moments in History',
   'The first line of each entry covers the description and date tag. Year labels on the timeline identify the event or dated record in that row. A future site previews one of these rows unless a separate preview is listed. Some places share one history, including Jester’s two residence halls.',
   'A **UT record** year is the university directory’s “UT Building Since” value. It can precede occupancy. The cards distinguish a dedication or opening when the sources disagree on completion. In particular the Handbook gives 1974 for PCL construction, while UT records and the library move support a 1977 opening. For Battle Hall UT distinguishes the 1911 opening from 1912 completion.',
   'The earlier [Phase 1 notes](https://github.com/ProsperityE/Ut_Campus_Interactive/blob/d42c4c4aac0426d4882ae66d0fde40c4eb3bebc8/src/data/history.js) remain in the project history for comparison. The current cards use the sources below.']
+text.push('## Content pack',
+  'These [fact cards](src/data/facts.json) appear in the default game. Each card links to its sources in the history panel. Student conversations with a related card use its ID. The separate timelines follow this list.',
+  featured.map(f=>'- **'+f.id+'** · '+f.eras.join(', ')+' · '+links(f.sources)).join('\n'))
 const seen = new Set()
 for (const [key,card] of Object.entries(HISTORY)){
   if(seen.has(card))continue

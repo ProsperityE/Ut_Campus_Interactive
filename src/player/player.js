@@ -45,10 +45,11 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   const bevo = makeBevo()
   const ride=mountRides(bevo.root)
   const shadow = contactShadow()
-  let mode=0, energy=1, moving=0, recovering=false
+  let mode=0, energy=1, moving=0, recovering=false, boosting=false
   function setMode(i){
     if(!allowed(data.era.id,i))return false
     mode=i
+    boosting=false
     speed=0
     return true
   }
@@ -64,12 +65,12 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
   function update(dt, elapsed, night = 0) {
     if (!enabled) return
     const controls = input.read(dt)
-    const boost=mode && controls.forward>0 && controls.gallop && !recovering && energy>0
-    energy=THREE.MathUtils.clamp(energy+dt*(boost?(mode===1?-.32:-.19):.17),0,1)
+    boosting=!!mode && controls.forward>0 && controls.gallop && !recovering && energy>0
+    energy=THREE.MathUtils.clamp(energy+dt*(boosting?(mode===1?-.32:-.19):.17),0,1)
     if(!energy)recovering=true
     if(energy>.35)recovering=false
     yaw += controls.turn * dt * (mode ? (mode===1?2.28:2.06)-.042*Math.abs(speed) : controls.gallop ? 1.97 : 2.24)
-    let pace = controls.forward < 0 ? 3.5 : mode===1 ? (boost?22:13) : mode===2 ? (boost?18:10) : controls.gallop ? 14 : 4
+    let pace = controls.forward < 0 ? 3.5 : mode===1 ? (boosting?22:13) : mode===2 ? (boosting?18:10) : controls.gallop ? 14 : 4
     if(mode && lift===0){
       const {x,z}=position, dir=Math.sign(controls.forward||speed)
       const u=x+Math.sin(yaw)*dir*1.65,v=z-Math.cos(yaw)*dir*1.65
@@ -152,6 +153,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
     position.x = site.x
     position.z = site.z
     yaw = destination.yaw
+    boosting=false
     speed = moving = verticalSpeed = lift = 0
     const look = input.reset()
     chase.reset(position, yaw)
@@ -183,7 +185,7 @@ export function createPlayer(scene, camera, canvas, spawn, collision, data) {
       shadow.rotation.y=-2.38
     },
     dress:bevo.dress,setBlanket:bevo.setBlanket,
-    refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get jumping(){return lift>.08}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
+    refuel(){energy=1;recovering=false}, setMode, get mode(){return mode}, get boosting(){return boosting}, get jumping(){return lift>.08}, get speed(){return moving}, get energy(){return energy}, get recovering(){return recovering},
     get size() { return size },
     get radius() { return RADIUS * size },
     get yaw() { return yaw },

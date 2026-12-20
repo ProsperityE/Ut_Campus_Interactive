@@ -1,508 +1,822 @@
 [
-  {
-    "id": "mai-1969-tradition",
-    "place": "mai",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "tradition",
-    "hook": "An office window can be a pixel.",
-    "story": "After an unbeaten season in 1962, a crew spelled UT by switching individual Tower offices on and off.",
-    "tryIt": "lights",
-    "sources": [
-      "https://tower.utexas.edu/history/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "mai-today-human-story",
-    "place": "mai",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "Who opens the blinds for a whole class?",
-    "story": "At Gone to Texas in 2025, orientation advisors moved window shades by hand to make a giant 29.",
-    "tryIt": "gone",
-    "sources": [
-      "https://news.utexas.edu/2025/09/05/what-goes-into-gone-to-texas/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "old-1883-human-story",
-    "place": "old",
-    "era": [
-      "1883"
-    ],
-    "type": "human-story",
-    "hook": "Would you open a university before the building was finished?",
-    "story": "UT did. Guests gathered in the unfinished west wing on September 15, 1883. The first 221 students had eight professors.",
-    "tryIt": "opening",
-    "sources": [
-      "https://catalog.utexas.edu/general-information/the-university/historical-sketch/",
-      "https://tower.utexas.edu/history/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "oaks-1883-then-vs-now",
-    "place": "oaks",
-    "era": [
-      "1883",
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "Three witnesses to opening day are still standing.",
-    "story": "These live oaks were already growing here when UT opened. Try keeping the same tree in frame across three eras of campus history.",
-    "tryIt": "photo",
-    "sources": [
-      "https://news.utexas.edu/2017/06/14/ut-campus-photo-guide/",
-      "https://catalog.utexas.edu/general-information/the-university/historical-sketch/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "gre-1969-tradition",
-    "place": "gre",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "tradition",
-    "hook": "The Hook ’em sign started with a shadow.",
-    "story": "A student saw a longhorn in the shape of a hand shadow. His friend introduced the sign here at a pep rally in 1955.",
-    "tryIt": "cheer",
-    "sources": [
-      "https://news.utexas.edu/2014/10/09/district-judge-harley-clark-man-behind-hook-em-horns-sign-dies-at-78/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "wel-1969-surprising-number",
-    "place": "wel",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "What could you make with four tons of spinach?",
-    "story": "In 1941, researchers working in the chemistry building’s attic used that mountain of greens to isolate folic acid.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2025/09/15/4-tons-of-spinach-3-professors-and-1-life-changing-discovery/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "std-1969-then-vs-now",
-    "place": "std",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "In 1969 the field went synthetic.",
-    "story": "That was the first year Memorial Stadium had artificial turf. Imagine trying out a brand-new surface in front of the home crowd.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2014/08/28/video-day-in-the-life-of-dkr-stadium/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pond-today-human-story",
-    "place": "pond",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "Some students take attendance for turtles.",
-    "story": "Volunteers began keeping records on the pond’s turtles in 2022. Researchers compared red-eared sliders across urban habitats.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pond-1969-then-vs-now",
-    "place": "pond",
-    "era": [
-      "1969"
-    ],
-    "type": "then-vs-now",
-    "hook": "A biology lab with no roof?",
-    "story": "The botanical ponds were built for research in 1939. Switch to Today to see what students study here now.",
-    "tryIt": "photo",
-    "sources": [
-      "https://biodiversity.utexas.edu/community-engagement/turtle-pond",
-      "https://news.utexas.edu/2026/09/17/student-researchers-gain-hands-on-experience-in-uts-turtle-pond/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "jes-today-tradition",
-    "place": "jes",
-    "era": [
-      "today"
-    ],
-    "type": "tradition",
-    "hook": "Imagine a marching band as your doorbell.",
-    "story": "In 1986 the Longhorn Band passed Jester on the way to the first official Hex Rally. Students poured out to join the procession.",
-    "tryIt": "hex",
-    "sources": [
-      "https://news.utexas.edu/2026/11/22/texas-hexes/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "jcd-today-human-story",
-    "place": "jcd",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "A museum visit in your slippers?",
-    "story": "Jester housed a Gallery of Texas Cultures. In 2013 it was part of a program that brought museums inside residence halls.",
-    "tryIt": "photo",
-    "sources": [
-      "https://news.utexas.edu/2013/01/18/living-and-learning/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "btl-1969-surprising-number",
-    "place": "btl",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "Seven levels of shelves. Twelve years to fill them.",
-    "story": "The library opened in 1911. By 1923 its book stacks were already full.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/",
-      "https://news.utexas.edu/2026/11/04/battle-hall-reborn/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "fac-1969-then-vs-now",
-    "place": "fac",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "Picking your own book was a campus upgrade.",
-    "story": "When the Undergraduate Library opened in 1963, you could browse the shelves. Over at the Tower you had to ask someone to fetch your book.",
-    "tryIt": "photo",
-    "sources": [
-      "https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/",
-      "https://tower.utexas.edu/history/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "unb-1969-then-vs-now",
-    "place": "unb",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "This hangout grew underground.",
-    "story": "A 1960 expansion nearly doubled the Union. Part of the new space became a recreation room below street level.",
-    "tryIt": "activity",
-    "sources": [
-      "https://universityunions.utexas.edu/texas-union/virtual-tour"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pcl-today-then-vs-now",
-    "place": "pcl",
-    "era": [
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "The Tower used to hold the books.",
-    "story": "In 1977 UT moved its library collection south. Imagine figuring out how to pack an entire tower of books in order.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "hrh-today-surprising-number",
-    "place": "hrh",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "How do you clean an organ with 1,604 pipes?",
-    "story": "One pipe at a time. Restorers took them all out to clean this instrument, rescued from a church in Houston.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2013/01/25/no-longer-a-pipe-dream/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pma-today-surprising-number",
-    "place": "pma",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "Travel three floors underground to study outer space.",
-    "story": "The Texas Petawatt laser let researchers recreate extreme conditions found in space right here in the basement.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2011/08/29/the-worlds-most-powerful-laser/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pac-today-surprising-number",
-    "place": "pac",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "Eleven bells outlived the building they hung in.",
-    "story": "Bronze bells from Old Main spent time in storage before returning to campus beside Bass Concert Hall.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2026/02/05/with-bells-on/",
-      "https://news.utexas.edu/2023/10/19/hogg-heaven/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "lbj-today-then-vs-now",
-    "place": "lbj",
-    "era": [
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "There’s an Oval Office in Austin.",
-    "story": "The museum has a replica of Lyndon Johnson’s office. Two presidents, Johnson and Nixon, stood outside on dedication day in 1971.",
-    "tryIt": "photo",
-    "sources": [
-      "https://www.tshaonline.org/handbook/entries/lyndon-baines-johnson-library-and-museum",
-      "https://commons.wikimedia.org/?curid=4808009",
-      "https://commons.wikimedia.org/?curid=60613497"
-    ],
-    "verified": true
-  },
-  {
-    "id": "mca-today-surprising-number",
-    "place": "mca",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "How much can one gift change a skyline?",
-    "story": "The Moody Foundation gave $130 million toward this arena. Its opening lineup included two nights of John Mayer.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2019/11/09/moody-foundation-donates-130m-to-ut-new-arena-to-be-named-moody-center/",
-      "https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "wcp-today-surprising-number",
-    "place": "wcp",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "Would you vote to pay for a new hangout?",
-    "story": "Students got that question in 2006. The proposal won 68% support, and the doors opened in February 2011.",
-    "tryIt": "activity",
-    "sources": [
-      "https://universityunions.utexas.edu/visit/wcp/virtual-tour"
-    ],
-    "verified": true
-  },
-  {
-    "id": "gdc-today-human-story",
-    "place": "gdc",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "How do computer scientists celebrate digging a hole?",
-    "story": "With a street fair named DigCS. The groundbreaking party came three years before the complex opened in 2013.",
-    "tryIt": "parcel",
-    "sources": [
-      "https://news.utexas.edu/2010/10/29/university-of-texas-at-austin-breaks-ground-on-new-gates-computer-science-complex-and-dell-hall/",
-      "https://news.utexas.edu/2013/03/06/gates-computer-science-complex-and-dell-hall-begin-new-era-of-computing-education-and-research/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "eer-today-surprising-number",
-    "place": "eer",
-    "era": [
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "How big is an engineer’s sandbox?",
-    "story": "The groundbreaking invitation described a building with 430,000 square feet. That’s room for a lot of experiments.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2015/02/24/media-advisory-cockrell-school-to-hold-groundbreaking-ceremony-for-engineering-education-and-research-center/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "bma-today-human-story",
-    "place": "bma",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "Can you visit an art gallery with your ears?",
-    "story": "The Blanton’s outdoor spaces include a sound gallery east of Ellsworth Kelly’s Austin. What would your campus soundtrack include?",
-    "tryIt": "photo",
-    "sources": [
-      "https://news.utexas.edu/2023/05/15/blanton-museums-redesigned-grounds-open-to-the-public/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "hma-today-then-vs-now",
-    "place": "hma",
-    "era": [
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "A whole orchestra pit disappeared.",
-    "story": "When Hogg reopened in 2023, the renovation team had taken out the pit where musicians once played.",
-    "tryIt": "activity",
-    "sources": [
-      "https://news.utexas.edu/2023/10/18/historic-hogg-memorial-auditorium-reopens-after-major-renovation/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "gea-1969-then-vs-now",
-    "place": "gea",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "Stand in this courtyard and imagine a line through the Tower.",
-    "story": "The architect lined up Home Economics, the Tower and Littlefield Fountain along the same axis.",
-    "tryIt": "photo",
-    "sources": [
-      "https://www.tshaonline.org/handbook/entries/cret-paul-philippe",
-      "https://news.utexas.edu/2017/04/28/seven-alternative-spots-for-taking-graduation-photos/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "capitol-today-then-vs-now",
-    "place": "capitol",
-    "era": [
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "A helicopter once lifted a goddess off the dome.",
-    "story": "The original Goddess of Liberty was zinc. Its aluminum replacement went up in 1986.",
-    "tryIt": "photo",
-    "sources": [
-      "https://www.tshaonline.org/handbook/entries/capitol"
-    ],
-    "verified": true
-  },
-  {
-    "id": "tmm-1969-human-story",
-    "place": "tmm",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "This museum once had a whole herd out front.",
-    "story": "In 1948 the museum dedicated a sculpture of mustangs by Alexander Phimister Proctor. Picture those horses at full speed.",
-    "tryIt": "photo",
-    "sources": [
-      "https://www.tshaonline.org/handbook/entries/texas-memorial-museum"
-    ],
-    "verified": true
-  },
-  {
-    "id": "hrc-today-human-story",
-    "place": "hrc",
-    "era": [
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "A novelist made of bronze came to campus.",
-    "story": "A 1938 portrait of James Joyce was among the works a visitor could find here in 2015.",
-    "tryIt": "photo",
-    "sources": [
-      "https://commons.wikimedia.org/?curid=52968863"
-    ],
-    "verified": true
-  },
-  {
-    "id": "pai-1969-human-story",
-    "place": "pai",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "human-story",
-    "hook": "A student took his fight for admission to the Supreme Court.",
-    "story": "Heman Sweatt challenged segregation in legal education. He won his case and began law classes at UT in September 1950.",
-    "sources": [
-      "https://utincontext.la.utexas.edu/sweatt-v-painter-gallery-and-entry/",
-      "https://law.utexas.edu/news/2020/09/17/history-made-70-years-ago-this-week-heman-sweatt-enrolls/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "gar-1969-then-vs-now",
-    "place": "gar",
-    "era": [
-      "1969",
-      "today"
-    ],
-    "type": "then-vs-now",
-    "hook": "The same year brought a history building and a history first.",
-    "story": "Garrison Hall opened in 1926, the year UT awarded its first doctorate in history.",
-    "tryIt": "photo",
-    "sources": [
-      "https://news.utexas.edu/2026/09/17/video-garrison-halls-centennial/"
-    ],
-    "verified": true
-  },
-  {
-    "id": "ut-1883-surprising-number",
-    "place": "ut",
-    "era": [
-      "1883",
-      "1969",
-      "today"
-    ],
-    "type": "surprising-number",
-    "hook": "Eight professors. Two hundred and twenty-one students.",
-    "story": "In 1883 UT’s first classes met in the temporary Capitol while the first building on the hill took shape.",
-    "tryIt": "opening",
-    "sources": [
-      "https://tower.utexas.edu/history/"
-    ],
-    "verified": true
-  }
+ {
+  "id": "founding-day",
+  "place": "campus-wide",
+  "eras": [
+   "1883",
+   "1969",
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "UT opened with one building, eight professors and about 220 students.",
+  "story": "On September 15, 1883, UT opened in an unfinished building on a grassy hill. Classes that fall actually met in the Temporary Capitol on Congress Avenue, and students didn’t move up to Old Main until January 1884.",
+  "sources": [
+   "https://www.utexas.edu/about/history",
+   "https://alcalde.texasexes.org/2012/02/uts-first-portrait",
+   "https://tarlton.law.utexas.edu/ut-law-buildings/temporary-capitol"
+  ],
+  "verified": true,
+  "note": "Sources give 218 or 221 original students, so say “about 220.”"
+ },
+ {
+  "id": "town-cow-fence",
+  "place": "old-main",
+  "eras": [
+   "1883"
+  ],
+  "type": "human-story",
+  "hook": "In 1883, UT built a fence to keep out the town’s cows.",
+  "story": "A whitewashed wooden fence circled the original Forty Acres. Because the Main Building’s water closets weren’t ready, the university also built a temporary latrine building down the hill to the east.",
+  "tryIt": "Find the whitewashed fence on the 1883 hilltop.",
+  "sources": [
+   "https://alcalde.texasexes.org/2012/02/uts-first-portrait"
+  ],
+  "verified": true
+ },
+ {
+  "id": "forty-acres",
+  "place": "campus-wide",
+  "eras": [
+   "1883",
+   "1969",
+   "today"
+  ],
+  "type": "then-vs-now",
+  "hook": "UT started on 40 acres. Today the main campus covers more than 440.",
+  "story": "The original tract ran from 21st to 24th Streets, between Guadalupe and Speedway. In a century and a half the campus has grown more than tenfold.",
+  "sources": [
+   "https://www.utexas.edu/about/longhorn-traditions",
+   "https://alcalde.texasexes.org/2012/02/uts-first-portrait"
+  ],
+  "verified": true
+ },
+ {
+  "id": "athens-southwest",
+  "place": "campus-wide",
+  "eras": [
+   "1883"
+  ],
+  "type": "human-story",
+  "hook": "Austin won UT in a statewide vote, and bragged about it.",
+  "story": "Voters picked Austin as the home of the main university in September 1881. Civic leaders predicted the city would soon be the “Athens of the Southwest.”",
+  "sources": [
+   "https://alcalde.texasexes.org/2012/02/uts-first-portrait",
+   "https://catalog.utexas.edu/general-information/the-university/historical-sketch/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "equal-terms",
+  "place": "campus-wide",
+  "eras": [
+   "1883"
+  ],
+  "type": "human-story",
+  "hook": "UT’s founding law said no tuition, and men and women admitted on equal terms.",
+  "story": "The 1881 act that organized the university capped the matriculation fee at $30, charged no tuition, and required that men and women be admitted on equal terms.",
+  "sources": [
+   "https://catalog.utexas.edu/general-information/the-university/historical-sketch/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "cornerstone-1882",
+  "place": "main-building-tower",
+  "eras": [
+   "1883",
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "UT’s 1882 cornerstone is still on display outside the Main Building.",
+  "story": "The cornerstone was dedicated in 1882, a year before the first classes, and you can still see it today near the Main Building.",
+  "tryIt": "Look for the cornerstone outside the Main Building.",
+  "sources": [
+   "https://www.utexas.edu/about/history"
+  ],
+  "verified": true
+ },
+ {
+  "id": "old-main-razed",
+  "place": "old-main",
+  "eras": [
+   "1883",
+   "today"
+  ],
+  "type": "then-vs-now",
+  "hook": "Old Main was torn down in 1934, over loud protest.",
+  "story": "The Victorian Gothic building went up in three stages starting in 1883. By the 1930s UT wanted library space, so Old Main came down and the Tower went up. Its old chime bells survive in a display outside Bass Concert Hall.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/History_of_the_University_of_Texas_at_Austin",
+   "https://en.wikipedia.org/wiki/Main_Building_(University_of_Texas_at_Austin)"
+  ],
+  "verified": false,
+  "note": "Wikipedia only. Confirm the dates and the bell display with UT History Central or the Briscoe Center before shipping."
+ },
+ {
+  "id": "tower-bells",
+  "place": "main-building-tower",
+  "eras": [
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "The Tower’s 56 bells range from 20 pounds to 7,350.",
+  "story": "It’s the largest and heaviest carillon in Texas. Butler School of Music students play it by hand most weekdays at noon.",
+  "sources": [
+   "https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/",
+   "https://news.utexas.edu/2025/12/19/tower-by-the-numbers/"
+  ],
+  "verified": true,
+  "note": "Schedule comes from a 2018 article, and the Tower is under restoration, so confirm before saying it happens “today.”"
+ },
+ {
+  "id": "bells-elevator",
+  "place": "main-building-tower",
+  "eras": [
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Two Tower bells didn’t fit in the elevator, so UT changed the plan.",
+  "story": "When two bells wouldn’t fit, UT bought more bells in the upper register instead: 39 added to the original 17, for 56 in all.",
+  "sources": [
+   "https://news.utexas.edu/2025/12/19/tower-by-the-numbers/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "tower-8am",
+  "place": "main-building-tower",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Every morning at 8, the Tower plays Texas’s official state song.",
+  "story": "That song is “Texas, Our Texas.” Despite what many students assume, “The Eyes of Texas” isn’t the state song.",
+  "tryIt": "Stand near the Tower at 8:00 AM game time.",
+  "sources": [
+   "https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/",
+   "https://alcalde.texasexes.org/2012/01/legendary-ut/"
+  ],
+  "verified": true,
+  "note": "2018 schedule; confirm it still holds."
+ },
+ {
+  "id": "tower-twin-peaks",
+  "place": "main-building-tower",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "then-vs-now",
+  "hook": "The Tower and the Capitol were Austin’s twin peaks. Now the Tower ranks 55th.",
+  "story": "At 307 feet the Tower edges the Capitol’s 302.64. For roughly 40 years they dominated the skyline. A 2026 UT News piece ranks the Tower 55th among Austin’s tallest buildings; the city’s tallest, Waterline, stands 1,025 feet.",
+  "sources": [
+   "https://news.utexas.edu/2026/09/01/ut-then-and-now/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "tower-library",
+  "place": "main-building-tower",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The Tower was a library, and library workers roller-skated to fetch books.",
+  "story": "The Main Building was designed as UT’s central library, with books cataloged across the Tower’s 27 floors. Requested books went down to the desk by dumbwaiter, and before the PCL opened in 1977, waits could run about half an hour.",
+  "sources": [
+   "https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/",
+   "https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "tower-clock",
+  "place": "main-building-tower",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "Each Tower clock face is more than 12 feet across.",
+  "story": "The Austin History Center lists the Tower at 307 feet and 59 feet square, with clock faces over 12 feet wide. Texas Monthly adds that the clock is covered in gold leaf.",
+  "sources": [
+   "https://library.austintexas.gov/ahc/favorite-25",
+   "https://www.texasmonthly.com/articles/the-ut-tower/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "tower-lighting",
+  "place": "main-building-tower",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "The Tower’s office lights can spell numbers: a 1 means a national title.",
+  "story": "UT lights the Tower for academic and athletic wins and for milestones. A 1 marks national championships, and the last two digits of a graduating class show up too. UT says the Tower was first lit during the 1937 football season.",
+  "tryIt": "Light the Tower yourself in the “Light the Tower” mission.",
+  "sources": [
+   "https://www.utexas.edu/about/longhorn-traditions",
+   "https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts"
+  ],
+  "verified": true,
+  "note": "Some outlets say the tradition began in 1947. UT’s own pages say 1937."
+ },
+ {
+  "id": "gone-to-texas",
+  "place": "main-building-tower",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "On the eve of their first class, thousands of new students pack the Tower’s front lawn.",
+  "story": "Gone to Texas is the official start of Longhorn life, and the night ends with the Tower lit, often with the new class’s graduation year in the windows, like 26 for the Class of 2026.",
+  "sources": [
+   "https://utexas.edu/node/34042",
+   "https://tower.utexas.edu/?p=37202",
+   "https://www.fox7austin.com/news/ut-austin-welcomes-new-students-annual-gone-texas-tradition"
+  ],
+  "verified": true
+ },
+ {
+  "id": "hex-rally",
+  "place": "main-mall",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Before the A&M game, Longhorns gather with red candles to hex the Aggies.",
+  "story": "The hex idea is older than the event, but the first official Hex Rally was held in 1986. After the rivalry resumed in 2024, the rally returned to the Tower’s Main Plaza.",
+  "sources": [
+   "https://news.utexas.edu/2026/11/22/texas-hexes/",
+   "https://news.utexas.edu/2010/11/22/twenty-five-years-of-texan-hexin",
+   "https://bleacherreport.com/articles/905500-ranking-the-greatest-all-time-traditions-in-longhorn-football-history"
+  ],
+  "verified": true,
+  "note": "Time and place change by year; the game has no calendar, so keep it generic."
+ },
+ {
+  "id": "hook-em-origin",
+  "place": "campus-wide",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Hook ’em Horns started as shadow puppets in a dorm room.",
+  "story": "In 1955, head cheerleader Harley Clark and his roommate H.K. Pitts found that two raised fingers made a decent longhorn shadow. Clark introduced the sign at a pep rally before the TCU game. Texas lost, but gained a tradition.",
+  "tryIt": "Press Q to throw up the horns.",
+  "sources": [
+   "https://utexas.edu/node/34042",
+   "https://eyesoftexas.utexas.edu/milestones/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "smokey-cannon",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Smokey the Cannon fires every time the Longhorns score.",
+  "story": "Built in 1953 by the university’s mechanical engineering lab, Smokey answered the shotgun blasts heard at Texas–OU games. Today the student-run Texas Cowboys fire it, and it sets off four 10-gauge shotgun shells at once.",
+  "sources": [
+   "https://utexas.edu/node/34042",
+   "https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts"
+  ],
+  "verified": true
+ },
+ {
+  "id": "big-bertha-origin",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Big Bertha, the Longhorn Band’s giant drum, was born at the University of Chicago.",
+  "story": "Chicago commissioned it in 1922. The Longhorn Band director bought it in 1954 and presented it to the next director in 1955. Atlas Obscura reports that atomic research had left it radioactive, and Purdue News says it was decontaminated before it came to Texas.",
+  "sources": [
+   "https://news.utexas.edu/?p=139496",
+   "https://www.atlasobscura.com/places/big-bertha-drum",
+   "https://www.purdue.edu/uns/html3month/020702.Matter.BBDhistory.html"
+  ],
+  "verified": true,
+  "note": "The radioactivity detail comes from Atlas Obscura plus Purdue News. Phrase it as “reportedly.”"
+ },
+ {
+  "id": "big-bertha-ii",
+  "place": "dkr-stadium",
+  "eras": [
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "Big Bertha II is just over 9.5 feet across and plays the lowest bass-drum note ever.",
+  "story": "It debuted at the October 15, 2022 game against Iowa State. The original drum was retired after more than 60 years in Texas.",
+  "sources": [
+   "https://news.utexas.edu/?p=139496",
+   "https://dallasnews.com/news/texas/2022/10/16/ut-debuted-its-new-record-size-bass-drum-what-does-that-mean-for-100-year-old-big-bertha",
+   "https://www.utexas.edu/about/longhorn-traditions"
+  ],
+  "verified": true
+ },
+ {
+  "id": "bevo-first",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The first Bevo cost $125 and debuted at Thanksgiving 1916.",
+  "story": "A UT alumnus bought the steer in 1916. He made his debut at the Thanksgiving game against Texas A&M, which Texas won 21–7.",
+  "sources": [
+   "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+   "https://www.aol.com/date-texas-history-bevo-makes-120253815.html",
+   "https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born"
+  ],
+  "verified": true
+ },
+ {
+  "id": "bevo-13-0",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "myth-vs-truth",
+  "hook": "Myth: Bevo’s name came from altering a “13-0” brand.",
+  "story": "Aggies did brand the steer “13-0” in February 1917, but UT’s own sources say the name Bevo was already in use in 1916. The brand didn’t create it.",
+  "sources": [
+   "https://alcalde.texasexes.org/2013/04/bevos-the-name",
+   "https://news.utexas.edu/2014/08/30/100-facts-about-bevo-for-bevo-xivs-100th-win",
+   "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him"
+  ],
+  "verified": true
+ },
+ {
+  "id": "bevo-banquet",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Bevo I ended up as the main course at a football banquet.",
+  "story": "After the 1919 season, with money tight, the steer was barbecued at a football banquet. Aggies were invited, and they went home with the side of the hide that still bore the “13-0” brand.",
+  "sources": [
+   "https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him",
+   "https://www.chronicle.com/article/contentment-thy-name-is-bevo/",
+   "https://www.si.com/college/vanderbilt/sec/history-of-the-sec-texas-longhorns"
+  ],
+  "verified": true
+ },
+ {
+  "id": "bevo-handlers",
+  "place": "dkr-stadium",
+  "eras": [
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "Bevo’s student handlers log about 600 hours a year caring for him.",
+  "story": "The Silver Spurs look after the steer, who lives on a 250-acre ranch at an undisclosed location. His birthday is celebrated at the Thanksgiving game, and he gets a bale of hay instead of cake.",
+  "sources": [
+   "https://news.utexas.edu/2014/08/30/100-facts-about-bevo-for-bevo-xivs-100th-win"
+  ],
+  "verified": true,
+  "note": "2014 article; figures may have changed."
+ },
+ {
+  "id": "stadium-memorial",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The stadium began as a memorial to Texans lost in World War I.",
+  "story": "Dedicated on Thanksgiving Day 1924 to the 198,520 Texans who served and the 5,280 who died, it was rededicated in 1977 to veterans of all wars. A veterans’ plaza at the northwest corner holds the original bronze tablet and a Doughboy statue.",
+  "tryIt": "Visit the veterans’ plaza at the stadium’s northwest corner.",
+  "sources": [
+   "https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us",
+   "https://news.utexas.edu/?p=169692",
+   "https://www.on3.com/teams/texas-longhorns/news/begin-the-centennial-celebration-of-darrell-k-royal-texas-memorial-stadium",
+   "https://library.austintexas.gov/ahc/favorite-4"
+  ],
+  "verified": true
+ },
+ {
+  "id": "stadium-then-now",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "then-vs-now",
+  "hook": "The 1924 stadium seated about 27,000. Today it’s among the nation’s largest.",
+  "story": "An overflow crowd of 33,000 packed the dedication game, with temporary bleachers added. The Texas Exes’ Alcalde calls today’s stadium the seventh-largest in America. Royal’s name was added in 1996.",
+  "sources": [
+   "https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us",
+   "https://library.austintexas.gov/ahc/favorite-4",
+   "https://alcalde.texasexes.org/2024/08/the-life-and-legacy-of-darrell-k-royal-texas-memorial-stadium-at-100-years"
+  ],
+  "verified": true,
+  "note": "Earlier names (War Memorial, Memorial, Texas Memorial) come from Wikipedia only; see README."
+ },
+ {
+  "id": "big-shootout",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969"
+  ],
+  "type": "human-story",
+  "hook": "In 1969, Texas trailed Arkansas 14–0 and still won the national title game.",
+  "story": "On December 6, 1969, No. 1 Texas beat No. 2 Arkansas 15–14 in Fayetteville. President Nixon watched, then presented Texas a plaque naming it national champion.",
+  "sources": [
+   "https://texaslonghorns.com/sports/2013/7/21/FB_0721131444",
+   "https://news.utexas.edu/2025/11/17/sec-connections-arkansas/",
+   "https://www.tpr.org/2019-12-06/the-1969-arkansas-texas-football-game-that-made-history"
+  ],
+  "verified": true,
+  "note": "One Wikipedia passage lists 21–17, which looks like the Cotton Bowl score. Use 15–14."
+ },
+ {
+  "id": "wishbone",
+  "place": "dkr-stadium",
+  "eras": [
+   "1969"
+  ],
+  "type": "human-story",
+  "hook": "Texas’s 1969 title run was powered by the Wishbone.",
+  "story": "Coach Darrell Royal and offensive coordinator Emory Bellard ran the Wishbone, a run-heavy formation that carried Texas through a long winning streak, including the 1969 championship.",
+  "sources": [
+   "https://amp.si.com/more-sports/2012/11/08/texas-coach-darrell-royal-dies",
+   "https://texaslonghorns.com/sports/2013/7/21/FB_0721131444",
+   "https://en.wikipedia.org/wiki/1969_Texas_Longhorns_football_team"
+  ],
+  "verified": true,
+  "note": "Bellard’s role is from Wikipedia; Royal and the Wishbone are from SI and Texas Athletics."
+ },
+ {
+  "id": "gregory-namesake",
+  "place": "gregory-gym",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Gregory Gym honors one of UT’s first 13 graduates.",
+  "story": "Thomas Watt Gregory earned his law degree in 1885, later served as U.S. Attorney General, and pushed for a new gym. It was dedicated April 12, 1930, for roughly $500,000.",
+  "sources": [
+   "https://utrecsports.org/facilities/gregory-gym-history",
+   "https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us"
+  ],
+  "verified": true
+ },
+ {
+  "id": "gregory-stage",
+  "place": "gregory-gym",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Gregory Gym has hosted boxing nights, Louis Armstrong and T.S. Eliot.",
+  "story": "For 46 years it was home to Longhorn basketball and swimming, until the Erwin Center and the Texas Swimming Center opened.",
+  "sources": [
+   "https://alcalde.texasexes.org/2012/02/the-birth-of-gregory-gym",
+   "https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us"
+  ],
+  "verified": true
+ },
+ {
+  "id": "union-1933",
+  "place": "texas-union",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The Texas Union was designed to be the campus’s “nerve center.”",
+  "story": "Thomas Watt Gregory believed students, ex-students and faculty needed one hub for their activities. That vision opened in 1933 as the Texas Union.",
+  "sources": [
+   "https://alcalde.texasexes.org/?p=74751"
+  ],
+  "verified": true,
+  "note": "Source snippet was truncated; confirm the opening year on the Union’s own history page."
+ },
+ {
+  "id": "pcl-opening",
+  "place": "pcl",
+  "eras": [
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The PCL opened August 29, 1977, just in time for the new class.",
+  "story": "Two years of planning and three of construction produced almost half a million square feet. It was projected to be the third-largest academic library building in the country, with seats for 3,000 readers.",
+  "sources": [
+   "https://texlibris.lib.utexas.edu/?p=5050",
+   "https://news.utexas.edu/?p=165087",
+   "https://crln.acrl.org/index.php/crlnews/article/view/22068/27985"
+  ],
+  "verified": true
+ },
+ {
+  "id": "pcl-texas-myth",
+  "place": "pcl",
+  "eras": [
+   "today"
+  ],
+  "type": "myth-vs-truth",
+  "hook": "Myth: the PCL was built in the shape of Texas.",
+  "story": "UT says no. The building’s “rhomboid” shape matches the McCombs business building across the street, completed the same year.",
+  "sources": [
+   "https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths",
+   "https://en.wikipedia.org/wiki/Perry%E2%80%93Casta%C3%B1eda_Library"
+  ],
+  "verified": true
+ },
+ {
+  "id": "tower-owl-myth",
+  "place": "main-building-tower",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "myth-vs-truth",
+  "hook": "Myth: the Tower looks like an owl because its architect went to Rice.",
+  "story": "UT calls it a myth. The Tower was designed by Paul Cret, a French-born architect trained at a Parisian school.",
+  "tryIt": "Look at the Tower from an angle and see if you spot the owl.",
+  "sources": [
+   "https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths",
+   "https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/",
+   "https://alcalde.texasexes.org/2012/01/legendary-ut/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "battle-oaks",
+  "place": "battle-oaks",
+  "eras": [
+   "1883",
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Three oaks near Whitis Avenue were already ancient when UT opened.",
+  "story": "The Battle Oaks are 250 to 300 years old. Legend says UT’s president guarded them with a shotgun in 1923; the record points to a judge who wrote that he’d come to Austin with one to save them.",
+  "sources": [
+   "https://facilitiesservices.utexas.edu/news/vaws-battle-oaks-preserving-living-legend",
+   "https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths",
+   "https://alcalde.texasexes.org/2012/01/legendary-ut/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "battle-hall",
+  "place": "battle-hall",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Battle Hall set UT’s look, and its architect was building a skyscraper at the same time.",
+  "story": "Cass Gilbert’s 1911 library established the red-tile, limestone Spanish Renaissance Revival style used across the old campus. He was also working on Manhattan’s Woolworth Building. In 2007 the AIA named Battle Hall one of America’s Top 150 Favorite Works of Architecture.",
+  "sources": [
+   "https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/",
+   "https://news.utexas.edu/2008/09/08/from-texas-pterosaur-to-gutenberg-bible-trove-of-university-treasures-will-delight-the-mind"
+  ],
+  "verified": true
+ },
+ {
+  "id": "gilbert-unpaid",
+  "place": "battle-hall",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "UT’s famous architect drew campus master plans for free.",
+  "story": "Gilbert submitted several plans for growing the campus but wasn’t paid for them. He earned commission only on finished buildings, and by 1922 UT had built just two.",
+  "sources": [
+   "https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "six-pack",
+  "place": "south-mall",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Students call the South Mall “the six-pack.”",
+  "story": "The nickname refers to the six buildings along it.",
+  "sources": [
+   "https://news.utexas.edu/2008/09/08/from-texas-pterosaur-to-gutenberg-bible-trove-of-university-treasures-will-delight-the-mind"
+  ],
+  "verified": true,
+  "note": "Source snippet was partly truncated; confirm the wording."
+ },
+ {
+  "id": "littlefield-fountain-origin",
+  "place": "littlefield-fountain",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The Littlefield Fountain began as a Confederate memorial design.",
+  "story": "Sculptor Pompeo Coppini warned the donor that a Confederate memorial would be resented, and the project became a World War I memorial to UT’s students and alumni who died in the war. It was dedicated April 29, 1933.",
+  "sources": [
+   "https://www.kut.org/austin/2015-08-12/the-long-controversial-history-of-uts-confederate-statues",
+   "https://sah-archipedia.org/node/47676",
+   "https://si.edu/object/siris_ari_21827",
+   "https://en.wikipedia.org/wiki/Littlefield_Fountain"
+  ],
+  "verified": true,
+  "note": "Handle with care and neutral tone. The dedication date is from Wikipedia and a photo caption; confirm."
+ },
+ {
+  "id": "littlefield-trust",
+  "place": "littlefield-fountain",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "A $250,000 trust paid for the fountain.",
+  "story": "Major George W. Littlefield, a Confederate officer turned banker and cattleman, set up the trust. The monument lists UT students and alumni killed in World War I, and its bronze centerpiece shows a ship’s bow.",
+  "sources": [
+   "https://sah-archipedia.org/node/47676",
+   "https://si.edu/object/siris_ari_21827",
+   "https://www.kut.org/austin/2015-08-12/the-long-controversial-history-of-uts-confederate-statues"
+  ],
+  "verified": true
+ },
+ {
+  "id": "ransom-photo",
+  "place": "harry-ransom-center",
+  "eras": [
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "The oldest surviving camera photograph took about eight hours to expose.",
+  "story": "Niépce’s heliograph, made around 1826–27 on a pewter plate, was rediscovered in 1952 and bought by UT in 1963. The Ransom Center says “earliest” is more accurate than “first,” since it wasn’t the first photograph ever made.",
+  "sources": [
+   "https://www.hrc.utexas.edu/niepce-heliograph/",
+   "https://sites.utexas.edu/ransomcentermagazine/2019/08/20/introducing-the-niepce-heliograph/",
+   "https://webarchive.library.unt.edu/web/20090117140653/http://www.hrc.utexas.edu/exhibitions/permanent"
+  ],
+  "verified": true,
+  "note": "HRC lists the heliograph as not on view April 15 to early July 2027."
+ },
+ {
+  "id": "ransom-gutenberg",
+  "place": "harry-ransom-center",
+  "eras": [
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "A Gutenberg Bible printed around 1450–55 is on display in the same lobby.",
+  "story": "It was printed in Mainz, Germany, and is the first substantial book printed from movable type on a press. The Ransom Center acquired its copy in 1978.",
+  "sources": [
+   "https://sites.utexas.edu/ransomcentermagazine/2013/02/28/new-websites-gutenberg-first-photograph/",
+   "https://sites.utexas.edu/ransomcentermagazine/2019/08/20/introducing-the-niepce-heliograph/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "pterosaur-find",
+  "place": "texas-memorial-museum",
+  "eras": [
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "A 22-year-old UT grad student found the largest flying creature ever known.",
+  "story": "In 1971, Douglas Lawson spotted a bone eroding out of a Big Bend arroyo during fieldwork. With professor Wann Langston Jr., he realized it came from a giant pterosaur with an estimated 36–39 foot wingspan. A replica soars in the museum’s Great Hall.",
+  "sources": [
+   "https://www.jsg.utexas.edu/txvp/collections/the-texas-pterosaur/",
+   "https://www.jsg.utexas.edu/news/2018/10/texas-pterosaur-flies-into-limelight-this-national-fossil-day/",
+   "https://www.nps.gov/bibe/learn/nature/pterosaur.htm"
+  ],
+  "verified": true,
+  "note": "Not yet discovered in the 1969 era; use it as a “coming in 1971” teaser there."
+ },
+ {
+  "id": "pterosaur-name",
+  "place": "texas-memorial-museum",
+  "eras": [
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Its name honors a feathered-serpent god, and a 1975 cover set its size against an airplane.",
+  "story": "Lawson named it Quetzalcoatlus after the Aztec deity. A 1975 issue of Science announced the discovery and showed it beside a Northrop flying-wing aircraft to convey its scale.",
+  "sources": [
+   "https://www.nps.gov/bibe/learn/nature/pterosaur.htm",
+   "https://www.jsg.utexas.edu/news/2018/10/texas-pterosaur-flies-into-limelight-this-national-fossil-day/"
+  ],
+  "verified": true
+ },
+ {
+  "id": "lbj-first",
+  "place": "lbj-library",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "The LBJ Library was the first presidential library on a university campus.",
+  "story": "Dedicated May 22, 1971, with Johnson and President Nixon attending, it was the largest and most expensive presidential library of its day. Barbecue was served to 3,000 guests.",
+  "sources": [
+   "https://comptroller.texas.gov/economy/economic-data/library/2024/lbj.php",
+   "https://www.lbjlibrary.org/history",
+   "https://cbsaustin.com/news/local/gallery/tbt-at-50-the-lbj-library-remains-one-of-president-johnsons-lasting-legacies-in-austin?photo=1"
+  ],
+  "verified": true,
+  "note": "Under construction in the 1969 era (opened 1971)."
+ },
+ {
+  "id": "lbj-oval",
+  "place": "lbj-library",
+  "eras": [
+   "today"
+  ],
+  "type": "human-story",
+  "hook": "Lady Bird Johnson pushed for an exact replica of the Oval Office.",
+  "story": "The library’s 7/8-scale Oval Office is decorated as it was during LBJ’s presidency and remains a crowd favorite.",
+  "sources": [
+   "https://prologue.blogs.archives.gov/2015/10/23/lady-bird-johnson-the-mastermind-behind-the-lbj-presidential-library/",
+   "https://cbsaustin.com/news/local/gallery/tbt-at-50-the-lbj-library-remains-one-of-president-johnsons-lasting-legacies-in-austin?photo=1"
+  ],
+  "verified": true
+ },
+ {
+  "id": "longhorn-lights",
+  "place": "the-drag",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "Longhorn Lights: 400,000 bulbs and 24 oak trees synced to the band.",
+  "story": "The holiday light show launched in November 2023 along Guadalupe between 21st and 24th Streets, with 24 heritage oaks lit in burnt orange and white in sync with Longhorn Band music.",
+  "sources": [
+   "https://www.fox7austin.com/news/ut-austin-longhorn-lights-holidays"
+  ],
+  "verified": true,
+  "note": "Launched in 2023. Confirm it still runs and its hours before showing a schedule."
+ },
+ {
+  "id": "white-squirrels",
+  "place": "campus-wide",
+  "eras": [
+   "today"
+  ],
+  "type": "tradition",
+  "hook": "See a white squirrel on your way to an exam and you’ll supposedly ace it.",
+  "story": "The tradition says a white squirrel means an A. UT points out the cream-colored squirrels aren’t albinos; they’re a blond variation of the fox squirrel.",
+  "tryIt": "Spot a white squirrel on campus.",
+  "sources": [
+   "https://news.utexas.edu/?p=138548",
+   "https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts"
+  ],
+  "verified": true
+ },
+ {
+  "id": "jester-big",
+  "place": "jester-center",
+  "eras": [
+   "1969",
+   "today"
+  ],
+  "type": "surprising-number",
+  "hook": "Jester Center was the largest building in Austin when it opened in 1969.",
+  "story": "The complex fills an entire city block and was the largest building project in UT history.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jester_Center"
+  ],
+  "verified": false,
+  "note": "Wikipedia only. Find a UT source before shipping."
+ },
+ {
+  "id": "tower-restoration",
+  "place": "main-building-tower",
+  "eras": [
+   "today"
+  ],
+  "type": "then-vs-now",
+  "hook": "Right now, the real Tower is wrapped in scaffolding for a historic restoration.",
+  "story": "UT enclosed the Tower in scaffolding and covered the Main Building with a decorative wrap so crews can restore it safely.",
+  "sources": [
+   "https://news.utexas.edu/?p=168492",
+   "https://news.utexas.edu/2025/12/19/tower-by-the-numbers/"
+  ],
+  "verified": true,
+  "note": "Time-sensitive. Confirm current status. Consider an optional “scaffolding” toggle in the Today era."
+ }
 ]

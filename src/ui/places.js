@@ -1,3 +1,4 @@
+import {slugFor,factsFor} from '../data/content.js'
 import {HISTORY,storyKey} from '../data/history.js'
 import { heightAt } from '../world/elevation.js'
 import { approachAt } from '../world/approaches.js'
@@ -52,7 +53,17 @@ export function createPlaces(data, collision, player) {
     const search = normalize([ref, display, name, HISTORY[story]?.names?.[data.era.id]?nameOf(building):'', tags.alt_name, tags.loc_name, building.eraName?'':aliases[landmark]].join(' '))
     places.push({name: display, x, z, ref, search, building, landmark})
   }
-  for(const place of places)place.story=storyKey(place.building,place.name)
+  // Guadalupe between 21st and 24th is a corridor rather than an OSM building.
+  if(data.era.id!=='1883'){
+    const drag={name:'The Drag',x:-226,z:57,search:'the drag guadalupe street',
+      area:{rings:[[[-224,-163],[-195,-160],[-233,272],[-262,270]]]}}
+    places.push(drag)
+    zones.push(drag)
+  }
+  for(const place of places){
+    place.story=storyKey(place.building,place.name)
+    if(!place.story&&place.area&&factsFor(place.name,data.era.id).length)place.story=slugFor(place.name)
+  }
   const future=[]
   for(const building of data.future){
     const name=nameOf(building)

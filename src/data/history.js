@@ -1,4 +1,4 @@
-// PHASE 3 · Public history content. This module is the only source for the cards.
+// PHASE 3 · Public history content. The earlier timelines supplement the content pack.
 // A card cites its heading, date and description in sources. Each timeline row
 // is [display year, original text, ...supporting URLs]. A variant replaces a
 // row in just one era. The first row previews a future site unless overridden.
@@ -220,7 +220,7 @@ export const HISTORY = {
       [2009,'A new memorial plaza opened at the northwest corner on Veterans Day.',s.stadium]
     ],{variants:{1969:{
       1:[1969,'Look down at the field. This is the first year the Longhorns play on artificial turf here.',s.stadiumField],
-      2:[1996,'The Texas Memorial Stadium of this visit will eventually add coach Darrell K Royal’s name.',s.stadium]
+      2:[1996,'Memorial Stadium will eventually add coach Darrell K Royal’s name.',s.stadium]
     }}}),
   mca: card('Moody Center',2022,'Basketball and big concert tours share this arena on the east side of campus.',
     [s.arena,s.moodyGift],[

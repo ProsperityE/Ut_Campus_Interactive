@@ -22,7 +22,7 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 | Space | Jump on foot or hop on a bicycle |
 | Drag, scroll | Orbit, zoom |
 | E | Follow the prompt to chat, read, begin a challenge, enter a mission or borrow a ride. Orange **i** markers always open history. |
-| Q | Hook ’em! Cheer in a new area, recruit a crowd or call back your herd. |
+| Q | Wave in 1883 or give the Hook ’em sign in 1969 and Today. Cheer in a new area, recruit a crowd or call back your herd. |
 | J | Open your Campus Journal, see medals and stamps, equip blankets or reset local progress. |
 | P | Pause for a photo. Drag to orbit, scroll to zoom, select a filter and save a captioned PNG. |
 | M or minimap | Open the campus map. Select a landmark or search result for **Set waypoint** and **Teleport here**. Click open ground to drop a pin. Drag to pan and scroll to zoom. |
@@ -33,15 +33,16 @@ In Windows PowerShell you can use `npm.cmd ci` and `npm.cmd run dev`. Open the a
 
 ## Campus Spirit
 
-Press **J** to pick a mission from **Traditions restored**. Light the Tower works in 1969 and Today. Play Hex Rally and Gone to Texas on the mall in Today, navigate the crosswalk in Late for Class, or visit 1883 for Opening Day and Time Courier. The bike and scooter dashes are optional. The mission scripts and challenges are fictional. [Mission sources](src/data/missions.js), [game references](src/data/activities.js) and [32 story cards](src/data/facts.json) distinguish the historical details.
+Press **J** to pick a mission from **Traditions restored**. Light the Tower works in 1969 and Today. Play Hex Rally and Gone to Texas on the mall in Today, navigate the crosswalk in Late for Class, or visit 1883 for Opening Day and Time Courier. The bike and scooter dashes are optional. The mission scripts and challenges are fictional. [Mission sources](src/data/missions.js), [game references](src/data/activities.js) and [story cards](src/data/facts.json) distinguish the historical details.
 
-A new mission medal gives 20 Spirit, a stamp gives 6, a new conversation gives 4, a star gives 3 and a discovery or cheer in a new area gives 2. At 10, 40, 90 and 160 Spirit the mall adds banners, a band, Game Day crowds and fireworks controls. Use the **Visit** buttons in the journal. In 1883, the celebrations are simpler. Solve the window puzzle for early access to the Tower lighting controls. Approach the plaza and press **E**.
+A new mission medal gives 20 Spirit, a stamp gives 6, a new conversation gives 4, a star gives 3 and a discovery or cheer in a new area gives 2. Some students ask a follow-up question. The first answer you choose earns its listed bonus of 0 to 2 Spirit. You can try another answer later without changing that reward. At 10, 40, 90 and 160 Spirit the mall adds banners, a band, Game Day crowds and fireworks controls. Use the **Visit** buttons in the journal. In 1883, the celebrations are simpler. Solve the window puzzle for early access to the Tower lighting controls. Approach the plaza and press **E**.
 
 Choose **Customize Bevo** on the title or pause screen. The wardrobe shows how to earn locked items. **Wear it** saves changes locally. Look for the mint activity markers at the stadium, Gregory Gym, Bass Concert Hall and Turtle Pond for four skill games. The music is original.
 
 ## What to try
 
 - **Explore.** Ride or walk up to a building. Your first visit in each era counts toward the total. An eight-second card unlocks a fact in the journal. Select **Next goal** for guidance.
+- **Read and chat.** Select **Tell me more** or **Reveal the truth** to expand a fact. Use the arrows to browse that place’s other cards. **Open history** shows the timeline and sources. Click a speech bubble or follow the **E** prompt to chat. A related card can appear when you leave. Revisit conversations in **J → Overheard**.
 - **Race.** Choose a gold flag or mission in the map. Follow the mint checkpoints and the arrow. Gold, silver and bronze times are on the briefing. Fast travel ends the run. Time Courier requires you to change eras after pickup. Press **E** at the prompt or use the era buttons.
 - **Collect.** Find 60 stars. Eight appear across all three eras and count once. Dotted search areas unlock at 30. A keyboard or pointer gesture enables the pickup sound.
 - **Play.** Look for mint diamonds or select **Pin activity** on a landmark. These fictional activities award journal stamps. The 25 achievements unlock three additional blanket colors. Progress saves in this browser on this site. Changing the server address or clearing site data can make that save unavailable.
@@ -57,7 +58,7 @@ On touchscreens, steer with the joystick, push forward to gallop and drag the sc
 
 ## Traveling through time
 
-Start on the South Mall in Today. Face the Tower, press **Shift + 1** to visit Old Main under construction, then **N** to see the gas lamps. In **1969**, head to Speedway for two-way traffic or use **T** to visit Texas Memorial Stadium. Return with **Shift + 3** to see the expanded bowl and pedestrian mall.
+Start on the South Mall in Today. Face the Tower, press **Shift + 1** to visit Old Main under construction, then **N** to see the gas lamps. In **1969**, head to Speedway for two-way traffic or use **T** to visit Memorial Stadium. Return with **Shift + 3** to see the expanded bowl and pedestrian mall.
 
 Changing era keeps Bevo at the same coordinates and adjusts his height. If a building occupies that spot, he moves to nearby open ground. The map, minimap, search and travel list switch together and clear the previous waypoint. Walk toward a future landmark to see its footprint and expected year. The first visit to each era prepares its scenery, which can take a moment.
 
@@ -67,7 +68,16 @@ Use a current Chrome or Edge browser with WebGL 2 and hardware acceleration enab
 
 Open [the Round B gallery](screenshots/round-b/index.html) directly in a browser. With Vite running on port 5173 and Python Playwright and Chromium installed, run `python3 tools/round-b.py 7` to capture it again. Use 1 through 6 for focused checks. Run `node tools/test-contests.mjs` to exercise the four skill games from their visual cues. After a build, `node tools/test-routes.mjs` and `node tools/test-stars.mjs` check route clearance and reachability.
 
-For new dialogue, append objects to [npc-lines.json](src/data/npc-lines.json). Era strings are `1883`, `1969` and `today`. Optional conditions use place keys from history, morning, day, evening or night and a minimum tier from 0 to 4. The five voice tags are inventor, poet, snacker, navigator and optimist. The gear tag requires a customized look. A followUp is the response to “Go on…”. Keep each id stable for saved conversations. All seed lines are fictional.
+## Content pack
+
+[The loader](src/data/content.js) reads [50 facts](src/data/facts.json) and [165 student lines](src/data/npc-lines.json). The default game includes 48 facts and 164 lines before era and context checks. Append `?unverified=1` to the site URL to review the other two cards and one line. Reload without the flag to hide them, including in Overheard. The filter controls display. Both JSON files ship in the client bundle.
+
+- Keep IDs stable. A fact has a place slug, `eras`, a type, a hook, a story, optional `tryIt`, source URLs and a verification flag. The earlier history timelines still supply dates, milestones and coverage for places outside the pack.
+- A student line uses `era`, `archetype`, `places`, `timeOfDay`, `spiritMin` and an optional `trigger`. Empty place or time lists match anywhere or anytime. The five periods begin at 06:00, 11:00, 14:00, 18:00 and 21:00. The game has no seasons.
+- `{playerName}` uses the wardrobe name tag. Each `followUp` contains an NPC prompt and choices with labels, replies and Spirit deltas. A `factId` links to an eligible card in the conversation’s era. Editorial notes stay out of the interface.
+- Run `node tools/test-content.mjs` after conversion to check the data against all three campuses. With Vite running on port 5173, `python3 tools/test-content.py` exercises the cards, choices, journal and review flag in Chromium.
+
+## Earlier galleries
 
 The [Round A viewer](screenshots/round-a/index.html) and `tools/round-a.py` document the earlier game at `43690bb`.
 

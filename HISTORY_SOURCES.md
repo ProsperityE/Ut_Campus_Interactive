@@ -8,6 +8,59 @@ A **UT record** year is the university directory’s “UT Building Since” val
 
 The earlier [Phase 1 notes](https://github.com/ProsperityE/Ut_Campus_Interactive/blob/d42c4c4aac0426d4882ae66d0fde40c4eb3bebc8/src/data/history.js) remain in the project history for comparison. The current cards use the sources below.
 
+## Content pack
+
+These [fact cards](src/data/facts.json) appear in the default game. Each card links to its sources in the history panel. Student conversations with a related card use its ID. The separate timelines follow this list.
+
+- **founding-day** · 1883, 1969, today · [utexas.edu](https://www.utexas.edu/about/history) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/02/uts-first-portrait) · [tarlton.law.utexas.edu](https://tarlton.law.utexas.edu/ut-law-buildings/temporary-capitol)
+- **town-cow-fence** · 1883 · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/02/uts-first-portrait)
+- **forty-acres** · 1883, 1969, today · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/02/uts-first-portrait)
+- **athens-southwest** · 1883 · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/02/uts-first-portrait) · [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
+- **equal-terms** · 1883 · [catalog.utexas.edu](https://catalog.utexas.edu/general-information/the-university/historical-sketch/)
+- **cornerstone-1882** · 1883, 1969, today · [utexas.edu](https://www.utexas.edu/about/history)
+- **tower-bells** · today · [UT News](https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/) · [UT News](https://news.utexas.edu/2025/12/19/tower-by-the-numbers/)
+- **bells-elevator** · today · [UT News](https://news.utexas.edu/2025/12/19/tower-by-the-numbers/)
+- **tower-8am** · today · [UT News](https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/01/legendary-ut/)
+- **tower-twin-peaks** · 1969, today · [UT News](https://news.utexas.edu/2026/09/01/ut-then-and-now/)
+- **tower-library** · 1969, today · [UT News](https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/) · [UT News](https://news.utexas.edu/2026/06/15/the-librarys-heyday-1933-1977/)
+- **tower-clock** · 1969, today · [library.austintexas.gov](https://library.austintexas.gov/ahc/favorite-25) · [texasmonthly.com](https://www.texasmonthly.com/articles/the-ut-tower/)
+- **tower-lighting** · 1969, today · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions) · [UT News](https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts)
+- **gone-to-texas** · today · [utexas.edu](https://utexas.edu/node/34042) · [tower.utexas.edu](https://tower.utexas.edu/?p=37202) · [fox7austin.com](https://www.fox7austin.com/news/ut-austin-welcomes-new-students-annual-gone-texas-tradition)
+- **hex-rally** · today · [UT News](https://news.utexas.edu/2026/11/22/texas-hexes/) · [UT News](https://news.utexas.edu/2010/11/22/twenty-five-years-of-texan-hexin) · [bleacherreport.com](https://bleacherreport.com/articles/905500-ranking-the-greatest-all-time-traditions-in-longhorn-football-history)
+- **hook-em-origin** · 1969, today · [utexas.edu](https://utexas.edu/node/34042) · [eyesoftexas.utexas.edu](https://eyesoftexas.utexas.edu/milestones/)
+- **smokey-cannon** · 1969, today · [utexas.edu](https://utexas.edu/node/34042) · [UT News](https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts)
+- **big-bertha-origin** · 1969, today · [UT News](https://news.utexas.edu/?p=139496) · [atlasobscura.com](https://www.atlasobscura.com/places/big-bertha-drum) · [purdue.edu](https://www.purdue.edu/uns/html3month/020702.Matter.BBDhistory.html)
+- **big-bertha-ii** · today · [UT News](https://news.utexas.edu/?p=139496) · [dallasnews.com](https://dallasnews.com/news/texas/2022/10/16/ut-debuted-its-new-record-size-bass-drum-what-does-that-mean-for-100-year-old-big-bertha) · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions)
+- **bevo-first** · 1969, today · [kut.org](https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him) · [aol.com](https://www.aol.com/date-texas-history-bevo-makes-120253815.html) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2011/11/thanksgiving-1916-the-bevo-tradition-is-born)
+- **bevo-13-0** · 1969, today · [alcalde.texasexes.org](https://alcalde.texasexes.org/2013/04/bevos-the-name) · [UT News](https://news.utexas.edu/2014/08/30/100-facts-about-bevo-for-bevo-xivs-100th-win) · [kut.org](https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him)
+- **bevo-banquet** · 1969, today · [kut.org](https://www.kut.org/austin/2016-08-31/a-century-ago-longhorn-fans-hated-bevo-and-eventually-barbecued-him) · [chronicle.com](https://www.chronicle.com/article/contentment-thy-name-is-bevo/) · [si.com](https://www.si.com/college/vanderbilt/sec/history-of-the-sec-texas-longhorns)
+- **bevo-handlers** · today · [UT News](https://news.utexas.edu/2014/08/30/100-facts-about-bevo-for-bevo-xivs-100th-win)
+- **stadium-memorial** · 1969, today · [alcalde.texasexes.org](https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us) · [UT News](https://news.utexas.edu/?p=169692) · [on3.com](https://www.on3.com/teams/texas-longhorns/news/begin-the-centennial-celebration-of-darrell-k-royal-texas-memorial-stadium) · [library.austintexas.gov](https://library.austintexas.gov/ahc/favorite-4)
+- **stadium-then-now** · 1969, today · [alcalde.texasexes.org](https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us) · [library.austintexas.gov](https://library.austintexas.gov/ahc/favorite-4) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2024/08/the-life-and-legacy-of-darrell-k-royal-texas-memorial-stadium-at-100-years)
+- **big-shootout** · 1969 · [texaslonghorns.com](https://texaslonghorns.com/sports/2013/7/21/FB_0721131444) · [UT News](https://news.utexas.edu/2025/11/17/sec-connections-arkansas/) · [tpr.org](https://www.tpr.org/2019-12-06/the-1969-arkansas-texas-football-game-that-made-history)
+- **wishbone** · 1969 · [amp.si.com](https://amp.si.com/more-sports/2012/11/08/texas-coach-darrell-royal-dies) · [texaslonghorns.com](https://texaslonghorns.com/sports/2013/7/21/FB_0721131444) · [en.wikipedia.org](https://en.wikipedia.org/wiki/1969_Texas_Longhorns_football_team)
+- **gregory-namesake** · 1969, today · [utrecsports.org](https://utrecsports.org/facilities/gregory-gym-history) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us)
+- **gregory-stage** · 1969, today · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/02/the-birth-of-gregory-gym) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2021/09/the-places-where-weve-rooted-for-the-longhorns-and-how-much-they-mean-to-us)
+- **union-1933** · 1969, today · [alcalde.texasexes.org](https://alcalde.texasexes.org/?p=74751)
+- **pcl-opening** · today · [texlibris.lib.utexas.edu](https://texlibris.lib.utexas.edu/?p=5050) · [UT News](https://news.utexas.edu/?p=165087) · [crln.acrl.org](https://crln.acrl.org/index.php/crlnews/article/view/22068/27985)
+- **pcl-texas-myth** · today · [UT News](https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths) · [en.wikipedia.org](https://en.wikipedia.org/wiki/Perry%E2%80%93Casta%C3%B1eda_Library)
+- **tower-owl-myth** · 1969, today · [UT News](https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths) · [UT News](https://news.utexas.edu/2018/10/04/whats-the-story-behind-the-tower/) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/01/legendary-ut/)
+- **battle-oaks** · 1883, 1969, today · [facilitiesservices.utexas.edu](https://facilitiesservices.utexas.edu/news/vaws-battle-oaks-preserving-living-legend) · [UT News](https://news.utexas.edu/2007/09/19/the-truth-behind-the-universitys-myths) · [alcalde.texasexes.org](https://alcalde.texasexes.org/2012/01/legendary-ut/)
+- **battle-hall** · 1969, today · [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/) · [UT News](https://news.utexas.edu/2008/09/08/from-texas-pterosaur-to-gutenberg-bible-trove-of-university-treasures-will-delight-the-mind)
+- **gilbert-unpaid** · 1969, today · [UT News](https://news.utexas.edu/2026/10/21/battle-hall-the-source-of-our-style/)
+- **six-pack** · today · [UT News](https://news.utexas.edu/2008/09/08/from-texas-pterosaur-to-gutenberg-bible-trove-of-university-treasures-will-delight-the-mind)
+- **littlefield-fountain-origin** · 1969, today · [kut.org](https://www.kut.org/austin/2015-08-12/the-long-controversial-history-of-uts-confederate-statues) · [sah-archipedia.org](https://sah-archipedia.org/node/47676) · [si.edu](https://si.edu/object/siris_ari_21827) · [en.wikipedia.org](https://en.wikipedia.org/wiki/Littlefield_Fountain)
+- **littlefield-trust** · 1969, today · [sah-archipedia.org](https://sah-archipedia.org/node/47676) · [si.edu](https://si.edu/object/siris_ari_21827) · [kut.org](https://www.kut.org/austin/2015-08-12/the-long-controversial-history-of-uts-confederate-statues)
+- **ransom-photo** · today · [hrc.utexas.edu](https://www.hrc.utexas.edu/niepce-heliograph/) · [sites.utexas.edu](https://sites.utexas.edu/ransomcentermagazine/2019/08/20/introducing-the-niepce-heliograph/) · [webarchive.library.unt.edu](https://webarchive.library.unt.edu/web/20090117140653/http://www.hrc.utexas.edu/exhibitions/permanent)
+- **ransom-gutenberg** · today · [sites.utexas.edu](https://sites.utexas.edu/ransomcentermagazine/2013/02/28/new-websites-gutenberg-first-photograph/) · [sites.utexas.edu](https://sites.utexas.edu/ransomcentermagazine/2019/08/20/introducing-the-niepce-heliograph/)
+- **pterosaur-find** · today · [jsg.utexas.edu](https://www.jsg.utexas.edu/txvp/collections/the-texas-pterosaur/) · [jsg.utexas.edu](https://www.jsg.utexas.edu/news/2018/10/texas-pterosaur-flies-into-limelight-this-national-fossil-day/) · [nps.gov](https://www.nps.gov/bibe/learn/nature/pterosaur.htm)
+- **pterosaur-name** · today · [nps.gov](https://www.nps.gov/bibe/learn/nature/pterosaur.htm) · [jsg.utexas.edu](https://www.jsg.utexas.edu/news/2018/10/texas-pterosaur-flies-into-limelight-this-national-fossil-day/)
+- **lbj-first** · 1969, today · [comptroller.texas.gov](https://comptroller.texas.gov/economy/economic-data/library/2024/lbj.php) · [lbjlibrary.org](https://www.lbjlibrary.org/history) · [cbsaustin.com](https://cbsaustin.com/news/local/gallery/tbt-at-50-the-lbj-library-remains-one-of-president-johnsons-lasting-legacies-in-austin?photo=1)
+- **lbj-oval** · today · [prologue.blogs.archives.gov](https://prologue.blogs.archives.gov/2015/10/23/lady-bird-johnson-the-mastermind-behind-the-lbj-presidential-library/) · [cbsaustin.com](https://cbsaustin.com/news/local/gallery/tbt-at-50-the-lbj-library-remains-one-of-president-johnsons-lasting-legacies-in-austin?photo=1)
+- **longhorn-lights** · today · [fox7austin.com](https://www.fox7austin.com/news/ut-austin-longhorn-lights-holidays)
+- **white-squirrels** · today · [UT News](https://news.utexas.edu/?p=138548) · [UT News](https://news.utexas.edu/2013/10/07/the-truth-about-bevo-and-9-more-ut-facts)
+- **tower-restoration** · today · [UT News](https://news.utexas.edu/?p=168492) · [UT News](https://news.utexas.edu/2025/12/19/tower-by-the-numbers/)
+
 ## The University of Texas at Austin
 
 Founded 1883 · The nickname “Forty Acres” comes from the size of UT’s original campus. [tower.utexas.edu](https://tower.utexas.edu/history/) · [utexas.edu](https://www.utexas.edu/about/longhorn-traditions)
@@ -221,7 +274,7 @@ Built 1924 · The home of Longhorn football started as a memorial to Texans who 
 - **1996** UT added the name of Darrell K Royal, the coach who led Texas to three national championships. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
 - **2009** A new memorial plaza opened at the northwest corner on Veterans Day. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
 - **1969 visit · 1969** Look down at the field. This is the first year the Longhorns play on artificial turf here. [UT News](https://news.utexas.edu/2014/08/28/video-day-in-the-life-of-dkr-stadium/)
-- **1969 visit · 1996** The Texas Memorial Stadium of this visit will eventually add coach Darrell K Royal’s name. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
+- **1969 visit · 1996** Memorial Stadium will eventually add coach Darrell K Royal’s name. [UT News](https://news.utexas.edu/2026/11/11/honoring-those-who-served-veteran-landmarks-and-resources-at-ut/)
 
 ## Moody Center
 

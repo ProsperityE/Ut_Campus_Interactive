@@ -1,4 +1,4 @@
-import {factFor} from './facts.js'
+import {factFor,factById,placeForFact,lineById,formatLine} from '../data/content.js'
 import {tiers} from './spirit.js'
 import {eraName,placeId,cardFor} from './discovery.js'
 import {stars} from '../data/stars.js'
@@ -110,7 +110,7 @@ export function journal(g,defaults){
         for(const p of found){
           const card=cardFor(p)
           const fact=factFor(p.story,era)
-          const detail=fact?fact.hook+' '+fact.story:card.desc
+          const detail=fact?.hook??card.desc
           row(p.name,detail,'Read',()=>g.history.show(p,era))
         }
       }
@@ -126,8 +126,17 @@ export function journal(g,defaults){
         for(const item of items)element('span',s.stars.includes(item.id)?'★':'☆',band)
       }
     }else if(i===3){
-      row('Things you hear on campus','Talk with students to save their best lines and gain 4 Spirit per new story.')
-      for(const line of s.overheard)row(line.text,eraName(line.era)+' · '+line.voice+(line.reply?' — '+line.reply:''))
+      row('Things you hear on campus','Gain 4 Spirit per new conversation. Your first reply can earn up to 2 more.')
+      for(const entry of s.overheard){
+        const line=lineById(entry.id,entry.era)
+        if(!line)continue
+        const fact=factById(line.factId,entry.era)
+        const reply=line.followUp?.choices[entry.choice]?.reply
+        const get=text=>formatLine(text,entry.playerName)
+        const place=fact&&placeForFact({places:discover.all[entry.era]},fact,entry.era)
+        row(get(line.text),eraName(entry.era)+' · '+entry.voice+(reply?' — '+get(reply):''),
+          place?'Read fact':null,place?()=>g.history.show(place,entry.era,fact.id):null)
+      }
     }else if(i===4){
       for(const era of eras){
         row(eraName(era)+(s.eras.includes(era)?' · Visited':' · Unexplored'),
@@ -181,6 +190,7 @@ export function journal(g,defaults){
     g.save=defaults()
     g.spirit.reset()
     g.wardrobe.apply()
+    g.students.sync()
     g.discovery.reset()
     g.stars.sync()
     g.persist()

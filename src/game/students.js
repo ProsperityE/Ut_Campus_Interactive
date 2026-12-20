@@ -1,21 +1,19 @@
 import {Vector3} from 'three'
-import lines from '../data/npc-lines.json'
+import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
+import {choose,cues,speaker,talk} from './dialogue.js'
+import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
-import {note} from './music.js'
 import './students.css'
 
-const voices={
-  inventor:['The inventor','Offer to be a test pilot','My insurance only covers pencils.'],
-  poet:['The poet','Recite a single moo','That last stanza gave me goosebumps.'],
-  snacker:['The snack scout','Offer a bite of grass','A field salad! Locally sourced.'],
-  navigator:['The navigator','Point both horns north','Two arrows! That’s twice as helpful.'],
-  optimist:['The optimist','Attempt a hoof five','Perfect form. Let’s try that with all four.']
-}
 const $=id=>document.getElementById(id)
 const limits={low:12,medium:24,high:38}
-function paths(g){
+function paths(g,sites){
   const list=[]
+  function add(a,b,dx,dz){
+    list.push({id:list.length,a,b,dx,dz,x:a+dx/2,z:b+dz/2,length:Math.hypot(dx,dz),
+      heading:Math.atan2(dx,dz),wave:0})
+  }
   for(const {tags,points} of g.data.lines){
     if(!['path','pedestrian','footway','living_street'].includes(tags.highway)||tags.footway==='crossing'||tags.access==='private')continue
     for(let j=1;j<points.length;j++){
@@ -24,35 +22,21 @@ function paths(g){
       const n=Math.ceil(d/30)
       for(let k=0;k<n;k++){
         const dx=(u-x)/n,dz=(v-z)/n
-        const a=x+k*dx,b=z+k*dz,id=list.length
-        list.push({id,a,b,dx,dz,x:a+dx/2,z:b+dz/2,length:d/n,
-          heading:Math.atan2(dx,dz),key:Object.keys(voices)[id%5],wave:0})
+        add(x+k*dx,z+k*dz,dx,dz)
       }
     }
   }
-  return list
-}
-function choose(g,c){
-  const hour=g.sky.clock.hour
-  const tod=hour<6||hour>=20?'night':hour<11?'morning':hour<17?'day':'evening'
-  const o=g.save.outfit,custom=o.hat||o.wrap||o.tips||o.text||o.tag||g.save.blanket
-  const places=g.catalog.places.filter(p=>p.story).sort((a,b)=>distance(a,c)-distance(b,c))
-  const place=places[0]
-  let pick,best=-Infinity
-  const heard=new Set(g.save.overheard.map(l=>l.id))
-  for(const line of lines){
-    if(!line.era.some(e=>String(e)===g.id)||line.spiritMin>g.spirit.tier)continue
-    if(line.timeOfDay.length&&!line.timeOfDay.includes(tod))continue
-    if(line.places.length&&(!place||distance(place,c)>110||!line.places.includes(place.story)&&!line.places.includes(place.name)))continue
-    const voice=line.topics.find(t=>voices[t])
-    if(voice&&voice!==c.key)continue
-    const gear=line.topics.includes('gear')
-    if(gear&&!custom)continue
-    const score=Math.random()*2+Number(!!line.places.length)*5+Number(gear)*2+line.spiritMin*.4+
-      Number(!!line.timeOfDay.length)*1.7-Number(heard.has(line.id))*10
-    if(score>best){pick=line;best=score}
+  // In 1969 the surviving paths stop in the historic core. Give students
+  // outside it short walks across the door apron, subject to select's checks.
+  if(g.id==='1969')for(const site of sites){
+    const door=site.building?.doors?.find(d=>d.main)
+    if(!door||list.some(c=>distance(c,door)<40))continue
+    const {x,z,nx,nz}=door
+    for(const d of [7,13]){
+      add(x+nx*d-6*nz,z+nz*d+6*nx,nz*12,-nx*12)
+    }
   }
-  return pick
+  return list
 }
 function distance(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
 
@@ -60,51 +44,31 @@ export function students(g){
   const cast=actors(g,40),pos=new Vector3()
   const bubble=$('quip'),chat=$('chat')
   let routes=[],active=[],near,last=-1,anchor,revision
+  let sites=[],mission,signature,refreshAt=0
+  const recent=[]
   function sync(){
-    routes=paths(g)
+    const slugs=new Set(dialogue.filter(l=>l.era.includes(g.id)).flatMap(l=>l.places))
+    sites=g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
+    routes=paths(g,sites)
+    recent.length=0
+    mission=null
+    const early=g.id==='1883'
+    $('hook').querySelector('span').textContent=early?'Wave':'Hook ’em!'
+    $('salute').textContent=early?'Wave!':'🤘 Hook ’em!'
+    document.querySelector('#controls .gesture').textContent=early?'Wave':'Hook ’em'
     active=[];last=-1;near=null
     cast.begin();cast.end()
     bubble.hidden=true
   }
-  function talk(c){
-    const [voice,choice,reply]=voices[c.key],line=c.line
-    const response=$('response')
-    $('speaker').textContent=voice+' · '+(g.id==='today'?'Today':g.id)
-    $('quip-text').textContent=line.text
-    response.hidden=true
-    $('joke').textContent=choice
-    $('answers').hidden=false
-    $('leave').hidden=true
-    const answer=(joke)=>{
-      response.textContent=joke?reply:line.followUp||reply
-      response.hidden=false
-      $('answers').hidden=true
-      $('leave').hidden=false
-      $('leave').focus()
-      if(!g.save.overheard.some(s=>s.id===line.id)){
-        g.save.overheard.unshift({id:line.id,text:line.text,era:g.id,voice,reply:response.textContent})
-        g.persist()
-        g.spirit.refresh()
-        $('leave').textContent='Saved in Overheard · +4 Spirit'
-        note(550)
-      }else $('leave').textContent='See you around!'
-    }
-    $('joke').onclick=()=>answer(true)
-    $('ask').onclick=()=>answer(false)
-    $('leave').onclick=()=>chat.close()
-    chat.onclose=()=>{
-      c.line=null;c.silent=g.time+5
-      bubble.hidden=true
-      g.player.setEnabled(!g.paused())
-    }
-    g.player.setEnabled(false)
-    chat.showModal()
+  function completed(id){
+    if(missionSlugs[id])mission={trigger:'mission-complete:'+missionSlugs[id],until:g.time+90}
   }
   chat.querySelector('.close').onclick=()=>chat.close()
   function cheer(){
     for(const c of active){
       if(distance(c,g.player.position)>14)continue
-      c.wave=g.time+2
+      c.wave=g.time+3
+      c.silent=0
       if(g.missions.recruit(c))c.joined=g.missions.current
     }
   }
@@ -149,21 +113,40 @@ export function students(g){
     }
     cast.end()
     bubble.hidden=true
-    if(closest!==near||!near?.line){
-      near=closest
-      if(near)near.line=choose(g,near)
+    if(!closest||g.missions.current){near=null;return}
+    const c=closest
+    if(mission&&t>mission.until)mission=null
+    const context=cues(g,t<c.wave,mission?.trigger)
+    const key=[context.tier,context.period,...context.triggers].join('|')
+    if(c!==near||signature!==key||t>=refreshAt){
+      near=c
+      signature=key
+      refreshAt=t+9
+      context.places=new Set(['campus-wide'])
+      for(const site of sites){
+        if(distanceToSite(site,c.x,c.z,50)<=50)context.places.add(slugFor(site.story??site.name))
+      }
+      c.line=choose(context,g.save.overheard,recent)
     }
-    if(!near?.line||g.missions.current)return
-    const c=near
-    if(!g.action)g.offer('Chat · '+voices[c.key][0],()=>talk(c))
+    if(!c.line)return
+    if(!g.action)g.offer('Chat · '+speaker(c.line),()=>talk(g,c))
     pos.set(c.x,ground(g,c.x,c.z)+2.3,c.z).project(g.camera)
     if(Math.abs(pos.x)>.91||pos.y>.82||pos.y<-.68||Math.abs(pos.z)>1)return
-    bubble.textContent=t<c.wave?'Right back at you!':c.line.text
+    if(!recent.includes(c.line.id)){
+      recent.push(c.line.id)
+      if(recent.length>4)recent.shift()
+    }
+    if(mission&&c.line.trigger===mission.trigger&&!$('hud').classList.contains('sky-show')){
+      mission=null
+      context.triggers.delete(c.line.trigger)
+      signature=[context.tier,context.period,...context.triggers].join('|')
+    }
+    bubble.textContent=formatLine(c.line.text,g.save.outfit.tag)
     bubble.hidden=false
     bubble.style.left=(pos.x+1)*innerWidth/2+'px'
     bubble.style.top=(1-pos.y)*innerHeight/2+'px'
-    bubble.onclick=()=>talk(c)
+    bubble.onclick=()=>talk(g,c)
   }
   sync()
-  return {update,cheer,sync,get active(){return active},get near(){return near}}
+  return {update,cheer,sync,completed,get active(){return active},get near(){return near}}
 }

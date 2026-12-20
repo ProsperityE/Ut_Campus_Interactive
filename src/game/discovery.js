@@ -1,15 +1,15 @@
-import {factFor,tryIt} from './facts.js'
+import {factFor,placeForFact} from '../data/content.js'
+import {archiveFor,factDeck} from './facts.js'
 import {campusAt,eras} from '../data/eras.js'
 import {createPlaces} from '../ui/places.js'
 import {bounds,pointInPolygon,closestPoint} from '../core/geo.js'
-import {HISTORY,siteCard} from '../data/history.js'
 
 export const placeId=p=>p.building?.id??p.story
-export const cardFor=p=>HISTORY[p.story]??siteCard(p.building)
+export const cardFor=archiveFor
 export const eraName=id=>id==='today'?'Today':id
 export const eligible=p=>p.building||p.story
 
-function range(p,x,z,margin=20){
+export function range(p,x,z,margin=20){
   const rings=(p.building??p.area)?.rings
   if(!rings)return Math.hypot(p.x-x,p.z-z)
   const b=p.box??=bounds(rings[0])
@@ -37,33 +37,47 @@ export function discovery(g,base){
     const combined=eras.reduce((sum,e)=>sum+visited(e.id).length,0)
     document.querySelector('#places-score').textContent=eraName(g.id)+'  '+count+'/'+all[g.id].length+'  ·  All '+combined+'/'+total
   }
-  const visits=new Map(),tryButton=card.querySelector('#try-fact')
-  function reveal(p,fresh){
-    const c=cardFor(p)
+  const visits=new Map(),deck=card.querySelector('.fact-deck'),brief=card.querySelector('.archive-brief')
+  let selected,linked=false
+  function reveal(p,fresh,fact){
+    const c=archiveFor(p)
     current=p
+    linked=!!fact
+    card.toggleAttribute('data-linked',linked)
+    card.scrollTop=0
+    const key=g.id+p.story,n=visits.get(key)??0
+    selected=fact??factFor(p.story,g.id,n)
+    if(!linked)visits.set(key,n+1)
     expires=g.time+8
     card.style.opacity=1
     card.hidden=false
     card.querySelector('b').hidden=!fresh
-    const dateLabel=p.story==='old'?'West wing':c.label??(p.building?.construction?'Opens':'Built')
+    const dateLabel=p.story==='ut'?'Founded':p.story==='old'?'West wing':c.label??(p.building?.construction?'Opens':'Built')
     const year=c.built?' · '+dateLabel+' '+c.built:''
-    card.querySelector('small span').textContent=(c.category??p.building?.tags.building?.replaceAll('_',' ').replace(/^yes$/,'Building')??'Campus')+year
-    const key=g.id+p.story,n=visits.get(key)??0,fact=factFor(p.story,g.id,n)
-    visits.set(key,n+1)
-    if(fact)card.querySelector('small span').textContent=p.name
-    card.querySelector('strong').textContent=fact?.hook??p.name
-    card.querySelector('.blurb').textContent=fact?.story??c.desc
-    card.querySelector('.hook').textContent=fact?fact.type.replaceAll('-',' '):''
-    const [label,fn]=tryIt(g,p,fact?.tryIt)
-    tryButton.hidden=!fn
-    tryButton.textContent=label??''
-    tryButton.onclick=fn?()=>{fn();expires=g.time}:null
+    const tag=c.category??p.building?.tags.building?.replaceAll('_',' ').replace(/^yes$/,'Building')??'Campus'
+    card.querySelector('small span').textContent=selected?p.name+year:tag+year
+    brief.hidden=!!selected
+    brief.querySelector('strong').textContent=p.name
+    brief.querySelector('.blurb').textContent=c.desc
+    factDeck(deck,g,p,g.id,{selected:selected?.id,change:(f,open)=>{
+      selected=f
+      expires=g.time+(open?22:8)
+    }})
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{transform:'translateX(-40px)',opacity:0},{transform:'none',opacity:1}],250)
   }
-  card.onclick=e=>{if(current&&!e.target.closest('#try-fact'))g.history.show(current)}
+  function read(){
+    if(current)g.history.show(current,g.id,selected?.id)
+  }
+  function showFact(fact){
+    const place=placeForFact(g.catalog,fact,g.id)
+    if(place)reveal(place,false,fact)
+  }
+  // An arrow redraws its deck before the click reaches the card.
+  // The original event path still distinguishes navigation from Open history.
+  card.onclick=e=>{if(!e.composedPath().includes(deck))read()}
   function update(){
     if(current){
-      if(range(current,g.player.position.x,g.player.position.z,60)>60)expires=Math.min(expires,g.time+.5)
+      if(!linked&&range(current,g.player.position.x,g.player.position.z,60)>60)expires=Math.min(expires,g.time+.5)
       card.style.opacity=Math.min(1,(expires-g.time)*2)
       if(g.time>=expires){card.hidden=true;current=null}
     }
@@ -88,7 +102,7 @@ export function discovery(g,base){
       if(weight<best){pick={p,fresh};best=weight}
     }
     within=inside
-    if(pick)reveal(pick.p,pick.fresh)
+    if(pick&&!(current&&linked))reveal(pick.p,pick.fresh)
   }
   function reset(){
     within.clear()
@@ -98,5 +112,5 @@ export function discovery(g,base){
     score()
   }
   reset()
-  return {all,total,reset,update,visited,get current(){return current}}
+  return {all,total,reset,update,visited,read,showFact,get current(){return current},get linked(){return current&&linked}}
 }

@@ -1,3 +1,18 @@
+# Content pack · Facts and student conversations
+
+Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.
+
+- The start screen, discovery cards, history sidebar and journal use the pack. Players can browse cards for a site, reveal the truth behind a myth, follow an activity prompt and inspect [sources](HISTORY_SOURCES.md). Existing timelines and short building records remain available. The Drag and the malls have their own cards. The whitewashed fence, 1882 stone and blond squirrel are stylized in-game landmarks with approximate positions.
+- Students respond to place, time, Spirit tier, clothing, rides, gallops, the Tower lights, Q and six mission completions. The wardrobe name tag supplies `{playerName}`. The first chat with a line earns the existing 4 Spirit. Its first selected reply adds the exact 0, 1 or 2 Spirit from the pack. Overheard stores the chosen reply and reopens eligible cards. Earlier conversations retain their Spirit credit. Retired or hidden lines stay out of the journal.
+- Q is a wave in 1883. The two confused reactions are available. The shared `rd-gallop1` line would name Bevo before the mascot existed, so the loader excludes it in 1883. In 1969, `ob-party` and `s69-bevo` can play, but their link to the Today-only `bevo-handlers` card stays hidden. The library is still in the Tower, LBJ is under construction, PCL is a future site and the pterosaur cards wait until Today. Extra short student paths bring location-based dialogue to entrances outside the 1969 path network.
+- The 1969 gate, map, travel list and history panel say **Memorial Stadium**. [UT’s 1969 retrospective](https://news.utexas.edu/2015/11/03/my-all-american-campus-ut-in-1969/) uses that name in a period caption and also uses the longer name elsewhere. This change makes no claim about the exact legal date of a rename. [UT’s campus plan retrospective](https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/) describes Speedway’s conversion to a pedestrian mall.
+
+The game relies on the pack’s research flags. The bell schedules are labeled as 2018 archive material, and the restoration card is labeled as a UT News archive item. No real-world calendar or live restoration status is implied. The optional season hints have no effect because the game has no seasons.
+
+**Checks.** Both files match the uploads. `npm run build` passed with Vite’s bundle-size warning. `node tools/test-content.mjs` checked all 50 facts against the era catalogs, all 165 lines, 23 triggers and both verification modes. `python3 tools/test-content.py` exercised the interface in Chromium, including all 43 choices across 21 follow-ups, repeat rewards, journal links, period reactions and a saved review conversation after removing the flag. No console, script or HTTP errors appeared.
+
+The updated Round B checks for steps 5 and 6 also passed. The card navigation check caught a click that opened the history sidebar after changing slides. The discovery handler now checks the original click path. The check browses to the Tower lighting card and opens its mission directly.
+
 # Round B · Campus Spirit
 
 **Round B checkpoint · Step 7 of 7.** Campus Spirit is complete. [Browse the gallery](screenshots/round-b) or [see how to play](README.md).

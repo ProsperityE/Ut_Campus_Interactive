@@ -14,7 +14,7 @@ const groups={
   trail:['Gallop trail','Off','Confetti','Orange sparks']
 }
 const locks={
-  style3:['Win at DKR','stamp','std'],style1:['Late for Class','mission','bell'],
+  style3:['Win at the stadium','stamp','std'],style1:['Late for Class','mission','bell'],
   wrap3:['Rescue the sliders','stamp','pond'],wrap4:['Tier 2','tier',2],
   tips3:['Opening Day','mission','opening'],hat3:['Gone to Texas','mission','gone'],
   hat6:['Win at Gregory','stamp','gre'],hat7:['Conduct at Bass','stamp','pac'],

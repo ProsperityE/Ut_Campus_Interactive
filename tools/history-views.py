@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 # File, era, marker label, view position, focus point, hour, expected title.
 views = [
     ('06-old-main', '1883', 'Old Main', [-45,75], [-29,17], 10, 'Old Main'),
-    ('07-memorial-stadium', '1969', 'Texas Memorial Stadium', [520,241], [572,246], 13, 'Texas Memorial Stadium'),
+    ('07-memorial-stadium', '1969', 'Memorial Stadium', [520,241], [572,246], 13, 'Memorial Stadium'),
     ('08-main-building', 'today', 'Main Building', [-12,145], [0,0], 10, 'Main Building'),
     ('09-future-gregory', '1883', 'Gregory Gym', [199,252], [233,256], 16, 'Gregory Gym'),
     ('10-ut-history', 'today', None, [-14.5,173], [0,0], 22, 'University of Texas'),

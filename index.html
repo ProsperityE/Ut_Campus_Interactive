@@ -34,7 +34,7 @@
       <button value="today" title="Today (Shift+3)" aria-pressed="true">Today</button>
     </nav>
     <output id="year-roll" hidden aria-live="off"></output>
-    <button id="hook" class="glass"><kbd>Q</kbd> Hook ’em!</button>
+    <button id="hook" class="glass"><kbd>Q</kbd> <span>Hook ’em!</span></button>
     <div id="salute">🤘 Hook ’em!</div>
     <div id="scores" class="glass"><span id="places-score"></span></div>
     <button id="next-goal" class="glass" title="Select the suggested goal"><i data-icon="arrow"></i><small></small><span></span></button>
@@ -42,8 +42,10 @@
     <button id="quip" hidden></button>
     <div id="notices" role="status" aria-live="polite"></div>
     <article id="discovery" hidden>
-      <small><span></span><b>NEW</b></small><strong></strong><span class="blurb"></span>
-      <span class="hook"></span><div class="fact-buttons"><button id="read-fact"><kbd>E</kbd> Read more</button><button id="try-fact" hidden></button></div>
+      <small><span></span><b>NEW</b></small>
+      <div class="fact-deck" hidden></div>
+      <div class="archive-brief"><strong></strong><span class="blurb"></span></div>
+      <button id="read-fact"><kbd>E</kbd> Open history</button>
     </article>
     <div id="stories" aria-label="Nearby history"></div>
     <button id="near-history" class="glass" hidden><kbd>E</kbd> <span></span></button>
@@ -93,7 +95,7 @@
       <div class="intro-tools"><button id="intro-help"><kbd>H</kbd> Controls</button><button id="intro-wardrobe">Customize Bevo</button></div>
       <small class="fan">Fan project · Not affiliated with or endorsed by UT Austin</small>
     </div>
-    <button id="trivia" title="Next fact"><strong>Did you know?</strong><span></span><small></small></button>
+    <button id="trivia"><strong>Did you know?</strong><span></span><small></small></button>
   </dialog>
   <dialog id="wardrobe" aria-labelledby="wardrobe-title">
     <section id="fitting">
@@ -141,7 +143,7 @@
       <dt>Walk / scooter / bike</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or <kbd>Tab</kbd></dd>
       <dt>Boost / sprint</dt><dd><kbd>Shift</kbd></dd>
       <dt>1883 / 1969 / Today</dt><dd><kbd>Shift</kbd> + <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
-      <dt>Hook ’em</dt><dd><kbd>Q</kbd></dd>
+      <dt class="gesture">Hook ’em</dt><dd><kbd>Q</kbd></dd>
       <dt>Chat / interact / read history</dt><dd><kbd>E</kbd></dd>
       <dt>Campus map</dt><dd><kbd>M</kbd></dd>
       <dt>Photo mode</dt><dd><kbd>P</kbd></dd>
@@ -225,6 +227,7 @@
         <h2 id="story-title"></h2>
         <span id="story-built"></span>
         <p id="story-description"></p>
+        <div class="fact-deck" hidden></div>
       </header>
       <section>
         <h3 id="story-heading"></h3>
@@ -277,9 +280,10 @@
     <small>Overheard on campus</small>
     <h2 id="speaker"></h2>
     <blockquote id="quip-text"></blockquote>
-    <div id="answers"><button id="ask">Go on…</button><button id="joke"></button></div>
-    <p id="response"></p>
-    <button id="leave"></button>
+    <p id="follow-question"></p><div id="answers"></div>
+    <p id="response" aria-live="polite"></p>
+    <p id="chat-credit"></p>
+    <button id="leave"></button><div id="chat-sources"></div>
   </dialog>
   <dialog id="offices" aria-label="Light the Tower">
     <button class="close circle" data-icon="close" aria-label="End puzzle"></button>

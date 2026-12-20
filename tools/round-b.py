@@ -31,6 +31,13 @@ with sync_playwright() as pw:
         pg.wait_for_timeout(600)
         pg.screenshot(path=str(out/(name+'.jpg')),quality=92)
         print(name,flush=True)
+    def tower_fact():
+        js("""const deck=document.querySelector('#discovery .fact-deck')
+              for(let i=0;i<15&&deck.dataset.fact!=='tower-lighting';i++)
+                  deck.querySelector('[aria-label="Next fact"]').click()
+              deck.querySelector('.fact-expand').click()""")
+        assert not pg.is_visible('#story[open]')
+        assert pg.is_visible('#discovery .try-fact')
     if step==1:
         key('q')
         assert js("return g.spirit.value>=2")
@@ -133,11 +140,10 @@ with sync_playwright() as pw:
                     return true
                 }"""),era
             key('q')
-            assert js("return g.students.near.wave>g.time")
+            assert js("g.update(g.time+.05,0);return g.students.near.line.trigger==='hookem'")
             key('e')
             assert pg.is_visible('#chat')
-            click('#joke' if era=='today' else '#ask')
-            assert pg.is_visible('#response')
+            assert js("return document.querySelector('#quip-text').textContent===g.students.near.line.text")
             click('#leave')
             pg.wait_for_timeout(120)
         assert js("return g.save.overheard.length===3&&g.students.active.length<=24")
@@ -145,22 +151,23 @@ with sync_playwright() as pw:
         click('#journal-tabs button:nth-child(4)')
         assert pg.locator('#journal-body .entry').count()==4
     if step==6:
-        trivia=pg.inner_text('#trivia')
-        assert 'spinach' in trivia
+        assert pg.get_attribute('#trivia','aria-expanded')=='false'
         click('#trivia')
-        assert pg.inner_text('#trivia')!=trivia
+        assert pg.get_attribute('#trivia','aria-expanded')=='true'
+        assert pg.inner_text('#trivia small')
         click('#play')
         js('go(-4,48)')
-        assert 'pixel' in pg.inner_text('#discovery')
+        assert 'cornerstone' in pg.inner_text('#discovery')
         click('#read-fact')
         assert pg.is_visible('#story[open]')
         key('Escape')
         pg.wait_for_timeout(160)
-        click('#try-fact')
+        tower_fact()
+        click('#discovery .try-fact')
         assert 'Tower' in pg.inner_text('#challenge')
         key('Escape')
         js("go(-15,176);go(-4,48)")
-        assert 'blinds' in pg.inner_text('#discovery')
+        assert '56 bells' in pg.inner_text('#discovery')
     if step==7:
         def esc():
             key('Escape')
@@ -198,8 +205,9 @@ with sync_playwright() as pw:
         if selected(5,6,7,8,9):
             move(-4,48)
             clear()
+            tower_fact()
             shot('05-fact')
-            click('#try-fact')
+            click('#discovery .try-fact')
             shot('06-briefing')
             click('#challenge .primary')
             pg.wait_for_function("document.getElementById('offices').open")
@@ -303,9 +311,13 @@ with sync_playwright() as pw:
             }c.render(.05,0)""")
             clear()
             shot('22-students')
-            js("document.querySelector('#quip').click()")
+            pg.evaluate("""async()=>{
+                const {talk}=await import('/src/game/dialogue.js')
+                const {lineById}=await import('/src/data/content.js')
+                talk(window.campusGame.hud.game,{line:lineById('t-squirrel-omen','today')})
+            }""")
             shot('23-choice')
-            click('#joke')
+            click('#answers button:first-child')
             shot('24-chat')
             click('#leave')
             key('j')

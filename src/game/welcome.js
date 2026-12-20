@@ -1,4 +1,5 @@
-import {featured} from './facts.js'
+import {featured} from '../data/content.js'
+import {factType} from './facts.js'
 import './welcome.css'
 const $=id=>document.getElementById(id)
 
@@ -29,16 +30,28 @@ export function welcome(g){
   $('tour-end').onclick=()=>{tour.hidden=true;stop=-1}
   const query=new URLSearchParams(location.search)
   if(import.meta.env.DEV&&query.has('debug')&&!query.has('welcome'))return {active:false}
-  const facts=['wel','gre','hrh','pma','old','btl','pac','jes','mai','oaks','ut'].map(id=>featured.find(f=>f.place===id))
-  let fact=0
-  function trivia(){
-    const f=facts[fact++%facts.length]
-    $('trivia').querySelector('span').textContent=f.hook
-    $('trivia').querySelector('small').textContent=f.story
+  const facts=featured.filter(f=>f.eras.includes(g.id))
+  const trivia=$('trivia')
+  let index=0,expanded=false
+  function showFact(){
+    const fact=facts[index],myth=fact.type==='myth-vs-truth'
+    trivia.setAttribute('aria-expanded',expanded)
+    trivia.querySelector('strong').textContent=factType(fact)+' · '+(expanded?'Next fact →':myth?'Reveal truth':'Tap to expand')
+    trivia.querySelector('span').textContent=fact.hook
+    trivia.querySelector('small').textContent=expanded?fact.story:''
   }
-  $('trivia').onclick=trivia
-  trivia()
-  const rotation=setInterval(trivia,7900)
+  function next(){
+    index=(index+1)%facts.length
+    expanded=false
+    showFact()
+  }
+  trivia.onclick=()=>{
+    if(expanded)return next()
+    expanded=true
+    showFact()
+  }
+  showFact()
+  const rotation=setInterval(()=>{if(!expanded)next()},7900)
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   function frame(t){
     const portrait=innerWidth<720

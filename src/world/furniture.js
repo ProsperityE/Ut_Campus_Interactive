@@ -198,6 +198,28 @@ function banner() {
   return batch.mesh(new THREE.MeshLambertMaterial({map, emissiveMap: map, emissive: '#ffffff'}))
 }
 
+// Perch the blond squirrel on a planter cap, in the same geometry batch.
+function squirrel(batch,at) {
+  const fur=0xffefcd,shade=0xe0bc84,dark=0x30271e
+  const part=(x,y,z,w,h,d,color=fur)=>block(batch,at,x,y+.555,z+.54,w,h,d,color)
+  for(const side of [-1,1]){
+    part(0,.03,side*.072,.19,.06,.061,shade)
+    part(.115,.21,side*.071,.1,.047,.036)
+    part(.085,.46,side*.057,.044,.087,.048,shade)
+    part(.158,.381,side*.08,.027,.033,.019,dark)
+  }
+  part(-.038,.144,0,.232,.23,.17)
+  part(.038,.254,0,.142,.153,.143)
+  part(.124,.36,0,.175,.135,.164)
+  part(.222,.34,0,.051,.044,.062,shade)
+  part(.252,.354,0,.023,.025,.03,dark)
+  part(.179,.216,0,.073,.09,.085,0x955029)
+  for(const [x,y,w] of [[-.17,.095,.116],[-.255,.159,.16],[-.3,.25,.17],
+    [-.315,.342,.18],[-.284,.443,.19],[-.225,.521,.18],[-.134,.55,.116]]){
+    part(x,y,0,w,.135,.148)
+  }
+}
+
 // Low limestone retaining walls with a cap course and inset soil beds.
 function planters(scene,data) {
   const batch=new Masonry()
@@ -211,6 +233,7 @@ function planters(scene,data) {
     block(batch,at,0,.12,0,width,.69,1.18,'#af936e')
     block(batch,at,0,.49,0,width+.12,.13,1.32,'#f2deba')
     block(batch,at,0,.57,0,width-.4,.07,.91,'#63402d')
+    if(data.era.id==='today'&&x===-29&&z===108)squirrel(batch,at)
     for(let u=-width/2+.39;u<width/2-.28;u+=.38){
       const [px,,pz]=at(u,0)
       data.furniture.push({x:px,z:pz})

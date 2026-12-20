@@ -98,7 +98,7 @@ function atlas(founding) {
     tile('gate',496,4,520,60,(w,h)=>{
       fill('#963b11',0,0,w,h)
       for(const y of [4,54]) fill('#e7c687',0,y,w,2)
-      text('TEXAS MEMORIAL STADIUM','bold 35px Georgia, serif',w/2,31,w-20)
+      text('MEMORIAL STADIUM','bold 35px Georgia, serif',w/2,31,w-20)
     })
     tile('field',0,0,480,1016,(w,h)=>{
       // 120 yards by 53⅓. The white lines bracket the hash marks and numbers.

@@ -59,9 +59,9 @@ function founding(scene,data){
     }
     for(let i=0;i<=n;i++){
       const x=i*length/n
-      block(mesh,ground,x,.61,0,.17,1.53+.08*Math.sin(i),.17,0x806043)
+      block(mesh,ground,x,.61,0,.17,1.53+.08*Math.sin(i),.17,0xe3d9bf)
       if(i<n)for(const y of [.48,1.06])
-        block(mesh,ground,x+.5*length/n,y,.12,length/n,.14,.085,0xbc9263)
+        block(mesh,ground,x+.5*length/n,y,.12,length/n,.14,.085,0xfff6df)
     }
   }
   const black=0x3a352d

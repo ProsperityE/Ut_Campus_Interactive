@@ -124,9 +124,10 @@ export function createGame(context,base){
   }
   g.interact=()=>{
     if(g.action)return g.action()
-    if(g.history.active&&!g.history.active.future)g.history.interact()
-    else if(g.discovery.current)g.history.show(g.discovery.current)
-    else g.history.interact()
+    const active=g.history.active
+    if(!g.discovery.linked&&active&&!active.future&&active!==g.discovery.current)return g.history.interact()
+    if(g.discovery.current)return g.discovery.read()
+    g.history.interact()
   }
   return g
 }

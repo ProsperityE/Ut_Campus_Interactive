@@ -74,7 +74,7 @@ export function campusAt(base,id){
       }
       if(b.yearBuilt>era.year)b.construction=true
       if(b.landmark==='std'){
-        Object.assign(b,periodFootprint('std'),{name:'Texas Memorial Stadium',eraName:'Texas Memorial Stadium'})
+        Object.assign(b,periodFootprint('std'),{name:'Memorial Stadium',eraName:'Memorial Stadium'})
       }
     }
     buildings.push(b)

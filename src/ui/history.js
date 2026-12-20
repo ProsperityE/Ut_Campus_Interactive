@@ -1,5 +1,5 @@
 import {Vector3} from 'three'
-import {HISTORY, siteCard} from '../data/history.js'
+import {archiveFor,factDeck} from '../game/facts.js'
 import {heightAt} from '../world/elevation.js'
 import {bounds} from '../core/geo.js'
 import {approachAt} from '../world/approaches.js'
@@ -14,9 +14,9 @@ function element(tag,text){
   return node
 }
 
-function populate(place,era){
+function populate(place,era,game,selected){
   const key=place.story
-  const card=HISTORY[key]??siteCard(place.building)
+  const card=archiveFor(place)
   const preview=!!place.future
   const underWay=place.building?.construction
   const year=card.built
@@ -30,11 +30,11 @@ function populate(place,era){
   else if(underWay)tag.textContent='Under construction'+(year?' · '+(key==='old'?'West wing ':card.label?'UT record ':'Opens ')+year:'')
   else tag.textContent=(key==='ut'?'Founded':card.label??'Built')+': '+year
   const more=$('story-more')
-  more.hidden=preview
+  more.hidden=preview||!card.desc
   more.open=false
   more.querySelector('p').textContent=card.desc
   more.querySelector('p+p').textContent=card.note??''
-  $('story-description').textContent=preview?card.desc:'Did you know? '+(card.hook??card.moments.at(-1)[1])
+  $('story-description').textContent=preview?card.desc:'Did you know? '+(card.hook??card.moments.at(-1)?.[1]??'')
 
   const list=$('moments'), links=$('story-sources')
   links.open=false
@@ -56,19 +56,30 @@ function populate(place,era){
       if(date)sources.get(url).add(date)
     }
   }
-  for(const [url,dates] of sources){
-    const host=new URL(url).hostname
-    const source=host.endsWith('utexas.edu')?'UT Austin':host.includes('tshaonline')?'Handbook of Texas':
-      host.includes('wikidata')?'Wikidata':host.includes('commons.wikimedia')?'Wikimedia Commons':
-      host.includes('openstreetmap')?'OpenStreetMap':host.replace(/^www\./,'')
-    const a=element('a',source+(dates.size?' · '+[...dates].join(', '):'')+' ↗')
-    a.href=url
-    a.target='_blank'
-    a.rel='noopener noreferrer'
-    const li=element('li','')
-    li.append(a)
-    links.querySelector('ul').append(li)
+  const deck=$('story').querySelector('.fact-deck')
+  $('story-heading').hidden=!moments.length
+  list.hidden=!moments.length
+  function showSources(fact){
+    const merged=new Map(sources)
+    for(const url of fact?.sources??[])merged.set(url,new Set([...(sources.get(url)??[]),'Card']))
+    links.querySelector('ul').replaceChildren()
+    for(const [url,dates] of merged){
+      const host=new URL(url).hostname
+      const source=host.endsWith('utexas.edu')?'UT Austin':host.includes('tshaonline')?'Handbook of Texas':
+        host.includes('wikidata')?'Wikidata':host.includes('commons.wikimedia')?'Wikimedia Commons':
+        host.includes('openstreetmap')?'OpenStreetMap':host.replace(/^www\./,'')
+      const a=element('a',source+(dates.size?' · '+[...dates].join(', '):'')+' ↗')
+      a.href=url
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+      const li=element('li','')
+      li.append(a)
+      links.querySelector('ul').append(li)
+    }
   }
+  factDeck(deck,game,place,era,{selected,expanded:!!selected,change:showSources})
+  $('story-description').hidden=!deck.hidden
+  if(deck.hidden)showSources()
 }
 
 function anchor(place,data){
@@ -103,14 +114,14 @@ function obscured(eye,point,walls){
   return false
 }
 
-export function createHistory(camera,player,data,catalog,resume){
+export function createHistory(camera,player,data,catalog,resume,getGame){
   const dialog=$('story'),layer=$('stories'),prompt=$('near-history')
   const projected=new Vector3()
   let markers=[], walls=[], smaller=[], active, lastUpdate=0
-  function show(place,era=data.era.id){
+  function show(place,era=data.era.id,selected){
     if(dialog.open || !place)return
     player.setEnabled(false)
-    populate(place,era)
+    populate(place,era,getGame(),selected)
     dialog.showModal()
     dialog.scrollTop=0
   }

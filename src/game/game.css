@@ -8,9 +8,7 @@
 #discovery small {display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;letter-spacing:.07em;color:#994209;font-size:11px}
 #discovery small b {background:#b74a09;color:white;padding:3px 7px;border-radius:6px}
 #discovery strong {font:650 23px/1.06 var(--serif)}
-#discovery .blurb,#discovery .hook {font:500 14px/1.32 'DM Sans',sans-serif}
-#discovery .hook {font-weight:650;color:#8b390a}
-#discovery em {font-size:13px;font-style:normal}
+#discovery .blurb {font:500 14px/1.32 'DM Sans',sans-serif}
 #discovery kbd {height:19px;background:#eadac4}
 #hud:has(#discovery:not([hidden])) #mini {bottom:calc(var(--edge) + 263px);--size:112px}
 #story-more {margin-bottom:17px}
@@ -18,7 +16,7 @@
 #story-more p:not(:empty){padding-top:12px}
 @media(max-height:690px),(max-width:850px){
   #discovery {bottom:calc(var(--edge) + 74px);width:min(325px,70vw);padding:12px;gap:4px}
-  #discovery .blurb,#discovery .hook {font-size:12px}
+  #discovery .blurb {font-size:12px}
   #discovery strong {font-size:18px}
   #hud:has(#discovery:not([hidden])) #mini {display:none}
   #notices {width:80vw;top:26%}
@@ -74,7 +72,7 @@
 #playfield {display:block;width:100%;border-radius:14px}
 #arcade-input {display:flex;justify-content:center}
 #arcade-input button {flex:1}
-#hud:has(#action:not([hidden])) #discovery em {display:none}
+
 #atlas #map-layers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;background:none;flex-shrink:0}
 #map-layers button {display:flex;gap:6px;align-items:center;justify-content:flex-start;padding:8px 9px;font-size:12px;line-height:1.15;background:#eae0d1}
 #map-layers button:last-child {grid-column:1/-1}
@@ -126,16 +124,12 @@
 #hud:has(#objective:not([hidden])) #discovery {display:none}
 
 #discovery {cursor:pointer}
-#discovery .hook {font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-#discovery .hook:empty {display:none}
-.fact-buttons {display:flex;gap:8px;margin-top:3px;flex-wrap:wrap;align-items:center;font-size:13px}
-#read-fact,#try-fact {border-radius:9px;padding:7px 9px;background:#efe2cd}
-#try-fact {background:#a54306;color:white}
+#read-fact {border-radius:9px;padding:7px 9px;background:#efe2cd}
+
 #hud:has(#action:not([hidden])) #discovery kbd {display:none}
 #trivia small {font-size:14px;line-height:1.4;color:#f9efe2;font-weight:450}
 #trivia span {font-family:var(--serif);font-size:19px;font-weight:650}
 @media (max-height:670px),(max-width:720px){
   #trivia small {font-size:12px}
-  #discovery .hook {display:none}
 }
 #hud.sky-show :is(#discovery,#stories,#near-history,#action,#quip,#next-goal) {display:none}

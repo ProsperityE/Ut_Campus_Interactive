@@ -106,6 +106,7 @@ export function missionBoard(g){
       g.persist()
     }
     if(won){
+      g.students.completed(m.id)
       g.spirit.refresh()
       if(['gone','hex','lights'].includes(m.id)){
         g.spirit.showLights(m.id==='gone'?'29':'1',m.id==='hex')

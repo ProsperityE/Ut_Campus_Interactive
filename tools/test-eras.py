@@ -41,7 +41,7 @@ def test(page):
     page.keyboard.press('Escape')
     switch(page,None,'1969')
     page.keyboard.press('m')
-    page.locator('#query').fill('Texas Memorial Stadium')
+    page.locator('#query').fill('Memorial Stadium')
     result=page.locator('#results button').first
     assert 'DKR' not in result.inner_text()
     result.click()
@@ -49,7 +49,7 @@ def test(page):
     page.locator('#travel-fade').wait_for(state='hidden')
     page.keyboard.press('t')
     stops=page.locator('#stops').inner_text()
-    assert 'Texas Memorial Stadium' in stops and 'Jester' in stops and 'under construction' in stops,stops
+    assert 'Memorial Stadium' in stops and 'Jester' in stops and 'under construction' in stops,stops
     assert 'PCL' not in stops and 'Moody' not in stops and 'EER' not in stops
     page.keyboard.press('Escape')
     switch(page,'Shift+3','today')
