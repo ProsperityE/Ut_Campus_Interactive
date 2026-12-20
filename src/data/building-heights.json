@@ -1,0 +1,482 @@
+[
+  {
+    "id": "way/27397894#tower",
+    "name": "UT Tower",
+    "floors": 27,
+    "heightMeters": 93.5736,
+    "source": "https://news.utexas.edu/2025/12/19/tower-by-the-numbers/",
+    "confidence": "official"
+  },
+  {
+    "id": "way/27397894",
+    "name": "Main Building wings",
+    "floors": 5,
+    "heightMeters": 17.5,
+    "source": "https://news.utexas.edu/2026/10/27/tower-terminology/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "relation/1639372",
+    "name": "Darrell K Royal–Texas Memorial Stadium",
+    "floors": 10,
+    "heightMeters": 63,
+    "source": "https://www.openstreetmap.org/relation/1639372",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/42807636",
+    "name": "Dobie Twenty21",
+    "floors": 27,
+    "heightMeters": 86,
+    "source": "https://housing.utexas.edu/housing/dobie-twenty21",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38625300",
+    "name": "Physics, Math, and Astronomy Building",
+    "floors": 14,
+    "heightMeters": 59,
+    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "relation/1715386",
+    "name": "Jester West Hall",
+    "floors": 14,
+    "heightMeters": 45,
+    "source": "https://housing.utexas.edu/housing/residence-halls/residence-hall-locations/jester-west-hall",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/124953720",
+    "name": "Jester East Hall",
+    "floors": 10,
+    "heightMeters": 32,
+    "source": "https://housing.utexas.edu/housing/residence-halls/residence-hall-locations/jester-east-hall",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/516282867",
+    "name": "Engineering Education and Research Center",
+    "floors": 8,
+    "heightMeters": 35,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/EER/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/25795473",
+    "name": "Perry-Castañeda Library",
+    "floors": 6,
+    "heightMeters": 26,
+    "source": "https://www.lib.utexas.edu/about/locations/pcl",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38607786",
+    "name": "Texas Union",
+    "floors": 3,
+    "heightMeters": 15,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/UNB/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/31962470",
+    "name": "Gregory Gymnasium",
+    "floors": 3,
+    "heightMeters": 17,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GRE/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126569521",
+    "name": "Gates Dell Complex",
+    "floors": 6,
+    "heightMeters": 26,
+    "source": "https://www.openstreetmap.org/way/126569521",
+    "confidence": "secondary"
+  },
+  {
+    "id": "relation/227077",
+    "name": "Robert A. Welch Hall",
+    "floors": 4,
+    "heightMeters": 19,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/WEL/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38607784",
+    "name": "Peter T. Flawn Academic Center",
+    "floors": 5,
+    "heightMeters": 20,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/FAC/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126148593",
+    "name": "Battle Hall",
+    "floors": 3,
+    "heightMeters": 15,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/BTL/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/172047175",
+    "name": "Harry Ransom Center",
+    "floors": 3,
+    "heightMeters": 32,
+    "source": "https://www.openstreetmap.org/way/172047175",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/126149680",
+    "name": "William C. Powers, Jr. Student Activity Center",
+    "floors": 4,
+    "heightMeters": 18,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/WCP/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/172662523",
+    "name": "Lyndon Baines Johnson Presidential Library and Museum",
+    "floors": 10,
+    "heightMeters": 38,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/LBJ/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/172204434",
+    "name": "Bass Concert Hall / Performing Arts Center",
+    "floors": 9,
+    "heightMeters": 35,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PAC/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/953200132",
+    "name": "Moody Center",
+    "floors": 4,
+    "heightMeters": 26,
+    "source": "https://news.utexas.edu/2022/04/19/multi-purpose-moody-center-opens/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "relation/20972967",
+    "name": "Blanton Museum of Art",
+    "floors": 3,
+    "heightMeters": 15,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/BMA/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38607989",
+    "name": "T. S. Painter Hall",
+    "floors": 4,
+    "heightMeters": 17,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/PAI/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/31962360",
+    "name": "McCombs School of Business (CBA)",
+    "floors": 5,
+    "heightMeters": 22,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/CBA/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126148598",
+    "name": "Graduate School of Business Building",
+    "floors": 4,
+    "heightMeters": 17,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GSB/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/516283024",
+    "name": "Robert B. Rowling Hall",
+    "floors": 5,
+    "heightMeters": 23,
+    "source": "https://news.utexas.edu/2018/02/22/new-rowling-hall-is-the-future-of-business-education/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38607785",
+    "name": "Hogg Memorial Auditorium",
+    "floors": 3,
+    "heightMeters": 17,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/HMA/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/150732423",
+    "name": "Batts Hall",
+    "floors": 4,
+    "heightMeters": 20,
+    "source": "https://www.openstreetmap.org/way/150732423",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/150732421",
+    "name": "Mezes Hall",
+    "floors": 3,
+    "heightMeters": 20,
+    "source": "https://www.openstreetmap.org/way/150732421",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/150732424",
+    "name": "Benedict Hall",
+    "floors": 3,
+    "heightMeters": 20,
+    "source": "https://www.openstreetmap.org/way/150732424",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/150732422",
+    "name": "Parlin Hall",
+    "floors": 4,
+    "heightMeters": 20,
+    "source": "https://www.openstreetmap.org/way/150732422",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/150732420",
+    "name": "Calhoun Hall",
+    "floors": 4,
+    "heightMeters": 20,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/CAL/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/150732425",
+    "name": "Homer Rainey Hall",
+    "floors": 3,
+    "heightMeters": 16,
+    "source": "https://www.openstreetmap.org/way/150732425",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/42561353",
+    "name": "Garrison Hall",
+    "floors": 4,
+    "heightMeters": 23,
+    "source": "https://www.openstreetmap.org/way/42561353",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/656119772",
+    "name": "Sutton Hall",
+    "floors": 3,
+    "heightMeters": 13,
+    "source": "https://www.openstreetmap.org/way/656119772",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/27397879",
+    "name": "Jester Center",
+    "floors": 3,
+    "heightMeters": 13,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/JES/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126030906",
+    "name": "L. Theo Bellmont Hall",
+    "floors": 10,
+    "heightMeters": 39,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/BEL/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38607984",
+    "name": "Waggener Hall",
+    "floors": 5,
+    "heightMeters": 23,
+    "source": "https://www.openstreetmap.org/way/38607984",
+    "confidence": "secondary"
+  },
+  {
+    "id": "relation/1711785",
+    "name": "Goldsmith Hall",
+    "floors": 4,
+    "heightMeters": 17,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GOL/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/79457849",
+    "name": "Mary E. Gearing Hall",
+    "floors": 4,
+    "heightMeters": 18,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GEA/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126033682",
+    "name": "Texas Memorial Museum",
+    "floors": 3,
+    "heightMeters": 16,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/TMM/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/38625301",
+    "name": "Ernest Cockrell, Jr. Hall",
+    "floors": 10,
+    "heightMeters": 42,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/ECJ/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/79457845",
+    "name": "Chemical and Petroleum Engineering Building",
+    "floors": 6,
+    "heightMeters": 26,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/CPE/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126020360",
+    "name": "Engineering Teaching Center II",
+    "floors": 9,
+    "heightMeters": 38,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/ETC/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126017780",
+    "name": "Norman Hackerman Building",
+    "floors": 8,
+    "heightMeters": 35,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/NHB/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/1164983004",
+    "name": "Gary L. Thomas Energy Engineering Building",
+    "floors": 8,
+    "heightMeters": 34,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/GLT/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126017778",
+    "name": "Louise and James Robert Moffett Molecular Biology Building",
+    "floors": 3,
+    "heightMeters": 24,
+    "source": "https://www.openstreetmap.org/way/126017778",
+    "confidence": "secondary"
+  },
+  {
+    "id": "relation/4464605",
+    "name": "Patton Hall",
+    "floors": 5,
+    "heightMeters": 21,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/RLP/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "relation/1736658",
+    "name": "Kinsolving Dormitory",
+    "floors": 6,
+    "heightMeters": 25.1,
+    "source": "https://www.openstreetmap.org/relation/1736658",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/125100401",
+    "name": "San Jacinto Hall",
+    "floors": 6,
+    "heightMeters": 20,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/SJH/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126017770",
+    "name": "Almetris Duren Hall",
+    "floors": 6,
+    "heightMeters": 20,
+    "source": "https://housing.utexas.edu/housing/residence-halls/residence-hall-locations/duren-hall",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/343256275",
+    "name": "2400 Nueces",
+    "floors": 16,
+    "heightMeters": 52,
+    "source": "https://housing.utexas.edu/housing/2400-nueces-apartments",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/126017774",
+    "name": "Jesse H. Jones Communication Center - B",
+    "floors": 9,
+    "heightMeters": 33.528,
+    "source": "https://www.openstreetmap.org/way/126017774",
+    "confidence": "secondary"
+  },
+  {
+    "id": "way/126569520",
+    "name": "Dealey Center for New Media",
+    "floors": 5,
+    "heightMeters": 22,
+    "source": "https://news.utexas.edu/2012/08/28/belo-center-for-new-media-opens-for-classes-aug-29/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/172047490",
+    "name": "University Teaching Center",
+    "floors": 3,
+    "heightMeters": 14,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/UTC/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "relation/7478745",
+    "name": "AT&T Executive Education and Conference Center",
+    "floors": 6,
+    "heightMeters": 23,
+    "source": "https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/UTM/ATT/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/343262781",
+    "name": "The Castilian",
+    "floors": 22,
+    "heightMeters": 70,
+    "source": "https://www.openstreetmap.org/way/343262781",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/380922421",
+    "name": "Rise at West Campus",
+    "floors": 28,
+    "heightMeters": 90,
+    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/1208396284",
+    "name": "Yugo Austin Waterloo",
+    "floors": 30,
+    "heightMeters": 96,
+    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/380922462",
+    "name": "Union on San Antonio",
+    "floors": 29,
+    "heightMeters": 93,
+    "source": "https://news.utexas.edu/2026/02/24/and-just-like-that-its-30-years-later-did-we-follow-the-campus-master-plan/",
+    "confidence": "estimate"
+  },
+  {
+    "id": "way/1208654798",
+    "name": "Union on 24th",
+    "floors": 29,
+    "heightMeters": 97.536,
+    "source": "https://www.openstreetmap.org/way/1208654798",
+    "confidence": "secondary"
+  }
+]

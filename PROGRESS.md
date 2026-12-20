@@ -6,6 +6,12 @@ The [audit](docs/heights-audit.md) accounts for all 1,201 exported footprints. 6
 
 Build, audit and Chromium passed without console, script or HTTP errors. The next step separates surveyed, published and estimated dimensions.
 
+## Step 2 · Curate the priority heights
+
+[60 height entries](src/data/building-heights.json) cover 59 map footprints with separate records for Main’s wings and Tower. [Sources and estimation notes](docs/heights-sources.md) distinguish one officially published height (UT’s 307 ft, 27-floor Tower), 15 OSM height tags and 44 estimates. The UT News searches, public UT building directory and Housing photos helped distinguish visible floors from full inventories. In particular the Rowling Hall article identifies five above grade and six underground. Rise, Waterloo and Union on San Antonio still need individual measurements. The neighborhood limits only establish a comparison class.
+
+The 60 unique IDs, dimensions and URL formats passed validation. Production build and Chromium passed with no console, script or HTTP errors. Next, connect the table to the converter, adjust the meshes and check collisions.
+
 # Student dialogue · Variety and timing
 
 ## Step 1 · Keep triggered lines out of the ambient pool
