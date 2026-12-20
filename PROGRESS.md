@@ -6,6 +6,12 @@ Wearing an item, remaining on a ride or walking past another student at night us
 
 The build passed. Chromium entered with both the confetti trail and horn wraps equipped, got an ambient line and exercised bike pickup, sustained riding, mission completion and Q without console, page or HTTP errors. Next are per-change odds and cooldowns.
 
+## Step 2 · Limit wardrobe reactions
+
+A committed change in the wardrobe or journal gives nearby students one 10% draw each. A winner can describe a newly equipped item. Saving an unchanged outfit, taking an item off, previewing clothes and loading a save do not reannounce retained gear. The cooldown lasts 60 seconds across outfits and 180 seconds for each item. The last outfit comment cannot repeat consecutively.
+
+The build passed. [Selector tests](tools/test-chatter.mjs) accepted 100 of 1,000 evenly spaced draws and checked both cooldown boundaries. Chromium tested unchanged gear, adding sunglasses and immediately changing accessories without console, page or HTTP errors. Next are per-student ambient lines.
+
 # Content pack · Facts and student conversations
 
 Integrated [facts.json](src/data/facts.json) and [npc-lines.json](src/data/npc-lines.json) byte for byte. The [loader](src/data/content.js) applies the pack’s verification flags and strips editorial notes. The default pool contains 48 facts and 164 lines. Adding `?unverified=1` makes `old-main-razed`, `jester-big` and `s69-jester` available in their allowed eras. This is a display filter. The static game ships all 50 facts and 165 lines.

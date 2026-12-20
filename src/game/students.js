@@ -1,7 +1,7 @@
 import {Vector3} from 'three'
-import {dialogue,formatLine,missionSlugs,outfitTriggers,slugFor} from '../data/content.js'
+import {dialogue,formatLine,missionSlugs,slugFor} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
-import {chooseAmbient,contextFor,movement,reaction} from './chatter.js'
+import {changedItems,chooseAmbient,contextFor,movement,outfitComments,reaction} from './chatter.js'
 import {range as distanceToSite} from './discovery.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
@@ -47,12 +47,16 @@ export function students(g){
   let routes=[],active=[],near,last=-1,anchor,revision
   let sites=[],mission,ride,tower,refreshAt=0
   const events=[]
+  const comment=outfitComments()
+  const outfit=()=>({...g.save.outfit,blanket:g.save.blanket})
+  let worn,changes
   function lights(){
     return g.id!=='1883'&&g.sky.clock.night>.5?(g.data.illumination||'orange'):null
   }
   function outfitChanged(){
-    const triggers=outfitTriggers(g.save.outfit,g.save.blanket,g.id)
-    events.push(...triggers)
+    const next=outfit()
+    changes=changedItems(worn,next)
+    worn=next
   }
   const recent=[]
   function sync(){
@@ -61,6 +65,8 @@ export function students(g){
     routes=paths(g,sites)
     recent.length=0
     mission=null
+    worn=outfit()
+    changes=[]
     events.length=0
     ride=movement(g.player)
     tower=lights()
@@ -108,6 +114,13 @@ export function students(g){
       if(active.length>=limits[quality.name])break
     }
   }
+  function contextAt(c){
+    const places=new Set(['campus-wide'])
+    for(const site of sites){
+      if(distanceToSite(site,c.x,c.z,50)<=50)places.add(slugFor(site.story??site.name))
+    }
+    return contextFor(g,places)
+  }
   function update(){
     const p=g.player.position,t=g.time
     if(last<0||revision!==quality.revision||distance(anchor,p)>22||t-last>.85)select(p)
@@ -132,20 +145,24 @@ export function students(g){
     ride=next
     tower=lit
     if(mission&&t>mission.until)mission=null
+    const items=changes
+    changes=[]
     if(!closest||g.missions.current||$('hud').classList.contains('sky-show')){
       events.length=0
       near=null
       return
     }
-    const c=closest
     if(mission)events.push(mission.trigger)
-    if(c!==near||events.length||t>=refreshAt){
-      const places=new Set(['campus-wide'])
-      for(const site of sites){
-        if(distanceToSite(site,c.x,c.z,50)<=50)places.add(slugFor(site.story??site.name))
-      }
-      const context=contextFor(g,places)
-      let reply
+    let outfitReply
+    if(items.length&&!events.length){
+      const nearby=active.filter(c=>!(c.silent>t)&&distance(p,c)<8)
+      outfitReply=comment(items,nearby,t,contextAt,recent)
+    }
+    const speaking=near?.line?.trigger&&t<refreshAt&&active.includes(near)&&distance(p,near)<8
+    const c=outfitReply?.student??(speaking?near:closest)
+    if(c!==near||events.length||outfitReply||t>=refreshAt){
+      const context=contextAt(c)
+      let reply=outfitReply?.line
       for(const trigger of events){
         reply=reaction(trigger,context,recent)
         if(reply)break
