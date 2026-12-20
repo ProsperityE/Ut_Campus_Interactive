@@ -546,12 +546,14 @@ function waterFeatures(scene,data,terrain){
   return (elapsed,position)=>{
     spray.visible=Math.hypot(position.x+21,position.z-247)<135
     if(spray.visible){
+      const dance=data.fountainBeat>elapsed
+      spray.material.size=dance?.18:.093
       for(let i=0;i<pos.count;i++){
         const a=(Math.floor(i/23)-10)*Math.PI/16
         const t=(elapsed*.77+((i*37)%101)/101)%1
         const scatter=.013+.225*t*t
         pos.setXYZ(i,Math.sin(a)*(12-6*t+.5*t*t)+scatter*Math.cos(i),
-          .435+8.74*t*(1-t)+scatter*Math.sin(i*3),
+          .435+(dance?25+10*Math.sin(a*4+elapsed*5):8.74)*t*(1-t)+scatter*Math.sin(i*3),
           Math.cos(a)*(7.7-4.4*t+.6*t*t)+scatter*Math.sin(i))
       }
       pos.needsUpdate=true

@@ -1,6 +1,6 @@
 # Round A · A campus adventure
 
-**Round A checkpoint · Step 4 of 10.** Next are the landmark activities.
+**Round A checkpoint · Step 5 of 10.** Next are the five map layers.
 
 ## Step 1 · Discover places as you explore
 
@@ -25,6 +25,12 @@ The production build and Chromium passed without errors, including a medal, retr
 Collect the spinning orange stars for a sparkle burst and a short synthesized chord. There are 12 exclusive to 1883, 16 to 1969 and 24 to Today. Eight shared stars count once even when revisiting another era. At 30 stars, translucent circles on the map hint at the remaining ones. Sound uses the first keyboard or pointer gesture to enable browser audio.
 
 Production build and Chromium pickup, counter and hint-unlock checks passed without errors. `node tools/test-stars.mjs` checked dry paths from spawn at 2× size, caught one enclosed location and passed after moving it.
+
+## Step 5 · Play at campus landmarks
+
+Mint diamonds mark activities. Press E at one to visit the Tower lookout, bring turtles to the surface, conduct fountain jets, dodge a defensive line or shoot a free throw. Other sites have themed timing and memory challenges. These are invented games, with no claims about campus traditions. Playing a scene or winning a challenge earns a stamp. Active missions take priority over activities.
+
+Production build and Step 5 Chromium check passed without errors. The check entered the lookout, turned and left, triggered both water scenes and exercised the sports, timing and memory controls.
 
 # Phase 3 · Visibility, history and controls
 

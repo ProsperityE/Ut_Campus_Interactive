@@ -180,6 +180,15 @@
       </section>
     </article>
   </dialog>
+  <dialog id="lookout" class="glass" aria-label="Tower lookout">
+    <button value=".45">← Turn</button><strong>Tower lookout</strong><button value="-.45">Turn →</button><button value="exit">Back to Bevo</button>
+  </dialog>
+  <dialog id="arcade" aria-labelledby="arcade-name">
+    <button class="close circle" data-icon="close" aria-label="Leave activity"></button>
+    <small id="arcade-site"></small><h2 id="arcade-name"></h2>
+    <canvas width="520" height="280" id="playfield"></canvas>
+    <p id="arcade-status" aria-live="polite"></p><div id="arcade-input"></div>
+  </dialog>
   <dialog id="challenge" aria-labelledby="challenge-title">
     <small>Campus challenge</small><h2 id="challenge-title"></h2><p></p><div></div>
   </dialog>

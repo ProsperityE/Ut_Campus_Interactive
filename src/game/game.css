@@ -65,3 +65,13 @@
   #objective button {font-size:11px;padding:5px}
 }
 #star-score {color:#ffca70;border-left:1px solid #ffffff40;padding-left:12px;white-space:nowrap}
+#lookout {width:max-content;max-width:96vw;margin:auto auto 24px;border-radius:18px;padding:8px;color:white}
+#lookout::backdrop {background:transparent;backdrop-filter:none}
+#lookout button,#arcade-input button {padding:11px 15px;background:var(--orange);color:var(--cream);border-radius:11px;margin:3px 6px}
+#arcade {width:min(570px,94vw);padding:25px}
+#arcade-site {color:#a74812;display:block;padding:0 32px}
+#arcade-name {margin:6px 0 15px}
+#playfield {display:block;width:100%;border-radius:14px}
+#arcade-input {display:flex;justify-content:center}
+#arcade-input button {flex:1}
+#hud:has(#action:not([hidden])) #discovery em {display:none}

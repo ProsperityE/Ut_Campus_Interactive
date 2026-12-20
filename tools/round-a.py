@@ -81,6 +81,24 @@ with sync_playwright() as pw:
         assert '30/60' in pg.inner_text('#star-score')
         key('m')
         assert pg.is_visible('#atlas')
+    if step==5:
+        js("""window.visit=code=>{const s=g.activities.sites.find(s=>s.place.story===code);go(s.x,s.z);return s}
+            visit('mai')""")
+        key('e')
+        assert pg.is_visible('#lookout')
+        key('ArrowLeft')
+        key('Escape')
+        pg.wait_for_timeout(80)
+        for name in ['pond','fountain','std','gre','unb','wel']:
+            js(f"visit('{name}')")
+            key('e')
+            if name in ['pond','fountain']:
+                assert js(f"return g.save.stamps.{name}")
+            else:
+                assert pg.is_visible('#arcade')
+                click('#arcade-input button:first-child')
+                key('Escape')
+                pg.wait_for_timeout(80)
     # More cases
     pg.wait_for_timeout(100)
     assert not err,err

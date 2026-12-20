@@ -1,3 +1,5 @@
+import {landmarks} from './activities.js'
+import {lookout} from './lookout.js'
 import {collectibles} from './collectibles.js'
 import {missionBoard} from './missions.js'
 import {riding} from './riding.js'
@@ -5,7 +7,7 @@ import {discovery} from './discovery.js'
 import './game.css'
 
 const storageKey='bevo.campus.progress.v1'
-const defaults=()=>({places:{},records:{},stars:[]})
+const defaults=()=>({places:{},records:{},stars:[],stamps:{}})
 export function createGame(context,base){
   let saved
   try {saved=JSON.parse(localStorage.getItem(storageKey))} catch {}
@@ -42,7 +44,8 @@ export function createGame(context,base){
     g.player.setEnabled(false)
     modal.showModal()
   }
-  Object.defineProperty(g,'modal',{get:()=>modal.open})
+  const overlays=['challenge','arcade','lookout'].map(id=>document.getElementById(id))
+  Object.defineProperty(g,'modal',{get:()=>overlays.some(el=>el.open)})
   modal.onclose=()=>g.player.setEnabled(!g.paused())
   const prompt=document.querySelector('#action')
   g.offer=(label,perform)=>{
@@ -54,6 +57,8 @@ export function createGame(context,base){
   g.rides=riding(g)
   g.missions=missionBoard(g)
   g.stars=collectibles(g)
+  lookout(g)
+  g.activities=landmarks(g)
   window.addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||g.paused()||e.target.closest?.('input,textarea,select'))return
     g.rides.key(e)
@@ -66,6 +71,7 @@ export function createGame(context,base){
     g.stars.update()
     g.discovery.update()
     g.rides.update()
+    g.activities.update()
     g.missions.update(wallTime??dt)
     prompt.hidden=!g.action
   }
@@ -77,6 +83,7 @@ export function createGame(context,base){
     g.rides.refresh()
     g.missions.sync()
     g.stars.sync()
+    g.activities.sync()
   }
   g.interact=()=>{
     if(g.action)return g.action()
