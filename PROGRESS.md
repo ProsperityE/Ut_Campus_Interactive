@@ -37,6 +37,14 @@ The ten largest remaining discrepancies, ranked by their effect on the skyline, 
 
 Build and Chromium captures passed without page, console or request errors. The differences in upper-floor footprints and remaining estimates warrant the optional metadata-only lidar check.
 
+## Step 5 · Check 3DEP coverage for campus buildings and grounds
+
+The [feasibility report](docs/lidar-feasibility.md) identifies the [public Central Texas EPT project](https://usgs-lidar-public.s3.us-west-2.amazonaws.com/USGS_LPC_TX_Central_B1_2017_LAS_2019/ept.json) and sizes ten campus study areas. The full campus window intersects 564 objects totaling **144,697,570 compressed bytes**. All ten areas have full level 11 tile presence. The broader box has 395 of 399 cells at that depth. Only `usgs-lidar-public.s3.us-west-2.amazonaws.com` is needed for the EPT data. Both the regional and global endpoints responded.
+
+The first campus priority is PMA’s split roof elevation and nearby ground (4.47 MB). McCombs, GSB and UTC together would take 8.26 MB. The [USGS survey](docs/lidar-feasibility.md#access-and-survey-vintage) dates to 2017. Construction and later changes must be checked before adopting measurements. Individual roof returns remain untested.
+
+The [metadata tool](tools/lidar-coverage.py) used only indexes, object listings and headers. No point tiles downloaded. A temporary Python LAZ codec round-tripped 8,192 synthetic records. Production build and Chromium passed without console, script or request errors. Vite still warns about large chunks. Round C1 is complete. This step changed no game models, apartment details or runtime dependencies.
+
 # Student dialogue · Variety and timing
 
 ## Step 1 · Keep triggered lines out of the ambient pool
