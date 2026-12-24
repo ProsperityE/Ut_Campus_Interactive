@@ -37,4 +37,9 @@ for(const era of ['1969','1883']){
   const world=campusAt(base,era)
   assert.equal(world.shops.length,0)
   assert.equal(world.outdoorShops.length,0)
+  const strip=world.buildings.flatMap(b=>b.shops??[])
+  assert.deepEqual([...new Set(strip.map(s=>s.name))].sort(),
+    era==='1969'?['Bookstore','Cafe','Drugstore','Record Shop']:[])
+  assert.ok(strip.every(s=>s.illustrative&&!s.id&&!s.osmId))
+  console.log(era,strip.length,'illustrative shop fronts')
 }

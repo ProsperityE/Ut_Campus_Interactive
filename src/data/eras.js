@@ -102,6 +102,6 @@ export function campusAt(base,id){
     battleOak(x,z)||(i%3===0||Math.abs(x)<185&&Math.abs(z)<240)&&Math.abs(x+.096*z-217)>6)
   const {shopSites=[],...map}=base
   const data={...map,era,buildings,lines,areas,trees,future,beds:[],furniture:[]}
-  installShops(data,shopSites)
+  installShops(data,shopSites,base.buildings)
   return data
 }

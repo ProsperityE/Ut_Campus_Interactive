@@ -22,7 +22,8 @@ export function buildCampus(scene,data,collision,position){
   const ground=createGround(land,data)
   const persistent=data.buildings.filter(b=>b.yearBuilt<=1969&&!b.construction&&b.landmark!=='std')
   const ordinary=first?idle:createBuildings(shared,data,persistent)
-  const modern=today?createBuildings(changing,data,data.buildings.filter(b=>!persistent.includes(b)),data.outdoorShops):idle
+  const eraBuildings=today?data.buildings.filter(b=>!persistent.includes(b)):data.buildings.filter(b=>b.periodShop)
+  const eraStructures=first?idle:createBuildings(changing,data,eraBuildings,data.outdoorShops)
   const tower=first?idle:createTower(shared,data)
   const venues=first?idle:createVenues(changing,data)
   const models=today?idle:createPeriodModels(changing,data)
@@ -33,7 +34,7 @@ export function buildCampus(scene,data,collision,position){
   function update(camera,night,hour,t){
     ground(t,night,position)
     ordinary(camera,night)
-    modern(camera,night)
+    eraStructures(camera,night)
     tower(camera,night,hour)
     venues(camera,night)
     models(camera,night)

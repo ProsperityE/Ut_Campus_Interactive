@@ -34,14 +34,14 @@ function bay(batch,letters,write,shop,building){
   const box=(u,y,d,width,h,depth,color)=>block(batch,at,u,y,d,width,h,depth,color)
   const pane=(u,y,d,width,h,color)=>panel(batch,at,u,y,d,width,h,color)
   const index=Math.abs(Math.round(x*7+z*13))
-  const shade=fabric[index%fabric.length]
+  const shade=shop.illustrative?['#ae603b','#407e78','#cb994c','#95534c'][index%4]:fabric[index%fabric.length]
   const stall=shop.type==='stall'
   const leaf=Math.min(1.72,w*.31)
   const span=(w-leaf)/2
   // A shallow surround seals the display windows to the original wall.
   box(0,1.52,.11,w,4.46,.27,shade)
   box(0,.08,.3,w,.19,.32,linen)
-  box(0,3.43,.33,w,.73,.36,iron)
+  box(0,3.43,.33,w,.73,.36,shop.illustrative?shade:iron)
   box(0,3.83,.37,w+.08,.09,.47,linen)
   box(0,3.12,.39,w,.045,.3,brass)
   const label=Math.min(w-.32,Math.max(3.5,name.length*.32))
@@ -75,8 +75,8 @@ function bay(batch,letters,write,shop,building){
     }
   }
   // Projecting cloth panels and valance, drawn in the near facade batch.
-  const bands=index%3===1?1:2*Math.ceil(w/.9)+1
-  const edge=stall?1.28:1.65
+  const bands=shop.illustrative||index%3===1?1:2*Math.ceil(w/.9)+1
+  const edge=shop.illustrative?1.98:stall?1.28:1.65
   for(let j=0;j<bands;j++){
     const l=w*(j/bands-.5),r=l+w/bands,color=j%2?linen:shade
     batch.face([at(l,3.06,.25),at(r,3.06,.25),at(r,2.7,edge),at(l,2.7,edge)],color)
@@ -84,6 +84,7 @@ function bay(batch,letters,write,shop,building){
   }
   for(const s of [-1,1]){
     const side=w*s/2
+    if(shop.illustrative)box(s*(w*.5-.09),3.4,.53,.12,.84,.1,linen)
     batch.face([at(side,3.06,.25),at(side,2.7,edge),at(side,2.7,.25)],shade)
   }
 }

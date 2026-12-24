@@ -18,6 +18,12 @@ The map has a teal storefront filter and zoom-dependent name labels. Search unde
 
 Production build and [site tests](tools/test-shops.mjs) passed. All 173 sites had clear approaches at 1×, 1.5× and 2×, at most 13 m from the entrance in the geometry test. Chromium exercised layer off/on, search, setting a waypoint and teleporting to the café on Guadalupe without HTTP, page or console errors. Next is the period strip.
 
+## Step 4 · Illustrative strip in 1969
+
+Guadalupe has 29 one- and two-story period fronts on present-day blocks. The four repeated labels are Drugstore, Record Shop, Cafe and Bookstore. Solid canopies, framed signs and a continuous sidewalk distinguish the strip. The location HUD explicitly calls the storefronts illustrative. These models have no historical business records, modern identifiers or discovery entries. The 1883 world has no storefronts.
+
+The build, era tests, mission route checks and two historical street views passed. The 1969 map disabled the layer and a present-day shop name returned no match. Chromium reported no console, page or request errors. Next is player-facing attribution.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights

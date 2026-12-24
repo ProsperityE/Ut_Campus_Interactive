@@ -1,4 +1,4 @@
-import { dining } from '../data/shops.js'
+import { alongDrag, dining } from '../data/shops.js'
 import {slugFor,factsFor} from '../data/content.js'
 import {HISTORY,storyKey} from '../data/history.js'
 import { heightAt } from '../world/elevation.js'
@@ -71,7 +71,7 @@ export function createPlaces(data, collision, player) {
   const shops=(data.shops??[]).map(shop=>{
     const {name,category,host,door:{x,z}}=shop
     const b=hosts.get(host)
-    const drag=Math.abs(x+222+.087*z)<36 && z>-475 && z<300
+    const drag=alongDrag(x,z)
     const type=category.replaceAll('_',' ')
     const info=[type, b?.ref || (drag?'The Drag':'')].filter(Boolean).join(' · ')
     const search=normalize([name,type,'shop',b?.name,b?.ref,drag?'drag guadalupe':'',
@@ -99,6 +99,8 @@ export function createPlaces(data, collision, player) {
   const mapPlaces=places.filter(p=>p.story||!p.building?.shops?.some(s=>normalize(p.name)===normalize(s.name)))
 
   function location(x,z) {
+    if(data.era.id==='1969' && alongDrag(x,z) && z<98 && x+222+.087*z<5)
+      return 'The Drag · Illustrative storefronts'
     const building = collision.nearest(x,z,19)
     if (building) return nameOf(building)
     const zone = zones.find(p => pointInPolygon(x,z,p.area.rings))
