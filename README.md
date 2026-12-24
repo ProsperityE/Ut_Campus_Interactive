@@ -91,6 +91,8 @@ The [previous comparison viewer](screenshots/index.html) shows the playtest fixe
 
 ## Food & shops
 
+[Street views, map and Medium performance comparison](docs/shops.md)
+
 In Today, press **M** and use **Food & shops**. Zoom in on the teal shop signs or search by name, type or a phrase like `food drag`. Choose **Set waypoint** or **Teleport here**. Indoor listings share a host building entrance. In 1969 the generic storefronts are illustrative. There is no commercial strip in 1883.
 
 Business data © OpenStreetMap contributors. Listings may be out of date. Find the attribution under **Pause → Credits and data** or see [third-party notices](THIRD_PARTY_NOTICES.md). The supplied [export](data/shops.geojson) is processed offline by `npm run convert`. It generates [shops.json](src/data/shops.json) and the placement records in the campus map. Run `node tools/test-shops.mjs` after conversion to check travel and era isolation.

@@ -36,6 +36,16 @@ Six original present-day lines in [npc-lines.json](src/data/npc-lines.json) cove
 
 In 1,000 seeded opening draws at a fixed location, food or Drag lines increased from 183 to 364. The 300- and 900-encounter simulations produced 91 and 93 distinct lines, a 3.67% maximum share and zero trigger leaks. Build, content checks and Chromium passed. All six new lines appeared in the active student decks in the café view. Next is the Medium comparison.
 
+## Step 7 · Performance and review
+
+[Street views, map and benchmark](docs/shops.md) · [Raw samples](docs/drag-samples.csv) · [Capture script](tools/bench-drag.py)
+
+Shop signs, window details and awnings share the existing spatial batches and distance limits. Each of the two fixture types uses one small instanced buffer with distance and frustum culling. Freestanding kiosks now have solid sides, matching collision and a paved approach in the terrain batch. The final map review caught a contrast regression on selected layer buttons and the corrected view is in the report.
+
+On Medium at 960 × 540, median synchronized frame times before → after were 946.7 → 957.2 ms by the Union, 1,047.0 → 1,040.1 ms at the crossing and 979.5 → 1,025.1 ms farther south. Calls were 113 → 113, 94 → 95 and 98 → 98. Across 27 samples per version, the median rose 2.1%. These are Chromium software-rendering results. The laptop 60 fps target remains unmeasured.
+
+Production build passed with the Vite chunk-size warning. All 173 listings returned an arrival with live tree and prop clearance. The map and kiosk checks and benchmark ran without Chromium console, HTTP or page errors. Mission routes and collectible reachability remain clear. Round C2 is complete.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights

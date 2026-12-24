@@ -597,6 +597,13 @@ export function createGround(scene, data) {
     for(const [w,y,c] of [[1.43,.0011,0xf3ecd4],[.93,.0012,0xf9dda6],[.54,.0013,0xffcd92]])
       terrain.strip([a,b],w,y,'grass',c)
   }
+  // Kiosk approaches share the ground batch and tuck beneath the walks.
+  for(const {door,kiosk} of data.outdoorShops){
+    if(!kiosk)continue
+    const {x,z,nx,nz,width,apron}=door
+    const at=d=>[x+nx*d,z+nz*d]
+    terrain.strip([at(-kiosk.depth-.25),at(apron)],width+.66,.012,'pavers',0xf1d6ae)
+  }
   createRoads(terrain, data.lines)
   mall(terrain)
   const lawn = data.areas.find(feature => feature.tags.name === 'South Mall')

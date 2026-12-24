@@ -20,6 +20,7 @@ for(const p of catalog.shops){
   const {shop,name}=p
   assert.ok(name.trim()&&p.search.includes(normalize(name)))
   const {x,z,nx,nz}=shop.door
+  if(shop.type==='stall')assert.ok(collision.blocked(x-nx,z-nz),name)
   if(shop.type==='store'){
     assert.ok(pointInPolygon(x-nx*.15,z-nz*.15,hosts.get(shop.host).rings),name)
     assert.ok(!collision.blocked(x+nx*.9,z+nz*.9),name)

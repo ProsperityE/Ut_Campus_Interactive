@@ -29,7 +29,7 @@ function bay(batch,letters,write,shop,building){
   const {x,z,nx,nz,width:w}=door
   const flat=frame(x,z,nx,nz)
   const base=heightAt(x+nx*.46,z+nz*.46)-batch.level+.11
-  const scale=building?Math.min(1,(building.height-base)/3.88):.88
+  const scale=building?Math.min(1,(building.height-base)/3.88):shop.kiosk.height/3.88
   const at=(u,y,d)=>flat(u,base+y*scale,d)
   const box=(u,y,d,width,h,depth,color)=>block(batch,at,u,y,d,width,h,depth,color)
   const pane=(u,y,d,width,h,color)=>panel(batch,at,u,y,d,width,h,color)
@@ -38,6 +38,16 @@ function bay(batch,letters,write,shop,building){
   const stall=shop.type==='stall'
   const leaf=Math.min(1.72,w*.31)
   const span=(w-leaf)/2
+  if(stall){
+    const {depth}=shop.kiosk
+    box(0,1.56,-depth/2,w,4.54,depth,shade)
+    box(0,3.79,-depth/2,w+.17,.18,depth+.25,linen)
+    for(const side of [-1,1]){
+      box(side*(w/2-.08),1.86,-depth,.16,3.73,.12,linen)
+      box(side*w/2,.6,-depth/2,.12,.19,depth,linen)
+    }
+    for(let i=0;i<5;i++)box(0,2.26+.1*i,-depth,1.16,.048,.14,iron)
+  }
   // A shallow surround seals the display windows to the original wall.
   box(0,1.52,.11,w,4.46,.27,shade)
   box(0,.08,.3,w,.19,.32,linen)

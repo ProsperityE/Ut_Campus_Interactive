@@ -12,7 +12,7 @@ const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi))
 export function createCollision(data) {
   const grid = new Map()
   const pedestal = {height: 5, rings: [[[-13.4,135.2],[-9.6,135.2],[-9.6,138.8],[-13.4,138.8]]]}
-  const obstacles = [...data.buildings, ...(data.era?.id==='1883'?[]:[pedestal]), ...data.areas.filter(a => a.tags.amenity === 'fountain')]
+  const obstacles = [...data.buildings, ...(data.kiosks??[]), ...(data.era?.id==='1883'?[]:[pedestal]), ...data.areas.filter(a => a.tags.amenity === 'fountain')]
   for (const obstacle of obstacles) {
     const {left, right, top, bottom} = bounds(obstacle.rings[0])
     const item = {obstacle, left, right, top, bottom}

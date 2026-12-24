@@ -39,11 +39,22 @@ function periodStrip(data,sites,footprints){
   }
 }
 
+// Freestanding stalls have a shallow, solid shell. The collision grid
+// and the renderer use the same dimensions and outward-facing normal.
+function kiosk(door){
+  const {x,z,nx,nz,width}=door
+  const depth=2.2, height=3.4
+  const corner=(u,v)=>[x+nz*u+nx*v,z-nx*u+nz*v]
+  const r=width/2
+  return {depth,height,rings:[[corner(-r,0),corner(r,0),corner(r,-depth),corner(-r,-depth)]]}
+}
+
 // Keep the source position and the accessible entrance separate. Only
 // the era-local copies of buildings carry tenant lists.
 export function installShops(data,sites,footprints){
   data.shops=[]
   data.outdoorShops=[]
+  data.kiosks=[]
   if(data.era.id==='1969')return periodStrip(data,sites,footprints)
   if(data.era.id!=='today')return
   const buildings=new Map(data.buildings.map(b=>[b.id,b]))
@@ -51,6 +62,10 @@ export function installShops(data,sites,footprints){
     const b=buildings.get(host)
     if(host&&!b)continue
     const shop={...byId.get(id),host,type,door}
+    if(type==='stall'){
+      shop.kiosk=kiosk(door)
+      data.kiosks.push(shop.kiosk)
+    }
     data.shops.push(shop)
     if(b)(b.shops??=[]).push(shop)
     else data.outdoorShops.push(shop)

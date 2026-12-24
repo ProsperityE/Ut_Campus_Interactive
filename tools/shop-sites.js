@@ -89,10 +89,12 @@ export function planStores(shops,buildings,paths,walls){
     const host=buildings.find(b=>b.id===s.osmId) ??
       boxes.find(box=>near(s,box,.05)&&pointInPolygon(s.x,s.z,box.b.rings))?.b
     if(!host || s.category==='bicycle_rental'){
-      const {nx=1,nz=0}=sidewalk(s,nearby(s,45))
+      const {nx=1,nz=0,cost}=sidewalk(s,nearby(s,45))
       const type=s.category==='bicycle_rental'?'rack':venue.has(s.category)?'sign':'stall'
       const anchor=type==='rack'?dock(s,nearby(s,35),boxes):null
-      sites.push({id:s.id,type,door:anchor??{x:s.x,z:s.z,nx,nz,width:3.65}})
+      const door=anchor??{x:s.x,z:s.z,nx,nz,width:3.65}
+      if(type==='stall')door.apron=cm(Math.max(1.5,Math.min(5,cost)))
+      sites.push({id:s.id,type,door})
       continue
     }
     if(!hosts.has(host))hosts.set(host,[])

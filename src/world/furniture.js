@@ -293,7 +293,8 @@ function shopFixtures(data,records,collision){
       records.push({kind,x:a,y,z:b,matrix:new THREE.Matrix4().makeRotationY(Math.atan2(nx,nz)).setPosition(a,y,b)})
     }
     if(shop.type==='rack')insert('rack',0,.96)
-    if(shop.type==='store'&&['cafe','ice_cream','bakery','pastry'].includes(shop.category)){
+    if((shop.type==='store'||shop.type==='stall')&&['cafe','ice_cream','bakery','pastry'].includes(shop.category)){
+      if(shop.type==='stall')insert('cafe',width/2+1.16,1.16)
       if(width>=5.1)insert('cafe',width/2-1.04,1.55)
       if(width>=8)insert('cafe',1.04-width/2,1.55)
     }
@@ -305,8 +306,8 @@ export function createFurniture(scene, data, collision) {
   data.furniture = records.map(({x, z}) => ({x, z}))
   data.beds=[]
   planters(scene,data)
-  function instances(template, casts = true) {
-    const mesh = new THREE.InstancedMesh(template.geometry, template.material, records.length)
+  function instances(template, casts = true, capacity = records.length) {
+    const mesh = new THREE.InstancedMesh(template.geometry, template.material, capacity)
     mesh.frustumCulled = false
     mesh.castShadow = mesh.receiveShadow = casts
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
@@ -316,8 +317,12 @@ export function createFurniture(scene, data, collision) {
   const material = new THREE.MeshLambertMaterial({vertexColors: true})
   const posts = instances(lamppost(material))
   const benches = instances(bench(material))
-  const tables = instances(seating(material),false)
-  const racks = instances(bikeDock(material),false)
+  // Only a handful of shop fixtures can be active. Give each kind one
+  // small buffer and update its bounds for the visible instances.
+  const capacity=kind=>records.filter(p=>p.kind===kind).length
+  const tables = instances(seating(material),false,capacity('cafe'))
+  const racks = instances(bikeDock(material),false,capacity('rack'))
+  tables.frustumCulled=racks.frustumCulled=true
   tables.name='Cafe tables'
   racks.name='Rental racks'
   const flags = instances(banner())
@@ -377,7 +382,10 @@ export function createFurniture(scene, data, collision) {
     }
     for (const mesh of batches) {
       mesh.visible = mesh.count > 0
-      if (mesh.visible) mesh.instanceMatrix.needsUpdate = true
+      if (mesh.visible) {
+        if (mesh.frustumCulled) mesh.computeBoundingSphere()
+        mesh.instanceMatrix.needsUpdate = true
+      }
     }
   }
 }
