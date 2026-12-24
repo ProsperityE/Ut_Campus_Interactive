@@ -1,4 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { planStores } from './shop-sites.js'
+import shops from '../src/data/shops.json' with {type:'json'}
 import { cm, origin, project } from './projection.js'
 import { assignHeights } from './heights.js'
 import { bounds, closestPoint, pointInRing } from '../src/core/geo.js'
@@ -61,7 +63,7 @@ for (const {points, tags} of lines) {
   const walk = ['footway', 'pedestrian', 'steps', 'path', 'cycleway'].includes(tags.highway)
   for (let i = 1; i < points.length; i++) {
     const a = points[i-1], b = points[i]
-    paths.push({a, b, walk, ...bounds([a, b])})
+    paths.push({a, b, walk, tags, ...bounds([a, b])})
   }
 }
 function walls(ring) {
@@ -151,7 +153,8 @@ const audit = assignHeights(buildings)
 writeFileSync(new URL('../data/default-heights.csv', import.meta.url), audit)
 
 const limits = bounds(buildings.flatMap(b => b.rings[0]))
-const data = {origin, limits, buildings, areas, lines, trees, copyright: source.copyright}
+const shopSites = planStores(shops, buildings, paths, walls)
+const data = {origin, limits, buildings, areas, lines, trees, shopSites, copyright: source.copyright}
 mkdirSync(new URL('../public/', import.meta.url), {recursive: true})
 writeFileSync(new URL('../public/campus.json', import.meta.url), JSON.stringify(data))
 console.log(`Converted ${buildings.length} buildings, ${areas.length} surfaces, ${lines.length} lines, ${trees.length} trees and ${entrances.length} entrance nodes.`)

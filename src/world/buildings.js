@@ -1,3 +1,5 @@
+import { storefronts } from './storefronts.js'
+import { wallCorners } from '../core/geo.js'
 import { elevation, landmarks } from './landmarks.js'
 import { createTrim } from './trim.js'
 import { quality } from '../core/quality.js'
@@ -11,18 +13,8 @@ import { heightAt } from './elevation.js'
 
 const bespoke = new Set(['std','mca','lbj','bma','pac','capitol','stadiumWing'])
 
-// A ring often includes coplanar points for entrances and path ends.
-// Combine adjacent straight runs so that a bay repeats evenly across them.
 function edges(ring, courtyard) {
-  let twiceArea = 0
-  const corners = ring.filter(([x,z], i) => {
-    const [a,b] = ring[(i+ring.length-1)%ring.length]
-    const [c,d] = ring[(i+1)%ring.length]
-    twiceArea += a*z - b*x
-    return Math.abs((x-a)*(d-b) - (z-b)*(c-a)) > Math.hypot(c-a,d-b)*0.032
-  })
-  const pts = corners.length > 2 ? corners : ring.slice()
-  if ((twiceArea > 0) !== courtyard) pts.reverse()
+  const pts = wallCorners(ring,courtyard)
   return pts.map(([x,z], i) => {
     const [u,v] = pts[(i+1)%pts.length]
     const length = Math.hypot(u-x, v-z)
@@ -39,7 +31,7 @@ function openings(at, length, doors) {
     const dx = door.x - x, dz = door.z - z
     if (Math.abs(dx*nx + dz*nz) > 0.1 || nx*door.nx + nz*door.nz < 0.97) continue
     const u = dx*nz - dz*nx
-    if (Math.abs(u) <= length/2 + 0.08) cuts.push({u, margin: door.main ? 1.87 : 0.98})
+    if (Math.abs(u) <= length/2 + 0.08) cuts.push({u, margin: door.kind==='store' ? door.width/2 : door.main ? 1.87 : 0.98})
   }
   return cuts.sort((a,b) => a.u - b.u)
 }
@@ -350,18 +342,26 @@ function shell(body, detail, building, spec, lookup, reveals, instance) {
   signature(body,building,spec,lookup.get(archetypes.curtain)+1)
 }
 
-export function createBuildings(scene,data,selection=data.buildings) {
+export function createBuildings(scene,data,selection=data.buildings,outdoor=[]) {
   const trim=createTrim(scene)
   const reveals=createReveals(scene)
   const groups = new Map()
   const styles = new Set([archetypes.curtain])
   const names = []
+  function groupAt({x,z}){
+    const key=Math.floor(x/155)+','+Math.floor(z/155)
+    if(!groups.has(key))groups.set(key,[])
+    return groups.get(key)
+  }
+  for(const shop of outdoor){
+    groupAt(shop).push({shop})
+    names.push(shop.name)
+  }
   for (const building of selection) {
     if (building.landmark === 'mai' || building.landmark === 'petal') continue
-    const key = Math.floor(building.x/155) + ',' + Math.floor(building.z/155)
-    if (!groups.has(key)) groups.set(key,[])
+    for(const shop of building.shops??[])names.push(shop.name)
     const spec = buildingStyle(building)
-    groups.get(key).push({building,spec})
+    groupAt(building).push({building,spec})
     if (!bespoke.has(building.landmark)) styles.add(spec)
     const name = buildingName(building,spec)
     if (name) names.push(name)
@@ -381,7 +381,12 @@ export function createBuildings(scene,data,selection=data.buildings) {
   }
   for (const group of groups.values()) {
     const body = new Masonry(), detail = new Masonry(), letters = new Masonry()
-    for (const {building,spec} of group) {
+    for (const {building,spec,shop} of group) {
+      if(shop){
+        detail.level=letters.level=heightAt(shop.x,shop.z)
+        storefronts(detail,letters,signs.write,[shop])
+        continue
+      }
       body.level = detail.level = letters.level = floorLevel(building,data)
       if (!bespoke.has(building.landmark)) {
         const instance=trim.forBuilding(building,body.level)
@@ -394,6 +399,7 @@ export function createBuildings(scene,data,selection=data.buildings) {
         }
       })
       entrances(detail,letters,signs.write,building,spec,data)
+      if(building.shops)storefronts(detail,letters,signs.write,building.shops,building)
     }
     add(body,facade.material,820,true)
     add(detail,facade.material,125,false)

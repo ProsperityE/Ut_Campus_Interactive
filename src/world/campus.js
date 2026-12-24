@@ -22,11 +22,11 @@ export function buildCampus(scene,data,collision,position){
   const ground=createGround(land,data)
   const persistent=data.buildings.filter(b=>b.yearBuilt<=1969&&!b.construction&&b.landmark!=='std')
   const ordinary=first?idle:createBuildings(shared,data,persistent)
-  const modern=today?createBuildings(changing,data,data.buildings.filter(b=>!persistent.includes(b))):idle
+  const modern=today?createBuildings(changing,data,data.buildings.filter(b=>!persistent.includes(b)),data.outdoorShops):idle
   const tower=first?idle:createTower(shared,data)
   const venues=first?idle:createVenues(changing,data)
   const models=today?idle:createPeriodModels(changing,data)
-  const furniture=first?idle:createFurniture(land,data)
+  const furniture=first?idle:createFurniture(land,data,collision)
   if(data.era.id==='1969')periodBikes(land,data)
   const street=today?createStreetLife(land,data):periodStreet(land,data)
   const trees=createVegetation(land,data,position,collision)

@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { quality } from '../core/quality.js'
 import { heightAt } from './elevation.js'
 import { bounds, closestPoint, pointInPolygon, roadWidth } from '../core/geo.js'
 import { Masonry, block, frame } from './masonry.js'
@@ -244,8 +245,63 @@ function planters(scene,data) {
   scene.add(model)
 }
 
-export function createFurniture(scene, data) {
+function seating(material){
+  const m=new Masonry(),wood='#9c6845'
+  block(m,local,0,.38,0,.095,.78,.095,iron)
+  block(m,local,0,.045,0,.46,.09,.46,iron)
+  for(let i=-2;i<=2;i++)block(m,local,0,.78,i*.153,.8,.068,.143,wood)
+  for(const side of [-1,1]){
+    block(m,local,side*.71,.455,0,.42,.08,.46,wood)
+    for(const z of [-.18,.18]){
+      for(const x of [.55,.88])block(m,local,side*x,.21,z,.032,.53,.032,iron)
+      block(m,local,side*.9,.7,z,.034,.55,.034,iron)
+    }
+    for(const y of [.77,.91])block(m,local,side*.9,y,0,.05,.106,.45,wood)
+  }
+  return m.mesh(material)
+}
+
+function bikeDock(material){
+  const m=new Masonry()
+  for(const x of [-1.3,-.65,0,.65,1.3]){
+    for(const z of [-.39,.39]){
+      block(m,local,x,.38,z,.062,.94,.062,iron)
+      block(m,local,x,.72,z,.068,.092,.068,brass)
+    }
+    block(m,local,x,.85,0,.062,.062,.84,iron)
+  }
+  return m.mesh(material)
+}
+
+function shopFixtures(data,records,collision){
+  if(!data.shops.length)return
+  const roads=data.lines.filter(l=>['primary','secondary','tertiary','residential','service'].includes(l.tags.highway))
+  function road(x,z){
+    return roads.some(l=>l.points.some((p,i)=>{
+      if(!i)return false
+      const [u,v]=closestPoint(x,z,l.points[i-1],p)
+      return Math.hypot(x-u,z-v)<roadWidth(l.tags)*.5+1
+    }))
+  }
+  for(const shop of data.shops){
+    const {x,z,nx,nz,width}=shop.door
+    const at=frame(x,z,nx,nz)
+    const insert=(kind,u,v)=>{
+      const [a,,b]=at(u,0,v)
+      if(collision.blocked(a,b,.94)||road(a,b)||records.some(p=>Math.hypot(a-p.x,b-p.z)<1.85))return
+      const y=heightAt(a,b)
+      records.push({kind,x:a,y,z:b,matrix:new THREE.Matrix4().makeRotationY(Math.atan2(nx,nz)).setPosition(a,y,b)})
+    }
+    if(shop.type==='rack')insert('rack',0,.96)
+    if(shop.type==='store'&&['cafe','ice_cream','bakery','pastry'].includes(shop.category)){
+      if(width>=5.1)insert('cafe',width/2-1.04,1.55)
+      if(width>=8)insert('cafe',1.04-width/2,1.55)
+    }
+  }
+}
+export function createFurniture(scene, data, collision) {
   const records = placements(data)
+  shopFixtures(data,records,collision)
   data.furniture = records.map(({x, z}) => ({x, z}))
   data.beds=[]
   planters(scene,data)
@@ -260,6 +316,10 @@ export function createFurniture(scene, data) {
   const material = new THREE.MeshLambertMaterial({vertexColors: true})
   const posts = instances(lamppost(material))
   const benches = instances(bench(material))
+  const tables = instances(seating(material),false)
+  const racks = instances(bikeDock(material),false)
+  tables.name='Cafe tables'
+  racks.name='Rental racks'
   const flags = instances(banner())
   const globes = instances(new THREE.Mesh(
     new THREE.SphereGeometry(.345, 14, 8).translate(0, globeHeight, 0),
@@ -285,7 +345,7 @@ export function createFurniture(scene, data) {
   const pools = glow(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI/2).translate(0, .087, 0))
   const halos = glow(new THREE.PlaneGeometry(2.8, 2.8))
   const billboard = new THREE.Matrix4()
-  const batches = [posts, benches, flags, globes, pools, halos]
+  const batches = [posts, benches, flags, globes, pools, halos, tables, racks]
 
   return (camera, night) => {
     flags.material.emissiveIntensity = .09 + night * .2
@@ -298,6 +358,11 @@ export function createFurniture(scene, data) {
     for (const {kind, x, y, z, matrix, contact} of records) {
       const range = (x - eye.x) ** 2 + (z - eye.z) ** 2
       if (range > 175 ** 2 || range < .9) continue
+      if (kind==='cafe'||kind==='rack'){
+        const mesh=kind==='rack'?racks:tables
+        if(range<(80*quality.detail)**2)mesh.setMatrixAt(mesh.count++,matrix)
+        continue
+      }
       if (kind === 'bench') {
         if (range < 76 ** 2) benches.setMatrixAt(benches.count++, matrix)
         continue

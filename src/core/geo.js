@@ -17,6 +17,21 @@ export function roadWidth(tags) {
   return widths[tags.highway] ?? 4
 }
 
+// A ring often includes coplanar points for entrances and path ends.
+// Combine adjacent straight runs so that a bay repeats evenly across them.
+export function wallCorners(ring, courtyard=false) {
+  let twiceArea = 0
+  const corners = ring.filter(([x,z], i) => {
+    const [a,b] = ring[(i+ring.length-1)%ring.length]
+    const [c,d] = ring[(i+1)%ring.length]
+    twiceArea += a*z - b*x
+    return Math.abs((x-a)*(d-b) - (z-b)*(c-a)) > Math.hypot(c-a,d-b)*0.032
+  })
+  const pts = corners.length > 2 ? corners : ring.slice()
+  if ((twiceArea > 0) !== courtyard) pts.reverse()
+  return pts
+}
+
 export function pointInRing(x, z, ring) {
   let inside = false
   let [ax, az] = ring[ring.length - 1]

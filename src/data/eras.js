@@ -1,3 +1,4 @@
+import {installShops} from './shops.js'
 import {dates, dated} from './dates.js'
 import {periodFootprint} from '../world/periodModels.js'
 import {isChannel} from '../world/elevation.js'
@@ -99,5 +100,8 @@ export function campusAt(base,id){
   }
   const trees=today?base.trees:first?foundingTrees(lines):base.trees.filter(([x,z],i)=>
     battleOak(x,z)||(i%3===0||Math.abs(x)<185&&Math.abs(z)<240)&&Math.abs(x+.096*z-217)>6)
-  return {...base,era,buildings,lines,areas,trees,future,beds:[],furniture:[]}
+  const {shopSites=[],...map}=base
+  const data={...map,era,buildings,lines,areas,trees,future,beds:[],furniture:[]}
+  installShops(data,shopSites)
+  return data
 }

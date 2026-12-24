@@ -6,6 +6,12 @@ The [business export](data/shops.geojson) contains 184 mapped points and feature
 
 The production build, ID check and Chromium passed without script, request or console errors. The Medium baseline was captured before storefront changes at three fixed views along Guadalupe.
 
+## Step 2 · Storefronts in Today
+
+The [site planner](tools/shop-sites.js) projects listings onto usable wall segments with sidewalk access. The scene reuses the facade batches, lettering atlas and distance limits for 104 shop fronts, 14 freestanding stalls, three rental stations and one attraction sign. Another 51 listings share indoor entrances and directory boards so campus landmarks retain their architecture. Names are plain text. The muted fabric palette depends on position. Exact door locations, awnings and display windows are illustrative.
+
+The build and Chromium street views passed without HTTP, script or console errors. Moved directory boards clear of grand stairs and snapped bike docks to sidewalks after the initial road clearance check suppressed them. All three docks rendered at their respective stops. Next is search and travel.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights
