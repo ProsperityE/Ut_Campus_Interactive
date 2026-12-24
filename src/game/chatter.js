@@ -15,12 +15,18 @@ export function dialogueSites(g){
   return g.catalog.places.filter(p=>slugs.has(slugFor(p.story??p.name)))
 }
 
+export function nearShop(data,pos){
+  return data.shops.some(({door})=>(pos.x-door.x)**2+(pos.z-door.z)**2<=30**2)
+}
+export const shopTopic=line=>line.topics?.some(t=>t==='food'||t==='drag')
+
 export function contextFor(g,sites,student){
   const places=new Set(['campus-wide'])
   for(const site of sites){
     if(distanceToSite(site,student.x,student.z,50)<=50)places.add(slugFor(site.story??site.name))
   }
-  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places,archetype:student.voice?.archetype}
+  return {era:g.id,tier:g.spirit.tier,period:timeOfDay(g.sky.clock.hour),places,
+    byShop:nearShop(g.data,student),archetype:student.voice?.archetype}
 }
 
 export function movement({mode,boosting,speed}){
@@ -80,9 +86,9 @@ export function outfitComments(random=Math.random){
 }
 
 // Place and clock are preferences for ambient speech. Era and tier are gates.
-export function weight(line,{places,period,tier}){
+export function weight(line,{places,period,tier,byShop}){
   return (line.places.some(p=>places.has(p))?3:1)*
-    (line.timeOfDay.includes(period)?2:1)*(line.spiritMin===tier?1.5:1)
+    (line.timeOfDay.includes(period)?2:1)*(line.spiritMin===tier?1.5:1)*(byShop&&shopTopic(line)?2.5:1)
 }
 
 function draw(pool,context,random){
@@ -157,14 +163,18 @@ export function speechMemory(){
     }
     return line
   }
-  function newcomer(available){
+  // Voices are assigned before the player reaches the shop. Prefer a
+  // topical speaker on arrival, but never override the recent-line guard.
+  function newcomer(available,byShop=false){
     let pick,best=Infinity
     for(const c of available){
       if(c.greeted)continue
       const next=c.voice.lines[nextIndex(c.voice,recent)]
       const index=recent.lastIndexOf(next.id)
-      if(index<best){pick=c;best=index}
-      if(index===-1)break
+      const topical=byShop&&shopTopic(next)
+      const rank=index-(topical ? .5 : 0)
+      if(rank<best){pick=c;best=rank}
+      if(index===-1&&(!byShop||topical))break
     }
     return pick
   }

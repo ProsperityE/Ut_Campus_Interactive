@@ -1,4 +1,4 @@
-import {weight} from './chatter.js'
+import {shopTopic,weight} from './chatter.js'
 
 // This is independent of Vite's developer mode, so a production playtest
 // only needs the query parameter. No HUD elements are created by default.
@@ -26,7 +26,7 @@ export function dialogueDebug(){
       why.textContent='Event · '+line.trigger+gear
     }else{
       const place=line.places.find(p=>context.places.has(p))
-      const factors=[place,line.timeOfDay.includes(context.period)&&context.period,
+      const factors=[place,context.byShop&&shopTopic(line)&&'near shop',line.timeOfDay.includes(context.period)&&context.period,
         line.spiritMin===context.tier&&'tier '+context.tier].filter(Boolean)
       const odds='×'+weight(line,context)+(factors.length?' ('+factors.join(', ')+')':'')
       why.textContent='Ambient '+entry.slot+'/3 · '+odds+' · '+(entry.recent?'oldest available':'fresh')

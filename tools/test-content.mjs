@@ -12,12 +12,12 @@ globalThis.location.search='?debug&unverified=1'
 const review=await import('../src/data/content.js?review')
 delete globalThis.location
 for(const pack of [game,off]){
-  assert.deepEqual([pack.featured.length,pack.dialogue.length],[48,166])
+  assert.deepEqual([pack.featured.length,pack.dialogue.length],[48,172])
   assert(!pack.factById('old-main-razed','today'))
   assert(!pack.factById('jester-big','1969'))
   assert(!pack.lineById('s69-jester','1969'))
 }
-assert.deepEqual([review.featured.length,review.dialogue.length],[50,167])
+assert.deepEqual([review.featured.length,review.dialogue.length],[50,173])
 assert.equal(review.lineById('s69-jester','1969').factId,'jester-big')
 assert.equal(review.dialogue.filter(l=>l.followUp).length,21)
 assert.equal(review.featured.filter(f=>f.type==='myth-vs-truth').length,3)
@@ -77,4 +77,4 @@ for(const [id,slug] of Object.entries(game.missionSlugs)){
   triggers.add('mission-complete:'+slug)
 }
 assert.deepEqual(new Set(review.dialogue.map(l=>l.trigger).filter(Boolean)),triggers)
-console.log('Content OK · 50 cards, 167 lines, 23 triggers, era catalogs and verification gates')
+console.log('Content OK · 50 cards, 173 lines, 23 triggers, era catalogs and verification gates')

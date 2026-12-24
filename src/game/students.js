@@ -2,7 +2,7 @@ import {Vector3} from 'three'
 import {formatLine,missionSlugs} from '../data/content.js'
 import {speaker,talk} from './dialogue.js'
 import {dialogueDebug} from './dialogueDebug.js'
-import {bubbleSeconds,changedItems,contextFor,dialogueSites,movement,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
+import {bubbleSeconds,changedItems,contextFor,dialogueSites,movement,nearShop,outfitComments,reaction,spawnVoice,speechMemory} from './chatter.js'
 import {quality} from '../core/quality.js'
 import {actors,ground} from './people.js'
 import './students.css'
@@ -155,7 +155,7 @@ export function students(g){
       if(reply)return say(reply.student,reply.line,reply.item)
     }
     if(!near||near.until<=g.time){
-      const newcomer=memory.newcomer(available)
+      const newcomer=memory.newcomer(available,nearShop(g.data,g.player.position))
       if(newcomer)say(newcomer)
     }
   }

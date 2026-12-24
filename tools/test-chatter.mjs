@@ -1,6 +1,7 @@
 // Focused checks for the same dialogue rules used by the walking students.
 import assert from 'node:assert/strict'
-import {canSpeak,changedItems,outfitComments,reaction,spawnVoice,speak,speechMemory,weight} from '../src/game/chatter.js'
+import {dialogue} from '../src/data/content.js'
+import {nearShop,shopTopic,canSpeak,changedItems,outfitComments,reaction,spawnVoice,speak,speechMemory,weight} from '../src/game/chatter.js'
 
 const look={trail:1,wrap:1}
 const context=()=>({era:'today',tier:0,period:'morning',places:new Set()})
@@ -87,3 +88,33 @@ const wrong=reaction('mission-complete:late-for-class',stem,[])
 assert.equal(speak(professor,1,wrong),undefined)
 assert(canSpeak(professor,1))
 console.log('Archetypes passed · specific reactions, wildcard events and mismatched speaker rejection')
+
+const shops={shops:[{door:{x:35,z:0}}]}
+assert(nearShop(shops,{x:5,z:0}))
+assert(!nearShop(shops,{x:4,z:0}))
+const lunch=dialogue.filter(l=>l.id.startsWith('t-lunch-'))
+assert.equal(lunch.length,6)
+for(const l of lunch){
+  assert(l.verified&&!Object.hasOwn(l,'trigger')&&shopTopic(l))
+  assert.deepEqual(l.era,['today'])
+  assert.equal(weight(l,{...here,byShop:true}),2.5*weight(l,here))
+}
+const study=dialogue.find(l=>l.id==='t-cooked')
+const diner={voice:{lines:[lunch[0]],turn:0}}
+const reader={voice:{lines:[study],turn:0}}
+const local=speechMemory()
+assert.equal(local.newcomer([reader,diner],false),reader)
+assert.equal(local.newcomer([reader,diner],true),diner)
+local.recent.push(lunch[0].id)
+assert.equal(local.newcomer([diner,reader],true),reader)
+
+function topicalDraws(byShop){
+  let total=0,seed=431
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  const block={...context(),places:new Set(['the-drag']),byShop}
+  for(let i=0;i<1000;i++)if(shopTopic(spawnVoice(block,random).lines[0]))total++
+  return total
+}
+const away=topicalDraws(false),close=topicalDraws(true)
+assert(close>away&&close<750)
+console.log('Food and Drag opening lines per 1,000 with location held constant ·',away,'without shop bias,',close,'with bias')

@@ -1223,6 +1223,108 @@
   }
  },
  {
+  "id": "t-lunch-spreadsheet",
+  "archetype": "stressed-stem",
+  "text": "I made a spreadsheet to pick lunch on the Drag. The taco column is doing very well.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
+  "id": "t-lunch-thesis",
+  "archetype": "grad-student",
+  "text": "My thesis is that fries taste better on the Drag. I’m collecting more evidence.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
+  "id": "t-lunch-soup",
+  "archetype": "scooter-rider",
+  "text": "I rode over to the Drag for soup. Now I have to walk it home.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
+  "id": "t-lunch-directions",
+  "archetype": "lost-freshman",
+  "text": "I said, “Meet me on the Drag by the place that smells good.” Nobody’s found me yet.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
+  "id": "t-lunch-salsa",
+  "archetype": "band-kid",
+  "text": "I’m trying to drum with two chips and a cup of salsa. Lunch on the Drag is getting messy.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
+  "id": "t-lunch-overtime",
+  "archetype": "superfan",
+  "text": "Lunch on the Drag went into overtime. We tied on tacos and settled it with a sundae.",
+  "era": [
+   "today"
+  ],
+  "topics": [
+   "food",
+   "drag"
+  ],
+  "places": [
+   "the-drag"
+  ],
+  "spiritMin": 0,
+  "verified": true
+ },
+ {
   "id": "t-drag-tacos",
   "archetype": "scooter-rider",
   "text": "The Drag has a taco for every mood.",

@@ -30,6 +30,12 @@ Open **Pause → Credits and data** for “Business data © OpenStreetMap contri
 
 Production build passed. Chromium opened the credits from the pause menu and checked both required messages without console, page or HTTP errors. Next is ambient dialogue.
 
+## Step 6 · Lunch chatter
+
+Six original present-day lines in [npc-lines.json](src/data/npc-lines.json) cover six student roles. They are fictional jokes about lunch on the Drag with no brand names or historical claims. Within 30 m of an entrance, food or Drag topics receive 2.5× weight at voice assignment. When Bevo approaches, equally fresh greetings favor a student whose next line is on topic. Event-only and cooldown rules still apply.
+
+In 1,000 seeded opening draws at a fixed location, food or Drag lines increased from 183 to 364. The 300- and 900-encounter simulations produced 91 and 93 distinct lines, a 3.67% maximum share and zero trigger leaks. Build, content checks and Chromium passed. All six new lines appeared in the active student decks in the café view. Next is the Medium comparison.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights
