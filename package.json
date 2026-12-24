@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "convert": "node tools/convert.js",
+    "convert": "node tools/convert.js && node tools/convert-shops.js",
     "dev": "npm run convert && vite",
     "test:heights": "npm run convert && node tools/test-heights.mjs && node tools/test-routes.mjs",
     "test:dialogue": "npm run convert && node tools/test-chatter.mjs && node tools/test-dialogue.mjs",

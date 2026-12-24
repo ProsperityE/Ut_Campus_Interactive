@@ -1,0 +1,4790 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-24T20:23:19Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/93079507",
+      "properties": {
+        "@id": "way/93079507",
+        "addr:city": "Austin",
+        "addr:housenumber": "1607",
+        "addr:postcode": "78701",
+        "addr:street": "San Jacinto Boulevard",
+        "amenity": "pub",
+        "building": "yes",
+        "email": "prost@scholzgarten.com",
+        "heritage": "2",
+        "heritage:operator": "nrhp",
+        "name": "Scholz Garten",
+        "opening_hours": "Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 11:00-22:00; PH off",
+        "phone": "+1 512 4741958",
+        "ref:nrhp": "79003015",
+        "website": "http://www.scholzgarten.com",
+        "wheelchair": "limited",
+        "wikidata": "Q14711311",
+        "wikipedia": "en:Scholz Garten",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.736333,
+          30.2776798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/181382827",
+      "properties": {
+        "@id": "way/181382827",
+        "addr:city": "Austin",
+        "addr:housenumber": "2246",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "import": "yes",
+        "name": "University Co-op",
+        "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-19:00; Su 10:00-18:00",
+        "shop": "variety_store",
+        "source": "City of Austin",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420767,
+          30.2861751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/281362867",
+      "properties": {
+        "@id": "node/281362867",
+        "loc_name": "The Talking Oil Well",
+        "name": "Santa Rita No. 1 Oil Well",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7347182,
+          30.2799867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/312339943",
+      "properties": {
+        "@id": "way/312339943",
+        "addr:city": "Austin",
+        "addr:housenumber": "2606",
+        "addr:postcode": "78705",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "regional",
+        "name": "Kerbey Lane Cafe",
+        "opening_hours": "Fr-Sa 07:00-24:00; Su-Th 07:00-22:00",
+        "phone": "+1-512-477-5717",
+        "website": "https://kerbeylanecafe.com/locations/university",
+        "website:menu": "https://kerbeylanecafe.olo.com/menu/kerbey-lane-cafe-university",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7415302,
+          30.2912055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/313176033",
+      "properties": {
+        "@id": "way/313176033",
+        "addr:city": "Austin",
+        "addr:housenumber": "2508",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "commercial",
+        "name": "iVape ATX Austin",
+        "shop": "e-cigarette",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416965,
+          30.2894561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/324138332",
+      "properties": {
+        "@id": "way/324138332",
+        "addr:housenumber": "1409",
+        "addr:postcode": "78701",
+        "addr:street": "Lavaca Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "Texas Chili Parlor",
+        "opening_hours": "Mo-Su 11:00-22:00",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419658,
+          30.2769537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343262782",
+      "properties": {
+        "@id": "way/343262782",
+        "addr:city": "Austin",
+        "addr:housenumber": "504",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "West 24th Street",
+        "addr:unit": "B",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "branch": "West24th & Nueces (White House)",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "building": "yes",
+        "cuisine": "coffee_shop",
+        "drive_through": "no",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "outdoor_seating": "yes",
+        "phone": "+1 512-472-5211",
+        "ref": "16692",
+        "takeaway": "yes",
+        "website": "https://www.starbucks.com/store-locator/store/16692/w-24th-nueces-white-house-504-w-24th-st-suite-b-austin-tx-787055231-us",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7425975,
+          30.2879552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343262786",
+      "properties": {
+        "@id": "way/343262786",
+        "addr:city": "Austin",
+        "addr:housenumber": "2405",
+        "addr:postcode": "78705",
+        "addr:street": "Nueces Street",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "building": "yes",
+        "name": "The Diner at Victory Lap",
+        "opening_hours": "Mo-Th 16:00-22:00; Fr 14:00-22:00; Sa 11:00-22:00; Su 12:00-22:00",
+        "website": "https://www.victorylapbar.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.742893,
+          30.2882109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244288",
+      "properties": {
+        "@id": "way/366244288",
+        "addr:housenumber": "2600",
+        "addr:postcode": "78705",
+        "addr:street": "Guadalupe Street",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "building": "yes",
+        "building:levels": "1",
+        "contact:website": "https://www.7-eleven.com/locations/tx/austin/2600-guadalupe-16996",
+        "name": "7-Eleven",
+        "shop": "convenience",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7418354,
+          30.2907376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244290",
+      "properties": {
+        "@id": "way/366244290",
+        "addr:city": "Austin",
+        "addr:housenumber": "2614",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "A",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "building": "retail",
+        "cuisine": "pizza",
+        "name": "Roppolo's Pizzeria",
+        "opening_hours": "Mo-Su 11:00-24:00",
+        "phone": "+1-512-265-2121",
+        "website": "https://roppolos.com/",
+        "website:menu": "https://roppolos.com/menu-west-campus/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7415476,
+          30.2909992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244294",
+      "properties": {
+        "@id": "way/366244294",
+        "addr:city": "Austin",
+        "addr:housenumber": "2316",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "brand": "Potbelly",
+        "brand:wikidata": "Q7234777",
+        "building": "yes",
+        "cuisine": "sandwich",
+        "drive_through": "no",
+        "name": "Potbelly",
+        "official_name": "Potbelly Sandwich Works",
+        "opening_hours": "Mo-Su 10:00-23:00",
+        "phone": "+1-512-687-1423",
+        "takeaway": "yes",
+        "website": "https://www.potbelly.com/locations/texas/guadalupe",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419579,
+          30.2868224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244296",
+      "properties": {
+        "@id": "way/366244296",
+        "addr:city": "Austin",
+        "addr:housenumber": "2244",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bank",
+        "brand": "University Federal Credit Union",
+        "brand:wikidata": "Q129523006",
+        "building": "yes",
+        "import": "yes",
+        "name": "University Federal Credit Union",
+        "short_name": "UFCU",
+        "source": "City of Austin",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420993,
+          30.2858881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244302",
+      "properties": {
+        "@id": "way/366244302",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "brand": "Rally House",
+        "brand:wikidata": "Q121086620",
+        "building": "yes",
+        "import": "yes",
+        "name": "Rally House",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-19:00",
+        "shop": "clothes",
+        "source": "City of Austin",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7421336,
+          30.2855465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244307",
+      "properties": {
+        "@id": "way/366244307",
+        "building": "yes",
+        "name": "No. 19 Venture",
+        "shop": "clothes",
+        "website": "https://venture-19.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419252,
+          30.2873395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244308",
+      "properties": {
+        "@id": "way/366244308",
+        "addr:city": "Austin",
+        "addr:housenumber": "2230",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "alt_name": "Chipotle Mexican Grill",
+        "amenity": "fast_food",
+        "brand": "Chipotle",
+        "brand:wikidata": "Q465751",
+        "building": "yes",
+        "cuisine": "mexican",
+        "import": "yes",
+        "name": "Chipotle",
+        "official_name": "Chipotle Mexican Grill",
+        "opening_hours": "Mo-Su 10:45-23:00",
+        "phone": "+1 512-320-0238",
+        "source": "City of Austin",
+        "takeaway": "yes",
+        "website": "https://locations.chipotle.com/tx/austin/2230-guadalupe-st",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420824,
+          30.2856561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244310",
+      "properties": {
+        "@id": "way/366244310",
+        "addr:city": "Austin",
+        "addr:housenumber": "2322",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "clothes": "women",
+        "import": "yes",
+        "name": "Miss Behavin",
+        "opening_hours": "Mo-Sa 10:00-19:00; Su 11:00-19:00",
+        "phone": "+1 512-520-8189",
+        "shop": "clothes",
+        "source": "City of Austin",
+        "website": "https://missbehavin.store/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419925,
+          30.2869563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244312",
+      "properties": {
+        "@id": "way/366244312",
+        "addr:city": "Austin",
+        "addr:housenumber": "2354",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "brand": "Shoe Palace",
+        "brand:wikidata": "Q105046966",
+        "building": "yes",
+        "building:levels": "1",
+        "name": "Shoe Palace",
+        "opening_hours": "Mo-Fr 11:00-20:00; Sa 10:00-20:00; Su 12:00-19:00",
+        "shop": "shoes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419496,
+          30.2875501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244315",
+      "properties": {
+        "@id": "way/366244315",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "building": "yes",
+        "check_date": "2025-11-11",
+        "check_date:currency:XBT": "2025-11-11",
+        "contact:instagram": "https://www.instagram.com/mediciroasting/",
+        "contact:twitter": "https://x.com/MediciRoasting",
+        "cuisine": "coffee_shop",
+        "currency:XBT": "yes",
+        "name": "Medici Roasting",
+        "opening_hours": "Mo-Su 07:00-19:00",
+        "payment:lightning": "yes",
+        "payment:lightning:operator": "square",
+        "payment:lightning_contactless": "no",
+        "payment:onchain": "no",
+        "website": "https://mediciroasting.com/pages/guadalupe",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7421434,
+          30.2854522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244319",
+      "properties": {
+        "@id": "way/366244319",
+        "addr:city": "Austin",
+        "addr:housenumber": "2310",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "import": "yes",
+        "name": "Happy Cloud Smokes Shop",
+        "shop": "yes",
+        "source": "City of Austin",
+        "website": "https://www.happycloudssmokeshop.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419943,
+          30.2867615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244320",
+      "properties": {
+        "@id": "way/366244320",
+        "addr:city": "Austin",
+        "addr:housenumber": "2234",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "brand": "Sweetgreen",
+        "brand:wikidata": "Q18636413",
+        "building": "yes",
+        "cuisine": "salad",
+        "drive_through": "no",
+        "name": "Sweetgreen",
+        "opening_hours": "Mo-Su 10:30-21:00",
+        "phone": "+1 737-255-8800",
+        "source": "City of Austin",
+        "takeaway": "yes",
+        "website": "https://order.sweetgreen.com/the-drag",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7421105,
+          30.2857573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244321",
+      "properties": {
+        "@id": "way/366244321",
+        "addr:city": "Austin",
+        "addr:housenumber": "2340",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "alt_name": "Wukasch Building",
+        "building": "commercial",
+        "name": "Barefoot",
+        "shop": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419551,
+          30.2872196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/366244322",
+      "properties": {
+        "@id": "way/366244322",
+        "addr:city": "Austin",
+        "addr:housenumber": "2426",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "brand": "CAVA",
+        "brand:wikidata": "Q85751038",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date:opening_hours": "2025-03-07",
+        "cuisine": "mediterranean",
+        "name": "CAVA",
+        "opening_hours": "Mo-Su 10:45-22:00",
+        "opening_hours:signed": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7417831,
+          30.2885413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380917597",
+      "properties": {
+        "@id": "way/380917597",
+        "building": "retail",
+        "height": "10.8",
+        "shop": "convenience",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.745013,
+          30.2882185
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380922390",
+      "properties": {
+        "@id": "way/380922390",
+        "addr:city": "Austin",
+        "addr:housenumber": "1900",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "brand": "Domino's",
+        "brand:wikidata": "Q839466",
+        "building": "yes",
+        "cuisine": "pizza",
+        "height": "10.0",
+        "import": "yes",
+        "name": "Domino's",
+        "opening_hours": "Su-Th 10:00-01:00, Fr,Sa 10:00-02:00",
+        "phone": "+1 512-477-0101",
+        "ref": "6601",
+        "source": "City of Austin",
+        "takeaway": "yes",
+        "website": "https://pizza.dominos.com/texas/austin/1900-guadalupe-ave",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7424302,
+          30.2821302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380922393",
+      "properties": {
+        "@id": "way/380922393",
+        "addr:city": "Austin",
+        "addr:housenumber": "1904",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "height": "10.0",
+        "import": "yes",
+        "name": "Monkies Vintage & Thrift",
+        "opening_hours": "Su-We 12:00-18:00; Th-Sa 12:00-19:00",
+        "shop": "second_hand",
+        "source": "City of Austin",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7424257,
+          30.2822997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380922395",
+      "properties": {
+        "@id": "way/380922395",
+        "addr:city": "Austin",
+        "addr:housenumber": "1906",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "building": "yes",
+        "cuisine": "bubble_tea",
+        "height": "10.0",
+        "import": "yes",
+        "name": "Tapioca House",
+        "opening_hours": "Mo-Su 11:00-23:00",
+        "source": "City of Austin",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423572,
+          30.2824243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380922399",
+      "properties": {
+        "@id": "way/380922399",
+        "addr:city": "Austin",
+        "addr:housenumber": "1914",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "A",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "ramen",
+        "height": "10.0",
+        "import": "yes",
+        "name": "1914 Noodles & More",
+        "source": "City of Austin",
+        "website": "https://looknoodles.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423347,
+          30.2826311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/380922467",
+      "properties": {
+        "@id": "way/380922467",
+        "addr:city": "Austin",
+        "addr:housenumber": "2000",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "building": "yes",
+        "check_date:opening_hours": "2025-03-07",
+        "cuisine": "bubble_tea",
+        "height": "12.2",
+        "import": "yes",
+        "name": "Möge Tee",
+        "name:zh-Hant": "愿茶",
+        "opening_hours": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+        "phone": "+1 929-380-7727",
+        "source": "City of Austin",
+        "website": "https://www.mogeteeusa.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423433,
+          30.2828167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834130",
+      "properties": {
+        "@id": "way/381834130",
+        "addr:housenumber": "1806",
+        "addr:street": "Nueces Street",
+        "building": "yes",
+        "height": "5.9",
+        "name": "Tiff's Treats",
+        "opening_hours": "Mo-Fr 09:00-24:00; Sa,Su 10:00-24:00",
+        "phone": "+1 512 473 2600",
+        "shop": "bakery",
+        "website": "https://cookiedelivery.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7441255,
+          30.2818655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834157",
+      "properties": {
+        "@id": "way/381834157",
+        "addr:housenumber": "415",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "fast_food",
+        "brand": "Raising Cane's",
+        "brand:wikidata": "Q7285144",
+        "building": "yes",
+        "cuisine": "chicken",
+        "drive_through": "yes",
+        "height": "6.4",
+        "name": "Raising Cane's",
+        "official_name": "Raising Cane's Chicken Fingers",
+        "opening_hours": "Su-Tu 10:00-02:00; We-Sa 10:00-03:30",
+        "phone": "+1 512 474 2751",
+        "takeaway": "yes",
+        "website": "https://raisingcanes.com/location/140",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7424815,
+          30.281527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834166",
+      "properties": {
+        "@id": "way/381834166",
+        "addr:city": "Austin",
+        "addr:housenumber": "503",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "fast_food",
+        "branch": "Martin Luther King Drive-Thru Only",
+        "brand": "Chick-fil-A",
+        "brand:wikidata": "Q491516",
+        "building": "yes",
+        "cuisine": "chicken",
+        "delivery": "yes",
+        "drive_through": "yes",
+        "height": "5.9",
+        "indoor_seating": "yes",
+        "internet_access": "wlan",
+        "name": "Chick-fil-A",
+        "opening_hours": "Mo-Sa 06:00-23:45; Su closed",
+        "phone": "+1 512-473-8651",
+        "ref": "02992",
+        "takeaway": "yes",
+        "website": "https://www.chick-fil-a.com/locations/tx/martin-luther-king-drive-thru-only",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7431155,
+          30.2817145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834194",
+      "properties": {
+        "@id": "way/381834194",
+        "addr:housenumber": "517",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "fast_food",
+        "brand": "P. Terry's",
+        "brand:wikidata": "Q19903521",
+        "building": "yes",
+        "cuisine": "burger",
+        "drive_through": "yes",
+        "height": "6.6",
+        "name": "P. Terry's",
+        "official_name": "P. Terry's Burger Stand",
+        "opening_hours": "Mo-Th 07:00-24:00, Fr 07:00-01:00, Sa 08:00-01:00, Su 08:00-24:00",
+        "phone": "+1 737-212-0420",
+        "takeaway": "yes",
+        "website": "https://pterrys.com/locations/west-mlk",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7435502,
+          30.281895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834200",
+      "properties": {
+        "@id": "way/381834200",
+        "addr:city": "Austin",
+        "addr:housenumber": "601",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "fast_food",
+        "brand": "Jimmy John's",
+        "brand:wikidata": "Q1689380",
+        "building": "yes",
+        "cuisine": "sandwich",
+        "height": "8.0",
+        "name": "Jimmy John's",
+        "official_name": "Jimmy John's Gourmet Sandwiches",
+        "opening_hours": "Mo-Su 11:00-22:00",
+        "phone": "+1 512-478-3111",
+        "takeaway": "yes",
+        "website": "https://locations.jimmyjohns.com/tx/austin/sandwiches-365.html",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.743997,
+          30.282133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834529",
+      "properties": {
+        "@id": "way/381834529",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "building": "yes",
+        "contact:website": "https://www.7-eleven.com/locations/tx/austin/411-w-mlk-jr-blvd-23295",
+        "height": "7.8",
+        "name": "7-Eleven",
+        "opening_hours": "Mo-Su 00:00-00:00",
+        "shop": "convenience",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.742146,
+          30.2812985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834559",
+      "properties": {
+        "@id": "way/381834559",
+        "addr:city": "Austin",
+        "addr:housenumber": "605",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "West 15th Street",
+        "amenity": "bank",
+        "atm": "yes",
+        "brand": "Wells Fargo",
+        "brand:wikidata": "Q744149",
+        "building": "yes",
+        "drive_through": "yes",
+        "height": "4.7",
+        "name": "Wells Fargo",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7454811,
+          30.2783072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/381834563",
+      "properties": {
+        "@id": "way/381834563",
+        "addr:city": "Austin",
+        "addr:housenumber": "501",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "West 15th Street",
+        "addr:unit": "D",
+        "amenity": "cafe",
+        "branch": "15th & San Antonio",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "building": "yes",
+        "cuisine": "coffee_shop",
+        "drive_through": "no",
+        "height": "7.1",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "phone": "+1 512-478-9090",
+        "ref": "14916",
+        "takeaway": "yes",
+        "website": "https://www.starbucks.com/store-locator/store/14916/15th-san-antonio-501-west-15th-street-austin-tx-787011516-us",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7444336,
+          30.2780866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/382062158",
+      "properties": {
+        "@id": "way/382062158",
+        "addr:city": "Austin",
+        "addr:housenumber": "2911",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "San Jacinto Boulevard",
+        "amenity": "pub",
+        "building": "yes",
+        "cuisine": "fish_and_chips;burger;hot_dog;irish;mexican;sandwich",
+        "diet:vegetarian": "yes",
+        "height": "5.8",
+        "name": "Crown and Anchor Pub",
+        "opening_hours": "Mo-Su 11:00-02:00",
+        "phone": "+1 512 322-9168",
+        "website": "http://crownandanchorpub.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7356232,
+          30.2925488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/382130535",
+      "properties": {
+        "@id": "way/382130535",
+        "addr:city": "Austin",
+        "addr:country": "US",
+        "addr:housenumber": "1601",
+        "addr:state": "TX",
+        "addr:street": "North Interstate Highway 35 Service Road",
+        "amenity": "restaurant",
+        "brand": "Denny's",
+        "brand:wikidata": "Q1189695",
+        "building": "yes",
+        "check_date": "2026-04-26",
+        "cuisine": "american",
+        "height": "6.3",
+        "name": "Denny's",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.729611,
+          30.2766915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/382131860",
+      "properties": {
+        "@id": "way/382131860",
+        "addr:city": "Austin",
+        "addr:housenumber": "2700",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "brand": "In-N-Out Burger",
+        "brand:wikidata": "Q1205312",
+        "building": "yes",
+        "building:use": "fast_food",
+        "cuisine": "burger",
+        "drive_through": "yes",
+        "height": "6.1",
+        "layer": "1",
+        "name": "In-N-Out Burger",
+        "opening_hours": "Su-Th 10:30-01:00; Fr-Sa 10:30-01:30",
+        "ref": "319",
+        "smoking": "no",
+        "start_date": "2016-12-01",
+        "takeaway": "yes",
+        "website": "https://locations.in-n-out.com/319",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741651,
+          30.292215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/806741774",
+      "properties": {
+        "@id": "node/806741774",
+        "amenity": "cafe",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7324514,
+          30.2846841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/806741778",
+      "properties": {
+        "@id": "node/806741778",
+        "addr:city": "Austin",
+        "addr:housenumber": "2900",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Duval Street",
+        "amenity": "pub",
+        "name": "Posse East",
+        "outdoor_seating": "yes",
+        "smoking": "outside",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7346937,
+          30.291373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/854698652",
+      "properties": {
+        "@id": "way/854698652",
+        "amenity": "theatre",
+        "lit": "yes",
+        "name": "Moody Ampitheater at Waterloo Park",
+        "theatre:type": "amphi",
+        "website": "https://www.moodyamphitheater.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7362476,
+          30.2744727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/947616061",
+      "properties": {
+        "@id": "way/947616061",
+        "addr:city": "Austin",
+        "addr:housenumber": "2350",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Robert Dedman Drive",
+        "amenity": "theatre",
+        "building:part": "yes",
+        "name": "Bass Concert Hall",
+        "theatre": "concert_hall",
+        "website": "https://texasperformingarts.org/about/our-venues/bass-concert-hall/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7312506,
+          30.2861603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/994024194",
+      "properties": {
+        "@id": "node/994024194",
+        "addr:housenumber": "306",
+        "addr:postcode": "78712",
+        "addr:street": "Inner Campus Drive",
+        "amenity": "post_office",
+        "brand": "Mail Boxes Etc.",
+        "brand:wikidata": "Q1139182",
+        "name": "United States Postal Service",
+        "opening_hours": "Mo-Fr 09:00-16:00",
+        "operator": "United States Postal Service",
+        "operator:short": "USPS",
+        "operator:type": "public",
+        "operator:wikidata": "Q668687",
+        "shop": "copyshop",
+        "website": "https://usps.gov"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.740764,
+          30.285291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1020770315",
+      "properties": {
+        "@id": "way/1020770315",
+        "addr:city": "Austin",
+        "addr:housenumber": "1800",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Congress Avenue",
+        "amenity": "cinema",
+        "building": "no",
+        "check_date": "2025-02-11",
+        "description": "Cinema located inside Bob Bullock Texas State History Museum",
+        "name": "Bob Bullock IMAX",
+        "wikidata": "Q81229863",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7389371,
+          30.2805811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518206",
+      "properties": {
+        "@id": "way/1208518206",
+        "addr:city": "Austin",
+        "addr:housenumber": "2304",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "brand": "2nd STREET",
+        "brand:en": "2nd STREET",
+        "brand:ja": "セカンドストリート",
+        "brand:wikidata": "Q11314186",
+        "building": "commercial",
+        "name": "2nd STREET",
+        "name:en": "2nd STREET",
+        "name:ja": "セカンドストリート",
+        "shop": "second_hand",
+        "source": "City of Austin",
+        "website": "https://2ndstreetusa.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419916,
+          30.2866784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518207",
+      "properties": {
+        "@id": "way/1208518207",
+        "addr:city": "Austin",
+        "addr:housenumber": "2316",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "branch": "Austin Guadalupe St",
+        "brand": "Wingstop",
+        "brand:wikidata": "Q8025339",
+        "building": "yes",
+        "cuisine": "wings",
+        "drive_through": "no",
+        "name": "Wingstop",
+        "opening_hours": "Mo-Su 10:45-24:00",
+        "phone": "+1 512-465-2213",
+        "takeaway": "yes",
+        "website": "https://wingstop.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741951,
+          30.2868922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518208",
+      "properties": {
+        "@id": "way/1208518208",
+        "addr:city": "Austin",
+        "addr:housenumber": "2512",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "commercial",
+        "name": "iClips",
+        "shop": "hairdresser",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416788,
+          30.2895507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518209",
+      "properties": {
+        "@id": "way/1208518209",
+        "addr:city": "Austin",
+        "addr:housenumber": "2510",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "commercial",
+        "name": "Eclectic Eyewear",
+        "shop": "optician",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416957,
+          30.2895074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518210",
+      "properties": {
+        "@id": "way/1208518210",
+        "addr:city": "Austin",
+        "addr:housenumber": "2514",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bank",
+        "atm": "yes",
+        "brand": "Chase",
+        "brand:wikidata": "Q524629",
+        "building": "yes",
+        "check_date": "2024-09-17",
+        "check_date:opening_hours": "2024-09-17",
+        "drive_through": "no",
+        "name": "Chase",
+        "opening_hours": "Mo-Fr 09:00-17:00; Sa-Su closed",
+        "phone": "+1 512-476-8644",
+        "website": "https://locator.chase.com/tx/austin/2514-guadalupe-st",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416535,
+          30.2896347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518211",
+      "properties": {
+        "@id": "way/1208518211",
+        "addr:city": "Austin",
+        "addr:housenumber": "2530",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "bar:type": "womens_sports_bar",
+        "building": "yes",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "name": "1972 Pub",
+        "outdoor_seating": "yes",
+        "phone": "+1-512-919-4002",
+        "website": "https://www.1972pub.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416256,
+          30.2899003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518212",
+      "properties": {
+        "@id": "way/1208518212",
+        "addr:city": "Austin",
+        "addr:housenumber": "2518",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "name": "Jenn's Copy & Binding",
+        "phone": "+1-512-482-0779",
+        "shop": "copyshop",
+        "website": "https://jennscopies.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741666,
+          30.2897313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518213",
+      "properties": {
+        "@id": "way/1208518213",
+        "addr:city": "Austin",
+        "addr:housenumber": "2522",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "retail",
+        "name": "Snag",
+        "shop": "convenience",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416595,
+          30.2897992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518216",
+      "properties": {
+        "@id": "way/1208518216",
+        "addr:city": "Austin",
+        "addr:housenumber": "2348",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "building": "commercial",
+        "cuisine": "coffee_shop",
+        "name": "Centro Coffe",
+        "website": "https://centro-ut.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419196,
+          30.287392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208518217",
+      "properties": {
+        "@id": "way/1208518217",
+        "addr:city": "Austin",
+        "addr:housenumber": "2350",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "commercial",
+        "name": "Mo Bamba Cards & Collectables",
+        "shop": "collector",
+        "website": "https://mobambacollects.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419141,
+          30.2874444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208522902",
+      "properties": {
+        "@id": "way/1208522902",
+        "addr:city": "Austin",
+        "addr:housenumber": "1908",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "vietnamese",
+        "name": "Phở Tháisơn",
+        "opening_hours": "We-Mo 11:00-21:00",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423513,
+          30.2824972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208522903",
+      "properties": {
+        "@id": "way/1208522903",
+        "addr:city": "Austin",
+        "addr:housenumber": "1910",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "building": "retail",
+        "cuisine": "asian",
+        "internet_access": "wlan",
+        "name": "Neko Yubu",
+        "not:brand:wikidata": "Q5139723",
+        "opening_hours": "Mo-Fr 11:00-20:00; Sa 11:00-15:00,16:00-20:00",
+        "website": "https://www.nekoyubu.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423453,
+          30.2825675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208522904",
+      "properties": {
+        "@id": "way/1208522904",
+        "addr:city": "Austin",
+        "addr:housenumber": "1914",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "C",
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "1914 Poke Bowl",
+        "opening_hours": "Mo-Su 11:00-21:30",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7424442,
+          30.2826382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208522907",
+      "properties": {
+        "@id": "way/1208522907",
+        "addr:city": "Austin",
+        "addr:housenumber": "1914",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "B",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "chinese",
+        "name": "China Family",
+        "name:zh-Hans": "饭米粒",
+        "name:zh-Hant": "飯米粒",
+        "opening_hours": "Mo-Th 11:00-21:30; Fr-Su 11:00-22:00",
+        "phone": "+1-512-284-7671",
+        "website": "https://chinafamilytx.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7425463,
+          30.2826448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1208522909",
+      "properties": {
+        "@id": "way/1208522909",
+        "addr:city": "Austin",
+        "addr:housenumber": "2002",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "B",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "korean",
+        "name": "K-Bop",
+        "opening_hours": "Mo-Fr 11:00-21:30; Sa,Su 11:00-21:00",
+        "phone": "+1 737-222-5501",
+        "website": "https://www.kbopaustin.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423379,
+          30.2828961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1209893112",
+      "properties": {
+        "@id": "way/1209893112",
+        "addr:city": "Austin",
+        "addr:housenumber": "1718",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Lavaca Street",
+        "amenity": "bank",
+        "building": "yes",
+        "name": "Capitol Credit Union",
+        "opening_hours": "Mo-Fr 09:00-17:30",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7412346,
+          30.280167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1216157680",
+      "properties": {
+        "@id": "way/1216157680",
+        "addr:city": "Austin",
+        "addr:housenumber": "2614",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "building": "yes",
+        "name": "Diablo Rojo Tattoos & Piercing",
+        "shop": "tattoo",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7414977,
+          30.2910828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1341073411",
+      "properties": {
+        "@id": "way/1341073411",
+        "addr:city": "Austin",
+        "addr:housenumber": "504",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "West 24th Street",
+        "addr:unit": "A",
+        "air_conditioning": "yes",
+        "amenity": "bar",
+        "building": "yes",
+        "min_age": "21",
+        "name": "Victory Lap",
+        "opening_hours": "Mo-Th 16:00-24:00; Fr 14:00-02:00; Sa 11:00-02:00; Su 12:00-24:00",
+        "outdoor_seating": "yes",
+        "website": "https://www.victorylapbar.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7426952,
+          30.2879607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1350764219",
+      "properties": {
+        "@id": "way/1350764219",
+        "addr:city": "Austin",
+        "addr:housenumber": "1403",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Lavaca Street",
+        "building": "yes",
+        "name": "William Paul Floral Design",
+        "shop": "florist",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420088,
+          30.2768346
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1488693500",
+      "properties": {
+        "@id": "node/1488693500",
+        "addr:city": "Austin",
+        "addr:housename": "food trailer in parking lot",
+        "addr:housenumber": "1901",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande",
+        "amenity": "cafe",
+        "diet:vegetarian": "only",
+        "import": "yes",
+        "name": "Conscious Cravings",
+        "opening_hours": "Mo-Sa 11:00-20:00",
+        "phone": "+1-512-782-0546",
+        "source": "City of Austin",
+        "website": "https://www.consciouscravingsaustin.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7449006,
+          30.2829388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1595425592",
+      "properties": {
+        "@id": "way/1595425592",
+        "amenity": "theatre",
+        "building:part": "yes",
+        "name": "McCullough Theatre",
+        "operator": "The University of Texas at Austin",
+        "toilets": "yes",
+        "website": "https://texasperformingarts.org/about/our-venues/mccullough-theatre/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7307204,
+          30.2866403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2726430202",
+      "properties": {
+        "@id": "node/2726430202",
+        "addr:city": "Austin",
+        "addr:housenumber": "1703",
+        "addr:postcode": "78701",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bar",
+        "name": "Dive",
+        "opening_hours": "Mo-Fr 15:00-02:00, Sa 16:00-02:00, Su 18:00-24:00",
+        "phone": "+1-512-482-3483",
+        "smoking": "isolated",
+        "source": "http://www.diveaustin.com/",
+        "website": "https://www.diveaustin.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7421243,
+          30.2798438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2727205684",
+      "properties": {
+        "@id": "node/2727205684",
+        "addr:city": "Austin",
+        "addr:housenumber": "1601",
+        "addr:postcode": "78701",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "Clay Pit",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr,Sa 11:00-22:00; Su 15:00-21:00"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7423871,
+          30.2790333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2727206432",
+      "properties": {
+        "@id": "node/2727206432",
+        "addr:city": "Austin",
+        "addr:housenumber": "314",
+        "addr:postcode": "78701",
+        "addr:street": "West 17th Street",
+        "amenity": "cafe",
+        "name": "Arturo's",
+        "opening_hours": "Tu-Fr 08:00-14:00; Sa,Su 10:00-14:30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419273,
+          30.2797199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2784717147",
+      "properties": {
+        "@id": "node/2784717147",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande Street",
+        "addr:unit": "C175",
+        "name": "Quarters Market",
+        "phone": "+1-512-720-8825",
+        "shop": "convenience"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7449912,
+          30.2869407
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2785168695",
+      "properties": {
+        "@id": "node/2785168695",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande Street",
+        "addr:unit": "100",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Raku Sushi & Asian Bistro",
+        "website": "https://www.rakusushiaustin.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7449482,
+          30.2866355
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2811210486",
+      "properties": {
+        "@id": "node/2811210486",
+        "addr:city": "Austin",
+        "addr:housenumber": "404",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "West 26th Street",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "diet:vegan": "no",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "name": "Pizza Press",
+        "opening_hours": "Mo-Su 11:00-24:00",
+        "outdoor_seating": "no",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1-512-808-0474",
+        "website": "https://thepizzapress.com/signature-menu/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.742035,
+          30.2906805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3181780254",
+      "properties": {
+        "@id": "node/3181780254",
+        "addr:city": "Austin",
+        "addr:housenumber": "2247",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "air_conditioning": "yes",
+        "amenity": "bar",
+        "email": "cactuscafe@utexas.edu",
+        "indoor_seating": "yes",
+        "min_age": "0",
+        "name": "Cactus Cafe",
+        "opening_hours": "Mo-Sa 14:00-23:00",
+        "opening_hours:covid19": "closed",
+        "operator": "The University of Texas at Austin",
+        "phone": "+1-512-475-6807",
+        "website": "https://universityunions.utexas.edu/play/cactus-cafe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7413275,
+          30.2861309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3190845088",
+      "properties": {
+        "@id": "node/3190845088",
+        "amenity": "restaurant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7418173,
+          30.2900348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3285214638",
+      "properties": {
+        "@id": "node/3285214638",
+        "addr:city": "Austin",
+        "addr:housenumber": "2224",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "brand": "CapMetro Bikeshare",
+        "brand:wikidata": "Q133802038",
+        "capacity": "14",
+        "fee": "yes",
+        "name": "MetroBike",
+        "network": "CapMetro Bikeshare",
+        "network:wikidata": "Q133802038",
+        "operator": "CapMetro",
+        "operator:type": "public",
+        "operator:wikidata": "Q587830",
+        "rental": "ebike"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741805,
+          30.2857656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3842113617",
+      "properties": {
+        "@id": "node/3842113617",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande St",
+        "addr:unit": "D116",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "american;wings",
+        "name": "Pluckers Wing Bar",
+        "opening_hours": "Sa-Su 00:00-03:00,11:00-24:00; Mo-Th 11:00-24:00; Fr 00:00-01:00,11:00-24:00",
+        "phone": "+1-512-469-9464",
+        "website": "https://www.pluckers.com/location/rio-grande"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7450193,
+          30.2863059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3842174530",
+      "properties": {
+        "@id": "node/3842174530",
+        "addr:city": "Austin",
+        "addr:housenumber": "2300",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "brand": "McDonald's",
+        "brand:wikidata": "Q38076",
+        "cuisine": "burger",
+        "drive_through": "no",
+        "import": "yes",
+        "name": "McDonald's",
+        "source": "City of Austin",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7419153,
+          30.286581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3849747594",
+      "properties": {
+        "@id": "node/3849747594",
+        "addr:city": "Austin",
+        "addr:housenumber": "3203",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Red River Street",
+        "amenity": "fast_food",
+        "brand": "Jimmy John's",
+        "brand:wikidata": "Q1689380",
+        "cuisine": "sandwich",
+        "name": "Jimmy John's",
+        "official_name": "Jimmy John's Gourmet Sandwiches",
+        "phone": "+1 512-499-0100",
+        "takeaway": "yes",
+        "website": "https://locations.jimmyjohns.com/tx/austin/sandwiches-416.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7266935,
+          30.2910839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3852666892",
+      "properties": {
+        "@id": "node/3852666892",
+        "addr:city": "Austin",
+        "addr:housenumber": "2807",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "San Jacinto Boulevard",
+        "amenity": "restaurant",
+        "capacity": "20",
+        "cuisine": "tacos",
+        "name": "Taco Joint",
+        "outdoor_seating": "yes",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.734917,
+          30.291558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3852666895",
+      "properties": {
+        "@id": "node/3852666895",
+        "addr:city": "Austin",
+        "addr:housenumber": "2821",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "San Jacinto Boulevard",
+        "name": "Clown Dog Bikes",
+        "opening_hours": "Mo-Fr 10:00-17:00; Sa 10:00-16:00",
+        "phone": "+1-512-477-4221",
+        "shop": "bicycle",
+        "website": "https://www.clowndogbikes.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.735186,
+          30.291801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3853225907",
+      "properties": {
+        "@id": "node/3853225907",
+        "addr:city": "Austin",
+        "addr:housenumber": "2402",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "brand": "CVS Pharmacy",
+        "brand:website": "https://www.cvs.com/",
+        "brand:wikidata": "Q2078880",
+        "name": "CVS Pharmacy",
+        "shop": "chemist",
+        "short_name": "CVS",
+        "website": "https://www.cvs.com/store-locator/austin-tx-pharmacies/2402-guadalupe-st-austin-tx-78705/storeid=6892"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741902,
+          30.287877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3853225909",
+      "properties": {
+        "@id": "node/3853225909",
+        "addr:housenumber": "2406",
+        "addr:postcode": "78705",
+        "addr:street": "Guadalupe Street",
+        "brand": "Urban Outfitters",
+        "brand:wikidata": "Q3552193",
+        "clothes": "women;men",
+        "name": "Urban Outfitters",
+        "opening_hours": "Mo-Sa 10:00-20:00; Su 11:00-19:00",
+        "phone": "+1 512-472-1621",
+        "shop": "clothes",
+        "website": "https://www.urbanoutfitters.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.74187,
+          30.288157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3853225947",
+      "properties": {
+        "@id": "node/3853225947",
+        "addr:city": "Austin",
+        "addr:housenumber": "2538",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "pub",
+        "live_music": "yes",
+        "name": "Hole in the Wall",
+        "website": "https://www.theholeinthewallaustin.com/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416172,
+          30.2900421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3952991242",
+      "properties": {
+        "@id": "node/3952991242",
+        "amenity": "cafe",
+        "name": "Red River Cafe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7284176,
+          30.2896999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3969652231",
+      "properties": {
+        "@id": "node/3969652231",
+        "amenity": "post_office",
+        "brand": "The UPS Store",
+        "brand:short": "UPS",
+        "brand:wikidata": "Q7771029",
+        "name": "The UPS Store",
+        "opening_hours": "Mo-Fr 08:30-19:00; Sa 10:00-15:30; Su off",
+        "operator": "UPS",
+        "shop": "copyshop",
+        "short_name": "UPS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7440516,
+          30.2825114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4320436113",
+      "properties": {
+        "@id": "node/4320436113",
+        "amenity": "theatre",
+        "name": "Bates Recital Hall",
+        "theatre": "concert_hall"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7306801,
+          30.2874336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4493392151",
+      "properties": {
+        "@id": "node/4493392151",
+        "amenity": "bicycle_rental",
+        "covered": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7334182,
+          30.285586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4668889549",
+      "properties": {
+        "@id": "node/4668889549",
+        "addr:city": "Austin",
+        "addr:housenumber": "403",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "East 23rd Street, North End Zone, Suite 5.700",
+        "contact:facebook": "https://www.facebook.com/UTStarkCenter/",
+        "contact:instagram": "thestarkcenter",
+        "contact:twitter": "thestarkcenter",
+        "contact:youtube": "https://www.youtube.com/@thestarkcenter4573",
+        "description": "Public archive, library, museum, and research center dedicated to physical culture preservation, supporting scholarship, and enhancing public knowledge.",
+        "email": "info@starkcenter.org",
+        "name": "Stark Center for Physical Culture and Sports",
+        "opening_hours": "Mo-Fr 09:00-17:00",
+        "operator": "UT Austin KHE",
+        "phone": "+1 512-471-4890",
+        "tourism": "museum",
+        "website": "https://starkcenter.org/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7321947,
+          30.2848164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4704290290",
+      "properties": {
+        "@id": "node/4704290290",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "Kesos Taco House",
+        "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:00-22:00; Su 08:00-21:00",
+        "website": "https://kesostacohouse.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7444056,
+          30.2826432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5522614990",
+      "properties": {
+        "@id": "node/5522614990",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "capacity": "19",
+        "operator": "Austin B-Cycle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7395572,
+          30.2834302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5522619045",
+      "properties": {
+        "@id": "node/5522619045",
+        "amenity": "bicycle_rental",
+        "operator": "Austin B-cycle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7362481,
+          30.2814563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5538321951",
+      "properties": {
+        "@id": "node/5538321951",
+        "addr:city": "Austin",
+        "addr:housenumber": "2421",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "San Antonio Street",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "description": "Local coffee shop with gourmet bakeries.",
+        "internet_access": "wlan",
+        "name": "Lucky Lab Coffee",
+        "opening_hours": "Mo-Fr 06:30-17:00; Sa,Su 07:00-17:00",
+        "outdoor_seating": "yes",
+        "website": "https://www.luckylabcoffee.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420585,
+          30.2885673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5571027694",
+      "properties": {
+        "@id": "node/5571027694",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "branch": "Target Austin UT Campus 3250",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "phone": "+1 512-651-1262",
+        "ref": "1020414",
+        "takeaway": "yes",
+        "website": "https://www.starbucks.com/store-locator/store/1020414/target-austin-ut-campus-3250-2021-guadalupe-st-austin-tx-78705-us"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416851,
+          30.2835675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5571859444",
+      "properties": {
+        "@id": "node/5571859444",
+        "addr:city": "Austin",
+        "addr:housenumber": "2404",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "500",
+        "alt_name": "Einstein Brothers Bagels",
+        "amenity": "fast_food",
+        "branch": "Guadalupe & 24th",
+        "brand": "Einstein Bros. Bagels",
+        "brand:wikidata": "Q5349788",
+        "cuisine": "bagel",
+        "name": "Einstein Bros. Bagels",
+        "opening_hours": "Mo-Fr 06:00-13:00; Sa-Su 07:00-13:00",
+        "phone": "+1 512-457-8722",
+        "takeaway": "yes",
+        "website": "https://locations.einsteinbros.com/us/tx/austin/2404-guadalupe-st",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7417216,
+          30.2879609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5673093301",
+      "properties": {
+        "@id": "node/5673093301",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "brand": "CapMetro Bikeshare",
+        "brand:wikidata": "Q133802038",
+        "fee": "yes",
+        "network": "CapMetro Bikeshare",
+        "network:wikidata": "Q133802038",
+        "operator": "CapMetro",
+        "operator:type": "public",
+        "operator:wikidata": "Q587830",
+        "rental": "ebike"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7370353,
+          30.2895366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5673093302",
+      "properties": {
+        "@id": "node/5673093302",
+        "addr:city": "Austin",
+        "addr:housenumber": "2100",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "brand": "CapMetro Bikeshare",
+        "brand:wikidata": "Q133802038",
+        "capacity": "10",
+        "fee": "yes",
+        "name": "MetroBike",
+        "network": "CapMetro Bikeshare",
+        "network:wikidata": "Q133802038",
+        "operator": "CapMetro",
+        "operator:type": "public",
+        "operator:wikidata": "Q587830",
+        "rental": "ebike"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420078,
+          30.2839452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5673093303",
+      "properties": {
+        "@id": "node/5673093303",
+        "amenity": "bicycle_rental"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7404112,
+          30.2898114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6264985893",
+      "properties": {
+        "@id": "node/6264985893",
+        "addr:city": "Austin",
+        "addr:housenumber": "2503",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "amenity": "cafe",
+        "cuisine": "sandwich;coffee_shop",
+        "name": "Littlefield Patio Cafe",
+        "opening_hours": "Mo-Fr 07:00-17:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-512-471-3557",
+        "website": "https://housing.utexas.edu/dining/dining-locations/restaurants/littlefield-patio-cafe",
+        "website:menu": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&locationNum=19&locationName=Littlefield+Patio+Cafe&naFlag=1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7393939,
+          30.2892778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6797145992",
+      "properties": {
+        "@id": "node/6797145992",
+        "addr:city": "Austin",
+        "addr:country": "US",
+        "addr:housenumber": "2025",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "01-100",
+        "branch": "Austin UT Campus",
+        "brand": "Target",
+        "brand:wikidata": "Q1046951",
+        "check_date:opening_hours": "2026-10-23",
+        "level": "0",
+        "name": "Target",
+        "opening_hours": "Mo-Fr 07:00-22:00; Su 08:00-22:00; Sa 08:00-23:00",
+        "phone": "+1 512-651-1262",
+        "shop": "department_store",
+        "toilets:access": "customers",
+        "website": "https://www.target.com/sl/austin-ut-campus/3250",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741555,
+          30.2835691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6797146023",
+      "properties": {
+        "@id": "node/6797146023",
+        "addr:city": "Austin",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "cafe",
+        "brand": "Gong Cha",
+        "brand:wikidata": "Q5581670",
+        "brand:zh": "貢茶",
+        "cuisine": "bubble_tea",
+        "int_name": "Gong Cha",
+        "level": "1",
+        "name": "Gong Cha",
+        "name:zh": "貢茶",
+        "opening_hours": "Mo-Su 11:30-22:00",
+        "outdoor_seating": "no",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7415604,
+          30.2833968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8108646045",
+      "properties": {
+        "@id": "node/8108646045",
+        "addr:city": "Austin",
+        "addr:housenumber": "2244",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bank",
+        "atm": "yes",
+        "brand": "University Federal Credit Union",
+        "brand:wikidata": "Q129523006",
+        "check_date:opening_hours": "2026-10-23",
+        "drive_through": "no",
+        "name": "University Federal Credit Union",
+        "opening_hours": "Mo-Fr 09:00-17:00",
+        "short_name": "UFCU"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741956,
+          30.2858847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8489558781",
+      "properties": {
+        "@id": "node/8489558781",
+        "addr:city": "Austin",
+        "addr:housenumber": "2201",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "amenity": "fast_food",
+        "branch": "University of Texas-Austin-SAC",
+        "brand": "Chick-fil-A",
+        "brand:wikidata": "Q491516",
+        "cuisine": "chicken",
+        "delivery": "no",
+        "description": "Student Activities Center",
+        "drive_through": "no",
+        "indoor_seating": "no",
+        "name": "Chick-fil-A",
+        "opening_hours": "Mo-Th 08:00-19:00; Fr 09:00-16:00; Sa 11:00-16:00",
+        "phone": "+1 512-485-6508",
+        "ref": "80481",
+        "takeaway": "yes",
+        "website": "https://www.chick-fil-a.com/locations/tx/university-of-texas-austin-sac"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7359149,
+          30.2851026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8883805121",
+      "properties": {
+        "@id": "node/8883805121",
+        "addr:city": "Austin",
+        "addr:housenumber": "1600",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Lavaca Street",
+        "check_date:opening_hours": "2024-09-03",
+        "name": "Twin Liquors",
+        "opening_hours": "Mo-Sa 10:00-21:00",
+        "shop": "alcohol"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416175,
+          30.2788207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8947076987",
+      "properties": {
+        "@id": "node/8947076987",
+        "amenity": "pharmacy",
+        "brand": "CVS Pharmacy",
+        "brand:website": "https://www.cvs.com/",
+        "brand:wikidata": "Q2078880",
+        "check_date:opening_hours": "2026-10-10",
+        "healthcare": "pharmacy",
+        "level": "0",
+        "name": "CVS Pharmacy",
+        "opening_hours": "Mo-Sa 10:00-19:00; Su off",
+        "short_name": "CVS",
+        "website": "https://www.cvs.com/store-locator/austin-tx-pharmacies/2021-guadalupe-st-austin-tx-78705/storeid=17713"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7416015,
+          30.2835484
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9007189962",
+      "properties": {
+        "@id": "node/9007189962",
+        "level": "0",
+        "shop": "ticket"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7358675,
+          30.2749478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9783117517",
+      "properties": {
+        "@id": "node/9783117517",
+        "brand": "7-Eleven",
+        "brand:wikidata": "Q259340",
+        "name": "7-Eleven",
+        "shop": "convenience"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7436932,
+          30.2785015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10236686752",
+      "properties": {
+        "@id": "node/10236686752",
+        "amenity": "cafe",
+        "name": "Nourish",
+        "opening_hours": "Mo-Fr 07:30-14:00",
+        "outdoor_seating": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.734812,
+          30.2774682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10754019802",
+      "properties": {
+        "@id": "node/10754019802",
+        "addr:city": "Austin",
+        "addr:housenumber": "201",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "brand": "Wendy's",
+        "brand:wikidata": "Q550258",
+        "cuisine": "burger",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "indoor_seating": "yes",
+        "name": "Wendy's",
+        "opening_hours": "24/7",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1 512-232-1929",
+        "smoking": "no",
+        "takeaway": "yes",
+        "website": "https://locations.wendys.com/united-states/tx/austin/201-e-21st-st",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7371472,
+          30.2828452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10830883132",
+      "properties": {
+        "@id": "node/10830883132",
+        "amenity": "fast_food",
+        "brand": "Snarf's Sandwiches",
+        "brand:wikidata": "Q113900887",
+        "cuisine": "sandwich",
+        "indoor_seating": "yes",
+        "name": "Snarf's Sandwiches",
+        "outdoor_seating": "no",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7286376,
+          30.2883657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11212843992",
+      "properties": {
+        "@id": "node/11212843992",
+        "addr:city": "Austin",
+        "addr:housenumber": "2101",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande Street",
+        "addr:unit": "1002",
+        "name": "Rio Mart",
+        "shop": "convenience"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7449039,
+          30.2841428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11212844007",
+      "properties": {
+        "@id": "node/11212844007",
+        "addr:city": "Austin",
+        "addr:housenumber": "611",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "West 22nd Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "branch": "Pickup - 22nd & Rio Grande",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "cuisine": "coffee_shop",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "opening_hours": "Mo-Fr 05:30-19:30; Sa-Su 06:00-19:30",
+        "phone": "+1 512-768-0910",
+        "takeaway": "yes",
+        "website": "https://www.starbucks.com/store-locator/store/1031272/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7447361,
+          30.2850801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11212844030",
+      "properties": {
+        "@id": "node/11212844030",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande Street",
+        "addr:unit": "C190",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Zalat Pizza",
+        "phone": "+1-512-661-0420",
+        "website": "https://zalatpizza.com/z30/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7448994,
+          30.2870884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11212844032",
+      "properties": {
+        "@id": "node/11212844032",
+        "addr:city": "Austin",
+        "addr:housenumber": "2222",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Rio Grande Street",
+        "addr:unit": "C120",
+        "amenity": "cafe",
+        "cuisine": "bubble_tea",
+        "name": "TSAOCAA",
+        "name:zh-Hant": "朝茶",
+        "website": "https://www.tsaocaatx.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7449201,
+          30.286841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11220883451",
+      "properties": {
+        "@id": "node/11220883451",
+        "addr:city": "Austin",
+        "addr:housenumber": "1901",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "San Antonio Street",
+        "amenity": "restaurant",
+        "cuisine": "burger",
+        "name": "Burger Bar",
+        "opening_hours": "Su-Th 11:00-22:00; Fr,Sa 11:00-01:00",
+        "website": "https://www.burgerbarcampus.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7427998,
+          30.2821105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11872745746",
+      "properties": {
+        "@id": "node/11872745746",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "restaurant",
+        "check_date": "2026-09-26",
+        "check_date:opening_hours": "2026-09-26",
+        "cuisine": "korean",
+        "level": "1",
+        "name": "Oma's Kitchen",
+        "opening_hours": "Mo-Sa 11:00-21:00; Su 12:00-20:00",
+        "phone": "+1 512 472 8018"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7413284,
+          30.2835502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11872745747",
+      "properties": {
+        "@id": "node/11872745747",
+        "addr:housenumber": "3209",
+        "addr:postcode": "78705",
+        "addr:street": "Red River Street",
+        "amenity": "restaurant",
+        "name": "Mary's Cafe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7266127,
+          30.2912527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12523187422",
+      "properties": {
+        "@id": "node/12523187422",
+        "addr:city": "Austin",
+        "addr:housenumber": "1108",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Lavaca Street",
+        "amenity": "post_office",
+        "brand": "The UPS Store",
+        "brand:short": "UPS",
+        "brand:wikidata": "Q7771029",
+        "name": "The UPS Store",
+        "shop": "copyshop",
+        "short_name": "UPS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7433375,
+          30.2741728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12534826582",
+      "properties": {
+        "@id": "node/12534826582",
+        "addr:city": "Austin",
+        "addr:housenumber": "1705",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "brand": "CapMetro Bikeshare",
+        "brand:wikidata": "Q133802038",
+        "fee": "yes",
+        "fixme": "Add hours, telephone, other information when known",
+        "name": "CapMetro Transit Store",
+        "network": "CapMetro Bikeshare",
+        "network:wikidata": "Q133802038",
+        "operator": "CapMetro",
+        "operator:type": "public",
+        "operator:wikidata": "Q587830",
+        "rental": "ebike",
+        "start_date": "2025-01-22"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7420704,
+          30.2799806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12579400459",
+      "properties": {
+        "@id": "node/12579400459",
+        "amenity": "cafe",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "name": "Phoebe's Diner",
+        "opening_hours": "Mo-Su 07:00-15:00",
+        "outdoor_seating": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7448779,
+          30.2740058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12580193186",
+      "properties": {
+        "@id": "node/12580193186",
+        "amenity": "cafe",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "name": "The Star Cafe",
+        "outdoor_seating": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7388481,
+          30.2799893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13047924725",
+      "properties": {
+        "@id": "node/13047924725",
+        "name": "Team Shop",
+        "shop": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7337612,
+          30.2840586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13298249811",
+      "properties": {
+        "@id": "node/13298249811",
+        "addr:city": "Austin",
+        "addr:housenumber": "2712",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe St",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "check_date": "2025-11-16",
+        "check_date:currency:XBT": "2025-11-16",
+        "cuisine": "middle_eastern",
+        "currency:XBT": "yes",
+        "delivery": "yes",
+        "name": "Halal Bros",
+        "opening_hours": "Mo-Su 11:30-23:00",
+        "payment:credit_cards": "yes",
+        "payment:lightning": "yes",
+        "payment:lightning:operator": "square",
+        "payment:lightning_contactless": "no",
+        "payment:onchain": "no",
+        "phone": "+1 512 284 8105",
+        "takeaway": "yes",
+        "website": "https://thehalalbros.com/halalbros-dm8oc9"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7415967,
+          30.2924949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13427163566",
+      "properties": {
+        "@id": "node/13427163566",
+        "level": "-1",
+        "name": "Capitol Gift Shop",
+        "opening_hours": "Mo-Fr 08:30-17:00; Sa 10:00-17:00; Su 12:00-17:00",
+        "shop": "gift"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7401503,
+          30.2754646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13427345372",
+      "properties": {
+        "@id": "node/13427345372",
+        "level": "2",
+        "name": "The Store at LBJ",
+        "shop": "gift"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7294845,
+          30.2857353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585329307",
+      "properties": {
+        "@id": "node/13585329307",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "name": "Sabor Tacos y Más",
+        "opening_hours": "Mo-Fr 10:30-16:00"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7359069,
+          30.2851917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585338236",
+      "properties": {
+        "@id": "node/13585338236",
+        "addr:city": "Austin",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "fast_food": "cafeteria",
+        "indoor_seating": "yes",
+        "level": "1",
+        "name": "Jester City Limits",
+        "opening_hours": "Mo-Th 10:30-22:00, Mo 10:30-15:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "smoking": "no",
+        "website": "https://housing.utexas.edu/dining/dining-locations/dining-halls/jester-city-limits",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7369669,
+          30.2827585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585338237",
+      "properties": {
+        "@id": "node/13585338237",
+        "access": "permissive",
+        "addr:city": "Austin",
+        "addr:housenumber": "201",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "alt_name": "J2",
+        "amenity": "fast_food",
+        "cuisine": "pizza;burger;asian;ice_cream;dessert;salad",
+        "delivery": "no",
+        "description": "A cafeteria style dining experience with a variety of food options.",
+        "diet:dairy_free": "yes",
+        "diet:gluten_free": "yes",
+        "diet:halal": "yes",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "fast_food": "cafeteria",
+        "indoor_seating": "yes",
+        "level": "2",
+        "name": "J2 Dining",
+        "opening_hours": "Jun-Jul: Mo-Fr 07:00-14:00, 16:30-20:00; Sa-Su 09:00-14:00, 16:30-20:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-3557",
+        "self_service": "yes",
+        "short_name": "J2",
+        "smoking": "no",
+        "takeaway": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/dining-halls/j2-dining",
+        "website:menu": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&locationNum=12&locationName=Jester+Dining%3a+J2+%26+JCL&naFlag=1",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7369748,
+          30.2827161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585338238",
+      "properties": {
+        "@id": "node/13585338238",
+        "addr:city": "Austin",
+        "addr:housenumber": "201",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "cuisine": "pizza;pasta;italian;wings",
+        "diet:gluten_free": "no",
+        "diet:vegan": "no",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "indoor_seating": "no",
+        "name": "Jesta' Pizza",
+        "opening_hours": "Jun-Jul: Mo-We 18:00-24:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "no",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-3557",
+        "smoking": "no",
+        "takeaway": "only",
+        "website": "https://housing.utexas.edu/dining/dining-locations/restaurants/jesta-pizza",
+        "website:menu": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&locationNum=26&locationName=Jesta%27+Pizza&naFlag=1",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.736562,
+          30.2829101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585338239",
+      "properties": {
+        "@id": "node/13585338239",
+        "addr:city": "Austin",
+        "addr:housenumber": "201",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "changing_table": "no",
+        "cuisine": "coffee_shop",
+        "diet:gluten_free": "yes",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "indoor_seating": "no",
+        "name": "Jester Java",
+        "opening_hours": "Mo-Fr 07:00-16:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "no",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-3557",
+        "takeaway": "only",
+        "website": "https://housing.utexas.edu/dining/dining-locations/coffee-shops/jester-java",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.736975,
+          30.2829446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13585338240",
+      "properties": {
+        "@id": "node/13585338240",
+        "addr:city": "Austin",
+        "addr:housenumber": "101",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "level": "0",
+        "name": "Prufrock's",
+        "opening_hours": "Mo-Th 09:00-17:00; Fr 09:00-15:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/coffee-shops/prufrocks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7380496,
+          30.2829574
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13674803001",
+      "properties": {
+        "@id": "node/13674803001",
+        "addr:housenumber": "500",
+        "addr:postcode": "78705",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "check_date": "2026-03-24",
+        "check_date:opening_hours": "2026-03-24",
+        "name": "Playa Bowls",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "phone": "+15122847326",
+        "shop": "beverages",
+        "website": "https://playabowls.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.743328,
+          30.2823373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13674854601",
+      "properties": {
+        "@id": "node/13674854601",
+        "addr:housenumber": "500",
+        "addr:postcode": "78705",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "cafe",
+        "check_date": "2026-03-24",
+        "name": "Haraz Coffee House"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7434565,
+          30.2823268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13820934140",
+      "properties": {
+        "@id": "node/13820934140",
+        "addr:city": "Austin",
+        "addr:housenumber": "2605",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "drive_through": "no",
+        "fast_food": "cafeteria",
+        "name": "Kins Dining",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "yes",
+        "phone": "+1-512-471-3661",
+        "website": "https://housing.utexas.edu/dining/dining-locations/dining-halls/kins-dining",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7396116,
+          30.290357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13910362759",
+      "properties": {
+        "@id": "node/13910362759",
+        "addr:city": "Austin",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "menu": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&locationNum=05&locationName=Jester+City+Market&naFlag=1",
+        "name": "Jester City Market",
+        "opening_hours": "Mo-Th 10:30-22:00; Fr 10:30-15:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-8551",
+        "shop": "convenience",
+        "website": "https://housing.utexas.edu/dining/dining-locations/convenience-stores/jester-city-market",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.736961,
+          30.2828018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13912750056",
+      "properties": {
+        "@id": "node/13912750056",
+        "addr:city": "Austin",
+        "addr:housenumber": "2100",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "indoor_seating": "no",
+        "name": "La Fonda",
+        "opening_hours": "Mo-Th 07:00-15:00",
+        "operator": "University Housing and Dining",
+        "outdoor_seating": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/restaurants/la-fonda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7372063,
+          30.2833227
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13912750058",
+      "properties": {
+        "@id": "node/13912750058",
+        "addr:city": "Austin",
+        "addr:housenumber": "2101",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "amenity": "fast_food",
+        "cuisine": "juice",
+        "diet:healthy": "yes",
+        "name": "Shake Smart",
+        "operator": "University Housing and Dining",
+        "phone": "+1-512-222-8915"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.73677,
+          30.2841098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13912750059",
+      "properties": {
+        "@id": "node/13912750059",
+        "addr:city": "Austin",
+        "addr:housenumber": "2101",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "air_conditioning": "yes",
+        "amenity": "bank",
+        "atm": "yes",
+        "branch": "Gregory Gym",
+        "brand": "University Federal Credit Union",
+        "brand:wikidata": "Q129523006",
+        "drive_through": "no",
+        "name": "University Federal Credit Union",
+        "opening_hours": "Mo-Fr 10:00-16:00",
+        "phone": "+1-512-467-8080",
+        "short_name": "UFCU",
+        "website": "https://ufcu.org/locations/details/ut-gregory-gym"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7369446,
+          30.2837329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13912750060",
+      "properties": {
+        "@id": "node/13912750060",
+        "addr:city": "Austin",
+        "addr:housenumber": "2201",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "diet:gluten_free": "yes",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "name": "One Two Three Sushi",
+        "opening_hours": "Mo 11:00-15:00; Tu-Th 10:00-18:00; Fr 10:00-16:00",
+        "outdoor_seating": "pedestrian_zone",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "smoking": "no",
+        "website": "https://universityunions.utexas.edu/one-two-three-sushi",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7359187,
+          30.2850433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13912750061",
+      "properties": {
+        "@id": "node/13912750061",
+        "addr:city": "Austin",
+        "addr:housenumber": "2201",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "name": "Hook'em Hut",
+        "opening_hours": "Mo-Fr 08:00-15:00",
+        "operator": "University Housing and Dining",
+        "shop": "convenience"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.735922,
+          30.2849897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13914580033",
+      "properties": {
+        "@id": "node/13914580033",
+        "amenity": "bicycle_rental",
+        "bicycle_rental": "docking_station",
+        "brand": "CapMetro Bikeshare",
+        "brand:wikidata": "Q133802038",
+        "capacity": "14",
+        "covered": "no",
+        "fee": "yes",
+        "network": "CapMetro Bikeshare",
+        "network:wikidata": "Q133802038",
+        "operator": "CapMetro",
+        "operator:type": "public",
+        "operator:wikidata": "Q587830",
+        "rental": "ebike"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7330681,
+          30.2893121
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14071059801",
+      "properties": {
+        "@id": "node/14071059801",
+        "addr:housenumber": "2819",
+        "addr:postcode": "78758",
+        "addr:street": "San Jacinto Boulevard",
+        "check_date": "2026-08-03",
+        "check_date:opening_hours": "2026-08-03",
+        "internet_access": "wlan",
+        "name": "Little Barber",
+        "opening_hours": "Mo-Su 08:00-20:00",
+        "shop": "hairdresser",
+        "website": "https://www.littlebarberatx.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7351227,
+          30.2917298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14152812346",
+      "properties": {
+        "@id": "node/14152812346",
+        "amenity": "restaurant",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "no",
+        "name": "512 Brew Bus",
+        "opening_hours": "Mo-Fr 08:00-14:00",
+        "outdoor_seating": "no",
+        "takeaway": "only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.736442,
+          30.2885409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14156417243",
+      "properties": {
+        "@id": "node/14156417243",
+        "addr:city": "Austin",
+        "name": "Campus Computer Store",
+        "shop": "computer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7400976,
+          30.2864224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14156632586",
+      "properties": {
+        "@id": "node/14156632586",
+        "amenity": "cafe",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "no",
+        "name": "Kriya Matcha Cafe",
+        "outdoor_seating": "yes",
+        "takeaway": "only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.737112,
+          30.2836154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14156680352",
+      "properties": {
+        "@id": "node/14156680352",
+        "amenity": "restaurant",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "no",
+        "name": "Yapa Empanadas",
+        "opening_hours": "Mo-Th 09:30-19:30; Fr 09:30-15:30",
+        "outdoor_seating": "yes",
+        "takeaway": "only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7377315,
+          30.2831774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14191001245",
+      "properties": {
+        "@id": "node/14191001245",
+        "addr:city": "Austin",
+        "addr:housenumber": "201",
+        "addr:state": "TX",
+        "addr:street": "East 24th Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "check_date": "2026-10-31",
+        "contact:instagram": "https://www.instagram.com/oscampuscafe12/",
+        "cuisine": "american;breakfast;pizza;sandwich;soup;salad",
+        "description": "Full-service campus café inside the Peter O'Donnell Building, serving breakfast and lunch.",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drink:coffee": "yes",
+        "drive_through": "no",
+        "email": "joe@oscampuscafe.com",
+        "food:pizza": "yes",
+        "food:sandwich": "yes",
+        "food:soup": "yes",
+        "indoor_seating": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "O's Campus Cafe",
+        "opening_hours": "Mo-Th 07:30-18:00; Fr 07:30-16:00",
+        "operator": "O's Cafe LLC",
+        "outdoor_seating": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1-512-232-9060",
+        "website": "https://www.oscampuscafe.com/",
+        "website:menu": "https://www.oscampuscafe.com/locations/peter-odonnell-building-pob/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7364156,
+          30.2866871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927066",
+      "properties": {
+        "@id": "node/14212927066",
+        "addr:city": "Austin",
+        "addr:housenumber": "2605",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "name": "Kin's Market",
+        "operator": "University Housing and Dining",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "convenience",
+        "website": "https://housing.utexas.edu/dining/dining-locations/convenience-stores/kins-market"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7397342,
+          30.2903679
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927067",
+      "properties": {
+        "@id": "node/14212927067",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "brand": "Panda Express",
+        "brand:wikidata": "Q1358690",
+        "cuisine": "chinese",
+        "diet:alcohol_free": "yes",
+        "diet:dairy_free": "yes",
+        "diet:lactose_free": "yes",
+        "diet:meat": "yes",
+        "diet:pescetarian": "yes",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "drive_through": "no",
+        "indoor_seating": "yes",
+        "name": "Panda Express",
+        "opening_hours": "Mo-Fr 11:00-17:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1-512-232-6840",
+        "takeaway": "yes",
+        "website": "https://www.pandaexpress.com/locations/tx/austin/2676",
+        "website:menu": "https://www.pandaexpress.com/?showMenu=true"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7411362,
+          30.2867087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927068",
+      "properties": {
+        "@id": "node/14212927068",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "brand": "Chick-fil-A",
+        "brand:wikidata": "Q491516",
+        "cuisine": "chicken",
+        "name": "Chick-fil-A",
+        "opening_hours": "Mo-Fr 10:00-17:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "takeaway": "yes",
+        "website": "https://universityunions.utexas.edu/eat/dining-hours/chick-fil-unb",
+        "website:menu": "https://www.chick-fil-a.com/menu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7412768,
+          30.2865024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927069",
+      "properties": {
+        "@id": "node/14212927069",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;smoothie",
+        "name": "Shake Smart",
+        "opening_hours": "Mo-Fr 11:00-20:00",
+        "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-222-8915",
+        "website": "https://shakesmart.com/store_locations/university-of-texas/",
+        "website:menu": "https://shakesmart.com/menu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.741283,
+          30.286424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927070",
+      "properties": {
+        "@id": "node/14212927070",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Union Coffee House",
+        "opening_hours": "Mo-Th 07:30-18:00; Fr 07:30-16:00; Sa,Su 12:00-17:00",
+        "operator": "The University of Texas at Austin",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-6163",
+        "website": "https://housing.utexas.edu/dining/dining-locations/coffee-shops/union-coffee-house"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7411115,
+          30.2860732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927071",
+      "properties": {
+        "@id": "node/14212927071",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "fast_food",
+        "cuisine": "burger",
+        "drive_through": "no",
+        "indoor_seating": "yes",
+        "name": "Tower Burgers and Fries",
+        "opening_hours": "Mo-Fr 10:30-15:00",
+        "operator": "University Housing and Dining",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "phone": "+1-512-471-6163",
+        "website": "https://universityunions.utexas.edu/eat/dining-hours/tower-burgers-fries"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7412073,
+          30.2867245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927072",
+      "properties": {
+        "@id": "node/14212927072",
+        "addr:city": "Austin",
+        "addr:housenumber": "309",
+        "addr:state": "TX",
+        "addr:street": "East 21st Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "delivery": "no",
+        "description": "Grill and Starbucks coffee shop inside San Jacinto Residence Hall, serving grab-and-go items, bakery goods, and grill meals",
+        "drive_through": "no",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Cypress Bend Cafe",
+        "opening_hours": "Mo-Fr 07:00-17:00",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "smoking": "no",
+        "takeaway": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/restaurants/cypress-bend-cafe",
+        "website:menu": "https://hf-foodpro.austin.utexas.edu/foodpro/shortmenu.aspx?sName=University+Housing+and+Dining&locationNum=08&locationName=Cypress+Bend+Cafe+&naFlag=1",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.734492,
+          30.2830438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927073",
+      "properties": {
+        "@id": "node/14212927073",
+        "addr:city": "Austin",
+        "addr:housenumber": "105",
+        "addr:state": "TX",
+        "addr:street": "East 24th Street",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Up and Atom",
+        "opening_hours": "Mo-Th 09:00-17:00; Fr 09:00-15:00",
+        "outdoor_seating": "no",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:dine_in_dollars": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/coffee-shops/up-and-atom",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7375185,
+          30.2857764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927074",
+      "properties": {
+        "@id": "node/14212927074",
+        "addr:city": "Austin",
+        "addr:housenumber": "2201",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Longhorn Coffee Co.",
+        "opening_hours": "Mo-Th 07:00-18:00; Fr 07:00-17:00; Sa 10:00-17:00; Su 12:00-17:00",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/coffee-shops/longhorn-coffee-co"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7362365,
+          30.2847598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212927075",
+      "properties": {
+        "@id": "node/14212927075",
+        "addr:city": "Austin",
+        "addr:housenumber": "2308",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "Whitis Avenue",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "ramen",
+        "name": "Noodle Lab",
+        "opening_hours": "Mo-Fr 10:30-15:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "website": "https://housing.utexas.edu/dining/dining-locations/restaurants/noodle-lab"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7412893,
+          30.2863376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997163",
+      "properties": {
+        "@id": "node/14212997163",
+        "addr:city": "Austin",
+        "addr:housenumber": "300",
+        "addr:state": "TX",
+        "addr:street": "West Dean Keeton Street",
+        "amenity": "cafe",
+        "name": "Cappy's Café"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7406123,
+          30.2902158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997164",
+      "properties": {
+        "@id": "node/14212997164",
+        "addr:city": "Austin",
+        "addr:housenumber": "2317",
+        "addr:state": "TX",
+        "addr:street": "Speedway",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Lucky Lab Coffee",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "website": "https://luckylabcoffee.com/about",
+        "website:menu": "https://luckylabcoffeeco.toast.site/order/lucky-lab-coffee-gdc-n-a?diningOption=takeout"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7365017,
+          30.2861572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997165",
+      "properties": {
+        "@id": "node/14212997165",
+        "amenity": "cafe",
+        "name": "O's Campus Cafe",
+        "website": "https://www.oscampuscafe.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7353889,
+          30.2882764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997166",
+      "properties": {
+        "@id": "node/14212997166",
+        "amenity": "cafe",
+        "name": "O's Campus Cafe",
+        "website": "https://www.oscampuscafe.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7385168,
+          30.2840285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997167",
+      "properties": {
+        "@id": "node/14212997167",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Texas Expresso",
+        "opening_hours": "Mo-Fr 08:00-15:00",
+        "website": "https://www.etterharbinalumnicenter.com/texas-expresso"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7344589,
+          30.2841364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997168",
+      "properties": {
+        "@id": "node/14212997168",
+        "addr:city": "Austin",
+        "addr:state": "TX",
+        "amenity": "cafe",
+        "name": "Moontower Cafe",
+        "opening_hours": "Mo-Th 07:00-14:30; Fr 07:00-11:00",
+        "website": "https://meetattexas.com/hotel/restaurants"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7412582,
+          30.2823986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997169",
+      "properties": {
+        "@id": "node/14212997169",
+        "amenity": "restaurant",
+        "name": "The Carillon",
+        "opening_hours": "Mo 06:30-10:00,11:30-13:30; Tu-Fr 06:30-10:00,11:30-13:30,17:00-22:00; Sa 07:00-11:00,17:00-22:00; Su 07:00-11:00",
+        "website": "https://meetattexas.com/hotel/restaurants"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7401339,
+          30.282062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997170",
+      "properties": {
+        "@id": "node/14212997170",
+        "amenity": "restaurant",
+        "cuisine": "salad;sandwich",
+        "diet:vegetarian": "yes",
+        "name": "gabriel's",
+        "opening_hours": "Mo-Th,Su 11:00-23:00; Fr,Sa 11:00-24:00",
+        "website": "https://meetattexas.com/hotel/restaurants",
+        "website:menu": "https://meetattexas.com/assets/files/Gabriels-Menu-4.20.26.pdf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7401299,
+          30.282173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997171",
+      "properties": {
+        "@id": "node/14212997171",
+        "amenity": "cafe",
+        "name": "One Twenty 5 Café",
+        "opening_hours": "Mo-Su 06:30-13:00",
+        "website": "https://meetattexas.com/hotel/restaurants"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7407014,
+          30.2819876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14212997172",
+      "properties": {
+        "@id": "node/14212997172",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "level": "1",
+        "name": "Burrito Factory",
+        "website": "https://www.elprimoatx.com/burritofactory"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7414704,
+          30.2832489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14232880842",
+      "properties": {
+        "@id": "node/14232880842",
+        "addr:city": "Austin",
+        "addr:state": "TX",
+        "addr:street": "West Dean Keeton Street",
+        "air_conditioning": "no",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "email": "tacoweyatx@gmail.com",
+        "name": "Tacowey",
+        "opening_hours": "Th-Su 20:00-02:00",
+        "phone": "+1-210-723-7578",
+        "website": "https://sendmetacowey.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7389256,
+          30.289788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14268853234",
+      "properties": {
+        "@id": "node/14268853234",
+        "amenity": "restaurant",
+        "cuisine": "asian;fusion",
+        "name": "Pinch",
+        "takeaway": "only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7403352,
+          30.2835689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14268853235",
+      "properties": {
+        "@id": "node/14268853235",
+        "amenity": "restaurant",
+        "cuisine": "greek",
+        "name": "Gyro Delicious",
+        "takeaway": "only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7404989,
+          30.2835837
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14298162178",
+      "properties": {
+        "@id": "node/14298162178",
+        "addr:city": "Austin",
+        "addr:housenumber": "303",
+        "addr:postcode": "78701",
+        "addr:state": "TX",
+        "addr:street": "West Martin Luther King Jr Boulevard",
+        "amenity": "ice_cream",
+        "brand": "TCBY",
+        "brand:wikidata": "Q7669631",
+        "cuisine": "frozen_yogurt",
+        "name": "TCBY",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7407988,
+          30.2812296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14350817279",
+      "properties": {
+        "@id": "node/14350817279",
+        "addr:city": "Austin",
+        "addr:state": "TX",
+        "brand": "Insomnia Cookies",
+        "brand:wikidata": "Q16997024",
+        "name": "Insomnia Cookies",
+        "shop": "pastry"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7425255,
+          30.2876248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14350817280",
+      "properties": {
+        "@id": "node/14350817280",
+        "amenity": "restaurant",
+        "cuisine": "mediterranean",
+        "name": "Al Petra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7431005,
+          30.2876973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878784",
+      "properties": {
+        "@id": "node/14369878784",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "fast_food",
+        "cuisine": "indian",
+        "diet:vegetarian": "yes",
+        "level": "1",
+        "name": "Tikka House Express"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7415296,
+          30.2833271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878785",
+      "properties": {
+        "@id": "node/14369878785",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "addr:unit": "#230",
+        "amenity": "fast_food",
+        "cuisine": "chinese",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Gogo Wok",
+        "phone": "+1-512-215-8761",
+        "website": "https://www.gogowokatx.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7414749,
+          30.2834517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878786",
+      "properties": {
+        "@id": "node/14369878786",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "amenity": "ice_cream",
+        "level": "1",
+        "name": "Dibi’s Creamery and Bakery",
+        "outdoor_seating": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7413879,
+          30.283523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878787",
+      "properties": {
+        "@id": "node/14369878787",
+        "addr:city": "Austin",
+        "addr:housenumber": "2021",
+        "addr:postcode": "78705",
+        "addr:state": "TX",
+        "addr:street": "Guadalupe Street",
+        "level": "0",
+        "name": "Brow Wow! A Threading Salon",
+        "shop": "beauty"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7414994,
+          30.2832279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878788",
+      "properties": {
+        "@id": "node/14369878788",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "name": "pastissimo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7404061,
+          30.2835792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878789",
+      "properties": {
+        "@id": "node/14369878789",
+        "amenity": "fast_food",
+        "cuisine": "burger",
+        "diet:halal": "yes",
+        "name": "Classic Smash Burgers"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7405676,
+          30.2835959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14369878790",
+      "properties": {
+        "@id": "node/14369878790",
+        "amenity": "cafe",
+        "contact:facebook": "https://www.facebook.com/people/St-Benedict-Coffee-Company/100092230917311/",
+        "contact:instagram": "https://www.instagram.com/stbenedictcoffeecompany/",
+        "cuisine": "coffee_shop",
+        "email": "info@stbenedictcoffee.com",
+        "internet_access": "no",
+        "name": "St. Benedict Coffee Co.",
+        "website": "https://www.stbenedictcoffee.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7406457,
+          30.2836041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14443772506",
+      "properties": {
+        "@id": "node/14443772506",
+        "addr:city": "Austin",
+        "addr:housenumber": "200",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "East Martin Luther King Jr Boulevard",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "contact:instagram": "https://www.instagram.com/cafefleursdenuit",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "email": "cafefleursdenuit@gmail.com",
+        "indoor_seating": "yes",
+        "name": "Café Fleur De Nuit",
+        "opening_hours": "Tu-Fr 08:00-18:00; Sa 10:00-22:00; Su 10:00-18:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-512-539-0333",
+        "smoking": "no",
+        "website": "https://blantonmuseum.org/visit/cafe/",
+        "website:menu": "https://blantonmuseum.b-cdn.net/app/uploads/2026/11/11.5.26-FDN-Menus.pdf",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7381748,
+          30.28092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14443793231",
+      "properties": {
+        "@id": "node/14443793231",
+        "addr:city": "Austin",
+        "addr:housenumber": "200",
+        "addr:postcode": "78712",
+        "addr:state": "TX",
+        "addr:street": "East Martin Luther King Jr Boulevard",
+        "air_conditioning": "yes",
+        "alt_name": "Museum Store",
+        "email": "info@blantonmuseum.org",
+        "name": "Blanton Museum Of Art Gift Shop",
+        "opening_hours": "Tu-Fr 08:00-18:00; Sa 10:00-22:00; Su 10:00-18:00",
+        "operator": "Blanton Museum of Art",
+        "phone": "+1-512-471-5482",
+        "shop": "gift",
+        "website": "https://blantonmuseum.org/visit/store/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7380802,
+          30.2812589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14454087421",
+      "properties": {
+        "@id": "node/14454087421",
+        "amenity": "bicycle_rental"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7365861,
+          30.2895189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14491196827",
+      "properties": {
+        "@id": "node/14491196827",
+        "level": "0",
+        "name": "Texas Medical Association Robert G. Mickey History of Medicine Gallery",
+        "phone": "+1 512-370-1552",
+        "tourism": "museum",
+        "website": "https://www.texmed.org/HistoryofMedicine/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7435039,
+          30.2777919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14497778868",
+      "properties": {
+        "@id": "node/14497778868",
+        "email": "galleriesatut@austin.utexas.edu",
+        "fee": "no",
+        "fixme": "Location approximate",
+        "museum": "art",
+        "name": "Christian-Green Gallery",
+        "opening_hours": "We-Fr 12:00-17:00; Sa 11:00-14:00",
+        "operator": "University of Texas at Austin",
+        "tourism": "museum",
+        "website": "https://www.galleriesatut.org/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7366535,
+          30.2830695
+        ]
+      }
+    }
+  ]
+}

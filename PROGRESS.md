@@ -1,3 +1,11 @@
+# Round C2 · Shops and restaurants on the Drag
+
+## Step 1 · Convert the supplied export
+
+The [business export](data/shops.geojson) contains 184 mapped points and feature centers. The two converters now [share the Tower projection](tools/projection.js). [173 named listings](src/data/shops.json) remain after excluding ten unnamed features and merging a way and node at 2244 Guadalupe. Separate branches keep their own IDs. Run `npm run convert` to regenerate both datasets.
+
+The production build, ID check and Chromium passed without script, request or console errors. The Medium baseline was captured before storefront changes at three fixed views along Guadalupe.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights
