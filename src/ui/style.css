@@ -193,8 +193,10 @@ dialog {
   box-shadow: 0 20px 70px #0005;
 }
 #menu { overflow:auto; scrollbar-width:thin; }
-#controls { margin-top:16px; text-align:left; font-size:14px; }
-#controls summary { cursor:pointer; color:#794321; font-weight:650; }
+#controls, #credits { margin-top:16px; text-align:left; font-size:14px; }
+#credits p { margin:8px 0; color:#55493e; line-height:1.45; }
+#credits a { color:#146c65; }
+#controls summary, #credits summary { cursor:pointer; color:#794321; font-weight:650; }
 #controls dl { margin:10px 0; padding:10px 0; row-gap:7px; }
 .settings { margin:17px 0 21px; font-size:14px; }
 .settings div { display:flex; justify-content:space-between; align-items:center; }

@@ -89,6 +89,12 @@ Open [screenshots/eras/index.html](screenshots/eras/index.html) directly from th
 
 The [previous comparison viewer](screenshots/index.html) shows the playtest fixes. Drag the divider or use the arrow keys. The menu also compares the earlier steps with the original views. The viewer works offline. [PROGRESS.md](PROGRESS.md) covers references, technical choices, performance measurements and remaining limitations.
 
+## Food & shops
+
+In Today, press **M** and use **Food & shops**. Zoom in on the teal shop signs or search by name, type or a phrase like `food drag`. Choose **Set waypoint** or **Teleport here**. Indoor listings share a host building entrance. In 1969 the generic storefronts are illustrative. There is no commercial strip in 1883.
+
+Business data © OpenStreetMap contributors. Listings may be out of date. Find the attribution under **Pause → Credits and data** or see [third-party notices](THIRD_PARTY_NOTICES.md). The supplied [export](data/shops.geojson) is processed offline by `npm run convert`. It generates [shops.json](src/data/shops.json) and the placement records in the campus map. Run `node tools/test-shops.mjs` after conversion to check travel and era isolation.
+
 ## Map and models
 
 Both dev and build run `npm run convert`. It projects the supplied `data/ut_campus.geojson` into `public/campus.json` using a WGS84 local grid at the Tower (30.2861, −97.7394). One unit is one meter. X points east and Z points south. Heights use the OSM height, then levels × 3.8 m, then a type estimate. The game bundles a smoothed USGS 3DEP heightmap in `data/relief.json` at approximately 5 m spacing. No elevation requests are made during play or the normal build. To refresh the survey, run `python3 tools/relief.py` with Pillow installed and network access to [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer). `src/world/grading.js` and `elevation.js` shape roads, plazas, creek banks, bridges and terraces on the measured terrain. Rooflines, landmark details, plantings and missing door locations are procedural interpretations of the survey.

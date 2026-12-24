@@ -24,6 +24,12 @@ Guadalupe has 29 one- and two-story period fronts on present-day blocks. The fou
 
 The build, era tests, mission route checks and two historical street views passed. The 1969 map disabled the layer and a present-day shop name returned no match. Chromium reported no console, page or request errors. Next is player-facing attribution.
 
+## Step 5 · Credits and listing dates
+
+Open **Pause → Credits and data** for “Business data © OpenStreetMap contributors,” the copyright link, the age warning and the scope of the period interpretation. The map also shows the warning on shop selections. [Third-party notices](THIRD_PARTY_NOTICES.md) and the README link the original exports and explain how to regenerate the database.
+
+Production build passed. Chromium opened the credits from the pause menu and checked both required messages without console, page or HTTP errors. Next is ambient dialogue.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights

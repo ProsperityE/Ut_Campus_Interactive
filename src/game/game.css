@@ -74,15 +74,17 @@
 #arcade-input button {flex:1}
 
 #atlas #map-layers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;background:none;flex-shrink:0}
-#map-layers button {display:flex;gap:6px;align-items:center;justify-content:flex-start;padding:8px 9px;font-size:12px;line-height:1.15;background:#eae0d1}
+#atlas #map-layers button {display:flex;gap:4px;align-items:center;justify-content:flex-start;padding:8px 5px;font-size:12px;line-height:1.15;background:#eae0d1}
 #map-layers button[value=shops] {white-space:nowrap}
 #map-layers button[value=shops][aria-pressed=true] {background:#146c65;color:white}
 #map-layers button[value=shops] i {color:inherit}
 #map-layers button i svg {width:15px;height:15px;display:block}
-#map-layers button[value=hints] {flex-wrap:wrap;gap:3px;text-align:left}
+#atlas #map-layers button[value=hints] {flex-wrap:wrap;gap:3px;text-align:left;font-size:11px}
 #map-layers button[value=hints] small {width:100%;padding-left:19px}
 #map-layers button[value=hints] small:empty {display:none}
-#shop-kind:not([hidden]) {display:block;color:#226b63;text-transform:capitalize;margin:-6px 0 12px}
+#shop-kind:not([hidden]) {display:block;color:#226b63;text-transform:capitalize;margin:-6px 0 3px}
+#listing-note {display:block;color:#66584a;margin-bottom:12px;font-size:12px}
+#shop-kind[hidden]+#listing-note {display:none}
 #results .shop-result svg {color:#146c65;flex:none}
 #results .shop-result small {display:block;text-transform:capitalize;color:#226b63;margin-top:3px}
 #map-layers button:disabled {opacity:.65;cursor:default}

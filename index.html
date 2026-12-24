@@ -153,6 +153,15 @@
     </dl>
     <p class="touch-instructions">Steer with the joystick. Push it all the way forward to gallop. Drag the view to look around.</p>
     </details>
+    <details id="credits">
+      <summary>Credits and data</summary>
+      <p>Map and business listings from OpenStreetMap.<br>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Business data © OpenStreetMap contributors</a>
+      </p>
+      <p>Listings may be out of date. Entrances are approximate. Storefronts in 1969 are illustrative.</p>
+      <p>Terrain from USGS 3DEP. Built with three.js, with technical inspiration from Georgia Tech Simulator.</p>
+      <p>This fan project is independent of UT Austin and has no university endorsement.</p>
+    </details>
     <section id="time-settings" class="settings">
       <div><label for="time-of-day">Time of day</label><output id="clock-readout" for="time-of-day"></output></div>
       <input id="time-of-day" type="range" min="0" max="1439" step="1" value="600">
@@ -211,6 +220,7 @@
       <div id="place-actions" role="group" aria-labelledby="selected-place" hidden>
         <strong id="selected-place"></strong>
         <small id="shop-kind" hidden></small>
+        <small id="listing-note">Listings may be out of date.</small>
         <button id="dismiss-place" data-icon="close" aria-label="Clear selection"></button>
         <button id="mark-activity" hidden></button>
         <button id="read-place"><i data-icon="book"></i> <span>View history</span></button>
