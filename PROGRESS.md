@@ -12,6 +12,12 @@ The [site planner](tools/shop-sites.js) projects listings onto usable wall segme
 
 The build and Chromium street views passed without HTTP, script or console errors. Moved directory boards clear of grand stairs and snapped bike docks to sidewalks after the initial road clearance check suppressed them. All three docks rendered at their respective stops. Next is search and travel.
 
+## Step 3 · Food & shops map layer
+
+The map has a teal storefront filter and zoom-dependent name labels. Search understands business names, venue codes, categories and combinations such as `food drag`. Footprints with the same business name no longer duplicate their listing on the map. The existing discovery and history catalog remains separate. Waypoints and teleport use the individual door, or the main entrance for an indoor directory.
+
+Production build and [site tests](tools/test-shops.mjs) passed. All 173 sites had clear approaches at 1×, 1.5× and 2×, at most 13 m from the entrance in the geometry test. Chromium exercised layer off/on, search, setting a waypoint and teleporting to the café on Guadalupe without HTTP, page or console errors. Next is the period strip.
+
 # Round C1 · Real building heights
 
 ## Step 1 · Audit the original heights

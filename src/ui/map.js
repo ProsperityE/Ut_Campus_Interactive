@@ -33,9 +33,12 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
   }
   const actions=$('place-actions')
   const layers=$('map-layers'), read=$('read-place')
-  const filters={missions:true,landmarks:true,names:true,future:false,hints:true}
+  const filters={missions:true,landmarks:true,names:true,future:false,hints:true,shops:true}
   let selected,landing
-  const placesInView=()=>filters.future?[...catalog.future,...catalog.places]:catalog.places
+  const placesInView=()=>[
+    ...(filters.future?catalog.future:[]), ...catalog.mapPlaces,
+    ...(filters.shops?catalog.shops:[])
+  ]
   let x, z, width, height, zoom, minimum, waypoint, hover, matches, drag
 
   function screen(pos) {
@@ -65,20 +68,35 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
       const focused = place === active
       const landmark=!!(place.landmark||place.story)
       if(!focused && !place.future && landmark && !filters.landmarks)continue
-      if(!focused && !filters.names && !landmark)continue
-      if (!focused && zoom < 0.7 && !place.landmark && !place.area && !place.story) continue
-      if (!focused && zoom < 1.65 && !place.ref && !place.landmark && !place.area && !place.story) continue
+      if(!focused && !place.shop && !filters.names && !landmark)continue
+      if (!focused && !place.shop && zoom < 0.7 && !place.landmark && !place.area && !place.story) continue
+      if (!focused && !place.shop && zoom < 1.65 && !place.ref && !place.landmark && !place.area && !place.story) continue
       const [u,v] = screen(place)
-      const text = !filters.names && !focused ? '':zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
+      const text = (!filters.names || place.shop && zoom<2) && !focused ? '':zoom < 1.3 && place.ref && !place.landmark && !focused ? place.ref : place.name
       if (u < 0 || v < 0 || u > width || v > height) continue
-      const badge=place.story || place.future || (place.building && (focused || zoom>=1.65))
+      const badge=place.shop || place.story || place.future || (place.building && (focused || zoom>=1.65))
       const half = text?Math.min(115,ctx.measureText(text).width/2) + (badge ? 14 : 5):9
       if(!focused&&missionPins.some(p=>Math.abs(p.u-u)<half+14&&Math.abs(p.v-v)<24))continue
       if (!focused && (u < half || u > width-half || v < 15 || v > height-12)) continue
       if (Math.abs(px-u) < 15+half && Math.abs(py-v) < 24) continue
       if (labels.some(l => Math.abs(u-l.u) < half+l.half && Math.abs(v-l.v) < 22)) continue
       labels.push({u,v,half,place,badge})
-      if(badge){
+      if(place.shop){
+        // A shop pin is selectable even with the place names layer off.
+        ctx.save()
+        ctx.translate(u-half+9,v)
+        ctx.fillStyle='#146c65'
+        ctx.strokeStyle='#fff9ed'
+        ctx.lineWidth=1.6
+        ctx.beginPath()
+        ctx.arc(0,0,8,0,Math.PI*2)
+        ctx.fill()
+        ctx.stroke()
+        ctx.strokeRect(-3,0,6,4)
+        ctx.fillStyle='#fff9ed'
+        ctx.fillRect(-4.6,-3.6,9.2,2.6)
+        ctx.restore()
+      }else if(badge){
         ctx.save()
         ctx.fillStyle=place.future?'#705686':'#b84502'
         ctx.beginPath()
@@ -93,7 +111,7 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
         ctx.restore()
       }
       ctx.strokeStyle = '#fff9ed'
-      ctx.fillStyle = focused ? '#c24603' : place.area ? '#375b42' : '#453934'
+      ctx.fillStyle = focused ? '#c24603' : place.shop ? '#135d57' : place.area ? '#375b42' : '#453934'
       ctx.strokeText(text,u+(badge?10:0),v,230)
       ctx.fillText(text,u+(badge?10:0),v,230)
     }
@@ -141,6 +159,8 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     read.querySelector('span').textContent=place.future?'Preview future site':place.story?'View history':'About this building'
     $('set-waypoint').parentElement.hidden=!!place.future
     $('selected-place').textContent=place.name
+    $('shop-kind').hidden=!place.shop
+    $('shop-kind').textContent=place.info??''
     $('teleport').disabled=!landing
     $('teleport').title=landing?'':'No clear arrival point nearby'
     $('tip').hidden=true
@@ -157,18 +177,19 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     if(!catalog.future.length)filters.future=false
     for(const b of layers.children){
       const hints=b.value==='hints'
-      b.disabled=(hints&&count<30)||(b.value==='future'&&!catalog.future.length)
+      b.disabled=(b.value==='shops'&&!catalog.shops.length)||(hints&&count<30)||(b.value==='future'&&!catalog.future.length)
       if(hints)b.querySelector('small').textContent=count<30?count+' / 30 ★':''
       b.setAttribute('aria-pressed',String(!b.disabled&&filters[b.value]))
     }
-    input.placeholder=filters.future?'Search campus and future sites':'Search campus'
+    input.placeholder=filters.future?'Search campus and future sites':
+      filters.shops&&catalog.shops.length?'Search campus & shops':'Search campus'
   }
   layers.onclick=e=>{
     const b=e.target.closest('button')
     if(!b||b.disabled)return
     filters[b.value]=!filters[b.value]
     refreshLayers()
-    if(['future','missions'].includes(b.value))list()
+    if(['future','missions','shops'].includes(b.value))list()
     draw()
   }
   $('dismiss-place').onclick=()=>{clear();draw()}
@@ -204,9 +225,15 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     if (!matches.length) results.textContent = 'No places found'
     for (const place of matches) {
       const button = document.createElement('button')
-      button.innerHTML = place.mission?'<i class="history-badge flag">⚑</i>':place.story?'<i class="history-badge" aria-hidden="true">i</i>':icon('pin')
+      button.innerHTML = place.mission?'<i class="history-badge flag">⚑</i>':place.story?'<i class="history-badge" aria-hidden="true">i</i>':icon(place.shop?'shop':'pin')
       const name = document.createElement('span')
       name.textContent = place.name
+      if(place.shop){
+        button.className='shop-result'
+        const sub=document.createElement('small')
+        sub.textContent=place.info
+        name.append(sub)
+      }
       button.append(name)
       if (place.ref || place.mission || place.future) {
         const ref = document.createElement('small')
@@ -262,14 +289,20 @@ export function createMap(data, player, catalog, paint, select, travel, showStor
     if(start)return openMap.game.missions.open(start.m)
     const label = labels.find(l => Math.abs(u-l.u) < l.half && Math.abs(v-l.v) < 10)
     if (label) {
-      if(label.badge && u<label.u-label.half+19)return showStory(label.place)
+      if(label.badge && !label.place.shop && u<label.u-label.half+19)return showStory(label.place)
       return choose(label.place)
     }
     const tx = clamp(x+(u-width/2)/zoom,left,right)
     const tz = clamp(z+(v-height/2)/zoom,top,bottom)
     const building = data.buildings.find(b => pointInPolygon(tx,tz,b.rings))
     if (building) {
-      const place = catalog.places.find(p => p.building === building)
+      if(filters.shops&&building.shops){
+        const dist=p=>Math.hypot(tx-p.x,tz-p.z)
+        const front=catalog.shops.filter(p=>p.shop.host===building.id&&p.shop.type==='store')
+          .sort((a,b)=>dist(a)-dist(b))[0]
+        if(front)return choose(front)
+      }
+      const place = catalog.mapPlaces.find(p => p.building === building)
       if(place)return choose(place)
       select(catalog.destination({building, name:'Waypoint'}))
       dialog.close()

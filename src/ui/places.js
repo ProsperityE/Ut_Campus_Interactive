@@ -1,3 +1,4 @@
+import { dining } from '../data/shops.js'
 import {slugFor,factsFor} from '../data/content.js'
 import {HISTORY,storyKey} from '../data/history.js'
 import { heightAt } from '../world/elevation.js'
@@ -64,6 +65,19 @@ export function createPlaces(data, collision, player) {
     place.story=storyKey(place.building,place.name)
     if(!place.story&&place.area&&factsFor(place.name,data.era.id).length)place.story=slugFor(place.name)
   }
+  // Keep tenants out of discovery and history totals. A single shop can
+  // have both a named footprint and a POI, so show it only once on the map.
+  const hosts=new Map(data.buildings.map(b=>[b.id,b]))
+  const shops=(data.shops??[]).map(shop=>{
+    const {name,category,host,door:{x,z}}=shop
+    const b=hosts.get(host)
+    const drag=Math.abs(x+222+.087*z)<36 && z>-475 && z<300
+    const type=category.replaceAll('_',' ')
+    const info=[type, b?.ref || (drag?'The Drag':'')].filter(Boolean).join(' · ')
+    const search=normalize([name,type,'shop',b?.name,b?.ref,drag?'drag guadalupe':'',
+      dining.has(category)?'food dining':'',category==='bicycle_rental'?'bike rental':''].join(' '))
+    return {shop,name,x,z,search,info}
+  }).sort((a,b)=>a.name.localeCompare(b.name))
   const future=[]
   for(const building of data.future){
     const name=nameOf(building)
@@ -81,6 +95,8 @@ export function createPlaces(data, collision, player) {
     return place.landmark ? 10 : place.ref ? 15 : 20
   }
   places.sort((a,b) => order(a) - order(b) || a.name.localeCompare(b.name))
+
+  const mapPlaces=places.filter(p=>p.story||!p.building?.shops?.some(s=>normalize(p.name)===normalize(s.name)))
 
   function location(x,z) {
     const building = collision.nearest(x,z,19)
@@ -104,7 +120,7 @@ export function createPlaces(data, collision, player) {
 
   function destination(place) {
     const {building,name} = place
-    const doors = building?.doors ?? []
+    const doors = place.shop ? [place.shop.door] : building?.doors ?? []
     for (const {x,z,nx,nz} of doors) {
       for (const d of [3,5,8]) {
         const px = x+nx*d, pz = z+nz*d
@@ -136,12 +152,13 @@ export function createPlaces(data, collision, player) {
   // Face the door from the open side. Allow the camera to pull in on a
   // narrow walk, and try another door if the main entrance has no room.
   function arrival(place) {
-    const doors=place.building?.doors??[]
+    const doors=place.shop?[place.shop.door]:place.building?.doors??[]
+    const distances=place.shop&&place.shop.type!=='inside'?[4.5,5.5,3.5,7,9]:[10,8,6,13,5,16]
     const facing=(x,z,target)=>({x,z,yaw:Math.atan2(target.x-x,z-target.z)})
     for(const door of doors) {
       const {x,z,nx,nz}=door
       let alternate
-      for(const d of [10,8,6,13,5,16])for(const side of [0,2,-2,4,-4]){
+      for(const d of distances)for(const side of [0,2,-2,4,-4]){
         const u=x+nx*d+nz*side,v=z+nz*d-nx*side
         if(!safe(u,v))continue
         const point=facing(u,v,door)
@@ -163,5 +180,5 @@ export function createPlaces(data, collision, player) {
     }
     return null
   }
-  return {places, future, location, destination, arrival}
+  return {places, mapPlaces, shops, future, location, destination, arrival}
 }
